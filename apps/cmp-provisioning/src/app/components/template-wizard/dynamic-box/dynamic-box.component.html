@@ -1,0 +1,34 @@
+<ng-container>
+  <div class="widget--box pb-3" *transloco="let t">
+    @if (!loader) {
+      <div class="box__container">
+        <div class="box__element--header">
+          @if (fieldset?.title) {
+            <h4 class="box__element--title aru-fs-md fw-bolder pb-3">
+              {{ t(fieldset.title) }}
+            </h4>
+          }
+        </div>
+        <div class="box__element--body">
+          <div class="box__element--text">
+            @for (info of fieldset.data; track info) {
+              @for (obj of info.bodyList; track obj) {
+                <span
+                  [innerHTML]="
+                    obj.label | translocoTrimUppercase: obj.params
+                  "></span>
+              }
+              <br />
+            }
+          </div>
+        </div>
+      </div>
+    } @else {
+      <aru-spinner-custom
+        class="d-flex justify-content-center mb-3"
+        [width]="'1.3rem'"
+        [height]="'1.3rem'">
+      </aru-spinner-custom>
+    }
+  </div>
+</ng-container>

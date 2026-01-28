@@ -1,0 +1,134 @@
+---
+image:
+  repository: nexusrepo.aruba.it:5027/devspa/cloud/new-cmp/pilot/frontend/build/cmp-app-modules/cmp-shell
+  pullPolicy: Always
+  tag: develop-unstable
+
+service:
+  name: cmp-shell-service
+
+ports:
+  - name: http
+    containerPort: 80
+    servicePort: 80
+
+readinessProbe:
+  exec:
+    command:
+      - touch
+      - /tmp/healthy
+
+livenessProbe:
+  exec:
+    command:
+      - touch
+      - /tmp/healthy
+
+serviceMonitor:
+  enabled: false
+  namespace: cmp-fe
+  endpoints:
+    - interval: 15s
+      port: metrics
+      path: /metrics
+
+resources:
+  requests:
+    memory: 50Mi
+    cpu: 50m
+  limits:
+    memory: 120Mi
+    cpu: 120m
+
+istio:
+  enabled: false
+  host: shell-service
+  domain: "{{ $.Values.ServiceName }}-cmp.{{ $.Values.domain }}"
+  port: 80
+  gateway: istio-system/istio-gw-priv
+
+envs: []
+
+podAnnotations:
+  co.elastic.logs/enabled: "true"
+  co.elastic.logs/multiline.pattern: "^["
+  co.elastic.logs/multiline.negate: "true"
+  co.elastic.logs/multiline.match: "after"
+
+extraConfigMaps:
+  - name: appsettings
+    mount: "subPath"
+    path: /usr/share/nginx/html/assets/config/
+    data:
+      config.json: |
+        {
+          "production": {{ $.Values.config.production }},
+          "stage": {{ $.Values.config.stage }},
+          "dev": {{ $.Values.config.dev }},
+          "local": {{ $.Values.config.local }},
+          "host": "{{ $.Values.config.host }}"
+        }
+  - name: manifest
+    mount: "subPath"
+    path: /usr/share/nginx/html/assets/mfe-manifest/
+    data:
+      mf.manifest.prod.json: |
+        {
+         "cmpProvisioning": {
+          "remoteEntry": "{{ $.Values.config.host }}/provisioning/remoteEntry.js",
+          "remoteName": "provisioning",
+          "exposedModule": "./Module",
+          "displayName": "Provisioning",
+          "routePath": "provisioning",
+          "ngModuleName": "ProvisioningModule",
+          "resourceFileNames":["container","networking","security","storage","computing", "database", "server", "bareMetalNetwork", "smartStorage", "folder", "mci", "schedule","backup","privateCloud"]
+           },
+         "cmpDashboard": {
+          "remoteEntry": "{{ $.Values.config.host }}/dashboard/remoteEntry.js",
+          "remoteName": "dashboard",
+          "exposedModule": "./Module",
+          "displayName": "Dashboard",
+          "routePath": "dashboard",
+          "ngModuleName": "DashboardModule"
+          },
+         "cmpMonitoring": {
+          "remoteEntry": "{{ $.Values.config.host }}/monitoring/remoteEntry.js",
+          "remoteName": "monitoring",
+          "exposedModule": "./Module",
+          "displayName": "Monitoring",
+          "routePath": "monitoring",
+          "ngModuleName": "MonitoringModule"
+         },
+         "cmpBilling": {
+          "remoteEntry": "{{ $.Values.config.host }}/billing/remoteEntry.js",
+          "remoteName": "billing",
+          "exposedModule": "./Module",
+          "displayName": "Billing",
+          "routePath": "billing",
+          "ngModuleName": "BillingModule"
+          },
+          "cmpObservability": {
+          "remoteEntry": "{{ $.Values.config.host }}/observability/remoteEntry.js",
+          "remoteName": "observability",
+          "exposedModule": "./Module",
+          "displayName": "Observability",
+          "routePath": "observability",
+          "ngModuleName": "ObservabilityModule"
+          },
+          "cmpAuditing": {
+          "remoteEntry": "{{ $.Values.config.host }}/auditing/remoteEntry.js",
+          "remoteName": "auditing",
+          "exposedModule": "./Module",
+          "displayName": "Auditing",
+          "routePath": "auditing",
+          "ngModuleName": "AuditingModule"
+          },
+          "cmpApikeys": {
+          "remoteEntry": "{{ $.Values.config.host }}/apikeys/remoteEntry.js",
+          "remoteName": "apikeys",
+          "exposedModule": "./Module",
+          "displayName": "Apikeys",
+          "routePath": "apikeys",
+          "ngModuleName": "ApikeysModule"
+          }
+        }

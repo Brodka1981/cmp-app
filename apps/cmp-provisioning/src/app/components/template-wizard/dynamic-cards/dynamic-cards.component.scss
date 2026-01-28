@@ -1,0 +1,30 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.panel {
+  .card {
+    border: 0 !important;
+  }
+}
+
+.widget {
+  &__form--cards {
+    .l-col2 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+
+      @include media-breakpoint-down(md) {
+        gap: 10px 40px;
+      }
+    }
+
+    .text-list {
+      border-top: 1px solid rgb(var(--tkn-color-gray-200));
+      span {
+        display: flex;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "_id": {
+    "$oid": "6800c33b1a8ddad17c7048ad"
+  },
+  "entity": "elastic-ip-bound-resource-table",
+  "api": {
+    "verb": "",
+    "service": "",
+    "endpoint": "",
+    "parameters": {
+      "page": 0,
+      "limit": 5,
+      "filters": [],
+      "orders": [],
+      "search": "",
+      "externalPaging": false,
+      "dataLimits": [
+        {
+          "name": "5",
+          "Value": 5
+        },
+        {
+          "name": "10",
+          "Value": 10
+        }
+      ]
+    }
+  },
+  "filters": {
+    "data": [],
+    "search": {
+      "keys": []
+    },
+    "buttons": [],
+    "manageColumns": false,
+    "selectionType": "none",
+    "headerHeight": 0
+  },
+  "multipleActions": [],
+  "excelOptions": {
+    "rows": [],
+    "colums": []
+  },
+  "columns": [
+    {
+      "label": "PROVISIONING.MANAGE.NETWORKING.ELASTIC.ELASTIC_TABLE.COLUMN.NAME",
+      "key": "name",
+      "flexGrow": 2,
+      "width": 250,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "refactorValue": null,
+      "sort": false,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": []
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "SHELL_FILE": {
+    "LOADING": "Loading...",
+    "HEADER": {
+      "ACCOUNT": {
+        "MENU": {
+          "LOGOUT": "Sign out"
+        }
+      }
+    },
+    "SLIDER": {
+      "SERVICES": "Your services",
+      "DASHBOARD": "Dashboard",
+      "PROJECTS": "Projects",
+      "MANAGE": "Manage",
+      "COMPUTING": "Computing",
+      "CONTAINER": "Container",
+      "UTILITIES": "Utilities",
+      "BILLING": "Payments",
+      "ACTIVITY_LOGS": "Activity log",
+      "API": "API"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Notifications",
+      "MORE_INFO": "** Maggiori informazioni",
+      "NOTIFICATION_TABLE": {
+        "SELECT_ALL": "Select all",
+        "FILTER": {
+          "CATEGORY": "Category",
+          "DATE": "Date",
+          "TYPOLOGY": "Type"
+        }
+      },
+      "REFACTOR_VALUE": {
+        "TRUE": "Letto",
+        "FALSE": "Unread"
+      },
+      "EMPTY_TEMPLATE_TABLE": {
+        "TITLE": {
+          "NOTIFICATIONS": {
+            "ROW_1": "No new notifications"
+          }
+        }
+      },
+      "MESSAGE": {
+        "DESCRIPTION": {
+          "SERVICENOTIFICATIONS": "Service notifications",
+          "NOTICESANDREPORTS": "Avvisi e segnalazioni",
+          "DEFAULT": "Notifiche di servizio"
+        },
+        "BUTTONS": {
+          "DETAILS": "See details"
+        }
+      },
+      "MORE_NOTIFICATIONS": "Ulteriori notifiche in Notifiche",
+      "NO_MORE_NOTIFICATIONS": "Non sono presenti ulteriori notifiche",
+      "VIEW_ALL": "View notifications",
+      "BUTTONS_FILTER": {
+        "READ_ALL": "Mark all as read"
+      }
+    },
+    "SHARED": {
+      "NOTIFICATION_MESSAGES": {
+        "IP": {
+          "CREATE": {
+            "SUCCESS": "L'indirizzo ip {{deploymentName}} è stato creato correttamente",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "L'indirizzo ip  non può essere creato per problemi di integrazione con il sistema di pagamenti",
+              "KUBERNETESOPERATOR": "Errore nella creazione dell'indirizzo ip {{deploymentName}}"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "L'indirizzo ip {{deploymentName}} è stato eliminato correttamente",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "L'indirizzo ip non può essere eliminato per problemi di integrazione con il sistema di pagamenti",
+              "KUBERNETESOPERATOR": "Errore nell'eliminazione dell'indirizzo ip {{deploymentName}}"
+            }
+          },
+          "UPDATE": {
+            "SUCCESS": "L'indirizzo ip {{deploymentName}} è stato aggiornato correttamente"
+          }
+        },
+        "K8S": {
+          "CREATE": {
+            "SUCCESS": "Il cluster {{deploymentName}} è stato creato correttamente",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "Il cluster non può essere creato per problemi di integrazione con il sistema di pagamenti",
+              "KUBERNETESOPERATOR": "Errore nella creazione del cluster {{deploymentName}}"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il cluster {{deploymentName}} è stato eliminato correttamente",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "Il cluster non può essere eliminato per problemi di integrazione con il sistema di pagamenti",
+              "KUBERNETESOPERATOR": "Errore nell'eliminazione del cluster {{deploymentName}}"
+            }
+          },
+          "UPDATE": {
+            "SUCCESS": "Il cluster {{deploymentName}} è stato aggiornato correttamente"
+          }
+        },
+        "PROJECT": {
+          "CREATE": {
+            "SUCCESS": "Il progetto {{name}} è stato creato correttamente"
+          }
+        }
+      },
+      "RESOURCE": {
+        "STATE": {
+          "INCREATION": "Creating",
+          "ACTIVE": "Acceso",
+          "FAILED": "Fallito",
+          "DELETING": "In eliminazione",
+          "UPDATING": "In aggiornamento",
+          "DELETED": "Eliminato"
+        }
+      },
+      "NOT_ALLOWED": "Operazione non consentita",
+      "TABLE": {
+        "NO_RECORDS": "Nessun risultato corrispondente alla ricerca",
+        "LENGTHMENU": "Righe per pagina:",
+        "INFO": "{{startPage}} - {{endPage}} di {{maxPage}} righe",
+        "PAGE_INFO": "Pagina {{curPage}} di {{maxPage}}",
+        "NO_DATA_TO_DISPLAY": "No data to display",
+        "FILTER_NO_DATA_TO_DISPLAY_TITLE": "La tua ricerca non ha prodotto risultati,",
+        "FILTER_NO_DATA_TO_DISPLAY_SUBTITLE": "cancella i filtri o prova ad impostarli diversamente!",
+        "CLEAR_FILTER": "Cancella filtri",
+        "SELECT_ALL": "Select all ({{length}})",
+        "SELECT_ACTIONS": "Choose action",
+        "SELECTED_ITEMS": "Items selected"
+      }
+    },
+    "FILTER_TABLE": {
+      "FILTERS": "Filters",
+      "SHOW_SELECT_ELEMENTS": "Show items by:",
+      "SELECT_FILTER": "Select filter",
+      "EXPORT_XLS": "Export XLS",
+      "REMOVE_ALL_FILTERS": "Clear all filters",
+      "MANAGE_COLUMNS": "Gestisci colonne",
+      "SEARCH_PLACEHOLDER_NOTIFICATIONS": "Search...",
+      "EXPORT_DATA": {},
+      "CONFIRM_FILTER": "Apply",
+      "KEYWORD": "Keyword",
+      "RESET_COLUMNS_FILTER": "Restore original view",
+      "ERROR_FROM_TO_NUMBER": "Inserire un valore superiore o uguale a {{number}}"
+    },
+    "ON_BOARDING": {
+      "CREATING": {
+        "TITLE": "** Stiamo creando il tuo profilo.",
+        "PARAGRAPH": "** Ti chiediamo di riprovare tra alcuni istanti",
+        "RETRY": "** Riprova"
+      },
+      "HEADER": {
+        "TITLE": "Welcome to the new Cloud Management Platform",
+        "BADGE_TEXT": "BETA",
+        "DESCRIPTION": "Choose what to do next:"
+      },
+      "LOADING": {
+        "TITLE": "** Caricamento in corso",
+        "PARAGRAPH": "** Attendi qualche istante"
+      },
+      "PANEL": {
+        "TITLE": "Inizia subito ad utilizzare i servizi Aruba Cloud.",
+        "BUTTON": "Vai al pannello tecnico"
+      },
+      "WIDGET": {
+        "TITLE": "Scopri le sezioni del nuovo pannello tecnico",
+        "DESCRIPTION": "VUOI AVERE QUALCHE INFORMAZIONE IN PIÙ?",
+        "CARDS": {
+          "DASHBOARD": {
+            "TITLE": "Dashboard",
+            "DESCRIPTION": "Check the status of your services at any time.",
+            "BUTTONS": {
+              "FIRST": "Find out more"
+            }
+          },
+          "PROJECT": {
+            "TITLE": "Projects",
+            "DESCRIPTION": "Organizza i tuoi servizi Aruba Cloud in gruppi che si adattano al tuo modo di lavorare.",
+            "BUTTONS": {
+              "FIRST": "Find out more"
+            }
+          },
+          "MANAGE": {
+            "TITLE": "Manage",
+            "DESCRIPTION": "Scegli e configura i servizi Aruba Cloud che vuoi utilizzare.",
+            "BUTTONS": {
+              "FIRST": "Find out more"
+            }
+          },
+          "UTILITIES": {
+            "TITLE": "Utilities, profile and notifications",
+            "DESCRIPTION": "Get information on charges, usage and auditing.",
+            "BUTTONS": {
+              "FIRST": "Find out more"
+            }
+          }
+        }
+      },
+      "DETAIL": {
+        "HEADER": {
+          "TITLE": {
+            "DASHBOARD": "Dashboard",
+            "PROJECT": "Projects",
+            "MANAGE": "Manage",
+            "UTILITIES": "Utilities, profile and notifications"
+          },
+          "BUTTON": "Vai al pannello tecnico"
+        },
+        "CARDS": {
+          "DASHBOARD": {
+            "TITLE": "Check the status of your services at any time",
+            "DESCRIPTION": {
+              "ROW_1": "The dashboard contains information and diagrams that will help give you a quick overview of the status of your services, your credit and your usage."
+            }
+          },
+          "PROJECT": {
+            "TITLE": "Utilizza i progetti per organizzare il tuo lavoro",
+            "DESCRIPTION": {
+              "ROW_1": "Nel nuovo pannello di controllo potrai creare progetti, strumenti che ti permetteranno di organizzare al meglio i tuoi servizi Aruba Cloud."
+            }
+          },
+          "MANAGE": {
+            "TITLE": "Choose and configure the Aruba Cloud services you want to use",
+            "DESCRIPTION": {
+              "ROW_1": "Manage all Aruba Cloud services in this section and keep up to date with the latest new products."
+            }
+          },
+          "UTILITIES": {
+            "TITLE": "Tieni sotto controllo ogni aspetto del tuo pannello tecnico",
+            "DESCRIPTION": {
+              "ROW_1": "Utilities: find details on charges, usage and auditing, as well as documentation, guides and support.",
+              "ROW_2": "Profile: find details of your account and your login history.",
+              "ROW_3": "Notifications: find a list of all notifications sent"
+            }
+          },
+          "OF": "{{selected}} of {{length}}",
+          "FOOTER": {
+            "PREVIOUS": "Back",
+            "FOLLOWING": "Next"
+          }
+        }
+      },
+      "TOUR": {
+        "STEP_COUNTER": "( {{step}} of {{total}} )",
+        "SKIP_SELECT": {
+          "PLACEHOLDER": "Skip",
+          "SKIP": "Skip and go back later",
+          "HIDE": "Skip and don't show again"
+        },
+        "END_BUTTON": "End",
+        "STEPS": {
+          "DASHBOARD": {
+            "TITLE": "Dashboard",
+            "CONTENT": "An overview of the current state of your CMP is displayed here."
+          },
+          "PROJECTS": {
+            "TITLE": "Projects",
+            "CONTENT": "Your projects will be displayed here. One will already be set as default."
+          },
+          "MANAGE": {
+            "TITLE": "Manage",
+            "CONTENT": "Qui puoi trovare tutti i servizi necessari alla gestione della tua piattaforma Cloud."
+          },
+          "UTILITIES": {
+            "TITLE": "Utilities",
+            "CONTENT": "Qui puoi trovare tutti i servizi accessori e di supporto per la gestione della tua piattaforma Cloud."
+          },
+          "PROFILE": {
+            "TITLE": "Profile",
+            "CONTENT": "All information about your account and login details for managing it can be found here."
+          },
+          "NOTIFICATIONS": {
+            "TITLE": "Notifications",
+            "CONTENT": "All notifications you receive can be found here."
+          }
+        }
+      },
+      "MODAL": {
+        "TITLE": "Attenzione",
+        "TEXT": "I have read and accept the contractual conditions indicated below:",
+        "CHECKBOX": "Beta Program Managed Kubernetes - Terms and conditions",
+        "CONFIRM": "Confirm and continue"
+      }
+    },
+    "ACTIVITY_LOGS": {
+      "HEADER": {
+        "TITLE": "Activity log",
+        "BADGE": "Coming soon"
+      },
+      "BANNER": {
+        "DESCRIPTION": "Content will be available soon."
+      },
+      "CARD": {
+        "TITLE": "Activity log",
+        "BODY": {
+          "DESCRIPTION": "Details of all your activity will be displayed here."
+        }
+      }
+    },
+    "BILLING": {
+      "HEADER": {
+        "TITLE": "Payments",
+        "BADGE": "Coming soon"
+      },
+      "BANNER": {
+        "DESCRIPTION": "Content will be available soon."
+      },
+      "CARD": {
+        "TITLE": "Your payments",
+        "BODY": {
+          "DESCRIPTION": "Details of all your payments will be displayed here."
+        }
+      }
+    },
+    "FEEDBACK": "Send feedback",
+    "WHITE_LIST": {
+      "TITLE": "Accesso non consentito",
+      "DESCRIPTION": "Your account is not authorized to access the beta version of the Cloud Management Platform.",
+      "CLOSED": "Close"
+    },
+    "LANGUAGES": {
+      "it": "**Itaian",
+      "en": "**English"
+    },
+    "COMPONENTS": {
+      "DATE": {
+        "RANGE": "**dd/mm/yyyy - dd/mm/yyyy",
+        "APPLY": "**Apply"
+      },
+      "SELECT_ALL": "**Select all",
+      "SELECT": "**Select",
+      "VALIDATIONS": {
+        "REQUIRED": "**{{fieldName}} is mandatory",
+        "INTEGER": "**{{fieldName}} must contains an integer number",
+        "DECIMAL": "**{{fieldName}} must contains a number",
+        "DATE": "**{{fieldName}} contains an invalid date",
+        "HOURS": "**{{fieldName}} contains invalid hours",
+        "MINUTES": "**{{fieldName}} contains invalid minutes",
+        "SECONDS": "**{{fieldName}} contains invalid seconds",
+        "DECIMALINVALIDDIGITS": "**{{fieldName}} must contains a number with maximum {{digits}} decimal digits",
+        "REGEX": "**{{fieldName}} contains an invalid value",
+        "MUSTBETRUE": "**{{fieldName}} must be selected",
+        "MAXIMUM": "**{{fieldName}} must be less than or equal to {{value}}",
+        "EXCLUSIVEMAXIMUM": "**{{fieldName}} must be less than {{value}}",
+        "MINIMUM": "**{{fieldName}} must be grater than or equal to {{value}}",
+        "EXCLUSIVEMINIMUM": "**{{fieldName}} must be grater than {{value}}",
+        "LENGTHSTRING": "**{{fieldName}} must contains {{num}} characters",
+        "MINLENGTHSTRING": "**{{fieldName}} must contains at least {{num}} characters",
+        "MAXLENGTHSTRING": "**{{fieldName}} must contains maximum {{num}} characters",
+        "MINLENGTHARRAY": "**{{fieldName}} must contains at least {{num}} items",
+        "MAXLENGTHARRAY": "**{{fieldName}} must contains maximum {{num}} items"
+      },
+      "MODAL": {
+        "SAVE": "**Salva",
+        "UNDO": "**Annulla"
+      },
+      "CHART": {
+        "ACTIONS": {
+          "FULLSCREEN": "** Schermo intero",
+          "EXPORT": "** Esporta dati",
+          "DOWNLOAD": "** Scarica grafico",
+          "SIZE": {
+            "SMALL": "** Dimensione piccola",
+            "MEDIUM": "** Dimensione media",
+            "LARGE": "** Dimensione grande"
+          }
+        },
+        "DOWNLOAD": {
+          "HEADER": "** Scarica grafico",
+          "TEXT": "** Seleziona il formato in cui scaricare il grafico",
+          "BTN_LABEL": {
+            "CANCEL": "** Annulla",
+            "EXPORT": "** Esporta"
+          },
+          "JPG": "** .JPG",
+          "PNG": "** .PNG"
+        },
+        "EXPORT": {
+          "HEADER": "** Esporta dati",
+          "TEXT": "** Seleziona il formato in cui esportare i dati",
+          "BTN_LABEL": {
+            "CANCEL": "** Annulla",
+            "EXPORT": "** Esporta"
+          },
+          "XLS": "** .XLS",
+          "CSV": "** .CSV"
+        }
+      }
+    }
+  }
+}

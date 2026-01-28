@@ -1,0 +1,13 @@
+<cmp-modal
+  [buttons]="buttons | translocoObject: 'text'"
+  (onClose)="close()"
+  [header]="'SHELL_FILE.COMPONENTS.CHART.DOWNLOAD.HEADER' | transloco">
+  <aru-text
+    class="textSpace"
+    [text]="'SHELL_FILE.COMPONENTS.CHART.DOWNLOAD.TEXT' | transloco">
+  </aru-text>
+  <aru-input-choice-group
+    [inputs]="radioButtons | translocoObject: 'text'"
+    (aru-selected)="selectExportType($event)">
+  </aru-input-choice-group>
+</cmp-modal>

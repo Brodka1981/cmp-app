@@ -1,0 +1,17 @@
+<div *transloco="let t" class="d-flex flex-column">
+  @for (label of fieldset?.labels; track label) {
+    <aru-cmp-text
+      [ngClass]="[
+        label.noPaddingBottom ? 'pb-0' : 'pb-3',
+        'ps-' + (label.indent || 0)
+      ]"
+      [color]="label.color"
+      [size]="label.dimension"
+      [text]="
+        label.text?.toString()
+          | transloco: (label.value | unionObject: {count: index ? index : ''})
+      "
+      [weight]="label.weight">
+    </aru-cmp-text>
+  }
+</div>

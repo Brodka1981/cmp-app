@@ -1,0 +1,12 @@
+.section {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+a{
+  cursor: pointer;
+  color: rgb(var(--tkn-color-primary-500)) !important;
+}

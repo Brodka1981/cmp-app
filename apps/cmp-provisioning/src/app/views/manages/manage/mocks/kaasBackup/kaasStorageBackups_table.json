@@ -1,0 +1,557 @@
+{
+  "_id": {
+    "$oid": "686652bda2962e51c09e60e7"
+  },
+  "entity": "kaasBackup",
+  "api": {
+    "verb": "get",
+    "service": "deployment",
+    "endpoint": "/web/kaasbackup/search?kaasId={deploymentId}",
+    "parameters": {
+      "filters": [],
+      "limit": 8,
+      "orders": [
+        {
+          "dir": "desc",
+          "prop": "default"
+        },
+        {
+          "dir": "desc",
+          "prop": "creationdate"
+        }
+      ],
+      "page": 0,
+      "search": "",
+      "dataLimits": [
+        {
+          "name": "8",
+          "Value": 8
+        },
+        {
+          "name": "15",
+          "Value": 15
+        },
+        {
+          "name": "25",
+          "Value": 25
+        },
+        {
+          "name": "50",
+          "Value": 50
+        }
+      ]
+    }
+  },
+  "filters": {
+    "data": [
+      {
+        "key": "tag",
+        "name": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.TAGS",
+        "path": "tag",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "in",
+        "filter_options": {
+          "items": {
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": true,
+          "clearable": true,
+          "multiple": true,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "oneShot": true
+      },
+      {
+        "key": "status",
+        "name": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.STATE",
+        "path": "state.name",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "oneShot": true,
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+      },
+      {
+        "key": "typology",
+        "name": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.TYPOLOGY",
+        "path": "",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "oneShot": true,
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.REFACTOR_VALUE.BACKUP_TYPOLOGY"
+      },
+      {
+        "key": "creationDate",
+        "name": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.CREATION_DATE",
+        "path": "creationDate",
+        "type": "datetime",
+        "nameTranslate": true,
+        "filter_type": "calendar",
+        "filter_function": "between",
+        "filter_options": {
+          "items": {
+            "endPoint": null,
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.CALENDAR_PLACEHOLDER",
+          "state": "default",
+          "singleDatePicker": false,
+          "isDisabled": false
+        },
+        "readFE": true,
+        "oneShot": true
+      },
+      {
+        "key": "resourceTypology",
+        "name": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.ASSOCIATED_RESOURCE",
+        "path": "resourceTypology.name",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "oneShot": true
+      },
+      {
+        "key": "location",
+        "name": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.POSITION",
+        "path": "location.name",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "oneShot": true
+      },
+      {
+        "key": "project",
+        "name": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.PROJECT",
+        "path": "project.name",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "oneShot": true
+      },
+      {
+        "key": "billingPeriod",
+        "name": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.FREQUENCY_PLAN",
+        "path": "",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": true,
+          "clearable": true,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "oneShot": true,
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+      }
+    ],
+    "search": {
+      "keys": ["name"],
+      "name": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.FILTER_TABLE.SEARCH_PLACEHOLDER"
+    },
+    "buttons": [],
+    "manageColumns": true,
+    "api": {
+      "verb": "get",
+      "service": "deployment",
+      "endpoint": "/web/kaasbackup/multiselect?kaasId={deploymentId}"
+    },
+    "selectionType": "none"
+  },
+  "multipleActions": [
+    {
+      "name": "PROJECT.DETAIL.RESOURCES.TABLE.MULTIPLE_ACTION.XLS",
+      "key": "export",
+      "endpoint": "/api/v1/user/deployments/typology/{typologyId}/export-deployments",
+      "service": "deployment",
+      "verb": "get",
+      "tame": null,
+      "disabled": false,
+      "opaPropertyName": null
+    }
+  ],
+  "actions": [
+    {
+      "name": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.ACTIONS.BUTTONS.DETAIL",
+      "key": "detail",
+      "manageParams": {
+        "typologyId": "{{typology.id}}",
+        "deploymentParentId": "{{resource.id}}",
+        "deploymentId": "{{deploymentId}}",
+        "deploymentParentName": "{{ parameters.deploymentName}}"
+      }
+    },
+    {
+      "name": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.ACTIONS.BUTTONS.DELETE",
+      "key": "delete",
+      "condition": {
+        "key": "typology.id",
+        "equalValue": "kaasBackup"
+      },
+      "endpoint": "{uri}",
+      "service": "resource",
+      "verb": "delete",
+      "toast": {
+        "message": "PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.ACTION_MESSAGES.DELETE.MESSAGE",
+        "error": "PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.ACTION_MESSAGES.DELETE.ERROR"
+      }
+    },
+    {
+      "name": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.ACTIONS.BUTTONS.DELETE",
+      "key": "delete",
+      "condition": {
+        "key": "typology.id",
+        "equalValue": "blockStorageBackup"
+      },
+      "endpoint": "{uri}",
+      "service": "resource",
+      "verb": "delete",
+      "toast": {
+        "message": "PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.ACTION_MESSAGES.DELETE.MESSAGE",
+        "error": "PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.ACTION_MESSAGES.DELETE.ERROR"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "label": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.NAME",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": true,
+      "frozenRight": false,
+      "key": "name",
+      "sort": true,
+      "type": "link",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": [],
+      "optionsType": {
+        "opaKey": "detail",
+        "manageParams": {
+          "typologyId": "{{typology.id}}",
+          "deploymentParentId": "{{resource.id}}",
+          "deploymentId": "{{deploymentId}}",
+          "deploymentParentName": "{{ parameters.deploymentName}}"
+        }
+      },
+      "sortFieldKey": "name"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.TAGS",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "tag",
+      "sort": true,
+      "type": "arrayToString",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "sortFieldKey": "tag"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.STATE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "state.name",
+      "sort": true,
+      "type": "state",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "optionsType": {
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE",
+        "tooltip": {
+          "text": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.COLUMN.TOOLTIP.STATE",
+          "condition": {
+            "key": "state.disableReasons",
+            "differentValue": []
+          },
+          "concatKeys": ["state.name", "state.disableReasons.0.reason"]
+        },
+        "state": {
+          "skin": "state.badge",
+          "text": "state.name"
+        }
+      },
+      "sortFieldKey": "state"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.SIZE",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "size.value",
+      "refactorValue": null,
+      "sort": true,
+      "type": "concatString",
+      "show": {
+        "value": false,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endpoint": null,
+      "optionsType": {
+        "concatString": ["size.value", "size.measure"]
+      },
+      "sortFieldKey": "size"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.TYPOLOGY",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "backupType",
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "optionsType": {
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.REFACTOR_VALUE.BACKUP_TYPOLOGY"
+      },
+      "sortFieldKey": "backupType"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.RETENTION",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "retention",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "optionsType": {
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.REFACTOR_VALUE.RETENTION"
+      },
+      "endPoint": null,
+      "sortFieldKey": "retention"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.RESOURCE_NAME",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "resource.name",
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "sortFieldKey": "resource.name"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.ASSOCIATED_RESOURCE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "resource.typology",
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "sortFieldKey": "resource.typology"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.INFO_LIST_LABELS.CREATION_DATE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "creationDate",
+      "refactorValue": null,
+      "sort": true,
+      "type": "date",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "sortFieldKey": "creationDate"
+    },
+    {
+      "label": null,
+      "flexGrow": 1,
+      "width": 100,
+      "frozenLeft": false,
+      "frozenRight": true,
+      "key": "",
+      "refactorValue": null,
+      "sort": false,
+      "type": "more",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    }
+  ],
+  "emptyTemplate": {
+    "titles": [
+      {
+        "label": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.EMPTY_LIST.TITLE.ROW_1",
+        "classCustom": "fw-bold"
+      }
+    ],
+    "buttons": [],
+    "icon": "cloud-cloud-server-backup"
+  },
+  "modal": {
+    "deleteAction": {
+      "button": [
+        {
+          "label": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.MODAL.DELETE.BUTTON_DELETE",
+          "skin": "danger"
+        },
+        {
+          "label": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.MODAL.DELETE.BUTTON_CANCEL",
+          "skin": "primary"
+        }
+      ],
+      "title": "PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.MODAL.DELETE.TITLE",
+      "keyword": true,
+      "widget": [
+        {
+          "layout": "paragraph",
+          "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.DETAIL.MODAL.DELETE.PARAGRAPH",
+          "listStyle": "dots",
+          "list": "{{ rowSelected.name }}"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<ng-container *transloco="let t; read: 'BILLING_FILE'">
+  <aru-section-header [title]="t('BILLING.TITLE')"></aru-section-header>
+  <aru-alert
+    class="info-alert"
+    [description]="t('BILLING.ALERT')"
+    [type]="'info'"
+    [buttons]="[
+      {
+        text: t('BILLING.MORE_INFO'),
+        kind: 'ghost',
+        payload: {href: creditManagementLink}
+      }
+    ]">
+  </aru-alert>
+  <aru-billing-wallet-container></aru-billing-wallet-container>
+  <aru-billing-resource-container></aru-billing-resource-container>
+  <aru-billing-charge-container></aru-billing-charge-container>
+</ng-container>

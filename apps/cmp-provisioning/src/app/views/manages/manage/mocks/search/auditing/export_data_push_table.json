@@ -1,0 +1,170 @@
+{
+    "_id": {
+      "$oid": "670e2ac5f2e65b2a017e31c4"
+    },
+    "entity": "export-data-push",
+    "api": {
+      "endpoint": "/web/audit/jobs/search?api-version=1.0",
+      "verb": "get",
+      "service": "deployment",
+      "parameters": {
+        "page": 0,
+        "limit": 8,
+        "filters": [],
+        "orders": [],
+        "search": "",
+        "dataLimits": [
+          {
+            "name": "8",
+            "Value": 8
+          },
+          {
+            "name": "15",
+            "Value": 15
+          },
+          {
+            "name": "25",
+            "Value": 25
+          },
+          {
+            "name": "50",
+            "Value": 50
+          }
+        ]
+      }
+    },
+    "filters": {
+      "data": [
+        {
+          "key": "typology",
+          "name": "AUDITING.PUSH.EXPORT_LIST.VALUES.SERVICE_TYPOLOGY",
+          "path": "typology",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/audit/jobs/select?field=typology&api-version=1.0",
+              "data": [
+                {
+                  "key": "",
+                  "name": "",
+                  "nameTranslate": false,
+                  "disabled": false,
+                  "manageType": {
+                    "operation": 1,
+                    "value": null,
+                    "values": [],
+                    "rangeValues": null
+                  },
+                  "type": null
+                }
+              ]
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        }
+      ],
+      "search": {
+        "keys": [
+          "serviceCategory"
+        ],
+        "name": "FILTER_TABLE.SEARCH_PLACEHOLDER"
+      },
+      "manageColumns": true,
+      "selectionType": "none"
+    },
+    "multipleActions": [
+      {
+        "name": "RECEIVED_ALERTS.XLS",
+        "key": "export",
+        "endpoint": "/api/v1/user/deployments/typology/{typologyId}/export-deployments",
+        "service": "deployment",
+        "verb": "get",
+        "tame": null,
+        "disabled": false,
+        "opaPropertyName": null
+      }
+    ],
+    "excelOptions": {
+      "rows": []
+    },
+    "columns": [
+      {
+        "label": "AUDITING.PUSH.EXPORT_LIST.VALUES.SERVICE_CATEGORY",
+        "flexGrow": 2,
+        "width": 100,
+        "frozenLeft": true,
+        "frozenRight": false,
+        "key": "category",
+        "refactorValue": null,
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": true
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": "{id}"
+      },
+      {
+        "label": "AUDITING.PUSH.EXPORT_LIST.VALUES.SERVICE_TYPOLOGY",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "typology",
+        "refactorValue": false,
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null
+      },
+      {
+        "label": "AUDITING.PUSH.EXPORT_LIST.VALUES.SERVICE_NAME",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "name",
+        "refactorValue": false,
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null
+      }
+    ],
+    "actions": [],
+    "emptyTemplate": {
+      "icon": "web",
+      "titles": [
+        {
+          "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.EMPTY_TEMPLATE_TABLE.TITLE.ROW_1",
+          "classCustom": "fw-bold"
+        }
+      ]
+    },
+    "modal": {}
+  }

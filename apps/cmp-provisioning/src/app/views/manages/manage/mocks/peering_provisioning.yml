@@ -1,0 +1,171 @@
+kind: Template
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.TITLE
+  steps:
+    # Info peering
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.TITLE
+      widget:
+        - layout: text
+          initializeOn:
+            - create
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.DESCRIPTION
+        - layout: text
+          initializeOn:
+            - edit
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.DESCRIPTION_ON_EDIT
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.PEERING_NAME.LABEL
+              input:
+                key: name
+                type: text
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.PEERING_NAME.PLACEHOLDER
+                minLength: 4
+                maxLength: 50
+                pattern:
+                  - pattern: '^[a-z\d-]{0,50}$'
+                  - startEndWith: "^(?!-).*[^-]$"
+                  - lowerCaseLetter: "[a-z]"
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.PEERING_NAME.FILL_INFO
+                markAsCopyOnDuplicate: true
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/vpcPeerings/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                  body: provisioning
+                  filterErrorByKey: Name
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.PEERING_NAME.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.PEERING_NAME.ERRORS_MESSAGE.PATTERN
+                  startEndWith: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.PEERING_NAME.ERRORS_MESSAGE.STARTENDWITH
+                  lowerCaseLetter: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.PEERING_NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.PEERING_NAME.ERRORS_MESSAGE.MINLENGTH
+            - summaryType: lengthWithLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.TAG.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.TAG.OPTIONAL_LABEL
+              input:
+                key: tag
+                type: tag
+                required: false
+                maxItems: 5
+                minLength: 4
+                maxLength: 20
+                separatorKeysCode:
+                  - 32
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER
+                secondaryPlaceholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER_2
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.TAG.FILL_INFO
+                pattern: '^[A-Za-z\d-]+$'
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/vpcPeerings/validate?parentId={{ parentId }}
+                  body: provisioning
+                  filterErrorByKey: Tags
+                errors:
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.MINLENGTH
+    # Peering configuration
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_CONFIGURATION.TITLE
+      widget:
+        - layout: text
+          initializeOn:
+            - create
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_CONFIGURATION.DESCRIPTION
+        - layout: text
+          initializeOn:
+            - edit
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_CONFIGURATION.DESCRIPTION_ON_EDIT
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              title: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_CONFIGURATION.FORM_FIELDS.PEERING_SOURCE.TITLE
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_CONFIGURATION.FORM_FIELDS.PEERING_SOURCE.LABEL
+              input:
+                key: vpcOrigin
+                type: text
+                required: true
+                disabledOnEdit: true
+                disabled: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_CONFIGURATION.FORM_FIELDS.PEERING_SOURCE.PLACEHOLDER
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_CONFIGURATION.FORM_FIELDS.PEERING_SOURCE.FILL_INFO
+                datasource: "context.vpcOrigin"
+                model:
+                  value: "{{ name }}"
+            - summaryType: optionLabel
+              title: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_CONFIGURATION.FORM_FIELDS.PEERING_DESTINATION.TITLE
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_CONFIGURATION.FORM_FIELDS.PEERING_DESTINATION.LABEL
+              input:
+                key: vpcDestination
+                type: select
+                required: true
+                disabledOnEdit: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_CONFIGURATION.FORM_FIELDS.PEERING_DESTINATION.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_CONFIGURATION.FORM_FIELDS.PEERING_DESTINATION.PLACEHOLDER
+                selected: default
+                fallBackOnFirstNoDefault: true
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.SECTION.PEERING_CONFIGURATION.FORM_FIELDS.PEERING_DESTINATION.FILL_INFO
+                datasource: "context.vpcDestination"
+                model:
+                  value: "{{ key }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.MODALS_PEERING.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.MODALS_PEERING.CANCEL.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.MODALS_PEERING.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.MODALS_PEERING.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.MODALS_PEERING.CANCEL_EDIT.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.SPEC.MODALS_PEERING.CANCEL_EDIT.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.ACTION_MESSAGES.PENDING.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.ACTION_MESSAGES.EDIT.MESSAGE
+    buttons: >-
+      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.ACTION_MESSAGES.PENDING.GHOST_BUTTON

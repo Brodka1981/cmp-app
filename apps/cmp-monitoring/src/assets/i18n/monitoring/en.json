@@ -1,0 +1,91 @@
+{
+  "MONITORING_FILE": {
+    "LOADING": "Loading...",
+    "MONITORING": {
+      "FILTERS": {
+        "TIME": {
+          "TEXT": "Select interval",
+          "BTN": {
+            "HOUR": "Past HOUR",
+            "DAY": "Past DAY",
+            "WEEK": "Past WEEK",
+            "MONTH": "Past MONTH"
+          },
+          "CHART": {
+            "HOUR": "Time interval",
+            "DAY": "Time interval",
+            "WEEK": "Time interval",
+            "MONTH": "Time interval"
+          }
+        },
+        "INTERVAL": {
+          "TEXT": "Choose interval",
+          "APPLY": "Apply"
+        },
+        "TYPE_RESOURCES": {
+          "TEXT": "Select how to display",
+          "CLUSTER": "Cluster",
+          "NODEPOOLS": "Node Pool",
+          "NODES": "Nodes"
+        },
+        "RESOURCES": {
+          "TEXT": "Select Node Pool",
+          "SELECT_ALL_VALUE": "All"
+        },
+        "MEMORY": "Memory",
+        "NET": "Network",
+        "CPU": "CPU",
+        "DISK": "Disk",
+        "NO_RESULT": "No Node Pools",
+        "REMOVE_ALL_FILTERS": "Clear all filters"
+      },
+      "CHART": {
+        "INCOMING": "(Incoming)",
+        "OUTGOING": "(Outgoing)",
+        "READ": "(Read)",
+        "WRITE": "(Write)",
+        "METRIC": {
+          "CPU": "Usage in %",
+          "MEMORY": "Usage in GB",
+          "NET": "Throughput in kB/s",
+          "DISK": "Disk I/O in kB/s"
+        }
+      },
+      "CHARTS": {
+        "MANAGE": "Manage charts",
+        "REFRESH": "Update",
+        "DATE_REFRESH": "Updated to",
+        "ALERT": {
+          "CLUSTER": "The performance shown in the chart is the result of the sum of the Node Pools selected. ",
+          "NODEPOOLS": "The performance shown in the chart is the result of the sum of nodes linked to the Node Pools selected. ",
+          "NODES": "The chart shows the performance of each node linked to the Node Pools selected. ",
+          "MORE_INFO": "More info"
+        },
+        "RESTORE_BUTTON": "Restore original view",
+        "APPLY_BUTTON": "Apply"
+      },
+      "DATEPICKER": {
+        "PLACEHOLDER": "dd/mm/year - dd/mm/year"
+      },
+      "MODAL": {
+        "INFO": {
+          "HEADER": "Details",
+          "MEMORY_TITLE": "Memory",
+          "MEMORY": "The chart shows memory usage in GB.",
+          "NET_TITLE": "Network",
+          "NET": "The chart shows network usage in kB/s.",
+          "CPU_TITLE": "CPU",
+          "CPU": "The chart shows usage in percentage of CPU.",
+          "DISK_TITLE": "Disk",
+          "DISK": "The chart shows read and write operations on disk in kB/s."
+        }
+      },
+      "CHIPS": {
+        "INTERVAL": "Interval: ",
+        "GROUP": "Display type: ",
+        "NODEPOOLNAME": "Node Pool: ",
+        "NODENAME": "Node name: "
+      }
+    }
+  }
+}

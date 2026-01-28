@@ -1,0 +1,40 @@
+@if (fieldset?.priceList; as prices) {
+  <div class="price-container mb-3">
+    @for (price of prices; track price) {
+      <aru-price-custom
+        class="price"
+        [contentStart]="
+          price.contentStart
+            ? (price.contentStart
+              | translocoObject
+                : {
+                    suffix: price.contentStart?.params,
+                    prefix: price.contentStart?.params
+                  })
+            : null
+        "
+        [contentCenter]="
+          price.contentCenter
+            ? (price.contentCenter
+              | translocoObject
+                : {
+                    suffix: price.contentCenter?.params,
+                    prefix: price.contentCenter?.params
+                  })
+            : null
+        "
+        [contentEnd]="
+          price.contentEnd
+            ? (price.contentEnd
+              | translocoObject
+                : {
+                    suffix: price.contentEnd?.params,
+                    prefix: price.contentEnd?.params
+                  })
+            : null
+        "
+        [align]="price?.align">
+      </aru-price-custom>
+    }
+  </div>
+}

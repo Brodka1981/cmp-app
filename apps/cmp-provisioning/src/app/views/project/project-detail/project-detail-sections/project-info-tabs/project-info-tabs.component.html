@@ -1,0 +1,104 @@
+<ul
+  class="nav nav-tabs"
+  id="project-detail-tabs"
+  role="tablist"
+  *transloco="let t; read: 'PROVISIONING_FILE'">
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link active px-2 mx-0"
+      id="home-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#home"
+      type="button"
+      role="tab"
+      aria-controls="home"
+      aria-selected="true"
+      (click)="setActiveTab('home')">
+      <span
+        class="w-fix"
+        [attr.data-title]="t('PROJECT.DETAIL.TABS.RESOURCES.TITLE')">
+        {{ t('PROJECT.DETAIL.TABS.RESOURCES.TITLE') }}
+      </span>
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link px-2 mx-0"
+      id="activities-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#activities"
+      type="button"
+      role="tab"
+      aria-controls="activities"
+      aria-selected="false"
+      (click)="setActiveTab('activities')">
+      <div class="d-flex justify-content-center align-items-center">
+        <span
+          class="w-fix"
+          [attr.data-title]="t('PROJECT.DETAIL.TABS.ACTIVITIES.TITLE')">
+          {{ t('PROJECT.DETAIL.TABS.ACTIVITIES.TITLE') }}
+        </span>
+        <!--          <aru-badge-custom
+        class="nav-link-item-badge"
+        [bgColor]="'bg-blue-gradient text-uppercase me-auto'"
+        [text]="'SOON'">
+      </aru-badge-custom> -->
+      </div>
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link px-2 mx-0"
+      id="consume-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#consume"
+      type="button"
+      role="tab"
+      aria-controls="consume"
+      aria-selected="false"
+      (click)="setActiveTab('consume')">
+      <div class="d-flex justify-content-center align-items-center">
+        <span
+          class="w-fix"
+          [attr.data-title]="t('PROJECT.DETAIL.TABS.CONSUMPTION.TITLE')">
+          {{ t('PROJECT.DETAIL.TABS.CONSUMPTION.TITLE') }}
+        </span>
+      </div>
+    </button>
+  </li>
+</ul>
+<div
+  class="tab-content project-tabs-content"
+  id="project-detail-tab-content"
+  *transloco="let t; read: 'PROVISIONING_FILE'">
+  @if (activeTab === 'home'; as active) {
+    <div
+      [ngClass]="active ? 'show active' : ''"
+      class="tab-pane"
+      id="home"
+      role="tabpanel"
+      aria-labelledby="home-tab">
+      <aru-project-resources [projectDetail]="projectDetail" />
+    </div>
+  }
+  @if (activeTab === 'activities'; as active) {
+    <div
+      [ngClass]="active ? 'show active' : ''"
+      class="tab-pane"
+      id="activities"
+      role="tabpanel"
+      aria-labelledby="activities-tab">
+      <aru-project-activities [projectDetail]="projectDetail" />
+    </div>
+  }
+  @if (activeTab === 'consume'; as active) {
+    <div
+      [ngClass]="active ? 'show active' : ''"
+      class="tab-pane"
+      id="consume"
+      role="tabpanel"
+      aria-labelledby="consume-tab">
+      <aru-project-consume [projectDetail]="projectDetail" />
+    </div>
+  }
+</div>

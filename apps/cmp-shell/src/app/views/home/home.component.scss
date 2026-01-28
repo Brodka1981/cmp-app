@@ -1,0 +1,82 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.aru-layout {
+  min-height: 100vh;
+}
+
+.aru-layout--sidebar {
+  display: grid;
+  grid-template-areas: 'sidebar main';
+  grid-template-columns: 0 1fr;
+  gap: 0;
+  min-height: 100vh;
+
+  @include media-breakpoint-up(lg) {
+    grid-template-columns: #{$offcanvas-horizontal-width} 1fr;
+
+    .offcanvas-backdrop {
+      display: none;
+    }
+  }
+
+  &__disabled {
+    grid-template-columns: 0 !important;
+  }
+
+  .aru-sidebar {
+    grid-area: sidebar;
+
+    @include media-breakpoint-up(lg) {
+      &.offcanvas-start {
+        top: $aru-navbar-height + $aru-navbar-border-width;
+        bottom: auto;
+        left: 0;
+        height: calc(100vh - #{$aru-navbar-height + $aru-navbar-border-width});
+        transform: translate3d(0, 0, 0);
+        visibility: visible;
+
+        .btn-close {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .aru-main {
+    grid-area: main;
+    min-width: 1px;
+    padding-top: $aru-navbar-height + $spacer * 2;
+    min-height: 100vh;
+
+    @include media-breakpoint-up(lg) {
+      position: relative;
+    }
+
+    .container,
+    .container-fluid {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      overflow: hidden;
+      @include media-breakpoint-down(lg) {
+        --bs-gutter-x: #{$aru-grid-gutter-width-mobile};
+      }
+      @include media-breakpoint-up(lg) {
+        --bs-gutter-x: #{$aru-grid-gutter-width-desktop};
+      }
+
+      aru-cmp-provisioning-entry,
+      aru-dashboard-entry,
+      aru-notifications,
+      aru-on-boarding,
+      aru-on-boarding-detail,
+      aru-billing,
+      aru-activity-logs,
+      aru-not-available,
+      aru-auditing-new-export {
+        width: 100%;
+        min-height: calc(100vh - 210px);
+      }
+    }
+  }
+}

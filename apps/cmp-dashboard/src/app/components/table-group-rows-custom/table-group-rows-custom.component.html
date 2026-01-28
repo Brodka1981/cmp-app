@@ -1,0 +1,82 @@
+<ng-container *transloco="let t; read: 'DASHBOARD_FILE'">
+  <ngx-datatable
+    #myTable
+    class="bootstrap expandable table-dashboard-group-row"
+    [rows]="rows"
+    [groupRowsBy]="groupRowsBy"
+    [columnMode]="'flex'"
+    [headerHeight]="60"
+    [footerHeight]="0"
+    rowHeight="auto"
+    [groupExpansionDefault]="false">
+    <!-- Group Header Template -->
+    <ngx-datatable-group-header
+      [rowHeight]="60"
+      #myGroupHeader
+      (toggle)="onDetailToggle($event)">
+      <ng-template
+        let-group="group"
+        let-expanded="expanded"
+        ngx-datatable-group-header-template>
+        @if (group.value[0].category !== 'Total') {
+          <div
+            class="container-group-custom"
+            [ngClass]="expanded ? 'container-group-custom-expanded' : ''"
+            style="padding-left: 5px">
+            <a
+              [class.datatable-icon-right]="!expanded"
+              [class.datatable-icon-down]="expanded"
+              title="Expand/Collapse Group"
+              (click)="toggleExpandGroup(group)"
+              style="cursor: pointer">
+              <b
+                >{{ group.value[0].category }}
+                {{ getLenghtGroup(group.value[0].category) }}</b
+              >
+            </a>
+            @for (obj of columnsByGroup; track obj) {
+              <div class="category-group-items-custom">
+                {{ getObjByCategory(group.value[0], obj) || '--' }}
+              </div>
+            }
+          </div>
+        }
+        @if (group.value[0].category === 'Total') {
+          <div
+            class="container-group-custom custom-footer-total"
+            style="padding-left: 5px">
+            <a
+              [class.datatable-icon-right]="false"
+              [class.datatable-icon-down]="false"></a>
+            @for (obj of columnsByGroup; track obj) {
+              <div class="category-group-items-custom">
+                <div class="custom-footer-total__label">
+                  {{ t(obj.footer.label) }}
+                </div>
+                <div class="custom-footer-total__value">
+                  {{ getObjByCategory(group.value[0], obj) || '--' }}
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </ng-template>
+    </ngx-datatable-group-header>
+
+    @for (obj of columns; track obj) {
+      <ngx-datatable-column
+        [name]="t(obj.label)"
+        [flexGrow]="obj.flexGrow"
+        [sortable]="obj.sort">
+        <ng-template
+          let-row="row"
+          let-value="value"
+          ngx-datatable-cell-template>
+          @if (row.category !== row.name) {
+            <span>{{ row[obj.key] || '--' }}</span>
+          }
+        </ng-template>
+      </ngx-datatable-column>
+    }
+  </ngx-datatable>
+</ng-container>

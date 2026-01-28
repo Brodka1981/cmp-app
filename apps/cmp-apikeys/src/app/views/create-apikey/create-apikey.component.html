@@ -1,0 +1,238 @@
+<ng-container *transloco="let t; read: 'APIKEYS_FILE'">
+  <aru-breadcrumb-custom
+    [items]="[
+      {
+        id: 1,
+        label: t('APIKEYS.PREVIOUS_PAGE_HEADER_TITLE'),
+        url: '/apikeys/list',
+        active: false
+      },
+      {
+        id: 2,
+        label: t('APIKEYS.HEADER_TITLE'),
+        active: true
+      }
+    ]"></aru-breadcrumb-custom>
+
+  <aru-section-header [title]="t('CREATE_APIKEY.TITLE')"></aru-section-header>
+
+  <div class="stepper-container">
+    <!--    <aru-step-group [isInteractive]="false" [steps]="steps | translocoObject:'label'"></aru-step-group>-->
+
+    <!--TODO REMOVE when step group is fixed -->
+    <section>
+      <div class="aru-step-group">
+        <div
+          class="aru-step-group__first"
+          active=""
+          label="Informazioni chiave API"
+          first="">
+          <div class="aru-step aru-step__active">
+            @if (firstStep) {
+              <div
+                class="aru-step__active--outer"
+                role="group"
+                aria-current="step"
+                aria-label="current">
+                <div class="aru-step__active--inner"></div>
+                <span class="aru-step__text aru-step__text--active">
+                  {{ t('CREATE_APIKEY.TIMELINE.STEP_1') }}</span
+                >
+              </div>
+            }
+            @if (!firstStep) {
+              <div
+                class="aru-step aru-step__checked--dot"
+                role="group"
+                aria-current="step">
+                <span class="aru-step__text">{{
+                  t('CREATE_APIKEY.TIMELINE.STEP_1')
+                }}</span>
+              </div>
+            }
+          </div>
+        </div>
+        <div
+          [style.background]="
+            firstStep ? 'rgba(155, 155, 155)' : 'rgba(34,34,34)'
+          "
+          class="aru-step__hr"></div>
+        <div
+          class="aru-step-group__second"
+          active=""
+          label="Informazioni chiave API"
+          first="">
+          @if (!firstStep) {
+            <div class="aru-step aru-step__active">
+              <div
+                class="aru-step__active--outer"
+                role="group"
+                aria-current="step"
+                aria-label="current">
+                <div class="aru-step__active--inner"></div>
+                <span class="aru-step__text aru-step__text--active">
+                  {{ t('CREATE_APIKEY.TIMELINE.STEP_2') }}
+                </span>
+              </div>
+            </div>
+          }
+          @if (firstStep) {
+            <div
+              class="aru-step aru-step__tocheck--dot"
+              role="group"
+              aria-current="step">
+              <span class="aru-step__text">{{
+                t('CREATE_APIKEY.TIMELINE.STEP_2')
+              }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+  <aru-card
+    [body]="true"
+    [buttons]="buttons | translocoObject: 'text'"
+    [hasFooter]="true"
+    (submit)="submit($event)">
+    <div class="card-flex-container">
+      <aru-title
+        [titleTag]="4"
+        [text]="
+          firstStep
+            ? t('CREATE_APIKEY.STEP_1.CARD_TITLE')
+            : t('CREATE_APIKEY.STEP_2.CARD_TITLE')
+        ">
+      </aru-title>
+      <aru-separator [spacing]="'md'" [type]="'solid'"></aru-separator>
+      @if (firstStep) {
+        <form name="keyConfig" [formGroup]="apiKeyConfigForm" class="max-w-50">
+          @if (showSecaSwitch) {
+            <cmp-input-switch
+              [formControlName]="'seca'"
+              [text]="t('CREATE_APIKEY.STEP_1.LABEL_KEY_SECA')"
+              [isDisabled]="!canCreateSECAKey" />
+          }
+
+          <p>{{ t('CREATE_APIKEY.STEP_1.CARD_BODY') }}</p>
+          <cmp-input-string
+            [label]="t('CREATE_APIKEY.STEP_1.LABEL_KEY_NAME')"
+            [placeHolder]="t('CREATE_APIKEY.PLACEHOLDER_KEY_NAME')"
+            [formControlName]="'name'"
+            [maxLength]="50"
+            [footer]="t('CREATE_APIKEY.STEP_1.DESC_KEY_NAME')"
+            [showMultipleErrors]="true"
+            (blur)="onBlur()">
+          </cmp-input-string>
+          <div class="form-label">
+            {{ t('CREATE_APIKEY.STEP_1.LABEL_TAG') }}
+            <span class="optional_label">{{
+              t('CREATE_APIKEY.STEP_1.OPTIONAL_LABEL')
+            }}</span>
+          </div>
+          <cmp-input-tag
+            [showLabel]="false"
+            [label]="t('CREATE_APIKEY.STEP_1.LABEL_TAG')"
+            [errorLabel]="'tag'"
+            [formControlName]="'tags'"
+            [maxLength]="20"
+            [maxItems]="5"
+            [showMultipleErrors]="true"
+            (blur)="onBlur()">
+          </cmp-input-tag>
+          @if (!apiKeyConfigForm.controls.tags?.errors) {
+            <div class="mt-1 mb-2 text-muted aru-fs-xs">
+              {{ t('CREATE_APIKEY.STEP_1.DESC_TAG') }}
+            </div>
+          }
+        </form>
+      } @else {
+        <div class="info-alert">
+          <aru-alert
+            [description]="t('CREATE_APIKEY.STEP_2.ALERT')"
+            [type]="'warning'"
+            [buttons]="alertButtons | translocoObject: 'text'">
+          </aru-alert>
+          @if (createdApikey) {
+            <div class="d-flex gap-2 pe-2 mb-2">
+              <aru-card [hasFooter]="false" [body]="true" class="col-6">
+                <div class="chart-card__header">
+                  <aru-title
+                    [titleTag]="4"
+                    [text]="t('CREATE_APIKEY.STEP_2.CARD_BODY_CARD_TITLE_1')">
+                  </aru-title>
+                  <aru-menu
+                    [aruCopyToClipboard]="createdApikey.id"
+                    [inputData]="idCopyButton | translocoObject: 'text'"
+                    direction="y"
+                    buttonKind="ghost">
+                  </aru-menu>
+                </div>
+                <aru-text [text]="createdApikey.id"></aru-text>
+              </aru-card>
+              <aru-card [hasFooter]="false" [body]="true" class="col-6">
+                <div class="chart-card__header">
+                  <aru-title
+                    [titleTag]="4"
+                    [text]="t('CREATE_APIKEY.STEP_2.CARD_BODY_CARD_TITLE_2')">
+                  </aru-title>
+                  <aru-menu
+                    [aruCopyToClipboard]="createdApikey.secret || ''"
+                    [inputData]="secretCopyButton | translocoObject: 'text'"
+                    direction="y"
+                    buttonKind="ghost">
+                  </aru-menu>
+                </div>
+                <div class="d-flex" [style.--tkn-layout-size-24]="0">
+                  <span
+                    class="password-container"
+                    [class.is-password]="isPassword">
+                    {{ createdApikey.secret }}
+                  </span>
+                  <aru-button-custom
+                    [morningstar]="true"
+                    [size]="'sm'"
+                    [isLink]="true"
+                    [isLinkUnderline]="true"
+                    [text]="
+                      t(
+                        isPassword
+                          ? 'CREATE_APIKEY.STEP_2.CARD_BODY_CARD_SHOW'
+                          : 'CREATE_APIKEY.STEP_2.CARD_BODY_CARD_HIDE'
+                      )
+                    "
+                    (handleClickSubmitEvent)="showSecretApiKey()">
+                  </aru-button-custom>
+                </div>
+              </aru-card>
+            </div>
+          }
+          <div class="mb-2">
+            <aru-title
+              [titleTag]="5"
+              [text]="t('CREATE_APIKEY.STEP_2.CARD_BODY_PART_1')">
+            </aru-title>
+          </div>
+          <ul>
+            @for (i of range(1, 4); track i) {
+              <li>{{ t('CREATE_APIKEY.STEP_2.CARD_BODY_LI_' + i) }}</li>
+            }
+          </ul>
+          <div>
+            {{ t('CREATE_APIKEY.STEP_2.CARD_BODY_PART_2') }}
+            <span>
+              <aru-button-custom
+                [morningstar]="true"
+                [size]="'md'"
+                [isLink]="true"
+                [isLinkUnderline]="true"
+                [text]="t('CREATE_APIKEY.STEP_2.CARD_BODY_LINK')"
+                (handleClickSubmitEvent)="link()">
+              </aru-button-custom>
+            </span>
+          </div>
+        </div>
+      }
+    </div>
+  </aru-card>
+</ng-container>

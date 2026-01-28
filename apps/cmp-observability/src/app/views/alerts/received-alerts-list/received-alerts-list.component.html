@@ -1,0 +1,43 @@
+<ng-container *transloco="let t; read: readTransloco">
+  <div class="dataTables_wrapper mt-3 mb-4">
+    <aru-title
+      [text]="t('ALERTS.ALERT_LIST.RECEIVED_ALERTS_TITLE')"
+      [titleTag]="3"></aru-title>
+
+    <aru-table-master
+      [id]="tableData.tableTemplateId"
+      [readTransloco]="'OBSERVABILITY_FILE'"
+      [parameters]="parametersTab"
+      [tableData]="tableData"
+      (handleTableActions)="handleTableActions($event)"
+      (handleTableColumnActions)="handleTableColumnActions($event)">
+    </aru-table-master>
+  </div>
+
+  <ng-template #emptyCustomTemplate>
+    @if (
+      filterData.filters.length === 0 &&
+      filterData.search === '' &&
+      page.totalElements === 0
+    ) {
+      <div>
+        <div>
+          <div>
+            <aru-symbol
+              class="empty-custom-template__icon mb-3"
+              [symbol]="'statistics'"></aru-symbol>
+          </div>
+          @for (
+            title of configTemplateTable?.emptyTemplate?.titles;
+            track title
+          ) {
+            <div
+              class="d-flex justify-content-center empty-custom-template__title">
+              <p [ngClass]="title?.classCustom">{{ t(title.label) }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </ng-template>
+</ng-container>

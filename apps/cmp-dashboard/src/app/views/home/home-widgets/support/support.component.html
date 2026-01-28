@@ -1,0 +1,56 @@
+<aru-card-custom
+  *transloco="let t"
+  [hasSymbol]="card.icon"
+  [header]="t(card.title)"
+  [bodyDescription]="t(card.description)"
+  [buttons]="card.buttons | translocoObject: 'text'"
+  [hasFooter]="false"
+  [childTemplate]="childTemplate"
+  (handleSubmitButton)="handleSubmitButton($event)">
+  <ng-template #childTemplate>
+    <div class="support">
+      <div class="support__title">
+        {{ t('DASHBOARD_FILE.SUPPORT.CARD.ELEMENTS.TITLE') }}
+      </div>
+      <div class="support__description">
+        <div>
+          {{ t('DASHBOARD_FILE.SUPPORT.CARD.ELEMENTS.DESCRIPTION_ROW1') }}
+        </div>
+        <!--<div class="pt-1">
+        {{ t('DASHBOARD_FILE.SUPPORT.CARD.ELEMENTS.DESCRIPTION_ROW2') }}
+      </div>-->
+      </div>
+      <div>
+        <!--<div *ngFor="let item of btn" class="support__btn">
+      <aru-button-custom
+        (click)="handleBtnConfig(item)"
+        [morningstar]="true"
+        [attr.id]="'servicesC-btn-' + item.id"
+        [kind]="item.kind"
+        [text]="t(item.text)">
+      </aru-button-custom>
+    </div>-->
+        @if (loader) {
+          @for (n of [1, 2, 3, 4]; track n) {
+            <div class="support__skeleton">
+              <cmp-skeleton [width]="'50%'" />
+            </div>
+          }
+        }
+        @if (!loader) {
+          @for (item of supportLinksByLang; track item) {
+            <div class="support__btn">
+              <aru-button-custom
+                (click)="handleBtnConfig(item)"
+                [morningstar]="true"
+                [attr.id]="'servicesC-btn-' + item.label.trim()"
+                [kind]="'ghost'"
+                [text]="t(item.label)">
+              </aru-button-custom>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </ng-template>
+</aru-card-custom>

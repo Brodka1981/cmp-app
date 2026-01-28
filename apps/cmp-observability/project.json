@@ -1,0 +1,195 @@
+{
+  "name": "cmp-observability",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/cmp-observability/src",
+  "prefix": "aru-observability",
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:webpack-browser",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/cmp-observability",
+        "index": "apps/cmp-observability/src/index.html",
+        "main": "apps/cmp-observability/src/main.ts",
+        "polyfills": "apps/cmp-observability/src/polyfills.ts",
+        "tsConfig": "apps/cmp-observability/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          "apps/cmp-observability/src/favicon.ico",
+          "apps/cmp-observability/src/assets"
+        ],
+        "styles": [
+          "apps/cmp-observability/src/styles.scss",
+          "node_modules/ngx-bootstrap/datepicker/bs-datepicker.css"
+        ],
+        "scripts": ["node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"],
+        "customWebpackConfig": {
+          "path": "apps/cmp-observability/webpack.config.js"
+        },
+        "commonChunk": false,
+        "buildLibsFromSource": false
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "8mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-observability/webpack.prod.config.js"
+          }
+        },
+        "development": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        },
+        "stage": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "8mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-observability/webpack.prod.config.js"
+          }
+        },
+        "dev": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "8mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-observability/webpack.prod.config.js"
+          }
+        },
+        "local": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true,
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1mb",
+              "maximumError": "4mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "5kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-observability/webpack.prod.config.js"
+          }
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@nx/angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "cmp-observability:build:production"
+        },
+        "development": {
+          "buildTarget": "cmp-observability:build:development"
+        },
+        "stage": {
+          "buildTarget": "cmp-observability:build:stage"
+        },
+        "dev": {
+          "buildTarget": "cmp-observability:build:dev"
+        },
+        "local": {
+          "buildTarget": "cmp-observability:build:local"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4208,
+        "publicHost": "http://localhost:4208",
+        "host": "0.0.0.0",
+        "disableHostCheck": true,
+        "liveReload": true,
+        "hmr": false,
+        "forceEsbuild": false
+      }
+    },
+    "extract-i18n": {
+      "executor": "ngx-build-plus:extract-i18n",
+      "options": {
+        "buildTarget": "cmp-observability:build",
+        "extraWebpackConfig": "apps/cmp-observability/webpack.config.js"
+      }
+    },
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "apps/cmp-observability/src/**/*.ts",
+          "apps/cmp-observability/src/**/*.html"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/apps/cmp-observability"],
+      "options": {
+        "jestConfig": "apps/cmp-observability/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/angular:file-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "cmp-observability:build",
+        "port": 4208
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "cmp-observability:build:development"
+        },
+        "production": {
+          "buildTarget": "cmp-observability:build:production"
+        }
+      }
+    }
+  },
+  "tags": []
+}

@@ -1,0 +1,49 @@
+<ul class="info-list" *transloco="let t; read: 'PROVISIONING_FILE'">
+  <li>
+    <span class="info-list__name">{{
+      t('PROJECT.DETAIL.INFO.DESCRIPTION')
+    }}</span>
+    <div class="info-list__value text-break">
+      {{ projectDetail.description }}
+    </div>
+  </li>
+  <li>
+    <span class="info-list__name">{{ t('PROJECT.DETAIL.INFO.TAG') }}</span>
+    <div class="info-list__value">
+      <div>
+        @for (tag of projectDetail.tag; track tag; let i = $index) {
+          <aru-badge-custom
+            [bgColor]="'bg-black'"
+            [text]="tag"></aru-badge-custom>
+        }
+      </div>
+    </div>
+  </li>
+  <li>
+    <span class="info-list__name">{{
+      t('PROJECT.DETAIL.INFO.PROJECTID')
+    }}</span>
+    <span class="info-list__value">{{ projectDetail.id }}</span>
+  </li>
+  <li>
+    <span class="info-list__name">{{
+      t('PROJECT.DETAIL.INFO.CREATION_DATE')
+    }}</span>
+    <span class="info-list__value">
+      {{ projectDetail.creationDate | localizedDate: 'dd/MM/yyyy' }}</span
+    >
+  </li>
+</ul>
+
+<div class="info-labels" *transloco="let t; read: 'PROVISIONING_FILE'">
+  <ul>
+    <li>
+      <span>{{ t('PROJECT.DETAIL.DASHBOARD.MESSAGE.RESOURCES_MSG') }}</span>
+    </li>
+    <li>
+      @if (projectDetail.defaultProject) {
+        <span>{{ t('PROJECT.DETAIL.DASHBOARD.MESSAGE.DEFAULT_MSG') }}</span>
+      }
+    </li>
+  </ul>
+</div>

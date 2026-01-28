@@ -1,0 +1,796 @@
+{
+  "_id": {
+    "$oid": "66e164c8fd9858b1e0c9db17"
+  },
+  "entity": "kaas_detail_snapshot",
+  "emptyTemplate": {
+    "icon": "database",
+    "titles": [
+      {
+        "classCustom": "fw-bold",
+        "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.EMPTY_TEMPLATE_TABLE.TITLE.ROW_1"
+      }
+    ]
+  },
+  "api": {
+    "endpoint": "/web/snapshots/search?kaasId={deploymentId}",
+    "verb": "get",
+    "service": "deployment",
+    "parameters": {
+      "page": 0,
+      "limit": 8,
+      "filters": [],
+      "orders": [],
+      "search": "",
+      "externalPaging": true,
+      "dataLimits": [
+        {
+          "name": "8",
+          "Value": 8
+        },
+        {
+          "name": "15",
+          "Value": 15
+        },
+        {
+          "name": "25",
+          "Value": 25
+        },
+        {
+          "name": "50",
+          "Value": 50
+        }
+      ]
+    }
+  },
+  "filters": {
+    "data": [
+      {
+        "key": "tag",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.TAG",
+        "path": "tag",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "in",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/snapshots/select?field=tag&kaasId={deploymentId}",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 1,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": true,
+          "clearable": true,
+          "multiple": true,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "project",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.PROJECT",
+        "path": "project._id",
+        "type": "objectId_single_value",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/snapshots/select?field=project&kaasId={deploymentId}",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "creationDate",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.DATE",
+        "path": "creationDate",
+        "type": "datetime",
+        "nameTranslate": true,
+        "filter_type": "calendar",
+        "filter_function": "between",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endPoint": "/web/snapshots/select?field=creationdate&kaasId={deploymentId}",
+            "data": [
+              {
+                "key": "1",
+                "name": "calendar",
+                "nameTranslate": false,
+                "disabled": true,
+                "manageType": null,
+                "type": "calendar"
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.CALENDAR_PLACEHOLDER",
+          "state": "default",
+          "singleDatePicker": false,
+          "isDisabled": false
+        },
+        "readFE": true
+      },
+      {
+        "key": "status",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.STATUS",
+        "path": "state.name",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/snapshots/select?field=status&kaasId={deploymentId}",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+      },
+      {
+        "key": "volume",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.VOLUME",
+        "path": "volume",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "in",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/snapshots/select?field=volume&kaasId={deploymentId}",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "size",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.SIZE",
+        "path": "size",
+        "type": "number_single_value",
+        "nameTranslate": true,
+        "filter_type": "fromToNumber",
+        "filter_function": "between",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endPoint": "/web/snapshots/select?field=size&kaasId={deploymentId}",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "bootable",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.BOOTABLE",
+        "path": "bootable",
+        "type": "boolean_single_value",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_options": {
+          "items": {
+            "data": [
+              {
+                "key": true,
+                "name": "TRUE",
+                "disabled": false,
+                "default": false
+              },
+              {
+                "key": false,
+                "name": "FALSE",
+                "disabled": false,
+                "default": false
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE.BOOTABLE",
+        "filter_function": "eq"
+      },
+      {
+        "key": "location",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.POSITION",
+        "path": "position",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/snapshots/select?field=location&kaasId={deploymentId}",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "dataCenter",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.ZONE",
+        "path": "zone",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/snapshots/select?field=dataCenter&kaasId={deploymentId}",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      }
+    ],
+    "search": {
+      "keys": [
+        "name"
+      ],
+      "name": "FILTER_TABLE.SEARCH_PLACEHOLDER_CLUSTER"
+    },
+    "buttons": [],
+    "manageColumns": true
+  },
+  "multipleActions": [
+    {
+      "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.MULTIPLE_ACTION.XLS",
+      "key": "export",
+      "endPoint": "/typology/blockStorages/export-deployments",
+      "verb": "get",
+      "service": "deployment",
+      "tame": null,
+      "disabled": false,
+      "opaPropertyName": null
+    },
+    {
+      "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.MULTIPLE_ACTION.DELETE",
+      "endpoint": "/web/snapshots",
+      "service": "deployment",
+      "verb": "delete",
+      "key": "delete",
+      "endPoint": "",
+      "disable": false,
+      "opaPropertyName": null,
+      "toast": {
+        "button": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.SNAPSHOT.MULTIPLE_DELETE.GHOST_BUTTON",
+        "message": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.SNAPSHOT.MULTIPLE_DELETE.MESSAGE"
+      }
+    }
+  ],
+  "excelOptions": {
+    "rows": [
+      {
+        "id": 1,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_CLUSTER_FILTERED",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 2,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_CLUSTER_SELECTED",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 3,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_CLUSTER_ALL",
+        "nameTranslate": true,
+        "checked": true
+      }
+    ],
+    "colums": [
+      {
+        "id": 4,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_SHOW_COLUMNS",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 5,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_ALL_COLUMNS",
+        "nameTranslate": true,
+        "checked": true
+      }
+    ]
+  },
+  "columns": [
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.NAME",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": true,
+      "frozenRight": false,
+      "key": "name",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": "{id}",
+      "optionsType": {
+        "opaKey": "detail"
+      }
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.TAG",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "tag",
+      "refactorValue": null,
+      "sort": true,
+      "type": "arrayToString",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.PROJECT",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "projectName",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.DATE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "creationDate",
+      "refactorValue": null,
+      "sort": true,
+      "type": "date",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "flexGrow": 2,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "state",
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.STATUS",
+      "more": [],
+      "optionsType": {
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE",
+        "state": {
+          "skin": "badge",
+          "text": "state"
+        },
+        "tooltip": {
+          "text": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.COLUMN.TOOLTIP.STATUS",
+          "condition": {
+            "key": "disableReasonsStatus",
+            "differentValue": []
+          },
+          "concatKeys": [
+            "state",
+            "disableReasonsStatus.0"
+          ]
+        }
+      },
+      "refactorValue": null,
+      "show": {
+        "disabled": false,
+        "value": true
+      },
+      "sort": true,
+      "tags": [],
+      "type": "state",
+      "width": 200
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.VOLUME",
+      "flexGrow": 2,
+      "width": 250,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "volume.name",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "sortFieldKey": "volume.name"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.SIZE",
+      "flexGrow": 2,
+      "width": 250,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "size",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.BOOTABLE",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "bootable",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "optionsType": {
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE.BOOTABLE"
+      },
+      "sortFieldKey": "bootable"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.POSITION",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "location.name",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "optionsType": {
+        "icon": "location.flag"
+      }
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.COLUMN.ZONE",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "dataCenter",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": null,
+      "flexGrow": 1,
+      "width": 10,
+      "frozenLeft": false,
+      "frozenRight": true,
+      "key": "",
+      "refactorValue": null,
+      "sort": false,
+      "type": "more",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [
+        {},
+        {}
+      ],
+      "endPoint": null
+    }
+  ],
+  "actions": [
+    {
+      "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.MORE_ACTION.DELETE",
+      "key": "delete",
+      "endpoint": "/web/snapshots/{id}",
+      "service": "deployment",
+      "verb": "delete",
+      "opaPropertyName": null,
+      "alias": null,
+      "icon": null,
+      "toast": {
+        "button": "PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.ACTION_MESSAGES.DELETE.GHOST_BUTTON",
+        "message": "PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.ACTION_MESSAGES.DELETE.MESSAGE"
+      }
+    },
+    {
+      "endpoint": "{uri}",
+      "icon": null,
+      "key": "create",
+      "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.SNAPSHOT_TABLE.MORE_ACTION.CREATE",
+      "opaPropertyName": null,
+      "manageParams": {
+        "initValues": [
+          {
+            "property": "sizevolume",
+            "value": "{size}"
+          },
+          {
+            "property": "type",
+            "value": "{type}",
+            "disabled": true
+          }
+        ],
+        "snapshotId": "{id}",
+        "deploymentParentId": "{{deploymentParentId}}",
+        "deploymentRootId": "{{deploymentRootId}}",
+        "deploymentName": "PROVISIONING_FILE.PROVISIONING.LAYOUT.CARD.TITLE.BLOCK_STORAGE",
+        "typologyParent": "blockStorage"
+      },
+      "typology": {
+        "id": "volume"
+      }
+    }
+  ],
+  "modal": {
+    "deleteAction": {
+      "button": [
+        {
+          "label": "PROVISIONING.MANAGE.COMPUTING.MODALS_CLOUD_SERVER_SNAPSHOT.DELETE.BTN_LABEL.CONFIRM",
+          "skin": "danger"
+        },
+        {
+          "label": "PROVISIONING.DEPLOYMENT_MODAL.DELETE.BUTTON_CANCEL",
+          "skin": "primary"
+        }
+      ],
+      "title": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.SNAPSHOT.DELETE.TITLE",
+      "captchaKey": "PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.SNAPSHOT.DELETE.KEYWORD",
+      "keyword": true,
+      "widget": [
+        {
+          "layout": "paragraph",
+          "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.SNAPSHOT.DELETE.PARAGRAPH",
+          "listStyle": "dots",
+          "list": "{{ rowSelected.name }}"
+        }
+      ]
+    },
+    "deleteMultipleAction": {
+      "button": [
+        {
+          "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.SNAPSHOT.DELETE.BUTTON_DELETE",
+          "skin": "danger"
+        },
+        {
+          "label": "PROVISIONING.DEPLOYMENT_MODAL.DELETE.BUTTON_CANCEL",
+          "skin": "primary"
+        }
+      ],
+      "title": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.SNAPSHOT.MULTIPLE_DELETE.TITLE",
+      "keyword": true,
+      "widget": [
+        {
+          "layout": "paragraph",
+          "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.SNAPSHOT.MULTIPLE_DELETE.PARAGRAPH",
+          "listStyle": "dots",
+          "list": "{{ rowSelected }}",
+          "filterData": "name"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,584 @@
+kind: Template
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.TITLE
+  banners:
+    - layout: message
+      type: warning
+      description: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.BANNERS.INFO.SECURITY_GROUP
+  steps:
+    # INFORMATTION
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.TITLE
+      widget:
+        - layout: text
+          initializeOn:
+            - create
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.DESCRIPTION
+        - layout: text
+          initializeOn:
+            - edit
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.DESCRIPTION_ON_EDIT
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.NAME.LABEL
+              input:
+                key: name
+                type: text
+                required: true
+                placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.NAME.PLACEHOLDER
+                minLength: 4
+                maxLength: 50
+                pattern:
+                  - pattern: '^[a-z\d-]{0,50}$'
+                  - startEndWith: "^(?!-).*[^-]$"
+                  - lowerCaseLetter: "[a-z]"
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.NAME.FILL_INFO
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/vpcPeeringRoutes/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                  body: provisioning
+                  filterErrorByKey: Name
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.NAME.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.NAME.ERRORS_MESSAGE.PATTERN
+                  startEndWith: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.NAME.ERRORS_MESSAGE.STARTENDWITH
+                  lowerCaseLetter: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.NAME.ERRORS_MESSAGE.MINLENGTH
+                  alreadyExist: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.NAME.ERRORS_MESSAGE.ALREADY_EXIST
+            - summaryType: lengthWithLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.TAG.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.TAG.OPTIONAL_LABEL
+              input:
+                key: tag
+                type: tag
+                required: false
+                maxItems: 5
+                minLength: 4
+                maxLength: 20
+                separatorKeysCode:
+                  - 32
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER
+                secondaryPlaceholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER_2
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.TAG.FILL_INFO
+                pattern: '^[A-Za-z\d-]+$'
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/vpcPeeringRoutes/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                  body: provisioning
+                  filterErrorByKey: Tags
+                errors:
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.MINLENGTH
+    # CONFIGURATION
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.TITLE
+      widget:
+        - layout: text
+          initializeOn:
+            - create
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESCRIPTION
+        - layout: text
+          initializeOn:
+            - edit
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESCRIPTION_ON_EDIT
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.INFO_MESSAGE
+
+        # SOURCE:
+        - layout: text
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.TITLE
+              dimension: md
+              weight: bold
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              summaryOrder: 1
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.VPC.LABEL
+              input:
+                key: sourceVpc
+                type: text
+                datasource: "context.origin"
+                model:
+                  value: "{{ vpc }}"
+                required: true
+                disabled: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.VPC.PLACEHOLDER
+        # sourceSubnetChoice on create
+        - layout: form
+          initializeOn:
+            - create
+          elements:
+            - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.SUBNET_CHOICE.LABEL
+              # paragraph: >-
+              #   PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.DATA_CENTER.PARAGRAPH
+              input:
+                key: sourceSubnetChoice
+                type: radio
+                required: true
+                disabledOnEdit: true
+                selected: existing
+                radioList:
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.SUBNET_CHOICE.EXISTING
+                    value: existing
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.SUBNET_CHOICE.NEW
+                    value: new
+        - layout: conditional
+          initializeOn:
+            - create
+          onInit: true
+          observe: sourceSubnetChoice
+          observeCallback:
+            if: new
+            then:
+              - enable
+            else:
+              - disable
+          then: # SOURCE NODE CIDR
+            - layout: form
+              elements:
+                - inputGroup:
+                    summaryType: customLabelValueGroup
+                    summaryOrder: 2
+                    inputGroupKey: sourceNodeCidr
+                    #hidden: true
+                    # align: inline
+                    disabledOnEdit: true
+                    customLabel: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.SUMMARY
+                    label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.LABEL
+                    info: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.FILL_INFO
+                    slashSeparator: true
+                    elements:
+                      - # summaryType: inputValue
+                        input:
+                          key: rete
+                          type: text
+                          required: true
+                          maxLength: 50
+                          placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.RETE.PLACEHOLDER
+                          disabledOnEdit: true
+                          ##### Test IPV4 #####
+                          pattern: >-
+                            ^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+                          errors:
+                            required: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.RETE.ERRORS_MESSAGE.REQUIRED
+                            pattern: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.RETE.ERRORS_MESSAGE.PATTERN
+                          observe: sourceSubnetChoice
+                          observeCallback:
+                            if: existing
+                            then:
+                              - reset
+                          # prefillRules:
+                          #   duplicable: false
+                      - # summaryType: inputValue
+                        input:
+                          key: host
+                          type: number
+                          required: true
+                          min: 0
+                          max: 25
+                          minValueAsDefault: false
+                          placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.HOST.PLACEHOLDER
+                          #disabled: true
+                          disabledOnEdit: true
+                          errors:
+                            required: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.HOST.ERRORS_MESSAGE.REQUIRED
+                            min: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.HOST.ERRORS_MESSAGE.MIN
+                            max: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.HOST.ERRORS_MESSAGE.MAX
+                            range: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.HOST.ERRORS_MESSAGE.RANGE
+                          observe: sourceSubnetChoice
+                          observeCallback:
+                            if: existing
+                            then:
+                              - reset
+                          # prefillRules:
+                          #   duplicable: false
+                    validationBE:
+                      verb: post
+                      service: deployment ## web
+                      url: /web/vpcPeeringRoutes/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                      body: provisioning
+                      filterErrorByKey: LocalNetworkAddress
+                      errors:
+                        pattern: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.ERRORS_MESSAGE.PATTERN
+          else: # SOURCE EXISTING SUBNET
+            - layout: form
+              elements:
+                - summaryType: optionLabel
+                  summaryOrder: 2
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.SUBNET.LABEL
+                  input:
+                    disabledOnEdit: true
+                    key: sourceSubnet
+                    type: select
+                    required: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.SUBNET.PLACEHOLDER
+                    infoLabel: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.SUBNET.FILL_INFO
+                    datasource: "context.origin.subnets"
+                    model:
+                      value: "{{ key }}"
+                      label: "{{ name }} ({{ address.rete }})"
+                      default: "{{ default }}"
+                    selected: default
+        # sourceSubnetChoice on edit
+        - layout: form
+          initializeOn:
+            - edit
+          elements:
+            - input:
+                key: sourceSubnetChoice
+                type: radio
+                hidden: true
+                required: true
+                disabledOnEdit: true
+                selected: existing
+                radioList:
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.SUBNET_CHOICE.EXISTING
+                    value: existing
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.SUBNET_CHOICE.NEW
+                    value: new
+            - inputGroup:
+                summaryType: customLabelValueGroup
+                summaryOrder: 2
+                inputGroupKey: sourceNodeCidr
+                #hidden: true
+                # align: inline
+                disabledOnEdit: true
+                customLabel: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.SUMMARY
+                label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.LABEL_ON_EDIT
+                info: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.FILL_INFO
+                slashSeparator: true
+                elements:
+                  - # summaryType: inputValue
+                    input:
+                      key: rete
+                      type: text
+                      required: true
+                      maxLength: 50
+                      placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.RETE.PLACEHOLDER
+                      disabledOnEdit: true
+                      ##### Test IPV4 #####
+                      pattern: >-
+                        ^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+                      errors:
+                        required: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.RETE.ERRORS_MESSAGE.REQUIRED
+                        pattern: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.RETE.ERRORS_MESSAGE.PATTERN
+                  - # summaryType: inputValue
+                    input:
+                      key: host
+                      type: number
+                      required: true
+                      min: 0
+                      max: 25
+                      minValueAsDefault: false
+                      placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.HOST.PLACEHOLDER
+                      #disabled: true
+                      disabledOnEdit: true
+                      errors:
+                        required: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.HOST.ERRORS_MESSAGE.REQUIRED
+                        min: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.HOST.ERRORS_MESSAGE.MIN
+                        max: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.HOST.ERRORS_MESSAGE.MAX
+                        range: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.HOST.ERRORS_MESSAGE.RANGE
+                validationBE:
+                  verb: post
+                  service: deployment ## web
+                  url: /web/vpcPeeringRoutes/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                  body: provisioning
+                  filterErrorByKey: LocalNetworkAddress
+                  errors:
+                    pattern: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.SOURCE.CIDR.ERRORS_MESSAGE.PATTERN
+
+        # DESTINATION:
+        - layout: text
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.TITLE
+              dimension: md
+              weight: bold
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              summaryOrder: 3
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.VPC.LABEL
+              input:
+                key: destinationVpc
+                type: text
+                datasource: "context.destination"
+                model:
+                  value: "{{ vpc }}"
+                required: true
+                disabled: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.VPC.PLACEHOLDER
+        # destinationChoice on create
+        - layout: form
+          initializeOn:
+            - create
+          elements:
+            - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.SUBNET_CHOICE.LABEL
+              input:
+                key: destinationSubnetChoice
+                type: radio
+                required: true
+                disabledOnEdit: true
+                selected: existing
+                radioList:
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.SUBNET_CHOICE.EXISTING
+                    value: existing
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.SUBNET_CHOICE.NEW
+                    value: new
+        - layout: conditional
+          initializeOn:
+            - create
+          onInit: true
+          observe: destinationSubnetChoice
+          observeCallback:
+            if: new
+            then:
+              - enable
+            else:
+              - disable
+          then: # DESTINATION NODE CIDR
+            - layout: form
+              elements:
+                - inputGroup:
+                    summaryType: customLabelValueGroup
+                    summaryOrder: 4
+                    inputGroupKey: destinationNodeCidr
+                    #hidden: true
+                    # align: inline
+                    disabledOnEdit: true
+                    customLabel: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.SUMMARY
+                    label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.LABEL
+                    info: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.FILL_INFO
+                    slashSeparator: true
+                    elements:
+                      - # summaryType: inputValue
+                        input:
+                          key: rete
+                          type: text
+                          required: true
+                          maxLength: 50
+                          placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.RETE.PLACEHOLDER
+                          disabledOnEdit: true
+                          ##### Test IPV4 #####
+                          pattern: >-
+                            ^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+                          errors:
+                            required: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.RETE.ERRORS_MESSAGE.REQUIRED
+                            pattern: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.RETE.ERRORS_MESSAGE.PATTERN
+                          observe: destinationSubnetChoice
+                          observeCallback:
+                            if: existing
+                            then:
+                              - reset
+                          # prefillRules:
+                          #   duplicable: false
+                      - # summaryType: inputValue
+                        input:
+                          key: host
+                          type: number
+                          required: true
+                          min: 0
+                          max: 25
+                          minValueAsDefault: false
+                          placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.HOST.PLACEHOLDER
+                          #disabled: true
+                          disabledOnEdit: true
+                          errors:
+                            required: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.HOST.ERRORS_MESSAGE.REQUIRED
+                            min: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.HOST.ERRORS_MESSAGE.MIN
+                            max: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.HOST.ERRORS_MESSAGE.MAX
+                            range: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.HOST.ERRORS_MESSAGE.RANGE
+                          observe: destinationSubnetChoice
+                          observeCallback:
+                            if: existing
+                            then:
+                              - reset
+                          # prefillRules:
+                          #   duplicable: false
+                    validationBE:
+                      verb: post
+                      service: deployment ## web
+                      url: /web/vpcPeeringRoutes/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                      body: provisioning
+                      filterErrorByKey: RemoteNetworkAddress
+                      errors:
+                        pattern: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.ERRORS_MESSAGE.PATTERN
+          else: # DESTINATION EXISTING SUBNET
+            - layout: form
+              elements:
+                - summaryType: optionLabel
+                  summaryOrder: 4
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.SUBNET.LABEL
+                  input:
+                    #onInit: false
+                    #disabled: true
+                    disabledOnEdit: true
+                    key: destinationSubnet
+                    type: select
+                    required: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.SUBNET.PLACEHOLDER
+                    infoLabel: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.SUBNET.FILL_INFO
+                    datasource: "context.destination.subnets"
+                    model:
+                      value: "{{ key }}"
+                      label: "{{ name }} ({{ address.rete }})"
+                      default: "{{ default }}"
+                    selected: default
+        # destinationChoice on edit
+        - layout: form
+          initializeOn:
+            - edit
+          elements:
+            - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.SUBNET_CHOICE.LABEL
+              input:
+                key: destinationSubnetChoice
+                type: radio
+                hidden: true
+                required: true
+                disabledOnEdit: true
+                selected: existing
+                radioList:
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.SUBNET_CHOICE.EXISTING
+                    value: existing
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.SUBNET_CHOICE.NEW
+                    value: new
+            - inputGroup:
+                summaryType: customLabelValueGroup
+                summaryOrder: 4
+                inputGroupKey: destinationNodeCidr
+                #hidden: true
+                # align: inline
+                disabledOnEdit: true
+                customLabel: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.SUMMARY
+                label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.LABEL_ON_EDIT
+                info: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.FILL_INFO
+                slashSeparator: true
+                elements:
+                  - # summaryType: inputValue
+                    input:
+                      key: rete
+                      type: text
+                      required: true
+                      maxLength: 50
+                      placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.RETE.PLACEHOLDER
+                      disabledOnEdit: true
+                      ##### Test IPV4 #####
+                      pattern: >-
+                        ^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+                      errors:
+                        required: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.RETE.ERRORS_MESSAGE.REQUIRED
+                        pattern: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.RETE.ERRORS_MESSAGE.PATTERN
+                  - # summaryType: inputValue
+                    input:
+                      key: host
+                      type: number
+                      required: true
+                      min: 0
+                      max: 25
+                      minValueAsDefault: false
+                      placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.HOST.PLACEHOLDER
+                      #disabled: true
+                      disabledOnEdit: true
+                      errors:
+                        required: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.HOST.ERRORS_MESSAGE.REQUIRED
+                        min: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.HOST.ERRORS_MESSAGE.MIN
+                        max: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.HOST.ERRORS_MESSAGE.MAX
+                        range: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.CONFIGURATION.DESTINATION.CIDR.HOST.ERRORS_MESSAGE.RANGE
+
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.PRICING_PLAN.TITLE
+      widget:
+        - layout: cards
+          #observe: location
+          onInit: true
+          onCart: true
+          # updateOnItemChange:
+          #   - nodesPool
+          #   - flavor
+          #   - replicas
+          #   - ha
+          api:
+            verb: get
+            service: deployment
+            url: /web/vpcPeeringRoutes/ecommerce/plans?resource={{ provisioning }}
+            model:
+              summaryType: label
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.PRICING_PLAN.RATE.{{ name }}
+              price:
+                current:
+                  label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.PRICING_PLAN.PRICE.{{ name }}
+                  value: "{{ price }}"
+                  currency: "{{ currency }}"
+                oldValue:
+                  label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.SPEC.SECTION.PRICING_PLAN.RATE.MONTHLY_PROJECTION
+                  value: "{{ monthlyProjection }}"
+                  currency: "{{ currency }}"
+              input:
+                value: "{{ name }}"
+                key: price
+                required: true
+                checked: "{{ default }}"
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.MODALS_ROUTE.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.MODALS_ROUTE.CANCEL.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.MODALS_ROUTE.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.MODALS_ROUTE.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.MODALS_ROUTE.CANCEL_EDIT.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.MODALS_ROUTE.CANCEL_EDIT.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.ACTION_MESSAGES.PENDING.MESSAGE
+      duplicate: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.ACTION_MESSAGES.DUPLICATE.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING_ROUTE.ACTION_MESSAGES.EDIT.MESSAGE

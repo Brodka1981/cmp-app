@@ -1,0 +1,190 @@
+@if (consumptions) {
+  <div class="cost" *transloco="let t; read: 'PROVISIONING_FILE'">
+    <div class="cost__content bg-light p-2 mb-0">
+      <div class="pb-0">
+        @if (consumptions['current']; as current) {
+          <div class="cost__label pb-2">
+            <h5 class="fw-bold mb-1">
+              {{ t('PROJECT.DETAIL.COST.CURRENT_MONTH_CONSUMPTION') }}
+            </h5>
+            <div class="d-flex">
+              <span class="text-nowrap">
+                {{ t('PROJECT.DETAIL.COST.MODAL.FROM') }}
+                {{ current?.date?.from | localizedDate: 'dd/MM/yyyy' }}
+                {{ t('PROJECT.DETAIL.COST.MODAL.TO') }}
+                {{ current?.date?.to | localizedDate: 'dd/MM/yyyy' }}
+              </span>
+            </div>
+            <div class="cost__value">
+              <span>
+                {{
+                +current.value
+                | currencyFormat: user?.currency || current.currency
+                }}
+              </span>
+            </div>
+          </div>
+        }
+        @if (consumptions['previous']; as previous) {
+          <div class="cost__label">
+            <h5 class="fw-bold mb-1">
+              {{ t('PROJECT.DETAIL.COST.PREVIOUS_MONTH_CONSUMPTION') }}
+            </h5>
+            <div class="d-flex">
+              <span class="text-nowrap">
+                {{ t('PROJECT.DETAIL.COST.MODAL.FROM') }}
+                {{ previous?.date?.from | localizedDate: 'dd/MM/yyyy' }}
+                {{ t('PROJECT.DETAIL.COST.MODAL.TO') }}
+                {{ previous?.date?.to | localizedDate: 'dd/MM/yyyy' }}
+              </span>
+            </div>
+            <div class="cost__value">
+              <span>
+                {{
+                +previous.value
+                | currencyFormat: user?.currency || previous.currency
+                }}
+              </span>
+            </div>
+          </div>
+        }
+        <aru-button-custom
+          class="btn-margin"
+          [id]="'btn-cost-info'"
+          [morningstar]="true"
+          [kind]="'ghost'"
+          [contentStart]="{
+            symbol: 'info'
+          }"
+          (handleClickSubmitEvent)="openCostInfoModal()">
+        </aru-button-custom>
+        <!-- <button class="btn btn-link p-0 pt-1" id="cost-info">
+        {{ t('PROJECT.DETAIL.COST.DETAILS') }}
+      </button> -->
+    </div>
+    <!-- <li>
+    <div class="cost__label">
+      <h6 class="fw-bold mb-1">
+        {{ t('PROJECT.DETAIL.COST.DEBIT_MODE') }}
+      </h6>
+    </div>
+    <div class="cost__value">
+      <h3 class="fw-bold">
+        {{
+        t(
+        projectDetail.debitMode === 1
+        ? 'PROJECT.DEBIT_MODE.FINAL_BALANCE'
+        : 'PROJECT.DEBIT_MODE.WALLET'
+        )
+        }}
+      </h3>
+    </div>
+    <button
+      class="btn btn-link pt-0 ps-0"
+      id="debit-modal-edit"
+      (click)="openModal()"
+      >
+      {{ t('PROJECT.DETAIL.COST.EDIT_DEBIT_MODE') }}
+    </button>
+  </li> -->
+</div>
+</div>
+<ng-container *transloco="let t; read: 'PROVISIONING_FILE'">
+  <aru-custom-modal
+    #costInfoModal
+    [title]="t('PROJECT.DETAIL.COST.MODAL.TITLE')"
+    [showButtons]="false">
+    @if (consumptions['current']; as current) {
+      <div class="cost__label">
+        <h5 class="fw-bold mb-1">
+          {{ t('PROJECT.DETAIL.COST.CURRENT_MONTH_CONSUMPTION') }}
+        </h5>
+        <div class="d-flex mb-1">
+          <span class="text-nowrap">
+            {{ t('PROJECT.DETAIL.COST.MODAL.FROM') }}
+            {{ current?.date?.from | localizedDate: 'dd/MM/yyyy' }}
+            {{ t('PROJECT.DETAIL.COST.MODAL.TO') }}
+            {{ current?.date?.to | localizedDate: 'dd/MM/yyyy' }}
+          </span>
+        </div>
+        <div class="mb-1">
+          {{ t('PROJECT.DETAIL.COST.MODAL.CURRENT_COST_INFO') }}
+        </div>
+      </div>
+    }
+    @if (consumptions['previous']; as previous) {
+      <div class="cost__label">
+        <h5 class="fw-bold mb-1">
+          {{ t('PROJECT.DETAIL.COST.PREVIOUS_MONTH_CONSUMPTION') }}
+        </h5>
+        <div class="d-flex mb-1">
+          <span class="text-nowrap">
+            {{ t('PROJECT.DETAIL.COST.MODAL.FROM') }}
+            {{ previous?.date?.from | localizedDate: 'dd/MM/yyyy' }}
+            {{ t('PROJECT.DETAIL.COST.MODAL.TO') }}
+            {{ previous?.date?.to | localizedDate: 'dd/MM/yyyy' }}
+          </span>
+        </div>
+        <span class="mb-1">
+          {{ t('PROJECT.DETAIL.COST.MODAL.PREVIOUS_COST_INFO') }}
+        </span>
+      </div>
+    }
+  </aru-custom-modal>
+</ng-container>
+} @else {
+  <div class="cost" *transloco="let t; read: 'PROVISIONING_FILE'">
+    <div class="cost__content bg-light p-2 mb-0">
+      <div class="pb-0">
+        <div class="cost__label pb-2">
+          <h5 class="fw-bold mb-1">
+            {{ t('PROJECT.DETAIL.COST.CURRENT_MONTH_CONSUMPTION') }}
+          </h5>
+          @if (loader) {
+            <cmp-skeleton [width]="'50%'" />
+            <div class="pt-2">
+              <cmp-skeleton [width]="'40%'" />
+            </div>
+          }
+          @if (!loader) {
+            <span>{{ t('PROJECT.DETAIL.COST.NOT_AVAILABLE') }}</span>
+          }
+        </div>
+        <div class="cost__label">
+          <h5 class="fw-bold mb-1">
+            {{ t('PROJECT.DETAIL.COST.PREVIOUS_MONTH_CONSUMPTION') }}
+          </h5>
+          @if (loader) {
+            <cmp-skeleton [width]="'50%'" />
+            <div class="pt-2">
+              <cmp-skeleton [width]="'40%'" />
+            </div>
+          }
+          @if (!loader) {
+            <span>{{ t('PROJECT.DETAIL.COST.NOT_AVAILABLE') }}</span>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- <aru-custom-modal
+*transloco="let t; read: 'PROVISIONING_FILE'"
+#paymentModal
+[title]="t('PROJECT.DETAIL.MODALS.PAYMENT.TITLE')"
+[btnStylePosition]="'d-flex justify-content-start'"
+[btnDismissStyle]="'btn-primary'"
+[btnDismissLabel]="t('SHARED.MODAL.BTN_LABEL.CONFIRM')"
+[btnDismissCallBack]="dismissCallback.bind(this)"
+[btnCloseCallBack]="closeCallbackEditPayment.bind(this)"
+[btnCloseStyle]="'btn-outline-primary'"
+[btnCloseLabel]="t('SHARED.MODAL.BTN_LABEL.CANCEL')"
+[childTemplate]="costTemplate">
+<ng-template #costTemplate>
+  <aru-project-edit-cost
+    [projectDetail]="projectDetail"
+    (editFormValue)="setFormDataValue($event)"
+  (disabledConfirm)="setDisabledConfirm($event)"></aru-project-edit-cost>
+</ng-template>
+</aru-custom-modal> -->

@@ -1,0 +1,67 @@
+<div
+  class="d-flex flex-column align-items-center px-6 pt-4 pb-5"
+  *transloco="let t">
+  <div class="aru-icon pb-1">
+    <aru-symbol-custom [symbol]="'cloud-storage'"> </aru-symbol-custom>
+  </div>
+  <h5 class="fw-bolder pb-1">
+    {{
+      t('PROVISIONING_FILE.PROJECT.DETAIL.TABS.RESOURCES.LABELS.CREATION_TITLE')
+    }}
+  </h5>
+
+  <div class="d-flex flex-wrap">
+    @if (resourceTipologyList.length > 0) {
+      <div
+        class="row row-cols-1 row-cols-md-2 g-4"
+        aruEqualizerWH
+        [classRef]="'card'">
+        @for (typology of resourceTipologyList; track typology) {
+          <div class="col">
+            <div
+              class="card"
+              [id]="typology.id"
+              [class.disabled]="typology.disable"
+              (click)="
+                createResource(
+                  typology.categoryId,
+                  typology.id,
+                  typology.disable
+                )
+              ">
+              <div class="card-body d-flex p-3 gap-2">
+                <img
+                  class="aru-icon"
+                  src="/assets/icons/Cluster-Kubernetes.svg"
+                  [alt]="t(typology?.title)" />
+                <div>
+                  <h5 class="card-title fw-bold">
+                    {{ t(typology?.title) }}
+                  </h5>
+                  <p class="card-text">
+                    {{ t(typology?.description) }}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+    <!--div
+      *ngIf="existResource"
+      class="d-flex flex-column align-items-center gap-2">
+      <span>{{
+        t('PROVISIONING_FILE.PROJECT.DETAIL.TABS.RESOURCES.LABELS.OTHERWISE')
+      }}</span>
+      <aru-button-custom
+        [id]="'btn-import-resources'"
+        [morningstar]="true"
+        [text]="
+          t('PROVISIONING_FILE.PROJECT.DETAIL.TABS.RESOURCES.BTN_LABEL.IMPORT')
+        "
+        (handleClickSubmitEvent)="showModalImportResources()">
+      </aru-button-custom>
+    </div-->
+  </div>
+</div>

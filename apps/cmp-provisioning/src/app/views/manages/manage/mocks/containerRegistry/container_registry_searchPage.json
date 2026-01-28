@@ -1,0 +1,49 @@
+{
+  "typologyId": "containerRegistry",
+  "properties": [
+    {
+      "layout": "header",
+      "title": "PROVISIONING_FILE.PROVISIONING.LAYOUT.HEADER.TITLE.CONTAINERREGISTRY",
+      "actions": [
+        {
+          "action": {
+            "type": "create",
+            "label": "PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTIONS.BTN_LABEL.CREATE"
+          },
+          "label": "PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTIONS.BTN_LABEL.CREATE"
+        }
+      ]
+    },
+    {
+      "layout": "conditional",
+      "if": "{{actions[key=createVolume]}}",
+      "then": [
+        {
+          "layout": "message",
+          "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTION_MESSAGES.CREATE.MISSING_VOLUME",
+          "type": "warning",
+          "buttons": [
+            {
+              "text": "PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTIONS.BTN_LABEL.VOLUME.CREATE",
+              "kind": "outline",
+              "skipOPA": true,
+              "action": {
+                "type": "create",
+                "alias": "createVolume",
+                "typologyId": "volume"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "space",
+      "padding": "10px",
+      "margin": ""
+    },
+    {
+      "layout": "table"
+    }
+  ]
+}

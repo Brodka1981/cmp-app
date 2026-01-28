@@ -1,0 +1,72 @@
+<ng-container *transloco="let t; read: 'APIKEYS_FILE'">
+  <aru-section-header [title]="t('APIKEYS.TITLE')"></aru-section-header>
+
+  <div class="container-fluid mb-4">
+    <div class="row align-items-start">
+      <div class="col">
+        <aru-card-custom
+          [hasSymbol]="'business-line-ssl'"
+          [header]="t('APIKEYS.CARD.TITLE')"
+          [buttons]="buttons"
+          [childTemplate]="template">
+          <ng-template #template>
+            @switch ('infoTemplate') {
+              @default {
+                <div>
+                  <ng-container *ngTemplateOutlet="infoTemplate"></ng-container>
+                </div>
+              }
+            }
+          </ng-template>
+        </aru-card-custom>
+
+        <ng-template #infoTemplate>
+          <div class="info-list">
+            <span class="info-list__name">
+              {{ t('APIKEYS.CARD.DESCRIPTION') }}
+            </span>
+
+            <div class="mb-1 mt-2">
+              <aru-button-custom
+                [id]="buttonInfo.id"
+                [morningstar]="true"
+                [isLink]="true"
+                [skin]="buttonInfo.skin"
+                [kind]="buttonInfo.kind"
+                (handleClickSubmitEvent)="handleClickEvent(buttonInfo.href)"
+                [text]="buttonInfo.text">
+              </aru-button-custom>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="col">
+        <aru-card-custom
+          [hasSymbol]="'setting'"
+          [header]="t('API.CARD.TITLE')"
+          [buttons]="buttonsAPI"
+          [childTemplate]="templateAPI">
+        </aru-card-custom>
+
+        <ng-template #templateAPI>
+          <div class="info-list">
+            <span class="info-list__name">
+              {{ t('API.CARD.DESCRIPTION') }}
+            </span>
+
+            <div class="mb-1 mt-2">
+              <aru-button-custom
+                [morningstar]="true"
+                [isLink]="true"
+                [skin]="buttonInfoAPI.skin"
+                [kind]="buttonInfoAPI.kind"
+                [text]="buttonInfoAPI.text">
+              </aru-button-custom>
+            </div>
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+</ng-container>

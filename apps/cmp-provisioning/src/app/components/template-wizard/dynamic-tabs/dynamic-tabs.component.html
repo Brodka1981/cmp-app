@@ -1,0 +1,48 @@
+<div *transloco="let t">
+  @if (fieldset.title) {
+    <span class="aru-fs-sm fw-bold mb-0">
+      {{ t(fieldset.title) }}
+    </span>
+  }
+  @if (rawTabs.length > 0) {
+    <cmp-tab-group
+      [activeTab]="this.activeTab"
+      [tabs]="tabs | translocoObject: 'text'"
+      (onTabChange)="updateSelectedTab($event)">
+      @for (tabContent of fieldset.tabData; track tabContent; let tc = $index) {
+        <div
+          slot="body"
+          [attr.id]="tabContent.tabKey || tabContent.tabTitle"
+          [ngClass]="tabContent?.bgColor ? 'bg-' + tabContent?.bgColor : ''"
+          [class.p-4]="tabContent?.padding"
+          [attr.anchor-tab]="tabContent.tabKey"
+          [hidden]="tc > 0">
+          @for (widget of tabContent.widget; track widget; let tw = $index) {
+            <div>
+              @if (
+                router.url.includes('provisioning/manage/category')
+                  ? true
+                  : isActiveTab(tabContent.tabKey, tc)
+              ) {
+                <ng-container
+                  aruWidgetHost
+                  (widgetOutput)="handleWidgetEvent($event)"
+                  [sectionIndex]="index"
+                  [widgetParams]="widget"
+                  [formArray]="formArray">
+                </ng-container>
+              }
+            </div>
+          }
+        </div>
+      }
+    </cmp-tab-group>
+  }
+</div>
+@if (!loader) {
+} @else {
+  <aru-spinner-custom
+    class="d-flex justify-content-center mb-3"
+    [width]="'1.3rem'"
+    [height]="'1.3rem'"></aru-spinner-custom>
+}

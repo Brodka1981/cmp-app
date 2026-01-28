@@ -1,0 +1,61 @@
+@if (fieldset?.labels?.length > 0) {
+  <div>
+    <aru-card-custom
+      *transloco="let t"
+      [hasFooter]="fieldset?.card?.buttons?.length > 0"
+      [buttons]="fieldset?.card?.buttons | translocoObject: 'text'"
+      (handleSubmitButton)="handleSubmitButton($event, fieldset)"
+      [childTemplate]="childTemplate">
+      <ng-template #childTemplate>
+        <div *transloco="let t" class="d-flex flex-column bg-white">
+          @if (fieldset?.title) {
+            <div class="keyvalue__title">
+              {{ t(fieldset?.title) }}
+              @if (fieldset?.badge) {
+                <aru-badge-custom
+                  [bgColor]="'bg-blue-gradient text-uppercase'"
+                  [text]="t(fieldset?.badge)"></aru-badge-custom>
+              }
+            </div>
+          }
+          @for (label of fieldset?.labels; track label; let isLast = $last) {
+            <div
+              class="d-flex justify-content-between py-2"
+              [ngClass]="{'border-bottom': !isLast}">
+              <span>{{ t(label?.text, label?.value) }}</span>
+              @if(label?.params?.type === 'currency') {
+                <span class="fw-bold">
+                  {{ 
+                    t('PROVISIONING_FILE.PROVISIONING.CART.' + label?.params?.billingPeriod.toUpperCase(), { value: label?.info ?? 0 | currencyFormat: label?.params?.currency })
+                  }}
+                </span>
+              } @else if (label?.params?.type === 'date') {
+                <span class="fw-bold">
+                {{ t(label?.info, label?.params) | localizedDate : 'dd/MM/yyyy'  }}
+                </span>
+              }
+              @else{
+              <span class="fw-bold">{{ t(label?.info, label?.params) }}</span>
+              }              
+              
+
+            </div>
+          }
+        </div>
+      </ng-template>
+    </aru-card-custom>
+  </div>
+}
+@if ((!fieldset?.labels || fieldset?.labels?.length === 0) && fieldset?.card) {
+  <div>
+    <aru-card-custom
+      *transloco="let t"
+      [hasSymbol]="fieldset?.card?.icon"
+      [header]="t(fieldset?.card?.title)"
+      [hasFooter]="fieldset?.card?.buttons?.length > 0"
+      [bodyDescription]="t(fieldset?.card?.description)"
+      [buttons]="fieldset?.card?.buttons | translocoObject: 'text'"
+      (handleSubmitButton)="handleSubmitButton($event, fieldset)">
+    </aru-card-custom>
+  </div>
+}

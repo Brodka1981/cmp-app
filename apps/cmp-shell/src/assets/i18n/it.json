@@ -1,0 +1,1362 @@
+{
+  "SHELL_FILE": {
+    "LOADING": "Caricamento...",
+    "HEADER": {
+      "ACCOUNT": {
+        "MENU": {
+          "LOGOUT": "Esci",
+          "TECHNICAL_PANEL": {
+            "TEXT": "Vai al Pannello di Controllo",
+            "SUB_TEXT": "Accedi per gestire i servizi non ancora disponibili nella Piattaforma di Gestione Cloud."
+          }
+        }
+      }
+    },
+    "SLIDER": {
+      "DASHBOARD": "Dashboard",
+      "PROJECTS": "Progetti",
+      "MANAGE": "Gestione",
+      "CONTAINER": "Container",
+      "UTILITIES": "Utilities",
+      "BILLING": "Pagamenti",
+      "ACTIVITY_LOGS": "Registro attività",
+      "MONITORING": "Monitoraggio",
+      "AVAILABILITY": "**Disponibilità",
+      "PERFORMANCE": "**Performance",
+      "CONSUMPTION": "Consumi",
+      "API": "API",
+      "ALERT": "Avvisi di monitoraggio",
+      "VPC": "Virtual Private Cloud (VMware)",
+      "CLOUD_PRO": "Cloud PRO VMware",
+      "STORAGE": "Storage",
+      "NETWORKING": "Network",
+      "SECURITY": "Security",
+      "GOVERNANCE": "Governance",
+      "VPS": "VPS",
+      "VIRTUALPRIVATECLOUD": "Virtual Private Cloud",
+      "BACKUP": "Backup",
+      "DOMAINDNS": "Domini e DNS",
+      "NEWS": "Novità",
+      "BAREMETALNETWORK": "Network",
+      "BAREMETALSERVER": "Server Dedicati",
+      "BAREMETALSMARTSTORAGE": "Storage e Backup",
+      "DATABASE-LEGACY": "Database",
+      "DATABASE": "Database",
+      "SERVICES": "PUBLIC CLOUD",
+      "FOLDERS": "Folder",
+      "SCHEDULE": "Schedulazione",
+      "COMPUTELEGACY": "Compute",
+      "METALCLOUDINFRASTRUCTURE": "Metal Cloud Infrastructure",
+      "BAREMETAL": "BARE METAL E VPS",
+      "COMPUTING": "Virtual Data Center",
+      "AUTHORIZATION": "** Utenze di gestione",
+      "PRIVATECLOUDHYBRID": "** PRIVATE CLOUD & HYBRID",
+      "PRIVATECLOUD": "** Private Cloud"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "Notifiche",
+      "MORE_INFO": "Maggiori informazioni",
+      "NOTIFICATION_TABLE": {
+        "SELECT_ALL": "Seleziona tutte",
+        "FILTER": {
+          "CATEGORY": "Categoria",
+          "DATE": "Data",
+          "TYPOLOGY": "Tipologia"
+        }
+      },
+      "REFACTOR_VALUE": {
+        "TRUE": "Lette",
+        "FALSE": "Da leggere"
+      },
+      "EMPTY_TEMPLATE_TABLE": {
+        "TITLE": {
+          "NOTIFICATIONS": {
+            "ROW_1": "Nessuna nuova notifica"
+          }
+        }
+      },
+      "MESSAGE": {
+        "DESCRIPTION": {
+          "SERVICENOTIFICATIONS": "Notifiche di servizio",
+          "DEFAULT": "Notifiche di servizio"
+        },
+        "BUTTONS": {
+          "DETAILS": "Vai al dettaglio",
+          "AUDITING": "Vai al Registro attività"
+        }
+      },
+      "MORE_NOTIFICATIONS": "Ulteriori notifiche in Notifiche",
+      "NO_MORE_NOTIFICATIONS": "Non sono presenti ulteriori notifiche",
+      "VIEW_ALL": "Vai a notifiche",
+      "BUTTONS_FILTER": {
+        "READ_ALL": "Segna tutte come lette"
+      }
+    },
+    "SHARED": {
+      "ALL": "Tutti",
+      "CALENDAR_PLACEHOLDER": "gg/mm/anno - gg/mm/anno",
+      "CALENDAR_PLACEHOLDER_START": "gg/mm/anno",
+      "CALENDAR_PLACEHOLDER_END": "gg/mm/anno",
+      "CALENDAR": {
+        "FREQUENCY": {
+          "CUSTOM": "** Custom",
+          "HOURLY": "** Oraria",
+          "DAILY": "** Giornaliera",
+          "WEEKLY": "** Settimanale",
+          "MONTHLY": "** Mensile"
+        },
+        "MONTHS": {
+          "JANUARY": "** Gennaio",
+          "FEBRUARY": "** Febbraio",
+          "MARCH": "** Marzo",
+          "APRIL": "** Aprile",
+          "MAY": "** Maggio",
+          "JUNE": "** Giugno",
+          "JULY": "** Luglio",
+          "AUGUST": "** Agosto",
+          "SEPTEMBER": "** Settembre",
+          "OCTOBER": "** Ottobre",
+          "NOVEMBER": "** Novembre",
+          "DECEMBER": "** Dicembre"
+        },
+        "DAYS": {
+          "SUNDAY": "** Domenica",
+          "MONDAY": "** Lunedì",
+          "TUESDAY": "** Martedì",
+          "WEDNESDAY": "** Mercoledì",
+          "THURSDAY": "** Giovedì",
+          "FRIDAY": "** Venerdì",
+          "SATURDAY": "** Sabato"
+        }
+      },
+      "DEFAULT": "Default",
+      "CURRENCY": {
+        "EUR": "Euro",
+        "EUR_SYMBOL": "€",
+        "CZK": "Kč",
+        "PLN": "zł",
+        "HUF": "Ft",
+        "USD": "$"
+      },
+      "NO_RESULTS": "Nessun risultato",
+      "SEARCH": "** Cerca",
+      "SELECT_ALL": "** Seleziona tutti",
+      "NOTIFICATION_MESSAGES": {
+        "BLOCKSTORAGEBACKUP": {
+          "CREATE": {
+            "SUCCESS": "Il Backup Agentless {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "OPERATOR": "La creazione del Backup Agentless {{deploymentName}} è fallita.",
+              "PAYMENTREQUIRED": "La creazione del Backup Agentless {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo.",
+              "ECOMMERCEINTEGRATION": "La creazione del Backup Agentless {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto."
+            }
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica al Backup Agentless {{deploymentName}} è stata presa in carico correttamente.",
+            "DANGER": "La modifica al Backup Agentless {{deploymentName}} è fallita."
+          },
+          "DELETE": {
+            "SUCCESS": "Il Backup Agentless {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": "L'eliminazione del Backup Agentless {{deploymentName}} è fallita."
+          },
+          "PREDELETE": {
+            "FIRST": "Il Backup Agentless {{deploymentName}} sarà cancellato tra {{remainingDays}} giorni. Ricarica ora.",
+            "SECOND": "Il Backup Agentless {{deploymentName}} sarà cancellato tra {{remainingDays}} giorni. Ricarica ora."
+          },
+          "NOCREDIT": "Il rinnovo del Backup Agentless {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare il Backup Agentless {{deploymentName}}.",
+          "ENABLE": {
+            "SUCCESS": "Il Backup Agentless {{deploymentName}} è stato riabilitato correttamente."
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "Il Backup Agentless {{deploymentName}} è stato disabilitato per credito insufficiente."
+            }
+          }
+        },
+        "BLOCKSTORAGERESTORE": {
+          "CREATE": {
+            "SUCCESS": "Il restore del Backup Agentless {{backupName}} sul volume {{volumeName}} è stato eseguito correttamente.",
+            "DANGER": {
+              "OPERATOR": "Il restore del Backup Agentless {{backupName}} sul volume {{volumeName}} è fallito."
+            }
+          }
+        },
+        "CONTAINERREGISTRY": {
+          "CREATE": {
+            "SUCCESS": "Il Container Registry {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "OPERATOR": "La creazione del Container Registry {{deploymentName}} è fallita.",
+              "ECOMMERCEINTEGRATION": "La creazione del Container Registry {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "PAYMENTREQUIRED": "La creazione del Container Registry {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo.",
+              "ECOMMERCE": "La creazione del Container Registry {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il Container Registry {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": " L'eliminazione del Container Registry {{deploymentName}} è fallita."
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica al Container Registry {{deploymentName}} è avvenuta correttamente.",
+            "DANGER": {
+              "OPERATOR": "La modifica al Container Registry {{deploymentName}} è fallita.",
+              "ECOMMERCEINTEGRATION": "La modifica al Container Registry {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo.",
+              "PAYMENTREQUIRED": "La modifica al Container Registry {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto."
+            }
+          },
+          "NOCREDIT": "Il rinnovo del Container Registry {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare il Container Registry {{deploymentName}}.",
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "Il Container Registry {{deploymentName}} è stato disabilitato poiché il credito non è sufficiente."
+            }
+          },
+          "ENABLE": {
+            "SUCCESS": "Il Container Registry {{deploymentName}} è stato riabilitato correttamente."
+          },
+          "PRESHUTDOWN": "Il Container Registry {{deploymentName}} sarà cancellato tra {{remainingDays}} giorni. Ricarica ora.",
+          "SHUTDOWN": {
+            "SUCCESS": "Il Container Registry {{deploymentName}} è stato spento poiché il credito non è sufficiente."
+          },
+          "POWERON": {
+            "SUCCESS": "Il Container Registry {{deploymentName}} è stato riacceso correttamente."
+          },
+          "PREDELETE": "Il Container Registry {{deploymentName}} sarà cancellato tra {{remainingDays}} giorni. Ricarica ora."
+        },
+        "IP": {
+          "CREATE": {
+            "SUCCESS": "L'indirizzo IP {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La creazione dell'indirizzo IP {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "KUBERNETESOPERATOR": "La creazione dell'indirizzo IP {{deploymentName}} è fallita.",
+              "PAYMENTREQUIRED": "La creazione dell'indirizzo IP {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "L'indirizzo IP {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": "L'eliminazione dell'indirizzo IP {{deploymentName}} è fallita."
+          },
+          "PREDELETE": {
+            "FIRST": "L'indirizzo IP {{deploymentName}} sarà cancellato tra {{remainingDays}} giorni. Ricarica ora.",
+            "FIRST_VPNTUNNEL": "L'indirizzo IP {{deploymentName}} e i VPN Tunnel ad esso associati saranno cancellati tra {{remainingDays}} giorni. Ricarica ora.",
+            "SECOND": "L'indirizzo IP {{deploymentName}} sarà cancellato tra {{remainingDays}} giorni. Ricarica ora.",
+            "SECOND_VPNTUNNEL": "L'indirizzo IP {{deploymentName}} e i VPN Tunnel ad esso associati saranno cancellati tra {{remainingDays}} giorni. Ricarica ora."
+          },
+          "NOCREDIT": "Il rinnovo dell'indirizzo IP {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare l'indirizzo IP {{deploymentName}}.",
+          "NOCREDIT_VPNTUNNEL": "Il rinnovo dell'indirizzo IP {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare l'indirizzo IP {{deploymentName}} e i VPN Tunnel ad esso associati.",
+          "UPDATE": {
+            "SUCCESS": "La modifica all'indirizzo IP {{deploymentName}} è avvenuta correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La modifica all'indirizzo IP {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "KUBERNETESOPERATOR": "La modifica all'indirizzo IP {{deploymentName}} è fallita.",
+              "PAYMENTREQUIRED": "La modifica all'indirizzo IP {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo."
+            }
+          }
+        },
+        "K8S": {
+          "CREATE": {
+            "SUCCESS": "Il cluster {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La creazione del cluster {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "KUBERNETESOPERATOR": "La creazione del cluster {{deploymentName}} è fallita.",
+              "PAYMENTREQUIRED": "La creazione del cluster {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo.",
+              "ECOMMERCE": "La creazione del cluster {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "OPERATOR": "La creazione del cluster {{deploymentName}} è fallita."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il cluster {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": "L'eliminazione del cluster {{deploymentName}} è fallita."
+          },
+          "ENABLE": {
+            "SUCCESS": "Il cluster {{deploymentName}} è stato riabilitato correttamente."
+          },
+          "NOCREDIT": "Il rinnovo del cluster {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare il cluster {{deploymentName}}.",
+          "POWERON": {
+            "SUCCESS": "Il cluster {{deploymentName}} è stato riacceso correttamente."
+          },
+          "PREDELETE": "Il cluster {{deploymentName}} sarà cancellato tra {{remainingDays}} giorni. Ricarica ora.",
+          "PRESHUTDOWN": "Il cluster {{deploymentName}} sarà cancellato tra {{remainingDays}} giorni. Ricarica ora.",
+          "SHUTDOWN": {
+            "SUCCESS": "Il cluster {{deploymentName}} è stato spento poiché il credito non è sufficiente."
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica al cluster {{deploymentName}} è avvenuta correttamente.",
+            "PARTIALSUCCESS": "La modifica al cluster {{deploymentName}} è avvenuta correttamente ad eccezione delle seguenti operazioni: {{failedOperations}}.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La modifica al cluster {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "KUBERNETESOPERATOR": "La modifica al cluster {{deploymentName}} è fallita.",
+              "PAYMENTREQUIRED": "La modifica al cluster {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo.",
+              "ECOMMERCE": "La modifica al cluster {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "OPERATOR": "La modifica al cluster {{deploymentName}} è fallita."
+            }
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "SPAMMING": "Il cluster {{deploymentName}} è stato disabilitato poiché sono state rilevate attività sospette.",
+              "NOCREDIT": "Il cluster {{deploymentName}} è stato disabilitato poiché il credito non è sufficiente."
+            }
+          },
+          "NEW_VERSION_AVAILABLE": "Nuova versione Kubernetes disponibile",
+          "SPAMMING": "Sono state rilevate attività sospette sul cluster {{deploymentName}}. Contatta l'assistenza."
+        },
+        "PROJECT": {
+          "CREATE": {
+            "SUCCESS": "Il progetto {{name}} è stato creato correttamente."
+          }
+        },
+        "VPC": {
+          "CREATE": {
+            "SUCCESS": "Il VPC Network {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "Il VPC Network non può essere creato per problemi di integrazione con il sistema di pagamento.",
+              "KUBERNETESOPERATOR": "La creazione del VPC Network {{deploymentName}} è fallita."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il VPC Network {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": "L'eliminazione del VPC Network {{deploymentName}} è fallita."
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica al VPC Network {{deploymentName}} è avvenuta correttamente.",
+            "DANGER": "La modifica al VPC Network {{deploymentName}} è fallita."
+          }
+        },
+        "VPCPEERING": {
+          "CREATE": {
+            "SUCCESS": "Il Peering {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "La creazione del Peering {{deploymentName}} è fallita."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il Peering {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": "L'eliminazione del Peering {{deploymentName}} è fallita."
+          }
+        },
+        "VPCPEERINGROUTE": {
+          "CREATE": {
+            "SUCCESS": "La Peering Route {{deploymentName}} è stata creata correttamente.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "La creazione della Peering Route {{deploymentName}} è fallita.",
+              "ECOMMERCEINTEGRATION": "La creazione della Peering Route {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "PAYMENTREQUIRED": " La creazione della Peering Route {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "La Peering Route {{deploymentName}} è stata eliminata correttamente.",
+            "DANGER": " L'eliminazione della Peering Route {{deploymentName}} è fallita."
+          },
+          "UPDATE": {
+            "ECOMMERCEINTEGRATION": "La modifica alla Peering Route {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+            "PAYMENTREQUIRED": "La modifica alla Peering Route {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo.",
+            "FAILEDRENEWAL": "Il rinnovo della Peering Route {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare la route {{deploymentName}}."
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "La Peering Route {{deploymentName}} è stata disabilitata poiché il credito non è sufficiente."
+            }
+          },
+          "ENABLE": {
+            "SUCCESS": "La Peering Route {{deploymentName}} è stata riabilitata correttamente."
+          },
+          "PREDELETE": {
+            "FIRST": "La Peering Route {{deploymentName}} sarà cancellata tra 10 giorni. Ricarica ora.",
+            "SECOND": "La Peering Route {{deploymentName}} sarà cancellata tra 1 giorno. Ricarica ora."
+          },
+          "NOCREDIT": "Il rinnovo della Peering Route {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare la route {{deploymentName}}."
+        },
+        "SUBNET": {
+          "CREATE": {
+            "SUCCESS": "La subnet {{deploymentName}} è stata creata correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La subnet non può essere creata per problemi di integrazione con il sistema di pagamento.",
+              "KUBERNETESOPERATOR": "La creazione della subnet {{deploymentName}} è fallita."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "La subnet {{deploymentName}} è stata eliminata correttamente.",
+            "DANGER": "L'eliminazione della subnet {{deploymentName}} è fallita."
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica alla subnet {{deploymentName}} è avvenuta correttamente.",
+            "DANGER": "La modifica alla subnet {{deploymentName}} è fallita."
+          }
+        },
+        "SG_EXIT_RULES": {
+          "CREATE": {
+            "SUCCESS": "La regola {{deploymentName}} è stata creata correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La regola non può essere creata per problemi di integrazione con il sistema di pagamento.",
+              "KUBERNETESOPERATOR": "La creazione della regola {{deploymentName}} è fallita."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "La regola {{deploymentName}} è stata eliminata correttamente.",
+            "DANGER": "L'eliminazione della regola {{deploymentName}} è fallita."
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica alla regola {{deploymentName}} è avvenuta correttamente.",
+            "DANGER": "La modifica alla regola {{deploymentName}} è fallita."
+          }
+        },
+        "SG_ENTRY_RULES": {
+          "CREATE": {
+            "SUCCESS": "La regola {{deploymentName}} è stata creata correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La regola non può essere creata per problemi di integrazione con il sistema di pagamento.",
+              "KUBERNETESOPERATOR": "La creazione della regola {{deploymentName}} è fallita."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "La regola {{deploymentName}} è stata eliminata correttamente.",
+            "DANGER": "L'eliminazione della regola {{deploymentName}} è fallita."
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica alla regola {{deploymentName}} è avvenuta correttamente.",
+            "DANGER": "La modifica alla regola {{deploymentName}} è fallita."
+          }
+        },
+        "SG": {
+          "CREATE": {
+            "SUCCESS": "Il Security Group {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "Il Security Group non può essere creato per problemi di integrazione con il sistema di pagamento.",
+              "KUBERNETESOPERATOR": "La creazione del Security Group {{deploymentName}} è fallita."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il Security Group {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": "L'eliminazione del Security Group {{deploymentName}} è fallita."
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica al Security Group {{deploymentName}} è avvenuta correttamente.",
+            "DANGER": "La modifica al Security Group {{deploymentName}} è fallita."
+          }
+        },
+        "SNAPSHOTS": {
+          "CREATE": {
+            "SUCCESS": "Lo snapshot {{deploymentName}} è stato creato correttamente",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La creazione dello Snapshot {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "KUBERNETESOPERATOR": "La creazione dello snapshot {{deploymentName}} è fallita.",
+              "PAYMENTREQUIRED": "La creazione dello snapshot {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Lo snapshot {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": "L'eliminazione dello snapshot {{deploymentName}} è fallita."
+          },
+          "PREDELETE": {
+            "FIRST": "Lo snapshot {{deploymentName}} sarà cancellato tra 10 giorni. Ricarica ora.",
+            "SECOND": "Lo snapshot {{deploymentName}} sarà cancellato tra 1 giorno. Ricarica ora."
+          },
+          "UPDATE": {
+            "DANGER": {
+              "FAILEDRENEWAL": "Il rinnovo dello snapshot {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare lo snapshot {{deploymentName}}.",
+              "DAYSOFNOTRENEWAL": "Lo snapshot {{deploymentName}} sarà cancellato tra 10 giorni. Ricarica ora.",
+              "LASTDAYOFNOTRENEWAL": "Lo snapshot {{deploymentName}} sarà cancellato tra 1 giorno. Ricarica ora."
+            }
+          }
+        },
+        "KMS": {
+          "CREATE": {
+            "SUCCESS": "Il KMS {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La creazione del KMS {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "KUBERNETESOPERATOR": "La creazione del KMS {{deploymentName}} è fallita.",
+              "PAYMENTREQUIRED": "La creazione del KMS {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": " Il KMS {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": " L'eliminazione del KMS {{deploymentName}} è fallita."
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica al KMS {{deploymentName}} è avvenuta correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La modifica al KMS {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "KUBERNETESOPERATOR": "La modifica al KMS {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo.",
+              "PAYMENTREQUIRED": "La modifica del KMS {{deploymentName}} è fallita a causa del credito non sufficiente."
+            }
+          },
+          "PASSWORDCHANGE": {
+            "SUCCESS": "La password è stata modificata correttamente.",
+            "DANGER": {
+              "MAXLENGTH": "La password può essere composta da un massimo di {{maxLength}} caratteri.",
+              "MINLENGTH": "La password può essere composta da un minimo di {{minLength}} caratteri.",
+              "INVALID": "La password contiene un carattere non ammesso.",
+              "REQUIRED": "La password è un dato obbligatorio.",
+              "PATTERN": "La password deve contenere un numero, una lettera maiuscola, una minuscola e un carattere speciale.",
+              "DEFAULT": "La modifica alla password è fallita."
+            }
+          },
+          "LINKED_SERVICE": {
+            "CREATE": {
+              "DANGER": {
+                "ECOMMERCEINTEGRATION": "La creazione del servizio collegato {{serviceName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+                "PAYMENTREQUIRED": "La creazione del servizio collegato {{serviceName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo.",
+                "DEFAULT": "La creazione del servizio collegato {{serviceName}} è fallita."
+              },
+              "SUCCESS": "Il servizio collegato {{serviceName}} è stato creato correttamente."
+            },
+            "UPDATE": {
+              "DANGER": {
+                "ECOMMERCEINTEGRATION": "La modifica al servizio collegato {{serviceName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+                "PAYMENTREQUIRED": "La modifica al servizio collegato {{serviceName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo."
+              }
+            },
+            "DELETE": {
+              "SUCCESS": "Il servizio collegato {{serviceName}} è stato eliminato correttamente.",
+              "DANGER": "L'eliminazione del servizio collegato {{serviceName}} è fallita."
+            }
+          },
+          "KEY": {
+            "CREATE": {
+              "SUCCESS": "La chiave {{keyName}} è stata creata correttamente.",
+              "DANGER": "La creazione della chiave {{keyName}} è fallita."
+            },
+            "DELETE": {
+              "SUCCESS": "La chiave {{keyName}} è stata eliminata correttamente.",
+              "DANGER": "L'eliminazione della chiave {{keyName}} è fallita."
+            }
+          }
+        },
+        "VOLUMES": {
+          "CREATE": {
+            "SUCCESS": "Il volume {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La creazione del volume {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "KUBERNETESOPERATOR": "La creazione del volume {{volumeName}} è fallita a causa di un errore dell'operatore di Kubernetes",
+              "STORAGESIZEEXCEED": "La creazione del volume {{deploymentName}} è fallita poichè lo spazio storage è esaurito.",
+              "KAASVOLUMESIZEEXCEED": "La creazione del volume {{deploymentName}} è fallita poichè il cluster {{deploymentName}} ha raggiunto il limite per il volume.",
+              "VOLUMESALREADYINCREATION": "La creazione del volume {{deploymentName}} è fallita poichè è in corso la creazione di un volume.",
+              "VOLUMESALREADYINUPDATE": "La creazione del volume {{deploymentName}} è fallita poichè è in corso l'aggiornamento di un volume.",
+              "VOLUMEININVALIDSTATUS": "Il volume {{volumeName}} non ha uno stato valido.",
+              "STORAGESIZEKAASVOLUMEEXCEED": "La creazione del volume {{deploymentName}} è fallita poichè il cluster {{deploymentName}} ha raggiunto il limite di storage.",
+              "PAYMENTREQUIRED": "La creazione del volume {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo.",
+              "DUPLICATENAME": "Hai già creato un volume con lo stesso nome."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il volume {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": "L'eliminazione del volume {{deploymentName}} è fallita."
+          },
+          "PREDELETE": {
+            "FIRST": "Il volume {{deploymentName}} sarà cancellato tra 10 giorni. Ricarica ora.",
+            "SECOND": "Il volume {{deploymentName}} sarà cancellato tra 1 giorno. Ricarica ora.",
+            "FIRST_CONTAINERREGISTRY": "Il volume {{deploymentName}}  e il Container Registry {{containerRegistryName}} saranno cancellati tra 10 giorni. Ricarica ora.",
+            "SECOND_CONTAINERREGISTRY": "Il volume {{deploymentName}} e il Container Registry {{containerRegistryName}} saranno cancellati tra 1 giorno. Ricarica ora."
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica al volume {{deploymentName}} è avvenuta correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La modifica al volume {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "DUPLICATENAME": "Hai già un volume con lo stesso nome.",
+              "KAASVOLUMESIZEEXCEED": "La modifica al volume {{deploymentName}} è fallita poiché il cluster {{deploymentName}} ha raggiunto il limite di storage.",
+              "STORAGESIZEEXCEED": "La modifica al volume {{deploymentName}} è fallita poiché lo spazio storage è esaurito.",
+              "VOLUMENOTFOUND": "Il volume {{volumeName}} non è stato trovato.",
+              "VOLUMEININVALIDSTATUS": "Il volume {{volumeName}} non ha uno stato valido per la modifica.",
+              "STORAGESIZEKAASVOLUMEEXCEED": "La creazione del volume {{volumeName}} è fallita poiché lo spazio storage è esaurito.",
+              "PAYMENTREQUIRED": "La modifica al volume {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo.",
+              "FAILEDRENEWAL": "Il rinnovo del volume {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare il volume {{deploymentName}}.",
+              "DAYSOFNOTRENEWAL": "Il volume {{deploymentName}} sarà cancellato tra {{days}} giorni. Ricarica ora.",
+              "FAILEDRENEWAL_CONTAINERREGISTRY": "Il volume {{deploymentName}} non è stato rinnovato per credito insufficiente. Ricarica per continuare ad utilizzare il volume del Container Registry {{containerRegistryName}}."
+            }
+          }
+        },
+        "CLOUDSERVER": {
+          "CREATE": {
+            "SUCCESS": "Il Cloud Server {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "Il Cloud Server non può essere creato per problemi di integrazione con il sistema di pagamento.",
+              "KUBERNETESOPERATOR": "La creazione del Cloud Server {{deploymentName}} è fallita.",
+              "PAYMENTREQUIRED": "La creazione del Cloud Server {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il Cloud Server {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "L'eliminazione del Cloud Server {{deploymentName}} è fallita."
+            }
+          },
+          "EDIT": {
+            "SUCCESS": "La modifica al Cloud Server {{deploymentName}} è avvenuta correttamente.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "La modifica al Cloud Server {{deploymentName}} è fallita."
+            }
+          },
+          "START": {
+            "SUCCESS": "Il Cloud Server {{deploymentName}} è stato acceso.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "Il Cloud Server {{deploymentName}} non è stato acceso."
+            }
+          },
+          "SHUTDOWN": {
+            "SUCCESS": "Il Cloud Server {{deploymentName}} è stato spento.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "Il Cloud Server {{deploymentName}} non è stato spento."
+            }
+          },
+          "REBOOT": {
+            "SUCCESS": "Il reboot del Cloud Server {{deploymentName}} è stato completato.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "Il reboot del Cloud Server {{deploymentName}} non è stato completato."
+            }
+          },
+          "REINIT": {
+            "SUCCESS": "La reinizializzazione del Cloud Server {{deploymentName}} è stata completata.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "La reinizializzazione del Cloud Server {{deploymentName}} non è stata completata."
+            }
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "Il Cloud Server {{deploymentName}} è stato disabilitato poiché il credito non è sufficiente.",
+              "SPAMMING": "Il Cloud Server {{deploymentName}} è stato sospeso per attività sospette. Contatta l'assistenza."
+            },
+            "WARNING": "Il Cloud Server {{deploymentName}}  sarà cancellato tra 10 giorni. Ricarica ora."
+          },
+          "DISABLING": {
+            "SUCCESS": {
+              "NOCREDIT": "Il rinnovo del Cloud Server {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare il Cloud Server {{deploymentName}}."
+            }
+          },
+          "SETPASSWORD": {
+            "SUCCESS": "L'impostazione della password del Cloud Server {{deploymentName}} è avvenuta correttamente.",
+            "DANGER": "L'impostazione della password del Cloud Server {{deploymentName}} è fallita."
+          },
+          "ENABLE": {
+            "SUCCESS": "Il Cloud Server {{deploymentName}} è stato riabilitato correttamente.",
+            "DANGER": "La riabilitazione del Cloud Server {{deploymentName}} è fallita."
+          }
+        },
+        "CLOUDSERVERSNAPSHOT": {
+          "CREATE": {
+            "SUCCESS": "Lo snapshot {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "Lo snapshot non può essere creato per problemi di integrazione con il sistema di pagamento.",
+              "KUBERNETESOPERATOR": "La creazione dello snapshot {{deploymentName}} è fallita."
+            },
+            "CREDIT": {
+              "DANGER": {
+                "KUBERNETESOPERATOR": "La creazione dello snapshot {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo."
+              }
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Lo snapshot {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "L'eliminazione dello snapshot {{deploymentName}} è fallita."
+            }
+          },
+          "EDIT": {
+            "SUCCESS": "Lo snapshot {{deploymentName}} è stato modificato correttamente.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "La modifica dello snapshot {{deploymentName}} è fallita."
+            }
+          },
+          "RECOVERY": {
+            "SUCCESS": "Il Cloud Server {{serverName}} è stato ripristinato correttamente dallo snapshot {{deploymentName}}.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "Il ripristino del Cloud Server {{serverName}} dallo snapshot {{deploymentName}} è fallito."
+            }
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "Il rinnovo dello Snapshot {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare lo Snapshot {{deploymentName}}.",
+              "SPAMMING": "Lo Snapshot {{deploymentName}} è stato sospeso per attività sospette. Contatta l'assistenza."
+            },
+            "WARNING": "Lo Snapshot {{deploymentName}}  sarà cancellato tra 10 giorni. Ricarica ora."
+          }
+        },
+        "KEYPAIR": {
+          "CREATE": {
+            "SUCCESS": "La chiave SSH {{deploymentName}} è stata creata correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La chiave SSH non può essere creata per problemi di integrazione con il sistema di pagamento.",
+              "KUBERNETESOPERATOR": "La creazione della chiave SSH {{deploymentName}} è fallita.",
+              "MANUALINTERRUPTION": "La creazione della chiave SSH {{deploymentName}} è fallita."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "La chiave SSH {{deploymentName}} è stata eliminata correttamente.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "L'eliminazione della chiave SSH {{deploymentName}} è fallita."
+            }
+          },
+          "LINK": {
+            "SUCCESS": "La chiave SSH {{deploymentName}} è stata collegata al Cloud Server {{serverName}}.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "La chiave SSH {{deploymentName}} non è stata collegata al Cloud Server {{serverName}}."
+            }
+          },
+          "EDIT": {
+            "SUCCESS": "La chiave SSH {{deploymentName}} è stata modificata correttamente.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "La modifica della chiave SSH {{deploymentName}} è fallita."
+            }
+          }
+        },
+        "ALERTS": {
+          "RECEIVED": {
+            "SUCCESS": "Avviso di monitoraggio: Attività rilevata su SERVIZIO {{serviceName}} ",
+            "NAME_MAX_LENGTH": "Il nome avviso può essere composto da un massimo di 50 caratteri.",
+            "NAME_MIN_LENGTH": "Il nome avviso deve essere composto da un minimo di 4 caratteri.",
+            "NAME_CHARACTER": "Il nome avviso contiene un carattere non ammesso.",
+            "NAME_REQUIRED": "Il nome avviso è un dato obbligatorio.",
+            "TAG_MAX_LENGTH": "Il tag dell'avviso deve essere composto da un massimo di 20 caratteri.",
+            "TAG_MIN_LENGTH": "Il tag dell'avviso deve essere composto da un minimo di 4 caratteri.",
+            "TAG_DUPLICATE": "Hai già inserito un tag con lo stesso nome per questo avviso.",
+            "TAG_CHARACTER": "Il tag dell'avviso contiene un carattere non ammesso.",
+            "NOTES_MIN_LENGTH": "La nota dell'avviso può contenere al massimo 1200 digitazioni.",
+            "TAG_NUMBER": "Hai inserito un numero di tag non consentito.",
+            "NAME_LOWERCASE": "Il nome avviso deve contenere almeno una lettera minuscola.",
+            "TAG": "Il tag dell'avviso deve contenere almeno una lettera.",
+            "THESHOLD": "Hai inserito una soglia non consentita.",
+            "THESHOLD_CHARACTER": "La soglia dell'avviso contiene un carattere non ammesso."
+          }
+        },
+        "EXPORT": {
+          "CONFIGURATION": {
+            "CREATE_REQUEST": "L'esportazione attività è stata configurata correttamente.",
+            "CREATE_REQUEST_FAILED": "La configurazione dell'esportazione attività è fallita.",
+            "UPDATE_REQUEST": "L'esportazione attività è stata modificata correttamente. ",
+            "UPDATE_REQUEST_FAILED": "La modifica dell'esportazione attività è fallita.",
+            "DELETE_REQUEST": "L'esportazione attività è stata eliminata correttamente.",
+            "DELETE_REQUEST_FAILED": "L'esportazione attività non è stata eliminata correttamente.",
+            "REQUIRED": "La password è un dato obbligatorio.",
+            "LABEL_MAX_LENGTH": "L'etichetta può essere composta da un massimo di {{num}} caratteri.",
+            "LABEL_MIN_LENGTH": "L'etichetta deve essere composta da un minimo di {{num}} caratteri.",
+            "LABEL_CHARACTER": "L'etichetta contiene un carattere non ammesso.",
+            "LABEL": "L'etichetta deve contenere almeno una lettera."
+          }
+        },
+        "LB": {
+          "CREATE": {
+            "SUCCESS": "Il Load Balancer {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "La creazione del Load Balancer {{deploymentName}} è fallita."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il Load Balancer {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": "L'eliminazione del Load Balancer {{deploymentName}} è fallita."
+          }
+        },
+        "VOLUME": {
+          "CREATE": {
+            "DANGER": {
+              "KAASVOLUMESIZEEXCEED": "La creazione del volume {{deploymentName}} è fallita poichè il cluster {{deploymentName}} ha raggiunto il limite di storage."
+            }
+          },
+          "PREDELETE": {
+            "FIRST": "Il volume {{volumeName}} sarà cancellato tra 10 giorni. Ricarica ora.",
+            "SECOND": "Il volume {{volumeName}} sarà cancellato tra 1 giorno. Ricarica ora."
+          },
+          "UPDATE": {
+            "DANGER": {
+              "FAILEDRENEWAL": "Il rinnovo del volume {{volumeName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare il volume {{volumeName}}.",
+              "DAYSOFNOTRENEWAL": "Il volume {{volumeName}} sarà cancellato tra {{days}} giorni. Ricarica ora.",
+              "FAILEDRENEWAL_CONTAINERREGISTRY": "Il rinnovo del volume non è riuscito poichè il credito non è sufficiente. Ricarica per continuare ad utilizzare il volume del Container Registry {{containerRegistryName}}."
+            }
+          }
+        },
+        "DBAAS": {
+          "CREATE": {
+            "SUCCESS": "Il DBaaS {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "Il DBaaS non può essere creato per problemi di integrazione con il sistema di pagamento.",
+              "KUBERNETESOPERATOR": "La creazione del DBaas {{deploymentName}} è fallita."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il DBaaS {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": "L'eliminazione del DBaaS {{deploymentName}} è fallita."
+          },
+          "UPDATE": {
+            "SUCCESS": "Il DBaaS {{deploymentName}} è stato modificato!",
+            "DANGER": "La modifica al DBaaS non è riuscita."
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "Il DBaaS {{deploymentName}} è stato disabilitato poiché il credito non è sufficiente."
+            }
+          },
+          "ENABLE": {
+            "SUCCESS": "Il DBaaS {{deploymentName}} è stato riabilitato correttamente."
+          },
+          "NOCREDIT": "Il rinnovo del DBaaS {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare il DBaaS {{deploymentName}}.",
+          "ADVICE": {
+            "DELETING": {
+              "NOCREDIT": "Il DBaaS {{deploymentName}} sarà cancellato tra 10 giorni. Ricarica ora."
+            }
+          },
+          "RESTORE_FROM_SCHEDULED": {
+            "SUCCESS": "{{deploymentName}} ripristinato!",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "Ripristino di {{deploymentName}} non riuscito."
+            }
+          }
+        },
+        "DBAASBACKUP": {
+          "CREATE": {
+            "SUCCESS": "Il Backup {{deploymentName}} è stato creato!",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "Il Backup non può essere creato per problemi di integrazione con il sistema di pagamento.",
+              "KUBERNETESOPERATOR": "La creazione del Backup {{deploymentName}} non è riuscita.",
+              "PAYMENTREQUIRED": "La creazione del Backup {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il Backup {{deploymentName}} è stato eliminato.",
+            "DANGER": "L'eliminazione del Backup {{deploymentName}} non è riuscita."
+          },
+          "RESTORE": {
+            "SUCCESS": "Il Backup {{deploymentName}} è stato ripristinato!",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "Il ripristino del Backup {{deploymentName}} non è riuscito."
+            }
+          }
+        },
+        "VPNGATEWAY": {
+          "REINIT": {
+            "WARNING": "I VPN Tunnel associati al VPC Network {{deploymentName}} non sono disponibili per un'attività di manutenzione in corso.",
+            "SUCCESS": "Manutenzione terminata. I VPN Tunnel associati al VPC Network {{deploymentName}} sono nuovamente disponibili."
+          },
+          "UPGRADE": {
+            "WARNING": "I VPN Tunnel associati al VPC Network {{deploymentName}} non sono disponibili per un'attività di aggiornamento in corso.",
+            "SUCCESS": "Aggiornamento terminato. I VPN Tunnel associati al VPC Network {{deploymentName}} sono nuovamente disponibili."
+          }
+        },
+        "VPNTUNNEL": {
+          "CREATE": {
+            "SUCCESS": "Il VPN Tunnel {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "OPERATOR": "La creazione del VPN Tunnel {{deploymentName}} è fallita.",
+              "ECOMMERCEINTEGRATION": "La creazione del VPN Tunnel {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "PAYMENTREQUIRED": "La creazione del VPN Tunnel {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo.",
+              "MANUALINTERRUPTION": "La creazione del VPN Tunnel {{deploymentName}} è fallita."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il VPN Tunnel {{deploymentName}} è stato eliminato  correttamente.",
+            "DANGER": {
+              "OPERATOR": "L'eliminazione del VPN Tunnel {{deploymentName}} è fallita."
+            }
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica al VPN Tunnel {{deploymentName}} è avvenuta correttamente.",
+            "DANGER": {
+              "OPERATOR": "La modifica al VPN Tunnel {{deploymentName}} è fallita.",
+              "ECOMMERCEINTEGRATION": "La modifica al VPN Tunnel {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "PAYMENTREQUIRED": "La modifica al VPN Tunnel {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo."
+            }
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "Il VPN Tunnel {{deploymentName}} è stata disabilitato poiché il credito non è sufficiente."
+            }
+          },
+          "ENABLE": {
+            "SUCCESS": "Il VPN Tunnel {{deploymentName}} è stato riabilitato correttamente."
+          },
+          "PREDELETE": {
+            "FIRST": "Il VPN Tunnel {{deploymentName}} sarà cancellato tra {{remainingDays}} giorni. Ricarica ora.",
+            "FIRST_VPNTUNNEL": "L'indirizzo IP {{deploymentName}} e i VPN Tunnel ad esso associati saranno cancellati tra {{remainingDays}} giorni. Ricarica ora.",
+            "SECOND": "Il VPN Tunnel {{deploymentName}} sarà cancellato tra {{remainingDays}} giorno. Ricarica ora.",
+            "SECOND_VPNTUNNEL": "L'indirizzo IP {{deploymentName}} e i VPN Tunnel ad esso associati saranno cancellati tra {{remainingDays}} giorni. Ricarica ora."
+          },
+          "NOCREDIT": "Il rinnovo del VPN Tunnel {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare il VPN Tunnel {{deploymentName}}.",
+          "NOCREDIT_VPNTUNNEL": "Il rinnovo dell'indirizzo IP {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare l'indirizzo IP {{deploymentName}} e i VPN Tunnel ad esso associati"
+        },
+        "VPNROUTE": {
+          "CREATE": {
+            "SUCCESS": "La VPN Route {{deploymentName}} è stata creata correttamente.",
+            "DANGER": "La creazione della VPN Route {{deploymentName}} è fallita."
+          },
+          "DELETE": {
+            "SUCCESS": "La VPN Route {{deploymentName}} è stata eliminata  correttamente.",
+            "DANGER": "L'eliminazione della VPN Route {{deploymentName}} è fallita."
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica alla VPN Route {{deploymentName}} è avvenuta correttamente."
+          }
+        },
+        "JOB": {
+          "CREATE": {
+            "SUCCESS": "La schedulazione {{deploymentName}} è stata creata correttamente."
+          },
+          "DELETE": {
+            "SUCCESS": "La schedulazione {{deploymentName}} è stata eliminata correttamente."
+          },
+          "UPDATE": {
+            "SUCCESS": "La modifica della schedulazione {{deploymentName}} è avvenuta correttamente."
+          }
+        },
+        "KAASBACKUP": {
+          "CREATE": {
+            "SUCCESS": "Il backup {{deploymentName}} è stato creato correttamente.",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "La creazione del backup {{deploymentName}} non è riuscita a causa del fallimento dell'integrazione con il sistema di pagamento. Riprova fra qualche minuto.",
+              "KUBERNETESOPERATOR": "La creazione del backup {{deploymentName}} è fallita.",
+              "PAYMENTREQUIRED": "La creazione del backup {{deploymentName}} è fallita poiché il credito non è sufficiente. Ricarica il credito prima di fare un nuovo tentativo.",
+              "OPERATOR": "La creazione del backup {{deploymentName}} è fallita."
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "Il backup {{deploymentName}} è stato eliminato correttamente.",
+            "DANGER": "L'eliminazione del backup {{deploymentName}} è fallita."
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "Il backup {{deploymentName}} è stato disabilitato poiché il credito non è sufficiente."
+            }
+          },
+          "RESTORE": {
+            "SUCCESS": "Il restore del backup {{deploymentName}} è stato eseguito correttamente.",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "Il restore del backup{{deploymentName}} sul cluster {{clusterName}} è stato eseguito correttamente."
+            }
+          },
+          "NOCREDIT": "Il rinnovo del backup {{deploymentName}} è fallito poiché il credito non è sufficiente. Ricarica il credito per continuare ad utilizzare il backup {{deploymentName}}.",
+          "ENABLE": {
+            "SUCCESS": "Il backup {{deploymentName}} è stato riabilitato correttamente."
+          },
+          "PREDELETE": {
+            "FIRST": "Il backup {{deploymentName}} sarà cancellato tra {{remainingDays}} giorni. Ricarica ora.",
+            "SECOND": "Il backup {{deploymentName}} sarà cancellato tra {{remainingDays}} giorni. Ricarica ora."
+          }
+        },
+        "KAASBACKUPRESTORE": {
+          "CREATE": {
+            "SUCCESS": "Il restore del backup{{deploymentName}} sul cluster {{clusterName}} è stato eseguito correttamente.",
+            "DANGER": {
+              "OPERATOR": "Il restore del backup{{deploymentName}} sul cluster {{clusterName}} è fallito."
+            }
+          }
+        }
+      },
+      "RESOURCE": {
+        "STATE": {
+          "INCREATION": "Creazione in corso",
+          "ACTIVE": "Attivo",
+          "FAILED": "Fallito",
+          "CONNECTED": "Connesso",
+          "DELETING": "Eliminazione in corso",
+          "UPDATING": "Aggiornamento in corso",
+          "NOTUSED": "Non in uso",
+          "USED": "In uso",
+          "INUSE": "In uso",
+          "DELETED": "Eliminato",
+          "INDISABLING": "Disabilitazione in corso",
+          "DISABLING": "Disabilitazione in corso",
+          "DISABLED": "Disabilitato",
+          "ENABLING": "Riabilitazione in corso",
+          "INSHUTDOWN": "Spegnimento in corso",
+          "SHUTDOWN": "Spento",
+          "ACTIVATING": "Riaccensione in corso",
+          "PASSWORDCHANGING": "Cambio password in corso",
+          "RESTARTING": "Riavvio",
+          "INACTIVE": "Inattivo",
+          "INMAINTENANCE": "Manutenzione in corso",
+          "TOBEACTIVATED": "Da attivare",
+          "UNAVAILABLE": "Non disponibile",
+          "BAREMETALNETWORK": {
+            "ACTIVE": "Attivo",
+            "SUSPENDED": "Sospeso",
+            "ACTIVATING": "Creazione in corso"
+          },
+          "SWAAS": {
+            "VIRTUAL_SWITCH": {
+              "ACTIVATING": "In creazione",
+              "ACTIVE": "Attivo",
+              "ACTIVATIONFAILED": "Fallito",
+              "DEACTIVATING": "In eliminazione",
+              "DEACTIVATED": "Cancellato",
+              "SUSPENDED": "Sospeso",
+              "SUSPENDING": "Sospensione in corso",
+              "DESUSPENDING": "Cancellazione sospensione in corso"
+            },
+            "VIRTUAL_SWITCH_LINK": {
+              "ACTIVATING": "In collegamento",
+              "ACTIVE": "Collegato",
+              "ACTIVATIONFAILED": "Fallito",
+              "DEACTIVATING": "Dissociazione in corso",
+              "DEACTIVATED": "Dissociato",
+              "SUSPENDED": "Sospeso",
+              "SUSPENDING": "Sospensione in corso"
+            }
+          },
+          "ACCOUNT": {
+            "ACTIVE": "Attivo",
+            "NOT_ACTIVE": "Da attivare",
+            "VERIFIED": "Verificati",
+            "NOT_VERIFIED": "Da verificare",
+            "INFO": "Informazioni non recuperate"
+          },
+          "BLOCKING": "Blocco in corso",
+          "BLOCKED": "Bloccato",
+          "RESERVED": "Riservato",
+          "SUSPENDED": "Sospeso",
+          "ATTIVO": "Attivo",
+          "NONATTIVO": "Non attivo",
+          "RUNNING": "In esecuzione",
+          "RESTORING": "Ripristino in corso",
+          "UPGRADING": "Manutenzione in corso",
+          "JOBSCHEDULE": {
+            "ACTIVE": "Attivo",
+            "DISABLED": "Non attivo",
+            "COMPLETED": "Completato",
+            "INACTIVE": "Non attivo",
+            "NOTACTIVE": "Non attivo"
+          },
+          "NOTACTIVE": "Non attivo",
+          "REQUESTED": "** Requested",
+          "RESTORINGKAASBACKUP": "In fase di ripristino"
+        }
+      },
+      "TABLE": {
+        "LENGTHMENU": "Elementi per pagina:",
+        "INFO": "{{startPage}} - {{endPage}} di {{maxPage}} elementi",
+        "PAGE_INFO": "Pagina {{curPage}} di {{maxPage}}",
+        "NO_DATA_TO_DISPLAY": "Nessun dato da mostrare",
+        "FILTER_NO_DATA_TO_DISPLAY_TITLE": "La tua ricerca non ha prodotto risultati.",
+        "FILTER_NO_DATA_TO_DISPLAY_SUBTITLE": "Rimuovi i filtri inseriti o prova di nuovo con una diversa impostazione.",
+        "CLEAR_FILTER": "Rimuovi filtri",
+        "SELECT_ALL": "Seleziona tutti ({{length}})",
+        "SELECT_ACTIONS": "Scegli azione",
+        "SELECTED_ITEMS": "Elementi selezionati"
+      },
+      "LIMIT": {
+        "CREATE": {
+          "MODAL": {
+            "TITLE": "Impossibile procedere con la creazione",
+            "DESCRIPTION": "Hai superato il limite disponibile per il tuo profilo, contatta l'assistenza per richiedere un upgrade.",
+            "BUTTON": "Chiudi"
+          }
+        }
+      }
+    },
+    "FILTER_TABLE": {
+      "FILTERS": "Filtri",
+      "SHOW_SELECT_ELEMENTS": "Mostra elementi con:",
+      "SELECT_FILTER": "Seleziona filtro",
+      "EXPORT_XLS": "Esporta XLS",
+      "REMOVE_ALL_FILTERS": "Cancella tutti i filtri",
+      "MANAGE_COLUMNS": "Vista colonne",
+      "SEARCH_PLACEHOLDER_NOTIFICATIONS": "Cerca...",
+      "CALENDAR_PLACEHOLDER": "gg/mm/anno - gg/mm/anno",
+      "EXPORT_DATA": {},
+      "CONFIRM_FILTER": "Applica",
+      "KEYWORD": "Parola chiave",
+      "RESET_COLUMNS_FILTER": "Ripristina vista originale",
+      "ERROR_FROM_TO_NUMBER": "Inserire un valore superiore o uguale a {{number}}.",
+      "FROM": "Da",
+      "TO": "a",
+      "NO_ITEMS_FOUND": "Nessun elemento trovato",
+      "INVALID_FILTER_INPUT": "Parametro di ricerca non valido"
+    },
+    "ON_BOARDING": {
+      "CREATING": {
+        "TITLE": "Stiamo creando il tuo profilo.",
+        "PARAGRAPH": "Ti chiediamo di riprovare tra alcuni istanti.",
+        "RETRY": "Riprova"
+      },
+      "HEADER": {
+        "TITLE": "Ti diamo il benvenuto nella nuova Piattaforma di Gestione Cloud",
+        "BADGE_TEXT": "BETA",
+        "DESCRIPTION": "Scegli come proseguire:"
+      },
+      "LOADING": {
+        "TITLE": "Caricamento in corso",
+        "PARAGRAPH": "Attendi qualche istante"
+      },
+      "PANEL": {
+        "BUTTON": "Vai alla piattaforma",
+        "TITLE": "Inizia subito a utilizzare i nostri servizi."
+      },
+      "WIDGET": {
+        "TITLE": "Scopri le sezioni della nuova piattaforma",
+        "DESCRIPTION": "VUOI RICEVERE MAGGIORI INFORMAZIONI?",
+        "CARDS": {
+          "DASHBOARD": {
+            "TITLE": "Dashboard",
+            "DESCRIPTION": "Controlla in ogni momento lo stato dei tuoi servizi.",
+            "BUTTONS": {
+              "FIRST": "Scopri di più"
+            }
+          },
+          "PROJECT": {
+            "TITLE": "Progetti",
+            "DESCRIPTION": "Organizza i tuoi servizi in gruppi per adattarli al tuo modo di lavorare.",
+            "BUTTONS": {
+              "FIRST": "Scopri di più"
+            }
+          },
+          "MANAGE": {
+            "TITLE": "Gestione",
+            "DESCRIPTION": "Scegli e configura i servizi che vuoi utilizzare.",
+            "BUTTONS": {
+              "FIRST": "Scopri di più"
+            }
+          },
+          "UTILITIES": {
+            "TITLE": "Utilities, profilo e notifiche",
+            "DESCRIPTION": "Ottieni informazioni relative a spese, consumi e auditing.",
+            "BUTTONS": {
+              "FIRST": "Scopri di più"
+            }
+          }
+        }
+      },
+      "DETAIL": {
+        "HEADER": {
+          "TITLE": {
+            "DASHBOARD": "Dashboard",
+            "PROJECT": "Progetti",
+            "MANAGE": "Gestione",
+            "UTILITIES": "Utilities, profilo e notifiche"
+          },
+          "BUTTON": "Vai alla piattaforma"
+        },
+        "CARDS": {
+          "DASHBOARD": {
+            "TITLE": "Controlla in ogni momento lo stato dei tuoi servizi",
+            "DESCRIPTION": {
+              "ROW_1": "Nella dashboard potrai trovare informazioni e grafici che ti aiuteranno ad avere una visione immediata dello stato dei tuoi servizi, del tuo credito e dei tuoi consumi."
+            }
+          },
+          "PROJECT": {
+            "TITLE": "Organizza il tuo lavoro in progetti",
+            "DESCRIPTION": {
+              "ROW_1": "Nella nuova piattaforma potrai creare progetti che ti permetteranno di gestire al meglio i tuoi servizi."
+            }
+          },
+          "MANAGE": {
+            "TITLE": "Scegli e configura i servizi che vuoi utilizzare",
+            "DESCRIPTION": {
+              "ROW_1": "All'interno della sezione puoi gestire tutti i servizi disponibili e scoprire le novità che verranno aggiunte nel tempo."
+            }
+          },
+          "UTILITIES": {
+            "TITLE": "Tieni sotto controllo ogni aspetto della tua Piattaforma di Gestione",
+            "DESCRIPTION": {
+              "ROW_1": "Utilities: troverai le informazioni su spese, consumi e auditing, oltre a documentazione, guide e assistenza.",
+              "ROW_2": "Profilo: troverai le informazioni sul tuo account e sui tuoi accessi.",
+              "ROW_3": "Notifiche: troverai una raccolta di tutti gli avvisi"
+            }
+          },
+          "OF": "{{selected}} di {{length}}",
+          "FOOTER": {
+            "PREVIOUS": "Precedente",
+            "FOLLOWING": "Successivo"
+          }
+        }
+      },
+      "TOUR": {
+        "STEP_COUNTER": "( {{step}} di {{total}} )",
+        "SKIP_SELECT": {
+          "PLACEHOLDER": "Salta",
+          "SKIP": "Salta e riprendi in seguito",
+          "HIDE": "Salta e non mostrare più"
+        },
+        "END_BUTTON": "Fine",
+        "STEPS": {
+          "DASHBOARD": {
+            "TITLE": "Dashboard",
+            "CONTENT": "Qui puoi trovare la overview della situazione corrente della tua CMP."
+          },
+          "PROJECTS": {
+            "TITLE": "Progetti",
+            "CONTENT": "Qui puoi trovare i tuoi progetti, ce ne sarà uno già impostato di default."
+          },
+          "MANAGE": {
+            "TITLE": "Gestione",
+            "CONTENT": "All'interno della sezione puoi gestire tutti i servizi disponibili e scoprire le novità che verranno aggiunte nel tempo."
+          },
+          "UTILITIES": {
+            "TITLE": "Utilities",
+            "CONTENT": "Qui puoi trovare tutti i servizi accessori e di supporto per la gestione della tua piattaforma Cloud."
+          },
+          "PROFILE": {
+            "TITLE": "Profilo",
+            "CONTENT": "Qui puoi trovare tutte le informazioni del tuo account e gli accessi alla gestione."
+          },
+          "NOTIFICATIONS": {
+            "TITLE": "Notifiche",
+            "CONTENT": "Qui puoi trovare una raccolta di tutti gli avvisi che riceverai."
+          }
+        }
+      },
+      "MODAL": {
+        "TITLE": "Attenzione",
+        "TEXT": "Dichiaro di aver preso visione e di accettare le condizioni di contratto di seguito indicate:",
+        "CHECKBOX": "Termini e Condizioni - Beta Program Managed Kubernetes",
+        "CONFIRM": "Conferma e procedi"
+      }
+    },
+    "ACTIVITY_LOGS": {
+      "HEADER": {
+        "TITLE": "Registro attività",
+        "BADGE": "Soon"
+      },
+      "BANNER": {
+        "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile."
+      },
+      "CARD": {
+        "TITLE": "Registro attività",
+        "BODY": {
+          "DESCRIPTION": "In questa sezione potrai visualizzare le operazioni eseguite sulla Piattaforma di Gestione Cloud negli ultimi 24 mesi."
+        }
+      }
+    },
+    "BILLING": {
+      "HEADER": {
+        "TITLE": "Pagamenti",
+        "BADGE": "Soon"
+      },
+      "BANNER": {
+        "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile."
+      },
+      "CARD": {
+        "TITLE": "I tuoi pagamenti",
+        "BODY": {
+          "DESCRIPTION": "In questa sezione saranno disponibili tutte le informazioni relative ai tuoi pagamenti."
+        }
+      }
+    },
+    "FEEDBACK": "Lascia un feedback",
+    "CHAT_BOT": "Scrivi in chat",
+    "WALLET": "Ricarica account",
+    "WHITE_LIST": {
+      "TITLE": "Accesso non consentito",
+      "DESCRIPTION": "Il tuo account non è abilitato all'accesso alla versione beta della Piattaforma di Gestione Cloud.",
+      "CLOSED": "Chiudi"
+    },
+    "NOT_AVAILABLE": {
+      "TITLE": "Contenuto non disponibile",
+      "DESCRIPTION": "La pagina che stai cercando non esiste o non è al momento accessibile.",
+      "GO_TO_DASHBOARD": "Torna alla Dashboard"
+    },
+    "LANGUAGES": {
+      "it": "Italiano",
+      "en": "Inglese",
+      "zu_it": "Crowdin In-Context"
+    },
+    "COMPONENTS": {
+      "NO_ITEM_FOUND": "Nessun elemento trovato",
+      "DATE": {
+        "RANGE": "gg/mm/anno - gg/mm/anno",
+        "APPLY": "Applica"
+      },
+      "SELECT_ALL": "Seleziona tutto",
+      "SELECT": "Seleziona",
+      "VALIDATIONS": {
+        "REQUIRED": "{{fieldName}} é obbligatorio",
+        "INTEGER": "**{{fieldName}} deve essere un numero intero",
+        "DECIMAL": "**{{fieldName}} deve essere un numero",
+        "DATE": "**{{fieldName}} deve essere una data valida",
+        "HOURS": "**{{fieldName}} contiene un ora non valida",
+        "MINUTES": "**{{fieldName}} contiene minuti non validi",
+        "SECONDS": "**{{fieldName}} contiene secondi non validi",
+        "DECIMALINVALIDDIGITS": "**{{fieldName}} deve contenere un numero con {{digits}} cifre decimali",
+        "REGEX": "**{{fieldName}} contiene un valore non valido",
+        "MUSTBETRUE": "**{{fieldName}} deve essere selezionato",
+        "MAXIMUM": "**{{fieldName}} deve essere minore o uguale a {{value}}",
+        "EXCLUSIVEMAXIMUM": "**{{fieldName}} deve essere minore di {{value}}",
+        "MINIMUM": "**{{fieldName}} deve essere maggiore o uguale a {{value}}",
+        "EXCLUSIVEMINIMUM": "**{{fieldName}} deve maggiore di {{value}}",
+        "LENGTHSTRING": "**{{fieldName}} deve contenere {{num}} caratteri",
+        "MINLENGTHSTRING": "{{fieldName}} deve contenere almeno {{num}} caratteri",
+        "MAXLENGTHSTRING": "{{fieldName}} può contenere al massimo {{num}} caratteri",
+        "MINLENGTHARRAY": "{{fieldName}} deve contenere almeno {{num}} elementi",
+        "MAXLENGTHARRAY": "{{fieldName}} può contenere al massimo {{num}} elementi",
+        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi. , </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+        "PATTERNTAG": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+        "ATLEASTONELETTER": "Il {{fieldName}} che hai inserito deve contenere almeno una lettera.",
+        "NAMEMINLENGTH": "Inserisci un nome composto da almeno 4 caratteri.",
+        "NAMEMAXLENGTH": "Il nome può contenere massimo 50 caratteri.",
+        "NOTEMAXLENGTH": "La nota dell'avviso può contenere al massimo 1200 digitazioni.",
+        "TAGMAXLENGTH": "Il tag {{text}} può essere composto da un massimo di {{num}} caratteri.",
+        "INVALIDTAG": "Il tag dell'avviso deve essere composto da un minimo di 4 caratteri",
+        "MIN": "Il valore inserito non è corretto. Min. 1 - Max. 100",
+        "MAX": "Il valore inserito non è corretto. Min. 1 - Max. 100",
+        "INVALIDNAME": "Il nome avviso contiene un carattere non ammesso.",
+        "NAMETAKEN": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+      },
+      "MODAL": {
+        "SAVE": "Salva",
+        "UNDO": "Annulla"
+      },
+      "CHART": {
+        "ACTIONS": {
+          "FULLSCREEN": "Schermo intero",
+          "EXPORT": "Esporta dati",
+          "DOWNLOAD": "Scarica grafico",
+          "SIZE": {
+            "SMALL": "Dimensione piccola",
+            "MEDIUM": "Dimensione media",
+            "LARGE": "Dimensione grande"
+          }
+        },
+        "DOWNLOAD": {
+          "HEADERMODAL": "Scarica dashboard",
+          "HEADER": "Scarica grafico",
+          "HEADER1": "Scarica grafici",
+          "TEXT": "Seleziona il formato in cui scaricare il grafico",
+          "SUBTEXT": "Scarica tutti i grafici presenti nella dashboard",
+          "TEXT1": "Seleziona il formato in cui scaricare i grafici",
+          "BTN_LABEL": {
+            "CANCEL": "Annulla",
+            "EXPORT": "Esporta"
+          },
+          "JPG": ".JPG",
+          "PNG": ".PNG"
+        },
+        "EXPORT": {
+          "HEADER": "Esporta dati",
+          "TEXT": "Seleziona il formato in cui esportare i dati",
+          "SUBTEXT": "Esporta tutti i dati presenti nella dashboard",
+          "BTN_LABEL": {
+            "CANCEL": "Annulla",
+            "EXPORT": "Esporta"
+          },
+          "XLS": ".XLS",
+          "CSV": ".CSV"
+        }
+      }
+    },
+    "ERRORS": {
+      "LOGIN": {
+        "TITLE": "Richiesta di autenticazione fallita",
+        "DESCRIPTION": "Si è verificato un problema durante la sessione di autenticazione.",
+        "BACK_LOGIN": "Torna alla schermata di accesso"
+      }
+    },
+    "CART": {
+      "SUMMARY_COST": "RIEPILOGO COSTI",
+      "MORE_INFO": "Mostra dettagli",
+      "LESS_INFO": "Nascondi dettagli",
+      "COST_MONTH": "Costo mensile",
+      "COST_HOUR": "Costo orario",
+      "CURRENT_COST": "Costo attuale",
+      "MONTHLY_PROJECTION": "Proiezione mensile",
+      "MODIFIED_PROJECTION": "Proiezione modificata",
+      "BTN_CONFIRM": "Conferma",
+      "BTN_CANCEL": "Annulla",
+      "PRICING": "Tariffazione",
+      "PRICING_MONTH": "Mensile",
+      "PRICING_HOUR": "Oraria",
+      "PRICING_VALUE": {
+        "MONTH": "Mensile",
+        "HOUR": "Oraria",
+        "NOT_PRICING": "Oraria"
+      },
+      "DETAILS": "DETTAGLI"
+    },
+    "FOOTER": {
+      "CONSIP": "** Servizi e infrastruttura qualificati da ACN."
+    }
+  }
+}

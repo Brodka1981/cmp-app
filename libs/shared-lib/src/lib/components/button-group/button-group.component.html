@@ -1,0 +1,17 @@
+<ng-container *transloco="let t; read: readTransloco">
+  <aru-button-group
+    label="label"
+    [kind]="buttonKind2"
+    (aru-button-group-click)="indexSelected($event)">
+    @for (btn of buttons; track btn; let i = $index) {
+      <aru-button
+        [text]="btn.nameTranslate ? t(btn.name) : btn.name"
+        [skin]="selectedButtonIndex == i ? 'primary' : 'secondary'"
+        [isActive]="selectedButtonIndex == i ? true : false"
+        [borderRadius]="borderRadius"
+        [kind]="buttonKind"
+        (click)="buttonSelected(i)">
+      </aru-button>
+    }
+  </aru-button-group>
+</ng-container>

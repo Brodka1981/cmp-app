@@ -1,0 +1,1223 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "MANAGE": {
+        "NETWORKING": {
+          "PEERING": {
+            "METADATA": {
+              "TITLE": "Peering",
+              "TITLE_ON_EDIT": "Modifica Peering",
+              "BTN": "Crea nuovo Peering"
+            },
+            "SPEC": {
+              "TITLE": "Crea nuovo Peering",
+              "TITLE_ON_EDIT": "Modifica Peering",
+              "BANNERS": {
+                "INFO": {
+                  "SECURITY_GROUP": "Prima di utilizzare questo servizio è necessario avviare la configurazione del security group per regolare l'accesso tra le risorse delle reti.",
+                  "BUTTONS": {
+                    "INFO": "Maggiori informazioni"
+                  }
+                }
+              },
+              "SECTION": {
+                "PEERING_INFORMATION": {
+                  "TITLE": "Informazioni",
+                  "DESCRIPTION": "Scegli nome e tag per il tuo nuovo Peering",
+                  "DESCRIPTION_ON_EDIT": "Puoi modificare nome e tag per il tuo Peering",
+                  "FORM_FIELDS": {
+                    "PEERING_NAME": {
+                      "LABEL": "Nome Peering",
+                      "PLACEHOLDER": "Nome Peering",
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+                      }
+                    },
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    }
+                  }
+                },
+                "PEERING_CONFIGURATION": {
+                  "TITLE": "Configurazione",
+                  "DESCRIPTION": "Configura il tuo nuovo Peering",
+                  "DESCRIPTION_ON_EDIT": "Configura il tuo Peering",
+                  "FORM_FIELDS": {
+                    "PEERING_SOURCE": {
+                      "TITLE": "ORIGINE",
+                      "LABEL": "Seleziona VPC Network di origine",
+                      "FILL_INFO": "Viene riportato automaticamente il VPC di cui si sta visualizzando il dettaglio.",
+                      "PLACEHOLDER": "VPC Network di origine"
+                    },
+                    "PEERING_DESTINATION": {
+                      "TITLE": "DESTINAZIONE",
+                      "LABEL": "Seleziona VPC Network di destinazione",
+                      "FILL_INFO": "Puoi selezionare uno dei VPC Network attivi della stessa region e associati allo stesso progetto del VPC Network di origine.",
+                      "PLACEHOLDER": "VPC Network di destinazione"
+                    }
+                  }
+                }
+              },
+              "MODALS_PEERING": {
+                "CANCEL": {
+                  "TITLE": "Annulla la creazione del Peering",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la creazione del Peering?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla creazione"
+                  }
+                },
+                "CANCEL_EDIT": {
+                  "TITLE": "Annulla la modifica al Peering",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la modifica del Peering?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla modifica"
+                  }
+                }
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione del Peering {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La creazione del Peering {{name}} non è stata presa in carico correttamente.",
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica al Peering {{name}} è avvenuta correttamente.",
+                "ERROR": "La modifica al Peering {{name}} è fallita."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione del Peering {{name}} è stata presa in carico correttamente.",
+                "ERROR": "L'eliminazione del Peering {{name}} non è stata presa in carico correttamente."
+              }
+            },
+            "DETAIL": {
+              "INFO_LIST_LABELS": {
+                "STATE": "Stato",
+                "ID": "ID",
+                "TAG": "Tag",
+                "POSITION": "Posizione",
+                "PROJECT": "Progetto",
+                "VPC_ORIGIN": "VPC Network di origine",
+                "VPC_DESTINATION": "VPC Network di destinazione",
+                "ROUTE_NUMBER": "Numero Peering Route",
+                "CONFIGURATION": "Configurazione",
+                "CREATION_DATE": "Data di creazione"
+              },
+              "COSTS": "Costo Peering",
+              "PRICING_LABEL": "Tariffazione",
+              "ROUTE_COST": "Costo singola Peering Route",
+              "MESSAGE_DESCRIPTION": "Il servizio Peering non prevede costi, per le Route è prevista una tariffa. Tale tariffa è calcolata sommando tutte le Route collegate al Peering.",
+              "ACTIONS": {
+                "TITLE": "Azioni Peering",
+                "BTN_LABEL": {
+                  "DELETE": "Elimina Peering",
+                  "EDIT": "Modifica Peering"
+                }
+              },
+              "MODAL": {
+                "DELETE": {
+                  "TITLE": "Elimina Peering",
+                  "PARAGRAPH": "I seguenti Peering saranno eliminati, l'operazione non è reversibile.",
+                  "KEYWORD": "ELIMINA",
+                  "BANNER": {
+                    "MESSAGE": "Se elimini i Peering saranno cancellate anche le Peering Route ad essi associate."
+                  },
+                  "BUTTON_DELETE": "Elimina Peering",
+                  "BUTTON_CANCEL": "Annulla",
+                  "DISCLAIMER": "Questa operazione non è reversibile."
+                }
+              },
+              "TABS": {
+                "ACTIVITY_LOG": {
+                  "TITLE": "Registro attività"
+                },
+                "ROUTE": {
+                  "TITLE": "Peering Route",
+                  "MESSAGE": {
+                    "DESCRIPTION": "Gestisci delle Route nel tuo Peering.",
+                    "BUTTONS": {
+                      "INFO": "Maggiori informazioni"
+                    }
+                  },
+                  "BUTTONS": {
+                    "CREATE": "Aggiungi Peering Route"
+                  }
+                }
+              }
+            },
+            "TABLE": {
+              "COLUMN": {
+                "NAME": "Nome Peering",
+                "VPC_DESTINATION": "VPC destinazione",
+                "ROUTES_NUMBER": "Numero Peering Route",
+                "TAG": "Tag",
+                "STATUS": "Stato",
+                "DATE": "Data di creazione"
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "TITLE": {
+                  "ROW_1": "Nessun Peering presente nel VPC Network",
+                  "ROW_2": "Non sono presenti altri VPC da collegare.\nPer creare un nuovo Peering è necessario avere almeno un VPC Network attivo nella stessa region e associato allo stesso progetto. "
+                },
+                "BUTTONS": {
+                  "CREATE": "Crea nuovo Peering"
+                }
+              },
+              "MORE_ACTION": {
+                "DETAIL": "Gestisci Peering",
+                "DELETE": "Elimina Peering"
+              },
+              "FILTER_TABLE": {
+                "SEARCH_PLACEHOLDER": "Cerca..."
+              }
+            }
+          },
+          "PEERING_ROUTE": {
+            "SPEC": {
+              "TITLE": "Crea nuova Peering Route",
+              "TITLE_ON_EDIT": "Modifica Peering Route",
+              "BANNERS": {
+                "INFO": {
+                  "SECURITY_GROUP": "**Attenzione: Ricorda che prima di utilizzare questo servizio è necessario avviare la configurazione del security group per regolare l'accesso tra le risorse nelle reti."
+                }
+              },
+              "SECTION": {
+                "INFORMATION": {
+                  "TITLE": "Informazioni",
+                  "DESCRIPTION": "Scegli nome e tag per la tua nuova Peering Route",
+                  "DESCRIPTION_ON_EDIT": "** Puoi modificare nome e tag per la tua Route",
+                  "FORM_FIELDS": {
+                    "NAME": {
+                      "LABEL": "Nome Peering Route",
+                      "PLACEHOLDER": "Nome Peering Route",
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+                      }
+                    },
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    }
+                  }
+                },
+                "CONFIGURATION": {
+                  "TITLE": "Configurazione",
+                  "DESCRIPTION": "Configura la tua nuova Peering Route",
+                  "DESCRIPTION_ON_EDIT": "Configura la tua Peering Route",
+                  "INFO_MESSAGE": "Per evitare conflitti di rete, assicurati che gli indirizzi IP attivi nella tua infrastruttura non si sovrappongano.",
+                  "SOURCE": {
+                    "TITLE": "ORIGINE",
+                    "VPC": {
+                      "LABEL": "VPC Network di origine",
+                      "PLACEHOLDER": "VPC Network di origine"
+                    },
+                    "SUBNET_CHOICE": {
+                      "LABEL": "Seleziona subnet o inserisci CIDR",
+                      "EXISTING": "Seleziona una subnet esistente",
+                      "NEW": "Inserisci CIDR manualmente"
+                    },
+                    "SUBNET": {
+                      "LABEL": "Seleziona subnet",
+                      "PLACEHOLDER": "Subnet",
+                      "FILL_INFO": "Puoi selezionare qui le subnet create in precedenza."
+                    },
+                    "CIDR": {
+                      "SUMMARY": "{{rete}}/{{host}}",
+                      "LABEL": "Inserisci CIDR",
+                      "LABEL_ON_EDIT": "CIDR",
+                      "FILL_INFO": "Il CIDR deve essere compreso all'interno di una delle seguenti reti: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
+                      "RETE": {
+                        "PLACEHOLDER": "Rete",
+                        "ERRORS_MESSAGE": {
+                          "REQUIRED": "Il campo è obbligatorio.",
+                          "PATTERN": "Formato non ammesso"
+                        }
+                      },
+                      "HOST": {
+                        "PLACEHOLDER": "Host",
+                        "ERRORS_MESSAGE": {
+                          "REQUIRED": "Il campo è obbligatorio.",
+                          "MIN": "Host non ammesso",
+                          "MAX": "Host non ammesso",
+                          "RANGE": "Host non ammesso"
+                        }
+                      },
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "Il CIDR deve essere compreso all'interno di una delle seguenti reti: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16."
+                      }
+                    }
+                  },
+                  "DESTINATION": {
+                    "TITLE": "DESTINAZIONE",
+                    "VPC": {
+                      "LABEL": "VPC Network di destinazione",
+                      "PLACEHOLDER": "VPC Network di destinazione"
+                    },
+                    "SUBNET_CHOICE": {
+                      "LABEL": "Seleziona subnet o inserisci CIDR",
+                      "EXISTING": "Seleziona una subnet esistente",
+                      "NEW": "Inserisci CIDR manualmente"
+                    },
+                    "SUBNET": {
+                      "LABEL": "Seleziona subnet",
+                      "PLACEHOLDER": "Subnet",
+                      "FILL_INFO": "Puoi selezionare qui le subnet create in precedenza."
+                    },
+                    "CIDR": {
+                      "SUMMARY": "{{rete}}/{{host}}",
+                      "LABEL": "Inserisci CIDR",
+                      "LABEL_ON_EDIT": "CIDR",
+                      "FILL_INFO": "Il CIDR deve essere compreso all'interno di una delle seguenti reti: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
+                      "RETE": {
+                        "PLACEHOLDER": "Rete",
+                        "ERRORS_MESSAGE": {
+                          "REQUIRED": "Il campo è obbligatorio.",
+                          "PATTERN": "Formato non ammesso"
+                        }
+                      },
+                      "HOST": {
+                        "PLACEHOLDER": "Host",
+                        "ERRORS_MESSAGE": {
+                          "REQUIRED": "Il campo è obbligatorio.",
+                          "MIN": "Host non ammesso.",
+                          "MAX": "Host non ammesso.",
+                          "RANGE": "Host non ammesso."
+                        }
+                      },
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "Il CIDR deve essere compreso all'interno di una delle seguenti reti: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16."
+                      }
+                    }
+                  }
+                },
+                "PRICING_PLAN": {
+                  "TITLE": "Frequenza di tariffazione",
+                  "PRICE": {
+                    "HOUR": "{{value}}/ora",
+                    "MONTH": "{{value}}/mese"
+                  },
+                  "RATE": {
+                    "HOUR": "Oraria",
+                    "MONTH": "Mensile",
+                    "MONTHLY_PROJECTION": "( {{value}}/mese )"
+                  }
+                }
+              }
+            },
+            "MODALS_ROUTE": {
+              "CANCEL": {
+                "TITLE": "Annulla la creazione della Peering Route",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "PARAGRAPHS_2": "Confermi di voler annullare la creazione della Peering Route?",
+                "BTN_LABEL": {
+                  "CONFIRM": "Annulla creazione"
+                }
+              },
+              "CANCEL_EDIT": {
+                "TITLE": "Annulla la modifica alla Peering Route",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "PARAGRAPHS_2": "Confermi di voler annullare la modifica della Peering Route?",
+                "BTN_LABEL": {
+                  "CONFIRM": "Annulla modifica"
+                }
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione della Perring Route {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La creazione della Peering Route {{name}} non è stata presa in carico correttamente.",
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "DUPLICATE": {
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica alla Peering Route {{name}} è avvenuta correttamente.",
+                "ERROR": "La modifica alla Peering Route {{name}} è fallita."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione della Peering Route {{name}} è stata presa in carico correttamente.",
+                "ERROR": "L'eliminazione della Peering Route {{name}} non è stata presa in carico correttamente."
+              }
+            },
+            "MODAL": {
+              "DELETE": {
+                "TITLE": "Elimina Peering Route",
+                "PARAGRAPH": "Le seguenti Peering Route saranno eliminate, l'operazione non è reversibile",
+                "KEYWORD": "ELIMINA",
+                "BUTTON_DELETE": "Elimina Peering Route",
+                "BUTTON_CANCEL": "Annulla",
+                "DISCLAIMER": "Questa operazione non è reversibile."
+              }
+            },
+            "TABLE": {
+              "COLUMN": {
+                "NAME": "Nome Peering Route",
+                "ROUTE_SOURCE": "Origine",
+                "ROUTE_DESTINATION": "Destinazione",
+                "TAG": "Tag",
+                "STATUS": "Stato",
+                "TARIFF_PLAN": "** Frequenza di tariffazione",
+                "DATE": "Data di creazione",
+                "TOOLTIP": {
+                  "STATUS": {
+                    "DISABLED": {
+                      "NOCREDIT": "Credito insufficiente"
+                    },
+                    "INDISABLING": {
+                      "NOCREDIT": "Credito insufficiente"
+                    }
+                  }
+                }
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "TITLE": {
+                  "ROW_1": "Nessuna Peering Route presente per il Peering"
+                },
+                "BUTTONS": {
+                  "CREATE": "Aggiungi Peering Route"
+                }
+              },
+              "MORE_ACTION": {
+                "DETAIL": "Gestisci Peering Route",
+                "DELETE": "Elimina Peering Route",
+                "EDIT": "Modifica Peering Route"
+              },
+              "FILTER_TABLE": {
+                "SEARCH_PLACEHOLDER": "Cerca..."
+              }
+            }
+          },
+          "VPNTUNNEL": {
+            "METADATA": {
+              "TITLE": "VPN Tunnel",
+              "TITLE_ON_EDIT": "Modifica VPN Tunnel",
+              "BTN": "Crea nuovo VPN Tunnel"
+            },
+            "SPEC": {
+              "TITLE": "Crea nuovo VPN Tunnel",
+              "TITLE_ON_EDIT": "Modifica VPN Tunnel",
+              "INFO_MESSAGE": "Per garantire il corretto funzionamento del VPN Tunnel, ricordati di configurare le route, altrimenti il traffico potrebbe non essere instradato correttamente",
+              "BANNERS": {
+                "INFO": {
+                  "SECURITY_GROUP": "Prima di utilizzare questo servizio è necessario avviare la configurazione del security group per regolare l'accesso tra le risorse delle reti.",
+                  "BUTTONS": {
+                    "INFO": "Maggiori informazioni"
+                  }
+                }
+              },
+              "SECTION": {
+                "VPN_INFORMATION": {
+                  "TITLE": "Informazioni",
+                  "DESCRIPTION": "Scegli nome e tag per il tuo nuovo VPN Tunnel.",
+                  "DESCRIPTION_ON_EDIT": "Puoi modificare nome e tag per il tuo VPN Tunnel.",
+                  "FORM_FIELDS": {
+                    "VPN_NAME": {
+                      "LABEL": "Nome VPN Tunnel",
+                      "PLACEHOLDER": "Nome VPN Tunnel",
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                      }
+                    },
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    }
+                  }
+                },
+                "CONFIGURATION": {
+                  "TITLE": "Configurazione",
+                  "DESCRIPTION": "Configura il tuo nuovo VPN Tunnel.",
+                  "ELASTIC_IP": {
+                    "LABEL": "Seleziona Elastic IP",
+                    "PLACEHOLDER": "Seleziona Elastic IP",
+                    "FILL_INFO": "Puoi selezionare qui gli Elastic IP creati in precedenza."
+                  },
+                  "PEER_CLIENT_PUBLIC_IP": {
+                    "LABEL": "Peer Client Public IP",
+                    "PLACEHOLDER": "Peer Client Public IP",
+                    "FILL_INFO": "Inserisci il tuo indirizzo pubblico",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "Il campo è obbligatorio.",
+                      "PATTERN": "Il formato inserito non è ammesso."
+                    }
+                  },
+                  "IKE_GROUP": {
+                    "TITLE": "IKE Group",
+                    "LIFETIME": {
+                      "LABEL": "Lifetime",
+                      "PLACEHOLDER": "Lifetime",
+                      "FILL_INFO": "Min. 0 - Max. 86400",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio",
+                        "RANGE": "Il valore inserito non è corretto. Min. 0 - Max. 86400"
+                      }
+                    },
+                    "ENCRYPTION": {
+                      "LABEL": "Encryption",
+                      "PLACEHOLDER": "Encryption"
+                    },
+                    "HASH": {
+                      "LABEL": "Hash",
+                      "PLACEHOLDER": "Hash"
+                    },
+                    "DH_GROUP": {
+                      "LABEL": "DH Group",
+                      "PLACEHOLDER": "DH Group"
+                    },
+                    "DPD_ACTION": {
+                      "LABEL": "DPD Action",
+                      "PLACEHOLDER": "DPD Action"
+                    },
+                    "DPD_INTERVAL": {
+                      "LABEL": "DPD Interval",
+                      "PLACEHOLDER": "Inserisci DPD Interval",
+                      "FILL_INFO": "Min. 2 - Max. 86400",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio",
+                        "RANGE": "Il valore inserito non è corretto. Min. 2 - Max. 86400"
+                      }
+                    },
+                    "DPD_TIMEOUT": {
+                      "LABEL": "DPD Timeout",
+                      "PLACEHOLDER": "DPD Timeout",
+                      "FILL_INFO": "Min. 2 - Max. 86400",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio",
+                        "RANGE": "Il valore inserito non è corretto. Min. 2 - Max. 86400"
+                      }
+                    },
+                    "KEY_EXCHANGE": "Key exchange"
+                  },
+                  "AUTENTICATION": {
+                    "TITLE": "Autenticazione",
+                    "PSK_ARUBA": {
+                      "LABEL": "PSK ID Aruba Side",
+                      "PLACEHOLDER": "Psk ID Aruba Side",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      },
+                      "FILL_INFO": "Puoi inserire da 3 a 100 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo. L'unico simbolo ammesso è \"-\". Lo spazio non è consentito."
+                    },
+                    "PSK_CUSTOMER": {
+                      "LABEL": "PSK ID Customer Side",
+                      "PLACEHOLDER": "PSK ID Customer Side",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      },
+                      "FILL_INFO": "Puoi inserire da 3 a 100 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo. L'unico simbolo ammesso è \"-\". Lo spazio non è consentito."
+                    },
+                    "PSK_SECRET": {
+                      "LABEL": "PSK Secret",
+                      "PLACEHOLDER": "PSK Secret",
+                      "ENABLE": "Modifica PSK Secret abilitata",
+                      "DISABLE": "Modifica PSK Secret disabilitata",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio."
+                      }
+                    }
+                  },
+                  "ESP_GROUP": {
+                    "TITLE": "ESP Group",
+                    "LIFETIME": {
+                      "LABEL": "Lifetime",
+                      "FILL_INFO": "Min. 30 - Max. 86400",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio",
+                        "RANGE": "Il valore inserito non è corretto. Min. 30 - Max. 86400"
+                      },
+                      "PLACEHOLDER": "Inserisci Lifetime"
+                    },
+                    "PFS": {
+                      "LABEL": "PFS",
+                      "PLACEHOLDER": "PFS",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio"
+                      }
+                    },
+                    "ENCRYPTION": {
+                      "LABEL": "Encryption",
+                      "PLACEHOLDER": "Seleziona Encryption",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio"
+                      }
+                    },
+                    "HASH": {
+                      "LABEL": "Hash",
+                      "PLACEHOLDER": "Hash",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio"
+                      }
+                    }
+                  },
+                  "INFO_MESSAGE": "Per evitare conflitti di rete, assicurati che gli indirizzi IP attivi nella tua infrastruttura non si sovrappongano."
+                },
+                "NETWORKING": {
+                  "TITLE": "Subnet",
+                  "INFO_MESSAGE": "Inserisci la subnet da associare al tuo VPN Tunnel.",
+                  "VPC": {
+                    "LABEL": "VPC Network"
+                  },
+                  "ATTRIBUTES_VPN": {
+                    "FORM_FIELDS": {
+                      "LABEL": "Attributi VPC Network dedicati al VPN Tunnel",
+                      "INFO_MESSAGE": "VPN CIDR è un attributo proprio del VPN Tunnel. Dopo la creazione potrai trovarlo all'interno del servizio Networking. L'eliminazione dell'ultimo VPN Tunnel ad esso associato comporterà anche quella dell'attributo VPN CIDR.",
+                      "CIDR": {
+                        "LABEL": "VPN CIDR",
+                        "FILL_INFO": "Il CIDR può essere compreso all'interno delle reti 10.0.0.0/8, 172.16.0.0/12 oppure 192.168.0.0/16.",
+                        "RETE": {
+                          "PLACEHOLDER": "Rete",
+                          "ERRORS_MESSAGE": {
+                            "REQUIRED": "Il campo è obbligatorio.",
+                            "PATTERN": "Il formato inserito non è ammesso."
+                          }
+                        },
+                        "HOST": {
+                          "PLACEHOLDER": "Host",
+                          "ERRORS_MESSAGE": {
+                            "REQUIRED": "Il campo è obbligatorio.",
+                            "MIN": "Host non ammesso.",
+                            "MAX": "Host non ammesso.",
+                            "RANGE": "Host non ammesso."
+                          }
+                        },
+                        "ERRORS_MESSAGE": {
+                          "PATTERN": "Il CIDR deve essere compreso fra 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
+                          "UNIQUE": "Le reti hanno la medesima configurazione. Effettua una selezione diversa"
+                        }
+                      },
+                      "VPN_CIDR_NAME": {
+                        "LABEL": "Nome VPN CIDR",
+                        "PLACEHOLDER": "Nome VPN CIDR",
+                        "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                        "ERRORS_MESSAGE": {
+                          "REQUIRED": "Il campo è obbligatorio.",
+                          "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                          "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome.",
+                          "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                          "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                          "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                        }
+                      }
+                    }
+                  }
+                },
+                "PRICING_PLAN": {
+                  "TITLE": "Frequenza di tariffazione",
+                  "PRICE": {
+                    "HOUR": "{{value}}/ora",
+                    "MONTH": "{{value}}/mese"
+                  },
+                  "RATE": {
+                    "HOUR": "Oraria",
+                    "MONTH": "Mensile",
+                    "MONTHLY_PROJECTION": "( {{value}}/mese )"
+                  }
+                }
+              },
+              "MODALS_VPN": {
+                "CANCEL": {
+                  "TITLE": "Annulla la creazione del VPN Tunnel",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la creazione del VPN Tunnel?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla creazione"
+                  }
+                },
+                "CANCEL_EDIT": {
+                  "TITLE": "Annulla la modifica al VPN Tunnel",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la modifica del VPN Tunnel?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla modifica"
+                  }
+                }
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione del VPN Tunnel {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La creazione del VPN Tunnel {{name}} non è stata presa in carico correttamente.",
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica al VPN Tunnel {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La modifica al VPN Tunnel {{name}} non è stata presa in carico correttamente."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione del VPN Tunnel {{name}} è stata presa in carico correttamente.",
+                "ERROR": "L'eliminazione del VPN Tunnel {{name}} non è stata presa in carico correttamente."
+              }
+            },
+            "DETAIL": {
+              "INFO_LIST_LABELS": {
+                "STATE": "Stato",
+                "ID": "ID",
+                "TAG": "Tag",
+                "PROJECT": "Progetto",
+                "CREATION_DATE": "Data di creazione",
+                "SUBNET": "Subnet",
+                "PEER_CLIENT_PUBLIC_IP": "Peer Client Public IP",
+                "VPN_ROUTE_NUMBER": "Numero VPN Route",
+                "ELASTIC_IP": "Elastic IP",
+                "REMOTE_IP": "Peer Client Public IP",
+                "IKE": {
+                  "LIFETIME": "Lifetime",
+                  "ENCRYPTION": "Encryption",
+                  "HASH": "Hash",
+                  "DH_GROUP": "DH Group",
+                  "KEY_EXCHANGE": "Key exchange"
+                },
+                "PSK_SECRET": "PSK Secret",
+                "ESP": {
+                  "LIFETIME": "Lifetime",
+                  "PFS": "PFS",
+                  "ENCRYPTION": "Encryption",
+                  "HASH": "Hash"
+                },
+                "MESSAGES": {
+                  "VPN_ROUTE_ACTIVE": {
+                    "PARAGRAPH": "Per garantire il corretto funzionamento della VPN, ricordati di configurare le route. Senza questa configurazione il traffico potrebbe non essere instradato correttamente."
+                  }
+                }
+              },
+              "COSTS": "Costo VPN Tunnel",
+              "PRICING_LABEL": "Tariffazione",
+              "ACTIONS": {
+                "TITLE": "Azioni VPN Tunnel",
+                "BTN_LABEL": {
+                  "DELETE": "Elimina VPN Tunnel",
+                  "EDIT": "Modifica VPN Tunnel"
+                }
+              },
+              "COST_MESSAGE": {
+                "MESSAGE_DESCRIPTION": "Per il servizio VPN Tunnel è prevista una tariffa. Per le VPN route non sono previsti dei costi."
+              },
+              "MODAL": {
+                "DELETE": {
+                  "TITLE": "Elimina VPN Tunnel",
+                  "PARAGRAPH": "I seguenti VPN Tunnel saranno eliminati, l'operazione non è reversibile.",
+                  "KEYWORD": "ELIMINA",
+                  "BANNER": {
+                    "MESSAGE": "L'eliminazione dei VPN Tunnel comporterà la cancellazione delle relative VPN Route"
+                  },
+                  "BUTTON_DELETE": "Elimina VPN Tunnel",
+                  "BUTTON_CANCEL": "Annulla",
+                  "DISCLAIMER": "Questa operazione non è reversibile."
+                }
+              },
+              "TABS": {
+                "ACTIVITY_LOG": {
+                  "TITLE": "Registro attività"
+                },
+                "MONITORING": {
+                  "TITLE": "Monitoraggio",
+                  "BANNERS": {
+                    "MAX_DAYS": {
+                      "PARAGRAPH": "Il monitoraggio è relativo a tutti i VPN Tunnel associati al VPC Network nell'intero periodo di riferimento. I dati sono consultabili per un massimo di 90 giorni.",
+                      "BUTTON": {
+                        "MORE_INFO": "Maggiori informazioni"
+                      }
+                    }
+                  }
+                },
+                "VPN_DETAIL": {
+                  "TITLE": "Dettagli VPN Tunnel",
+                  "IKE_GROUP": {
+                    "TITLE": "IKE Group",
+                    "LIFETIME": {
+                      "LABEL": "Lifetime "
+                    },
+                    "ENCRYPTION": {
+                      "LABEL": "Encryption "
+                    },
+                    "HASH": {
+                      "LABEL": "Hash"
+                    },
+                    "DH_GROUP": {
+                      "LABEL": "DH Group"
+                    },
+                    "DPD_ACTION": {
+                      "LABEL": "DPD Action"
+                    },
+                    "DPD_INTERVAL": {
+                      "LABEL": "DPD Interval"
+                    },
+                    "DPD_TIMEOUT": {
+                      "LABEL": "DPD Timeout"
+                    },
+                    "KEY_EXCHANGE": {
+                      "LABEL": "Key exchange"
+                    }
+                  },
+                  "AUTHENTICATION": {
+                    "TITLE": "Autenticazione",
+                    "PSKID_ARUBA": {
+                      "LABEL": "PSK ID Aruba Side"
+                    },
+                    "PSKID_CUSTOMER": {
+                      "LABEL": "PSK ID Customer Side"
+                    },
+                    "PSKSECRET": {
+                      "LABEL": "PSK Secret"
+                    }
+                  },
+                  "ESP_GROUP": {
+                    "TITLE": "ESP Group",
+                    "LIFETIME": {
+                      "LABEL": "Lifetime "
+                    },
+                    "PFS": {
+                      "LABEL": "PFS "
+                    },
+                    "ENCRYPTION": {
+                      "LABEL": "Encryption "
+                    },
+                    "HASH": {
+                      "LABEL": "Hash"
+                    }
+                  }
+                }
+              }
+            },
+            "TABLE": {
+              "COLUMN": {
+                "NAME": "Nome VPN Tunnel",
+                "FREQUENCY_PLAN": "Frequenza di tariffazione",
+                "PUBLIC_REMOTE_IP": "Peer Client Public IP",
+                "VPN_ROUTE_NUMBER": "Numero VPN Route",
+                "SUBNET": "Subnet",
+                "TAG": "Tag",
+                "STATUS": "Stato",
+                "DATE": "Data di creazione"
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "TITLE": {
+                  "ROW_1": "Nessun VPN Tunnel presente",
+                  "ROW_3": "Per creare un VPN Tunnel è necessario avere un Elastic IP non in uso nella stessa region e nello stesso progetto del VPC Network."
+                },
+                "BUTTONS": {
+                  "CREATE": "Crea nuovo VPN Tunnel"
+                }
+              },
+              "FILTER_TABLE": {
+                "SEARCH_PLACEHOLDER": "Cerca..."
+              },
+              "MORE_ACTION": {
+                "DETAIL": "Gestisci VPN Tunnel",
+                "DELETE": "Elimina VPN Tunnel"
+              }
+            }
+          },
+          "VPN_ROUTE": {
+            "TITLE": "VPN Route",
+            "MESSAGE": {
+              "DESCRIPTION": "Gestisci VPN Route nel tuo VPN Tunnel."
+            },
+            "BUTTONS": {
+              "INFO": "Maggiori informazioni",
+              "CREATE": "Crea nuova VPN Route"
+            },
+            "SPEC": {
+              "TITLE": "Crea nuova VPN Route",
+              "TITLE_ON_EDIT": "Modifica VPN Route",
+              "SECTION": {
+                "VPN_ROUTE_INFORMATION": {
+                  "TITLE": "Informazioni",
+                  "DESCRIPTION": "Scegli nome e tag per la tua nuova VPN Route.",
+                  "DESCRIPTION_ON_EDIT": "Puoi modificare nome e tag per la tua VPN Route.",
+                  "FORM_FIELDS": {
+                    "VPN_ROUTE_NAME": {
+                      "LABEL": "Nome VPN Route",
+                      "PLACEHOLDER": "Nome VPN Route",
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                      }
+                    },
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    }
+                  }
+                },
+                "CONFIGURATION": {
+                  "TITLE": "Configurazione",
+                  "INFO_MESSAGE": "Per evitare conflitti di rete, assicurati che gli indirizzi IP attivi nella tua infrastruttura non si sovrappongano.",
+                  "DESCRIPTION": "Configura la tua nuova VPN Route.",
+                  "VPC": "VPC Network",
+                  "SUBNET": {
+                    "LABEL": "Seleziona subnet",
+                    "PLACEHOLDER": "Subnet",
+                    "FILL_INFO": "Puoi selezionare qui le subnet create in precedenza.",
+                    "EMPTY_LABEL": "Nessuna subnet disponibile"
+                  },
+                  "CIDR": {
+                    "SUMMARY": "{{rete}}/{{host}}",
+                    "LABEL": "Private Customer Subnet",
+                    "FILL_INFO": "Inserisci la tua subnet privata",
+                    "RETE": {
+                      "PLACEHOLDER": "Rete",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "Il formato inserito non è ammesso."
+                      }
+                    },
+                    "HOST": {
+                      "PLACEHOLDER": "Host",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "MIN": "Host non ammesso.",
+                        "MAX": "Host non ammesso.",
+                        "RANGE": "Host non ammesso"
+                      }
+                    },
+                    "ERRORS_MESSAGE": {
+                      "PATTERN": "La Private Customer Subnet deve essere una rete privata valida."
+                    }
+                  }
+                }
+              },
+              "MODALS_VPN_ROUTE": {
+                "CANCEL": {
+                  "TITLE": "Annulla la creazione della VPN Route",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la creazione della VPN Route?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla creazione"
+                  }
+                },
+                "CANCEL_EDIT": {
+                  "TITLE": "Annulla la modifica alla VPN Route",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la modifica della VPN Route?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla modifica"
+                  }
+                }
+              }
+            },
+            "MODAL": {
+              "DELETE": {
+                "TITLE": "Elimina VPN Route",
+                "PARAGRAPH": "Le seguenti VPN Route saranno eliminate, l'operazione non è reversibile.",
+                "KEYWORD": "ELIMINA",
+                "BUTTON_DELETE": "Elimina VPN route",
+                "BUTTON_CANCEL": "Annulla",
+                "DISCLAIMER": "Questa operazione non è reversibile."
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione della VPN Route {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La creazione della VPN Route {{name}} non è stata presa in carico correttamente.",
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica alla VPN Route {{name}} è avvenuta correttamente.",
+                "ERROR": "La modifica della VPN Route {{name}} non è stata presa in carico correttamente."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione della VPN Route {{name}} è stata presa in carico correttamente.",
+                "ERROR": "L'eliminazione della VPN Route {{name}} non è stata presa in carico correttamente."
+              }
+            },
+            "TABLE": {
+              "COLUMN": {
+                "NAME": "Nome VPN Route",
+                "TAG": "Tag",
+                "SUBNET": "Subnet",
+                "PRIVATE_CUSTOMER_SUBNET": "Private Customer Subnet",
+                "STATUS": "Stato",
+                "CREATION_DATE": "Data di creazione"
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "TITLE": {
+                  "ROW_1": "Nessuna VPN Route presente per il VPN Tunnel"
+                }
+              },
+              "MORE_ACTION": {
+                "EDIT": "Modifica VPN Route",
+                "DELETE": "Elimina VPN Route"
+              },
+              "FILTER_TABLE": {
+                "SEARCH_PLACEHOLDER": "Cerca..."
+              }
+            }
+          }
+        }
+      },
+      "CART": {
+        "TYPOLOGY": {
+          "VPCPEERING": "Peering",
+          "VPCPEERINGROUTE": "Peering Route",
+          "VPNTUNNEL": "VPN Tunnel",
+          "VPNROUTE": "VPN Route"
+        }
+      },
+      "LAYOUT": {
+        "CARD": {
+          "TITLE": {
+            "PEERING": "Peering",
+            "VPNTUNNEL": "VPN Tunnel"
+          },
+          "DESCRIPTION": {
+            "VPCPEERING": "Peering",
+            "VPNTUNNEL": "VPN Tunnel"
+          }
+        }
+      }
+    },
+    "RESOURCE": {
+      "MODALS": {
+        "ALERT": {
+          "VPN": {
+            "ELASTICIP_NOT_EXISTING": "Per creare un VPN Tunnel è necessario avere un Elastic IP \"Non in uso\" nella stessa region e associato allo stesso progetto del VPC Network."
+          }
+        }
+      }
+    },
+    "SHARED": {
+      "BACKEND_ERROR_MESSAGES": {
+        "VPCPEERING": {
+          "ALREADY_EXIST": "** Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente.",
+          "NAME": {
+            "REQUIRED": "** Il nome Peering è un dato obbligatorio.",
+            "ALREADY_EXIST": "** Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente.",
+            "PATTERN": "** Il nome Peering contiene un carattere non ammesso.",
+            "MINLENGTH": "** Il nome Peering deve essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il nome Peering può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "** Il nome Peering deve contenere almeno una lettera minuscola.",
+            "NOT_UNIQUE": "** Hai già creato un Peering con lo stesso nome."
+          },
+          "TAG": {
+            "PATTERN": "** Il tag del Peering contiene un carattere non ammesso.",
+            "MISSING_REQUIRED_CHARS": "** Il tag che hai inserito deve contenere almeno una lettera.",
+            "DUPLICATE_TAG": "** Hai già inserito un tag con lo stesso nome per questo Peering.",
+            "MINLENGTH": "** Il tag del Peering deve essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il tag del Peering può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "** Hai inserito un numero di tag non consentito."
+          }
+        },
+        "VPCPEERING_ROUTE": {
+          "ALREADY_EXIST": "** Non è possibile creare due Peering Route con la stessa configurazione.",
+          "NAME": {
+            "REQUIRED": "** Il nome Peering Route è un dato obbligatorio.",
+            "ALREADY_EXIST": "** Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente.",
+            "PATTERN": "** Il nome Peering Route contiene un carattere non ammesso.",
+            "MINLENGTH": "** Il nome Peering Route deve essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il nome Peering Route può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "** Il nome della Peering Route deve contenere almeno una lettera minuscola.",
+            "NOT_UNIQUE": "** Hai già creato una Peering Route con lo stesso nome."
+          },
+          "TAG": {
+            "PATTERN": "** l tag della Peering Route contiene un carattere non ammesso.",
+            "MISSING_REQUIRED_CHARS": "** Il tag della Peering Route deve contenere almeno una lettera.",
+            "DUPLICATE_TAG": "** Hai già inserito un tag con lo stesso nome per questa Peering Route.",
+            "MINLENGTH": "** Il tag della Peering Route deve essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il tag della Peering Route può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "** Hai inserito un numero di tag non consentito."
+          },
+          "CIDR": {
+            "PATTERN": "** Il CIDR deve essere compreso fra 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16."
+          }
+        },
+        "VPNTUNNEL": {
+          "NAME": {
+            "REQUIRED": "Il nome VPN Tunnel è un dato obbligatorio.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente.",
+            "PATTERN": "Il nome VPN Tunnel contiene un carattere non ammesso.",
+            "MINLENGTH": "Il nome VPN Tunnel deve essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il nome VPN Tunnel può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome VPN Tunnel deve contenere almeno una lettera minuscola.",
+            "NOT_UNIQUE": "Hai già creato un VPN Tunnel con lo stesso nome."
+          },
+          "TAG": {
+            "PATTERN": "Il tag del VPN Tunnel contiene un carattere non ammesso.",
+            "MISSING_REQUIRED_CHARS": "Il tag che hai inserito deve contenere almeno una lettera.",
+            "DUPLICATE_TAG": "Hai già inserito un tag con lo stesso nome per questo VPN Tunnel.",
+            "MINLENGTH": "Il tag del VPN Tunnel deve essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il tag del VPN Tunnel può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "Hai inserito un numero di tag non consentito."
+          },
+          "VPC": {
+            "DOESNT_EXIST": "La pagina di dettaglio del VPC Network selezionato è inesistente."
+          },
+          "PROPERTIES": {
+            "DOESNT_EXIST": "Il campo \"Proprietà\" è obbligatorio."
+          },
+          "DELETE": {
+            "INVALIDSTATE": "Il VPN Tunnel non è in uno stato valido.\n",
+            "DEPENDENCIES": "Il VPN Tunnel non può essere cancellato perché ci sono delle dipendenze.\n"
+          },
+          "ELASTICIP": {
+            "NOTFOUND": "L'Elastic IP selezionato non esiste.",
+            "INVALIDSTATUS": "Lo stato dell'Elastic IP selezionato non è valido.",
+            "INVALID": "L'Elastic IP selezionato non è valido."
+          },
+          "SUBNET": {
+            "NAME": {
+              "MAXLENGTH": "Il nome VPN CIDR può essere composto da un massimo di {{maxLength}} caratteri.",
+              "MINLENGTH": "Il nome VPN CIDR deve essere composto da un minimo di {{minLength}} caratteri.",
+              "INVALID_CHARS": "Il nome VPN CIDR contiene un carattere non ammesso."
+            },
+            "VPC_NAME_NOT_UNIQUE": "Hai già creato un VPN CIDR con lo stesso nome."
+          },
+          "INVALID_PEERCLIENTPUBLICIP": "Il Peer Client Public IP inserito non è valido.",
+          "EMPTY_ESP_CLOUDSITE": "Il PSK ID Aruba Side è un dato obbligatorio.",
+          "EMPTY_ESP_ONPREMSITE": "Il PSK ID Customer Side è un dato obbligatorio.",
+          "EMPTY_SECRET": "La PSK Secret è un dato obbligatorio.",
+          "SERVICE_CALL_ERROR": "Errore nella comunicazione con il servizio.",
+          "INVALID_SUBNET": "Il VPN CIDR inserito non è valido.",
+          "INVALID_DPDINTERVAL": "Hai inserito un DPD Interval non consentito.",
+          "INVALID_DPDTIMEOUT": "Hai inserito un DPD Timeout non consentito.",
+          "INVALID_VPNTYPE": "Hai inserita una tipologia VPN Tunnel non consentita.",
+          "INVALID_IKE_LIFETIME": "Hai inserito un Lifetime (IKE Group) non consentito.",
+          "EMPTY_IKE_ENCRIPTION": "L' Encryption (IKE Group) è un dato obbligatorio.",
+          "INVALID_IKE_ENCRIPTION": "Hai inserito un Encryption non consentito.",
+          "EMPTY_IKE_HASH": "L'Hash (IKE Group) è un dato obbligatorio.",
+          "INVALID_IKE_HASH": "Hai inserito un Hash (IKE Group) non consentito.",
+          "EMPTY_IKE_DHGROUP": "Il DH Group è un dato obbligatorio.",
+          "INVALID_IKE_DHGROUP": "Hai inserito un DH Group non consentito.",
+          "EMPTY_IKE_DPDACTION": "Il DPD Action è un dato obbligatorio.",
+          "INVALID_IKE_DPDACTION": "Hai inserito un DPD Action non consentito.",
+          "INVALID_ESP_PFS": "Hai inserito un PFS non consentito.",
+          "EMPTY_ESP_PFS": "Il PFS è un dato obbligatorio.",
+          "INVALID_ESP_HAS": "Hai inserito un Hash (ESP Group) non consentito.",
+          "EMPTY_ESP_HASH": "L'Hash (ESP Group) è un dato obbligatorio.",
+          "INVALID_ESP_LIFETIME": "Hai inserito un Lifetime (ESP Group) non consentito.",
+          "EMPTY_LOCATION": "La posizione è un dato obbligatorio.",
+          "UNABLE_TO_STORE": "Errore nel salvataggio della PSK Secret.\n",
+          "INVALID_LOCATION": "La posizione indicata non è valida.",
+          "INVALID_ESP_CLOUDSITE": "Il campo PSK ID Aruba Side non è valido.",
+          "INVALID_ESP_ONPREMSITE": "Il campo PSK ID Customer Side non è valido.",
+          "EMPTY_ELASTICIP": "L'Elastic IP è un dato obbligatorio.",
+          "EMPTY_SUBNET": "Il VPN CIDR è un dato obbligatorio.",
+          "EMPTY_SUBNET_NAME": "Il nome VPN CIDR è un dato obbligatorio.",
+          "INVALID_SUBNET_NAME": "Il nome VPN CIDR non è valido.",
+          "EMPTY_ESP_ENCRIPTION": "L' Encryption (ESP Group) è un dato obbligatorio",
+          "ALREADYUSEDPEERCLIENTPUBLICIP": "Hai già creato un VPN Tunnel con lo stesso Peer Client Public IP.",
+          "INVALID_VPNTUNNELID": "Il VPN Tunnel non esiste.",
+          "INVALID_STATUS": "Lo stato del VPN Tunnel non è valido.",
+          "VPNTUNNELNOTFOUND": "Il VPN Tunnel selezionato non esiste.",
+          "PEERCLIENTPUBLICIP_REQUIRED": "Il Peer Client Public IP è un dato obbligatorio.",
+          "IKE_LIFETIME_REQUIRED": "Il Lifetime (IKE Group) è un dato obbligatorio.",
+          "DPDINTERVAL_REQUIRED": "DPD Interval è un dato obbligatorio.",
+          "DPDTIMEOUT_REQUIRED": "DPD timeout è un dato obbligatorio.",
+          "ESP_CLOUDSITE_MAXLENGTH": "Il PSK ID Aruba Side può essere composto da un massimo di {{char}} caratteri.",
+          "ESP_CLOUDSITE_MINLENGTH": "Il PSK ID Aruba Side deve essere composto da un minimo di {{char}} caratteri.",
+          "ESP_ONPREMSITE_MAXLENGTH": "Il PSK ID Customer Side può essere composto da un massimo di {{char}} caratteri.",
+          "ESP_ONPREMSITE_MINLENGTH": "Il PSK ID Customer Side deve essere composto da un minimo di {{char}} caratteri.",
+          "ESP_LIFETIME_REQUIRED": "Il Lifetime (ESP Group) è un dato obbligatorio.",
+          "SUBNET_EXISTING": "Il range IP che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente.",
+          "EMPTY_VPNCLIENTPROTOCOL": "Il campo Key exchange è obbligatorio."
+        },
+        "VPNROUTE": {
+          "NAME": {
+            "REQUIRED": "Il nome della VPN Route è un dato obbligatorio.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente.",
+            "PATTERN": "Il nome VPN Route contiene un carattere non ammesso.",
+            "MINLENGTH": "Il nome VPN Route deve essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il nome VPN Route può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome VPN Route deve contenere almeno una lettera minuscola.",
+            "NOT_UNIQUE": "Hai già creato una VPN Route con lo stesso nome.",
+            "EMPTY": "Il nome VPN Route è un dato obbligatorio."
+          },
+          "TAG": {
+            "PATTERN": "Il tag della VPN Route contiene un carattere non ammesso.",
+            "MISSING_REQUIRED_CHARS": "Il tag che hai inserito deve contenere almeno una lettera.",
+            "DUPLICATE_TAG": "Hai già inserito un tag con lo stesso nome per questa VPN Route.",
+            "MINLENGTH": "Il tag della VPN Route deve essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il tag della VPN Route può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "Hai inserito un numero di tag non consentito."
+          },
+          "PROPERTIES": {
+            "DOESNT_EXIST": "La VPN Route non esiste.",
+            "DEPENDENCIES": "La VPN Route non può essere cancellata perché ci sono delle dipendenze.",
+            "ONPREMSUBNETEMPTY": "La Private Customer Subnet è un campo obbligatorio.",
+            "CLOUDSUBNETINVALIDSTATUS": "Lo stato della subnet selezionata non è valido.",
+            "ONPREMSUBNETINVALID": "La Private Customer Subnet inserita non è valida.",
+            "CLOUDSUBNETEMPTY": "La Subnet è un dato obbligatorio.",
+            "CLOUDSUBNETNOTFOUND": "La subnet selezionata non esiste.",
+            "LOCATIONREQUIRED": "La posizione è un dato obbligatorio.",
+            "INVALIDLOCATION": "La posizione indicata non è valida.",
+            "ERRORINSERVICECALL": "Errore nella comunicazione con il servizio.",
+            "INVALIDSTATE": "Lo stato della VPN Route non è valido.",
+            "VPNTUNNELNOTFOUND": "Il VPN Tunnel selezionato non esiste.",
+            "VPNTUNNELINVALIDSTATUS": "Lo stato del VPN Tunnel non è valido.",
+            "VPNTUNNELVPNEMPTY": "Il VPN Tunnel  è un dato obbligatorio.",
+            "ROUTEALREADYEXISTING": "Non è possibile creare due VPN Route con la stessa configurazione.",
+            "NOTFOUNDVPNROUTEID": "La VPN Route selezionata non esiste.",
+            "INVALIDVPNROUTEID": "La VPN Route non esiste.",
+            "INVALIDVPNTUNNELID": "Il VPN Tunnel non esiste.",
+            "NOTFOUNDVPC": "Il VPC Network selezionato non esiste.",
+            "INVALIDVPNTUNNELSTATUS": "Lo stato del VPN Tunnel non è valido.",
+            "CONFLICTINGSUBNETS": "** I CIDR indicati nei campi Subnet e Private Customer Subnet devono essere diversi tra di loro.",
+            "REVERSEROUTEALREADYEXISTS": "** Esiste già una VPN Route che utilizza gli stessi CIDR indicati nei campi Subnet e Private Customer Subnet."
+          }
+        }
+      }
+    }
+  },
+  "Il campo Key exchange non è valido": {
+    "": "Il campo Key exchange non è valido."
+  }
+}

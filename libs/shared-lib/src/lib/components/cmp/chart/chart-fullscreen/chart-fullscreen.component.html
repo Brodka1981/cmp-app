@@ -1,0 +1,34 @@
+<ng-container>
+  <div class="overlay">
+    <div class="overlay__header">
+      <aru-title
+        [text]="data.headerTitle | transloco"
+        [titleTag]="2"></aru-title>
+      <aru-button
+        [kind]="'ghost'"
+        [skin]="'secondary'"
+        [contentStart]="{
+          symbol: 'close'
+        }"
+        (click)="close()">
+      </aru-button>
+    </div>
+    @if (data.headerSubTitle) {
+      <div class="overlay__header">
+        <aru-title
+          [text]="data.headerSubTitle | transloco"
+          [titleTag]="3"></aru-title>
+      </div>
+    }
+
+    <div class="overlay__header">
+      @if (showHeader) {
+        <ng-container *ngTemplateOutlet="data.headerTemplate!"></ng-container>
+      }
+    </div>
+
+    <div>
+      <cmp-chart chartId="fullscreen" [config]="data.config"></cmp-chart>
+    </div>
+  </div>
+</ng-container>

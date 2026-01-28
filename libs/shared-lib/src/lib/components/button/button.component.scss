@@ -1,0 +1,30 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+:host {
+  font-family: var(--tkn-typo-family-primary);
+}
+.button {
+  &__remove {
+    &__decoration {
+      text-decoration: none;
+    }
+  }
+  &__header-custom {
+    font-size: 1rem;
+    height: 40px;
+  }
+  &__icon {
+    position: relative;
+    left: -8px;
+    display: inline-block;
+    border-radius: 3px 0 0 3px;
+    background-color: transparent;
+  }
+  &__hover {
+    &__primary {
+      &:hover {
+        color: $tkn-color-primary-500 !important;
+      }
+    }
+  }
+}

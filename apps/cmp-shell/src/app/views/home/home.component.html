@@ -1,0 +1,22 @@
+<div class="aru-layout aru-layout--sidebar">
+  <aru-shell-header></aru-shell-header>
+  <aru-shell-sidebar></aru-shell-sidebar>
+  <main class="aru-main">
+    <div id="containerFluid" class="container-fluid">
+      @for (msg of msgMaintenance; track msg) {
+        @if (msg[lang] || msg['en']; as msgLocale) {
+          <aru-alert
+            [title]="msgLocale.title"
+            [description]="msgLocale.description"
+            [type]="'warning'">
+          </aru-alert>
+        }
+      }
+
+      <aru-breadcrumb-custom [items]="breadcrumb"></aru-breadcrumb-custom>
+      <router-outlet></router-outlet>
+      <aru-shell-footer></aru-shell-footer>
+    </div>
+  </main>
+</div>
+<aru-tour-onboarding></aru-tour-onboarding>

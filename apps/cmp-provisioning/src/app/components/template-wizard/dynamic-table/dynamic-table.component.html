@@ -1,0 +1,15 @@
+@if (!this.fieldset.bodyChildTemplate) {
+  <aru-table-master
+    [id]="'table-wizard-' + fieldset.tableTemplateId"
+    [tableData]="fieldset"
+    [serviceController]="deploymentService"
+    [opaData]="opaData"
+    [parameters]="parameters"
+    (handleTableActions)="handleTableMasterMoreAction($event)"
+    (handleTableMultipleActions)="handleTableMasterMultipleAction($event)"
+    (handleEmptyTableActions)="handleEmptyTableActions($event)"
+    (handleTableColumnActions)="handleTableColumnActions($event)"
+    (handleFilterButton)="handleFilterButton($event)"
+    (handleSetTemplateTable)="handleSetTemplateTable($event)">
+  </aru-table-master>
+}

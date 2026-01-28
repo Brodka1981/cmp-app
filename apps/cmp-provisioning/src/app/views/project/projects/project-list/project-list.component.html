@@ -1,0 +1,101 @@
+@if(loader){
+  <div class="pt-2">
+    <cmp-skeleton-group [type]="'table'" />
+  </div>
+}
+
+@if(!loader){
+<div class="col-lg-12 mx-md-auto" *transloco="let t; read: 'PROVISIONING_FILE'">
+  <aru-alert
+    [description]="
+      t('PROVISIONING.LAYOUT.MESSAGE.TITLE.PROJECT.TITLE', {maxCreateCount})
+    "
+    [type]="'info'"
+    [buttons]="[
+      {
+        id: 'more-info-projects',
+        text: t('PROVISIONING.LAYOUT.MESSAGE.BUTTONS.PROJECT.MORE_INFO'),
+        kind: 'ghost',
+        payload: {
+          href: moreInfoLink
+        }
+      }
+    ]">
+  </aru-alert>
+
+  <div class="dataTables_wrapper mt-3 mb-4">
+    @if (
+      filterData.filters.length !== 0 ||
+      filterData.search !== '' ||
+      page.totalElements > 0
+    ) {
+      <aru-filters-table-custom
+        [templateId]="configTemplateTable.entity"
+        [configTemplateTable]="configTemplateTable"
+        [filters]="filtersComponent"
+        [filterColumns]="columnsTemp"
+        [resetFilter]="resetFilter"
+        [modalExcelOptions]="excelDownloadOptions"
+        [modalExcelColumnOptions]="excelDownloadColumnsOptions"
+        [rows]="rows"
+        [page]="page"
+        [rowsCheckboxSelected]="rowsCheckboxSelected"
+        [readTransloco]="readTransloco"
+        [placeholderSearch]="'FILTER_TABLE.SEARCHPLACEHOLDERPROJECTS'"
+        [downloadExcelMultipleActions]="downloadExcelMultipleActions"
+        [dataMultipleAction]="dataMultipleAction"
+        (handleFilterSelected)="handleFilterSelected($event)"
+        (handleFilterColumns)="handleFilterColumns($event)"
+        (handleFilterSearch)="handleFilterSearch($event)"
+        (handleRefreshFilterSearch)="handleRefreshFilterSearch($event)"
+        (handleDownloadExcel)="handleDownloadExcel($event)">
+      </aru-filters-table-custom>
+    }
+
+    <aru-table-custom
+      [id]="'table-projects'"
+      [rows]="rows"
+      [columns]="columns"
+      [columnMode]="'force'"
+      [scrollbarH]="true"
+      [footerHeight]="60"
+      [headerHeight]="60"
+      [page]="page"
+      [externalPaging]="true"
+      [pageLimitOptions]="filterData.pageLimitOptions"
+      [selected]="selected"
+      [selectionType]="SelectionType.checkbox"
+      [classCustom]="'table-projects-custom datatable-scroll-custom'"
+      [readTransloco]="readTransloco"
+      [sortType]="'single'"
+      [rowsCheckboxSelected]="rowsCheckboxSelected"
+      [optionsMultipleAction]="filterMultipleOptions(dataMultipleAction)"
+      [filterData]="filterData"
+      (handleColumnAction)="handleColumnAction($event)"
+      (handlePageSize)="handlePageSize($event)"
+      (handleSort)="handleSort($event)"
+      (handlePage)="handlePage($event)"
+      (handleSelected)="handleSelected($event)"
+      (handleSelectedAll)="handleSelectedAll()"
+      (handleActionMore)="handleActionMore($event)"
+      (handleChangeMultipleAction)="handleChangeMultipleAction($event)"
+      (handleResetFilter)="handleResetFilter()">
+    </aru-table-custom>
+  </div>
+</div>
+}
+
+<aru-dynamic-modal #deleteModal> </aru-dynamic-modal>
+
+<!--<ng-container *transloco="let t; read: 'PROVISIONING_FILE'">
+<aru-custom-modal
+  #notDeleteModal
+  [title]="t('PROJECT.DETAIL.MODALS.DELETE.TITLE')"
+  [btnStylePosition]="'not-display'"
+  >
+  <div class="pb-2">
+    {{ t('PROJECT.DETAIL.MODALS.DELETE.DELETING_NOT_ALLOWED_PARAGRAPH') }}
+  </div>
+  <div>{{ t('PROJECT.DETAIL.MODALS.DELETE.DELETING_NOT_ALLOWED_DISCLAIMER') }}</div>
+</aru-custom-modal>
+</ng-container>-->

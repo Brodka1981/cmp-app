@@ -1,0 +1,8 @@
+<svg id="icona_notifiche_ko" data-name="icona / notifiche / ko" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <path id="ingombro" d="M-5-27H19V-3H-5Z" transform="translate(5 27)" fill="none"/>
+  <g id="Poligono_1" data-name="Poligono 1" transform="translate(1 1)" fill="#fff">
+    <path d="M 15.14212989807129 21 L 6.857870101928711 21 L 1 15.14212989807129 L 1 6.857870101928711 L 6.857870101928711 1 L 15.14212989807129 1 L 21 6.857870101928711 L 21 15.14212989807129 L 15.14212989807129 21 Z" stroke="none"/>
+    <path d="M 7.272069931030273 2 L 2 7.272069931030273 L 2 14.72793006896973 L 7.272069931030273 20 L 14.72793006896973 20 L 20 14.72793006896973 L 20 7.272069931030273 L 14.72793006896973 2 L 7.272069931030273 2 M 6.443650245666504 0 L 15.55635070800781 0 L 22 6.443650245666504 L 22 15.55635070800781 L 15.55635070800781 22 L 6.443650245666504 22 L 0 15.55635070800781 L 0 6.443650245666504 L 6.443650245666504 0 Z" stroke="none" fill="#d0021b"/>
+  </g>
+  <path id="Unione_3" data-name="Unione 3" d="M-1536.5,3.5-1540,7l3.5-3.5L-1540,0l3.5,3.5L-1533,0l-3.5,3.5L-1533,7Z" transform="translate(1548.5 8.5)" fill="none" stroke="#d0021b" stroke-linejoin="round" stroke-width="2"/>
+</svg>

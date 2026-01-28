@@ -1,0 +1,99 @@
+@if (showResourceList) {
+  <div>
+    <div
+      #resourceList
+      class="col-lg-12 mx-md-auto"
+      *transloco="let t; read: 'PROVISIONING_FILE'">
+      <div class="dataTables_wrapper mb-4">
+        <div class="d-flex justify-content-around">
+          @if (
+            filterData.filters.length !== 0 ||
+            filterData.search !== '' ||
+            page.totalElements > 0
+          ) {
+            <aru-filters-table-custom
+              class="flex-grow-1"
+              [templateId]="configTemplateTable.entity"
+              [configTemplateTable]="configTemplateTable"
+              [filters]="filtersComponent"
+              [filterColumns]="columnsTemp"
+              [resetFilter]="resetFilter"
+              [modalExcelOptions]="excelDownloadOptions"
+              [modalExcelColumnOptions]="excelDownloadColumnsOptions"
+              [rows]="rows"
+              [page]="page"
+              [rowsCheckboxSelected]="rowsCheckboxSelected"
+              [dataMultipleAction]="dataMultipleAction"
+              [readTransloco]="readTransloco"
+              [placeholderSearch]="'FILTER_TABLE.SEARCHPLACEHOLDERPROJECTS'"
+              [downloadExcelMultipleActions]="downloadExcelMultipleActions"
+              (handleFilterSelected)="handleFilterSelected($event)"
+              (handleFilterColumns)="handleFilterColumns($event)"
+              (handleDownloadExcel)="handleDownloadExcel($event)"
+              (handleFilterSearch)="handleFilterSearch($event)"
+              (handleRefreshFilterSearch)="handleRefreshFilterSearch($event)">
+            </aru-filters-table-custom>
+          }
+          <!--div>
+          <aru-button-custom
+            [id]="'btn-import-resources'"
+            [morningstar]="true"
+            [text]="t('PROJECT.DETAIL.TABS.RESOURCES.BTN_LABEL.IMPORT')"
+            (handleClickSubmitEvent)="showModalImportResources()">
+          </aru-button-custom>
+        </div-->
+        </div>
+        <aru-table-custom
+          [id]="'table-project-detail'"
+          [rows]="rows"
+          [columns]="columns"
+          [columnMode]="'force'"
+          [scrollbarH]="true"
+          [footerHeight]="60"
+          [headerHeight]="60"
+          [page]="page"
+          [externalPaging]="true"
+          [pageLimitOptions]="filterData.pageLimitOptions"
+          [selected]="selected"
+          [selectionType]="'none'"
+          [classCustom]="'table-projects-custom datatable-scroll-custom'"
+          [readTransloco]="readTransloco"
+          [sortType]="'single'"
+          [rowsCheckboxSelected]="rowsCheckboxSelected"
+          [optionsMultipleAction]="filterMultipleOptions(dataMultipleAction)"
+          [filterData]="filterData"
+          (handleColumnAction)="handleColumnAction($event)"
+          (handlePageSize)="handlePageSize($event)"
+          (handleSort)="handleSort($event)"
+          (handlePage)="handlePage($event)"
+          (handleSelected)="handleSelected($event)"
+          (handleSelectedAll)="handleSelectedAll()"
+          (handleActionMore)="handleActionMore($event)"
+          (handleChangeMultipleAction)="handleChangeMultipleAction($event)"
+          (handleResetFilter)="handleResetFilter()">
+        </aru-table-custom>
+      </div>
+    </div>
+    <aru-custom-modal
+      *transloco="let t; read: 'PROVISIONING_FILE'"
+      #moveResourceModal
+      [title]="t('PROJECT.DETAIL.TABS.RESOURCES.MODALS.MOVE_RESOURCE.TITLE')"
+      [btnStylePosition]="'d-flex flex-row justify-content-start'"
+      [btnDismissLabel]="
+        t(
+          'PROJECT.DETAIL.TABS.RESOURCES.MODALS.MOVE_RESOURCE.BTN_LABEL.CONFIRM'
+        )
+      "
+      [btnDismissCallBack]="dismissCallbackMoveResource.bind(this)"
+      [btnCloseCallBack]="closeCallbackMoveResource.bind(this)"
+      [btnCloseLabel]="t('SHARED.MODAL.BTN_LABEL.CANCEL')"
+      [childTemplate]="moveResourceTemplate">
+      <ng-template #moveResourceTemplate let-childTemplateData="row">
+        <aru-move-resources
+          [projectDetail]="projectDetail"
+          [actionData]="childTemplateData"
+          (moveResource)="handleMoveResourceValue($event)"></aru-move-resources>
+      </ng-template>
+    </aru-custom-modal>
+  </div>
+}

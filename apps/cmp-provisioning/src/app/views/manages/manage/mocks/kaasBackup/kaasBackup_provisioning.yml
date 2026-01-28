@@ -1,0 +1,236 @@
+kind: Template
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.TITLE
+  steps:
+    # Cluster choice
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.CLUSTER.TITLE
+      widget:
+        - layout: form
+          elements:
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.CLUSTER.LABEL
+              input:
+                key: kaas
+                type: lookup
+                required: true
+                #disabled: true
+                disabledOnEdit: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.CLUSTER.PLACEHOLDER
+                datasource: context.kaas
+                model:
+                  value: "{{ uri }}"
+                  label: "{{ name }}"
+                selected: default
+            - summaryType: optionLabel
+              input:
+                key: retention
+                type: checkbox
+                disabledOnEdit: true
+                value: false
+                label: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.RETENTION.LABEL
+        - layout: conditional
+          onInit: true
+          observe: retention
+          observeCallback:
+            if: true
+            then:
+              - enable
+            else:
+              - disable
+          then:
+            - layout: form
+              elements:
+                - summaryType: optionLabel
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.RETENTION.PERIOD.LABEL
+                  input:
+                    type: number
+                    key: retentionDays
+                    disabledOnEdit: true
+                    required: true
+                    minValueAsDefault: false
+                    datasource: context.retentionPeriod
+                    model:
+                      min: "{{min}}"
+                      max: "{{max}}"
+                    infoLabel: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.RETENTION.PERIOD.FILL_INFO
+                    errors:
+                      range: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.RETENTION.PERIOD.ERRORS_MESSAGE.RANGE
+                      required: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.RETENTION.PERIOD.ERRORS_MESSAGE.REQUIRED
+          else:
+            - layout: form
+              elements:
+                - summaryType: optionLabel
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.RETENTION.PERIOD.LABEL
+                  input:
+                    type: number
+                    key: retentionDays
+                    required: false
+                    disabled: true
+                    disabledOnEdit: true
+                    infoLabel: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.RETENTION.PERIOD.FILL_INFO
+    # Info backup control plane
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.TITLE
+      widget:
+        - layout: text
+          initializeOn:
+            - create
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.TEXT
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.NAME.LABEL
+              input:
+                key: name
+                type: text
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.NAME.PLACEHOLDER
+                minLength: 4
+                maxLength: 50
+                pattern:
+                  - pattern: '^[a-z\d-]{0,50}$'
+                  - startEndWith: "^(?!-).*[^-]$"
+                  - lowerCaseLetter: "[a-z]"
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.NAME.FILL_INFO
+                markAsCopyOnDuplicate: true
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/kaasbackup/validate?parentId={{ parentId }}
+                  body: provisioning
+                  filterErrorByKey: Name
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.NAME.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.NAME.ERRORS_MESSAGE.PATTERN
+                  startEndWith: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.NAME.ERRORS_MESSAGE.STARTENDWITH
+                  lowerCaseLetter: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.NAME.ERRORS_MESSAGE.MINLENGTH
+            - summaryType: lengthWithLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.TAG.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.TAG.OPTIONAL_LABEL
+              input:
+                key: tag
+                type: tag
+                required: false
+                maxItems: 5
+                minLength: 4
+                maxLength: 20
+                separatorKeysCode:
+                  - 32
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.TAG.PLACEHOLDER
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.TAG.FILL_INFO
+                pattern: '^[A-Za-z\d-]+$'
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/kaasbackup/validate?parentId={{ parentId }}
+                  body: provisioning
+                  filterErrorByKey: Tags
+                errors:
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.TAG.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.TAG.ERRORS_MESSAGE.MINLENGTH
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.PROJECT.LABEL
+              input:
+                key: project
+                type: lookup
+                onInit: true
+                required: true
+                disabled: true
+                disabledOnEdit: true
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.INFO.PROJECT.FILL_INFO
+                datasource: context.kaas[uri={{kaas}}].project
+                observe: kaas
+                fallBackOnFirstNoDefault: true
+                model:
+                  value: "{{ id }}"
+                  label: "{{ name }}"
+    # Pricing plan
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.PRICING_PLAN.TITLE
+      widget:
+        - layout: cards
+          observe: location
+          onInit: true
+          onCart: true
+          updateOnItemChange:
+            - kaas
+            - retentionDays
+            - project
+          api:
+            verb: get
+            service: deployment
+            url: "/web/kaasbackup/ecommerce/plans?resource={{ provisioning }}"
+            model:
+              summaryType: label
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.PRICING_PLAN.RATE.{{ name }}
+              price:
+                current:
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.PRICING_PLAN.PRICE.{{
+                    name }}
+                  value: "{{ price }}"
+                  currency: "{{ currency }}"
+                oldValue:
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.SECTION.PRICING_PLAN.RATE.MONTHLY_PROJECTION
+                  value: "{{ monthlyProjection }}"
+                  currency: "{{ currency }}"
+              input:
+                value: "{{ name }}"
+                key: price
+                required: true
+                checked: "{{ default }}"
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.MODALS.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.MODALS.CANCEL.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.MODALS.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.MODALS.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.MODALS.CANCEL_EDIT.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.SPEC.MODALS.CANCEL_EDIT.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.ACTION_MESSAGES.PENDING.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.ACTION_MESSAGES.EDIT.MESSAGE
+    buttons: >-
+      PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.ACTION_MESSAGES.PENDING.GHOST_BUTTON

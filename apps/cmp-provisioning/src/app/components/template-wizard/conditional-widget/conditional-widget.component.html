@@ -1,0 +1,56 @@
+<div *ngIf="fieldset?.if === undefined; else conditional"></div>
+
+<ng-template #conditional>
+  <div *ngIf="fieldset?.if && fieldset?.equalTo; else existCondition">
+    <div
+      *ngIf="
+        fieldset?.if.toLowerCase() === fieldset?.equalTo;
+        then thenBlock;
+        else elseBlock
+      "></div>
+  </div>
+  <ng-template #existCondition>
+    <div
+      *ngIf="
+        (fieldset?.if | isArray) && !fieldset?.if.length;
+        then elseBlock;
+        else checkUndefined
+      "></div>
+  </ng-template>
+</ng-template>
+
+<ng-template #checkUndefined>
+  <div
+    *ngIf="
+      fieldset?.if && fieldset?.if !== 'undefined';
+      then thenBlock;
+      else elseBlock
+    "></div>
+</ng-template>
+
+<ng-template #thenBlock>
+  <div #thenBlockContent>
+    <div *ngFor="let widget of fieldset?.then; let tIndex = index">
+      <ng-container
+        aruWidgetHost
+        [sectionIndex]="index ?? tIndex"
+        [formArray]="formArray"
+        [widgetParams]="widget"
+        [context]="context">
+      </ng-container>
+    </div>
+  </div>
+</ng-template>
+<ng-template #elseBlock>
+  <div #elseBlockContent>
+    <div *ngFor="let widget of fieldset?.else; let eIndex = index">
+      <ng-container
+        aruWidgetHost
+        [sectionIndex]="index ?? eIndex"
+        [formArray]="formArray"
+        [widgetParams]="widget"
+        [context]="context">
+      </ng-container>
+    </div>
+  </div>
+</ng-template>

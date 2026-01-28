@@ -1,0 +1,834 @@
+kind: Template
+metadata:
+  version: v1
+variables:
+  banners:
+    createRouteReminder: &bannerCreateRouteReminder
+      layout: message
+      initializeOn:
+        - create
+      type: warning
+      description: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.INFO_MESSAGE
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.TITLE
+  steps:
+    #information accordion
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.TITLE
+      widget:
+        - *bannerCreateRouteReminder
+        - layout: text
+          initializeOn:
+            - create
+          labels:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.DESCRIPTION
+        - layout: text
+          initializeOn:
+            - edit
+          labels:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.DESCRIPTION_ON_EDIT
+        #Information form
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.VPN_NAME.LABEL
+              input:
+                key: name
+                type: text
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.VPN_NAME.PLACEHOLDER
+                minLength: 4
+                maxLength: 50
+                pattern:
+                  - pattern: '^[a-z\d-]{0,50}$'
+                  - startEndWith: "^(?!-).*[^-]$"
+                  - lowerCaseLetter: "[a-z]"
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.VPN_NAME.FILL_INFO
+                markAsCopyOnDuplicate: true
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/vpnTunnels/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                  body: provisioning
+                  filterErrorByKey: Name
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.VPN_NAME.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.VPN_NAME.ERRORS_MESSAGE.PATTERN
+                  startEndWith: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.VPN_NAME.ERRORS_MESSAGE.STARTENDWITH
+                  lowerCaseLetter: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.VPN_NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.VPN_NAME.ERRORS_MESSAGE.MINLENGTH
+            - summaryType: lengthWithLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.TAG.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.TAG.OPTIONAL_LABEL
+              input:
+                key: tag
+                type: tag
+                required: false
+                maxItems: 5
+                minLength: 4
+                maxLength: 20
+                separatorKeysCode:
+                  - 32
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER
+                secondaryPlaceholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER_2
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.TAG.FILL_INFO
+                pattern: '^[A-Za-z\d-]+$'
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/vpnTunnels/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                  body: provisioning
+                  filterErrorByKey: Tags
+                errors:
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.VPN_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.MINLENGTH
+    #configuration accordion
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.TITLE
+      widget:
+        - *bannerCreateRouteReminder
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.DESCRIPTION
+        #elasticIp
+        - layout: conditional
+          onInit: true
+          datasource: context.vpc
+          model:
+            if: "{{ vpnTunnel }}"
+          then:
+            - layout: form
+              elements:
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ELASTIC_IP.LABEL
+                  input:
+                    key: elasticIp
+                    type: select
+                    required: true
+                    disabledOnEdit: true
+                    disabled: true
+                    # placeholder: >-
+                    #   PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ELASTIC_IP.PLACEHOLDER
+                    options:
+                      - value: ""
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ELASTIC_IP.PLACEHOLDER
+                    infoLabel: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ELASTIC_IP.FILL_INFO
+                    onInit: true
+                    datasource: context.vpc.vpnTunnel.elasticIp
+                    model:
+                      value: "{{ uri }}"
+                      label: "{{ name }}"
+                      selected: true
+          else:
+            - layout: form
+              elements:
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ELASTIC_IP.LABEL
+                  input:
+                    key: elasticIp
+                    type: select
+                    required: true
+                    disabledOnEdit: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ELASTIC_IP.PLACEHOLDER
+                    options:
+                      - value: ""
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ELASTIC_IP.PLACEHOLDER
+                    infoLabel: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ELASTIC_IP.FILL_INFO
+                    datasource: context.elasticIps
+                    model:
+                      value: "{{ id }}"
+                      label: "{{ name }}"
+        # publicRemoteIp
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.PEER_CLIENT_PUBLIC_IP.LABEL
+              input:
+                key: publicRemoteIp
+                type: text
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.PEER_CLIENT_PUBLIC_IP.PLACEHOLDER
+                maxLength: 50
+                required: true
+                pattern: >-
+                  ^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+                validationBE:
+                  verb: post
+                  service: deployment ## web
+                  url: /web/vpnTunnels/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                  body: provisioning
+                  filterErrorByKey: Properties.PeerClientPublicIp
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.PEER_CLIENT_PUBLIC_IP.FILL_INFO
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.PEER_CLIENT_PUBLIC_IP.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.PEER_CLIENT_PUBLIC_IP.ERRORS_MESSAGE.PATTERN
+        - layout: divider
+        #ikegroup form
+        - layout: text
+          labels:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.TITLE
+              weight: bold
+        - layout: form
+          elements:
+            - align: inline
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.KEY_EXCHANGE
+              input:
+                key: keyExchange
+                type: select
+                datasource: context.ike.keyExchange
+                model:
+                  value: "{{ value }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                required: true
+                disabled: true
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.LIFETIME.LABEL
+              align: inline
+              input:
+                type: number
+                key: ikeLifetime
+                minValueAsDefault: false
+                value: 3600
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.LIFETIME.PLACEHOLDER
+                required: true
+                min: 0
+                max: 86400
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.LIFETIME.FILL_INFO
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.LIFETIME.ERRORS_MESSAGE.REQUIRED
+                  range: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.LIFETIME.ERRORS_MESSAGE.RANGE
+            - align: inline
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.ENCRYPTION.LABEL
+              input:
+                key: ikeEncryption
+                type: lookup
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.ENCRYPTION.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.ENCRYPTION.PLACEHOLDER
+                datasource: context.encrypters
+                model:
+                  value: "{{ value }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                selected: default
+            - align: inline
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.HASH.LABEL
+              input:
+                key: ikeHash
+                type: lookup
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.HASH.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.HASH.PLACEHOLDER
+                datasource: context.hashes
+                model:
+                  value: "{{ value }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                selected: default
+        - layout: form
+          elements:
+            - align: inline
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DH_GROUP.LABEL
+              input:
+                key: dhGroup
+                type: lookup
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DH_GROUP.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DH_GROUP.PLACEHOLDER
+                datasource: context.ike.dhGroups
+                model:
+                  value: "{{ value }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                selected: default
+            - align: inline
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_ACTION.LABEL
+              input:
+                key: dpdAction
+                type: lookup
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_ACTION.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_ACTION.PLACEHOLDER
+                datasource: context.ike.dpdActions
+                model:
+                  value: "{{ value }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                selected: default
+        - layout: form
+          elements:
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_INTERVAL.LABEL
+              align: inline
+              input:
+                type: number
+                key: dpdInterval
+                minValueAsDefault: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_INTERVAL.PLACEHOLDER
+                required: true
+                min: 2
+                max: 86400
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_INTERVAL.FILL_INFO
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_INTERVAL.ERRORS_MESSAGE.REQUIRED
+                  range: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_INTERVAL.ERRORS_MESSAGE.RANGE
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_TIMEOUT.LABEL
+              align: inline
+              input:
+                type: number
+                key: dpdTimeout
+                minValueAsDefault: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_TIMEOUT.PLACEHOLDER
+                required: true
+                min: 2
+                max: 86400
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_TIMEOUT.FILL_INFO
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_TIMEOUT.ERRORS_MESSAGE.REQUIRED
+                  range: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.IKE_GROUP.DPD_TIMEOUT.ERRORS_MESSAGE.RANGE
+        - layout: divider
+        - layout: text
+          labels:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.TITLE
+              weight: bold
+        - layout: form
+          elements:
+            - align: inline
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_ARUBA.LABEL
+              input:
+                key: pskAruba
+                type: text
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_ARUBA.PLACEHOLDER
+                minLength: 3
+                maxLength: 100
+                pattern:
+                  - pattern: '^[a-zA-Z\d.-]{0,100}$'
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_ARUBA.FILL_INFO
+                required: true
+                validationBE:
+                  verb: post
+                  service: deployment ## web
+                  url: /web/vpnTunnels/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                  body: provisioning
+                  filterErrorByKey: Properties.Psk.CloudSite
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_ARUBA.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_ARUBA.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_ARUBA.ERRORS_MESSAGE.MINLENGTH
+            - align: inline
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_CUSTOMER.LABEL
+              input:
+                key: pskCustomer
+                type: text
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_CUSTOMER.PLACEHOLDER
+                minLength: 3
+                maxLength: 100
+                pattern:
+                  - pattern: '^[a-zA-Z\d.-]{0,100}$'
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_CUSTOMER.FILL_INFO
+                required: true
+                validationBE:
+                  verb: post
+                  service: deployment ## web
+                  url: /web/vpnTunnels/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                  body: provisioning
+                  filterErrorByKey: Properties.Psk.OnPremSite
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_CUSTOMER.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_CUSTOMER.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_CUSTOMER.ERRORS_MESSAGE.MINLENGTH
+        - layout: form
+          initializeOn:
+            - create
+          elements:
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_SECRET.LABEL
+              input:
+                key: pskSecret
+                type: password
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_SECRET.PLACEHOLDER
+                required: true
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_SECRET.ERRORS_MESSAGE.REQUIRED
+        - layout: form
+          initializeOn:
+            - edit
+          elements:
+            - input:
+                key: showPskSecret
+                type: toggle
+                options:
+                  - value: "true"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_SECRET.ENABLE
+                  - value: "false"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_SECRET.DISABLE
+        - layout: conditional
+          initializeOn:
+            - edit
+          onInit: true
+          observe: showPskSecret
+          observeCallback:
+            if: true
+            then:
+              - enable
+            else:
+              - disable
+          then:
+            - layout: form
+              initializeOn:
+                - edit
+              elements:
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_SECRET.LABEL
+                  input:
+                    key: pskSecret
+                    prefillRules:
+                      excludeOnEdit: true
+                    type: password
+                    required: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_SECRET.PLACEHOLDER
+                    errors:
+                      required: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_SECRET.ERRORS_MESSAGE.REQUIRED
+          else:
+            - layout: form
+              initializeOn:
+                - edit
+              elements:
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.AUTENTICATION.PSK_SECRET.LABEL
+                  input:
+                    key: pskSecret
+                    prefillRules:
+                      excludeOnEdit: true
+                    type: password
+                    disabled: true
+                    placeholder: >-
+                      **********
+        - layout: divider
+        #esp group section
+        - layout: text
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.TITLE
+              weight: bold
+        - layout: form
+          elements:
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.LIFETIME.LABEL
+              align: inline
+              input:
+                type: number
+                key: espLifetime
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.LIFETIME.PLACEHOLDER
+                required: true
+                minValueAsDefault: false
+                value: 3600
+                min: 30
+                max: 86400
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.LIFETIME.FILL_INFO
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.LIFETIME.ERRORS_MESSAGE.REQUIRED
+                  range: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.LIFETIME.ERRORS_MESSAGE.RANGE
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.PFS.LABEL
+              align: inline
+              input:
+                key: espPfs
+                type: lookup
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.PFS.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.PFS.PLACEHOLDER
+                datasource: context.esp.pfsGroups
+                model:
+                  value: "{{ value }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                selected: default
+        - layout: form
+          elements:
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.ENCRYPTION.LABEL
+              align: inline
+              input:
+                key: espEncryption
+                type: lookup
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.ENCRYPTION.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.ENCRYPTION.PLACEHOLDER
+                datasource: context.encrypters
+                model:
+                  value: "{{ value }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                selected: default
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.HASH.LABEL
+              align: inline
+              input:
+                key: espHash
+                type: lookup
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.HASH.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.CONFIGURATION.ESP_GROUP.HASH.PLACEHOLDER
+                datasource: context.hashes
+                model:
+                  value: "{{ value }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                selected: default
+    #networking  accordion
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.TITLE
+      widget:
+        - *bannerCreateRouteReminder
+        - layout: text
+          labels:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.INFO_MESSAGE
+        - layout: form
+          elements:
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.VPC.LABEL
+              input:
+                key: vpc
+                type: text
+                datasource: context.vpc
+                model:
+                  value: "{{ name }}"
+                required: true
+                disabled: true
+        - layout: divider
+        - layout: text
+          labels:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.LABEL
+              weight: bold
+        - layout: text
+          labels:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.INFO_MESSAGE
+        - layout: conditional
+          onInit: true
+          datasource: context.vpc
+          model:
+            if: "{{ vpnTunnel }}"
+          then:
+            - layout: form
+              elements:
+                - inputGroup:
+                    align: inline
+                    inputGroupKey: cidr
+                    disabledOnEdit: true
+                    disabled: true
+                    validationBE:
+                      verb: post
+                      service: deployment
+                      url: /web/vpnTunnels/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                      body: provisioning
+                      filterErrorByKey: IpConfigurations.Subnet.Cidr
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.CIDR.LABEL
+                    info: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.CIDR.FILL_INFO
+                    slashSeparator: true
+                    elements:
+                      - input:
+                          key: rete
+                          type: text
+                          required: true
+                          maxLength: 50
+                          datasource: "context.vpc.vpnTunnel.subnet"
+                          model:
+                            value: "{{ cidr.rete }}"
+                          placeholder: >-
+                            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.CIDR.RETE.PLACEHOLDER
+                          disabledOnEdit: true
+                          disabled: true
+                          pattern: >-
+                            ^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+                          errors:
+                            required: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.CIDR.RETE.ERRORS_MESSAGE.REQUIRED
+                            pattern: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.CIDR.RETE.ERRORS_MESSAGE.PATTERN
+                      - input:
+                          key: host
+                          type: number
+                          required: true
+                          min: 24
+                          disabled: true
+                          minValueAsDefault: true
+                          datasource: "context.vpc.vpnTunnel.subnet"
+                          model:
+                            value: "{{ cidr.host }}"
+                - summaryType: inputValue
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.LABEL
+                  align: inline
+                  input:
+                    key: cidrName
+                    type: text
+                    disabledOnEdit: true
+                    disabled: true
+                    required: true
+                    datasource: "context.vpc.vpnTunnel.subnet"
+                    model:
+                      value: "{{ cidrName }}"
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.PLACEHOLDER
+                    minLength: 4
+                    maxLength: 50
+                    pattern:
+                      - pattern: '^[a-z\d-]{0,50}$'
+                      - startEndWith: "^(?!-).*[^-]$"
+                      - lowerCaseLetter: "[a-z]"
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.FILL_INFO
+                    markAsCopyOnDuplicate: true
+                    validationBE:
+                      verb: post
+                      service: deployment
+                      url: /web/vpnTunnels/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                      body: provisioning
+                      filterErrorByKey: IpConfigurations.Subnet.Name
+                    errors:
+                      required: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.ERRORS_MESSAGE.REQUIRED
+                      pattern: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.ERRORS_MESSAGE.PATTERN
+                      startEndWith: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.ERRORS_MESSAGE.STARTENDWITH
+                      lowerCaseLetter: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                      minlength: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.ERRORS_MESSAGE.MINLENGTH
+          else:
+            - layout: form
+              elements:
+                - inputGroup:
+                    align: inline
+                    inputGroupKey: cidr
+                    disabledOnEdit: true
+                    validationBE:
+                      verb: post
+                      service: deployment
+                      url: /web/vpnTunnels/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                      body: provisioning
+                      filterErrorByKey: IpConfigurations.Subnet.Cidr
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.CIDR.LABEL
+                    info: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.CIDR.FILL_INFO
+                    slashSeparator: true
+                    elements:
+                      - input:
+                          key: rete
+                          type: text
+                          required: true
+                          maxLength: 50
+                          placeholder: >-
+                            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.CIDR.RETE.PLACEHOLDER
+                          disabledOnEdit: true
+                          pattern: >-
+                            ^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+                          errors:
+                            required: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.CIDR.RETE.ERRORS_MESSAGE.REQUIRED
+                            pattern: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.CIDR.RETE.ERRORS_MESSAGE.PATTERN
+                      - input:
+                          key: host
+                          type: number
+                          required: true
+                          min: 24
+                          disabled: true
+                          minValueAsDefault: true
+                - summaryType: inputValue
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.LABEL
+                  align: inline
+                  input:
+                    key: cidrName
+                    type: text
+                    disabledOnEdit: true
+                    required: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.PLACEHOLDER
+                    minLength: 4
+                    maxLength: 50
+                    pattern:
+                      - pattern: '^[a-z\d-]{0,50}$'
+                      - startEndWith: "^(?!-).*[^-]$"
+                      - lowerCaseLetter: "[a-z]"
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.FILL_INFO
+                    markAsCopyOnDuplicate: true
+                    validationBE:
+                      verb: post
+                      service: deployment
+                      url: /web/vpnTunnels/validate?id={{ deploymentId }}&parentId={{ parentId }}
+                      body: provisioning
+                      filterErrorByKey: IpConfigurations.Subnet.Name
+                    errors:
+                      required: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.ERRORS_MESSAGE.REQUIRED
+                      pattern: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.ERRORS_MESSAGE.PATTERN
+                      startEndWith: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.ERRORS_MESSAGE.STARTENDWITH
+                      lowerCaseLetter: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                      minlength: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.NETWORKING.ATTRIBUTES_VPN.FORM_FIELDS.VPN_CIDR_NAME.ERRORS_MESSAGE.MINLENGTH
+    #tariffazione accordion
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.PRICING_PLAN.TITLE
+      widget:
+        - *bannerCreateRouteReminder
+        - layout: cards
+          observe: location
+          onInit: true
+          onCart: true
+          api:
+            verb: get
+            service: deployment
+            url: "/web/vpnTunnels/ecommerce/plans?resource={{ provisioning }}"
+            model:
+              summaryType: label
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.PRICING_PLAN.RATE.{{
+                name }}
+              price:
+                current:
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.PRICING_PLAN.PRICE.{{
+                    name }}
+                  value: "{{ price }}"
+                  currency: "{{ currency }}"
+                oldValue:
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.SECTION.PRICING_PLAN.RATE.MONTHLY_PROJECTION
+                  value: "{{ monthlyProjection }}"
+                  currency: "{{ currency }}"
+              input:
+                value: "{{ name }}"
+                key: price
+                required: true
+                checked: "{{ default }}"
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.MODALS_VPN.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.MODALS_VPN.CANCEL.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.MODALS_VPN.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.MODALS_VPN.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.MODALS_VPN.CANCEL_EDIT.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.MODALS_VPN.CANCEL_EDIT.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.ACTION_MESSAGES.PENDING.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.ACTION_MESSAGES.EDIT.MESSAGE
+    buttons: >-
+      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.ACTION_MESSAGES.PENDING.GHOST_BUTTON

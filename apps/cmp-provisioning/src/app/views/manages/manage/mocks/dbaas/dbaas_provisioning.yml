@@ -1,0 +1,1018 @@
+kind: Template
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.TITLE
+  onDuplicate:
+    title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.DUPLICATE.TITLE
+    concatLabel: PROVISIONING_FILE.SHARED.PROVISIONING.DUPLICATE.CONCAT_LABEL
+  steps:
+    # Info DBaaS
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.TITLE
+      widget:
+        - layout: form
+          description: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.DESCRIPTION
+          elements:
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.DBAAS_NAME.LABEL
+              input:
+                key: name
+                type: text
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.DBAAS_NAME.PLACEHOLDER
+                minLength: 4
+                maxLength: 50
+                pattern:
+                  - pattern: '^[a-z\d-]{0,50}$'
+                  - startEndWith: "^(?!-).*[^-]$"
+                  - lowerCaseLetter: "[a-z]"
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.DBAAS_NAME.FILL_INFO
+                markAsCopyOnDuplicate: true
+                validationBE:
+                  verb: post
+                  service: deployment ## web
+                  url: /web/dbaas/validate?id={{ deploymentId }}
+                  body: provisioning
+                  filterErrorByKey: Name
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.DBAAS_NAME.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.DBAAS_NAME.ERRORS_MESSAGE.PATTERN
+                  startEndWith: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.DBAAS_NAME.ERRORS_MESSAGE.STARTENDWITH
+                  lowerCaseLetter: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.DBAAS_NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.DBAAS_NAME.ERRORS_MESSAGE.MINLENGTH
+                  alreadyExist: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.DBAAS_NAME.ERRORS_MESSAGE.ALREADY_EXIST
+            - summaryType: lengthWithLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.TAG.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.TAG.OPTIONAL_LABEL
+              input:
+                key: tag
+                type: tag
+                required: false
+                maxItems: 5
+                minLength: 4
+                maxLength: 20
+                separatorKeysCode:
+                  - 32
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER
+                secondaryPlaceholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER_2
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.TAG.FILL_INFO
+                pattern: '^[A-Za-z\d-]+$'
+                validationBE:
+                  verb: post
+                  service: deployment ## web
+                  url: /web/dbaas/validate
+                  body: provisioning
+                  filterErrorByKey: Tags
+                errors:
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.MINLENGTH
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.PROJECT.LABEL
+              input:
+                key: project
+                type: select
+                required: true
+                disabledOnEdit: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.PROJECT.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.PROJECT.PLACEHOLDER
+                selected: default
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.DBAAS_INFORMATION.FORM_FIELDS.PROJECT.FILL_INFO
+                datasource: projects
+                model:
+                  value: "{{ id }}"
+                  label: "{{ name }}"
+                  default: "{{ defaultProject }}"
+    # Position
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.POSITION.TITLE
+      widget:
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.POSITION.INFO_MESSAGE
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.POSITION.DESCRIPTION
+        - layout: tiles
+          datasource: regions
+          model:
+            summaryType: customLabel
+            customLabel: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SUMMARY_LABEL
+            shortLabel: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SHORT_LABEL
+            label: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.LABEL
+            input:
+              checked: true
+              value: "{{ value }}"
+              key: location
+              required: true
+              icon: "{{ flag }}"
+              disabled: "{{ unavailable }}"
+              disabledOnEdit: true
+        - layout: form
+          elements:
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.POSITION.DATA_CENTER.LABEL
+              paragraph: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.POSITION.DATA_CENTER.PARAGRAPH
+              input:
+                key: datacenter
+                type: radio
+                required: true
+                disabledOnEdit: true
+                datasource: "regions[location].datacenters"
+                observe: location
+                observeValuePath: value
+                randomsort: true
+                model:
+                  label: "{{ name }}"
+                  value: "{{ name }}"
+    # Engine
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.CONFIGURATION.TITLE
+      widget:
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.CONFIGURATION.DESCRIPTION
+        - layout: cardsselect
+          onCart: true
+          observe: location
+          api:
+            verb: get
+            service: deployment
+            url: /web/dbaas/engines?resource={{ provisioning }}
+            model:
+              label: "{{ productName }}"
+              summaryType: label
+              isDefault: "{{ isDefault }}"
+              icon: "{{ icon }}"
+              groupBy: "{{ productName }}"
+              name: "{{ name }}"
+              addons: "{{ addons }}"
+              style:
+                width: 80px
+              input:
+                value: "{{ id }}"
+                key: engine
+                required: true
+                checked: "{{ isDefault }}"
+                disabledOnEdit: true
+
+    #Taglia
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.FLAVOR.TITLE
+      widget:
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.FLAVOR.DESCRIPTION
+        - layout: tabs
+          observe: engine
+          onInit: true
+          api:
+            verb: get
+            service: deployment
+            url: /web/dbaas/ecommerce/variants?name=DBaaS&resource={{ provisioning }}
+            #ecommerce: false
+            groupBy: attributes.category
+            model:
+              disabledOnEdit: true
+              widget:
+                #categories
+                - layout: cards
+                  dataFromParent: true
+                  onCart: true
+                  model:
+                    - label: "{{ name }}"
+                      summaryType: label
+                      description: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.FLAVOR.FORM_FIELDS.FLAVOR.CARD.FROM_TO
+                      subLabel:
+                        type: currency
+                        params:
+                          value: "{{ price }}"
+                          currency: "{{ currency }}"
+                          label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.FLAVOR.FORM_FIELDS.FLAVOR.CARD.HOUR
+                      list:
+                        - label: >-
+                            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.FLAVOR.FORM_FIELDS.INSTANCE.CPU
+                          value: "{{ attributes.cpu }}"
+                        - label: >-
+                            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.FLAVOR.FORM_FIELDS.INSTANCE.RAM
+                          value: "{{ attributes.ram }}"
+                      input:
+                        value: "{{ name }}"
+                        key: flavor
+                        required: true
+                        disabledOnEdit: true
+                        disabled: '{{ disabled }}'
+                #        - layout: price
+                #          #datasource: context.volumeprice
+                #          observe: sizevolume
+                #          observeValuePath: value
+                #          api:
+                #            verb: get
+                #            service: deployment
+                #            url: /web/dbaas/ecommerce/variants?name=DBaaS&resource={{ provisioning }}
+                #            model:
+                #              - contentStart:
+                #                  suffix: "PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.COST_PER_GB.TITLE"
+                #                  size: "md"
+                #                  color: "default"
+                #                contentEnd:
+                #                  suffix: "PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.COST_PER_GB.PARAGRAPH"
+                #                  params:
+                #                    multipleValue: true
+                #                    value: 0.00005 #"{{ hourlyPrice }}"
+                #                    currency: "EUR" #"{{ currency }}"
+                #                  size: "md"
+                #                  color: "info"
+                #                  isBold: true
+
+    #Storage
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.TITLE
+      widget:
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.DESCRIPTION
+        #        - layout: paragraph
+        #          title:
+        #            label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.TITLE
+        - layout: form
+          elements:
+            - summaryType: customLabel
+              customLabel: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.LIMIT_RANGE.SUMMARY_LABEL
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.LIMIT_RANGE.LABEL
+              #              optionLabel: >-
+              #                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.LIMIT_RANGE.OPTIONAL_LABEL
+              input:
+                type: number
+                key: storageSizeGb
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.LIMIT_RANGE.PLACEHOLDER
+                required: true
+                datasource: regions #context.volumelimit[location].configuration.extraInfo
+                observe: location
+                observeValuePath: value
+                minValueAsDefault: false
+                currentValueAsMin: true
+                model:
+                  min: 10 #"{{ minVolume }}"
+                  max: 100 #"{{ maxVolume }}"
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.LIMIT_RANGE.FILL_INFO
+                errors:
+                  range: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.LIMIT_RANGE.ERRORS_MESSAGE.RANGE
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.LIMIT_RANGE.ERRORS_MESSAGE.REQUIRED
+            - input:
+                key: autoscaling
+                type: toggle
+                value: true
+                disabledOnEdit: true
+                options:
+                  - value: 'true'
+                    label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.AUTOSCALING.TOGGLE
+                  - value: 'false'
+                    label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.AUTOSCALING.TOGGLE
+        - layout: conditional
+          onInit: true
+          observe: autoscaling
+          observeCallback:
+            if: true
+            then:
+              - enable
+            else:
+              - disable
+          then:
+            - layout: text
+              #initializeOn:
+              #  - create
+              labels:
+                - text: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.AUTOSCALING.DESCRIPTION
+            - layout: form
+              elements:
+                - align: inline
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.AUTOSCALING.AVAILABLESPACE
+                  input:
+                    type: number
+                    key: availableSpace
+                    required: true
+                    datasource: regions
+                    observe:
+                      - observeKey: location
+                      - observeKey: storageSizeGb
+                    observeValuePath: value
+                    minValueAsDefault: false
+                    disabledOnEdit: true
+                    model:
+                      min: 1
+                      max: 99
+                    validationBE:
+                      verb: post
+                      service: deployment
+                      url: /web/dbaas/validate?id={{ deploymentId }}
+                      body: provisioning
+                      filterErrorByKey: AvailableSpace
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.AUTOSCALING.AVAILABLESPACE
+                    infoLabel: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.AUTOSCALING.AVAILABLESPACEINFO
+                    errors:
+                      required: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.LIMIT_RANGE.ERRORS_MESSAGE.REQUIRED
+                      range: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.LIMIT_RANGE.ERRORS_MESSAGE.RANGE
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.AUTOSCALING.STEPSIZE
+                  align: inline
+                  input:
+                    type: number
+                    key: stepSize
+                    required: true
+                    datasource: regions
+                    observe:
+                      - observeKey: location
+                      - observeKey: storageSizeGb
+                    observeValuePath: value
+                    minValueAsDefault: false
+                    disabledOnEdit: true
+                    model:
+                      min: 1
+                      max: 10
+                    validationBE:
+                      verb: post
+                      service: deployment
+                      url: /web/dbaas/validate?id={{ deploymentId }}
+                      body: provisioning
+                      filterErrorByKey: StepSize
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.AUTOSCALING.STEPSIZE
+                    infoLabel: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.AUTOSCALING.STEPSIZEINFO
+                    errors:
+                      required: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.LIMIT_RANGE.ERRORS_MESSAGE.REQUIRED
+                      range: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.LIMIT_RANGE.ERRORS_MESSAGE.RANGE
+          else:
+            - layout: text
+              #initializeOn:
+              #  - create
+              labels:
+                - text: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.AUTOSCALING.DESCRIPTION
+            - layout: message
+              #initializeOn:
+              #  - create
+              type: warning
+              description: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.STORAGE.AUTOSCALING.WARNING
+
+    # Networking
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.TITLE
+      widget:
+        - layout: containerCard
+          classData: col-md-12 p-0
+          data:
+            - id: block_networking
+              title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.BOX_INFO.TITLE
+              #              badge:
+              #                label: >-
+              #                  PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.CONTROL_PLANE.BADGE_LABEL
+              bodyCustom:
+                description: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.BOX_INFO.ROW_1
+                rowsDescription:
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.BOX_INFO.ROW_2
+                    class: text-gray
+              icon: web
+              hasInfo: link-external
+              hasFooter: false
+              infoClick:
+                external: false
+                type: typology
+                typologyId: vpc
+                openTarget: _blank
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.MESSAGE.TITLE
+        - layout: form
+          title: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.VPC.TITLE
+          elements:
+            - input:
+                key: vpcPreset
+                observe:
+                  - observeKey: location
+                  - observeKey: project
+                api:
+                  verb: get
+                  service: deployment
+                  url: /web/vpcs/hasVpc?projectId={{ project }}&location={{ location }}
+                  model:
+                    value: "{{ value }}"
+                    #disabled: "{{ hidden }}"
+                    hidden: true #"{{ value }}"
+
+                disabledOnEdit: true
+                type: toggle
+                options:
+                  - value: "true"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.VPCPRESET.OPTIONS.ACTIVE.TITLE
+                  - value: "false"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.VPCPRESET.OPTIONS.NOT_ACTIVE.TITLE
+                prefillRules:
+                  duplicable: false
+        - layout: conditional
+          initializeOn:
+            - create
+          observe: vpcPreset
+          observeCallback:
+            if: true
+            then:
+              - enable
+            else:
+              - disable
+          then: # "IN PRESENZA DI VPC " -> (default) SUL PROGETTO DI DESTINAZIONE CON ALMENO 1 SUBNET (DHCP attivo) e 1 SG
+            - layout: form
+              elements:
+                - input:
+                    key: autoConfig
+                    observe:
+                      - observeKey: location
+                      - observeKey: project
+                    api:
+                      verb: get
+                      service: deployment
+                      url: /web/dbaas/autoconfig?projectId={{ project }}&location={{ location }}
+                      model:
+                        value: "{{ value }}"
+                        disabled: "{{ hidden }}"
+                    #                        hidden: "{{ hidden }}"
+                    disabledOnEdit: true
+                    type: toggle
+                    options:
+                      - value: "true"
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.VPCPRESET.OPTIONS.ACTIVE.TITLE
+                      - value: "false"
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.VPCPRESET.OPTIONS.NOT_ACTIVE.TITLE
+                    prefillRules:
+                      duplicable: false
+
+            - layout: conditional
+              onInit: true
+              observe: autoConfig
+              observeCallback:
+                if: true
+                then:
+                  - enable
+                else:
+                  - disable
+              then: # AUTOCONFIG ATTIVO
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.VPC.LABEL
+                      input:
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/vpcs/select?field=name&JustActive=true&Location={{ location }}&ProjectId={{ project }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.VPC.FILL_INFO
+                        observe:
+                          - observeKey: location
+                          - observeKey: project
+                        onInit: true
+                        disabledOnEdit: true
+                        key: vpc
+                        type: select
+                        required: true
+                        disabled: true
+                        prefillRules:
+                          duplicable: false
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.SUBNET.LABEL
+                      input:
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/subnets/select?field=name&JustActive=true&vpcUri={{ vpc }}&dhcp=true
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.SUBNET.FILL_INFO
+                        observe: vpc
+                        observeCallback:
+                          if: valued
+                          then:
+                            actions:
+                              - show
+                          else:
+                            actions:
+                              #- hide
+                              - clearSelection
+                        onInit: false
+                        key: subnet
+                        type: select
+                        required: true
+                        disabled: true
+                        prefillRules:
+                          duplicable: false
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.FORM_FIELDS.NAME.LABEL
+                      input:
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/securitygroups/select?field=name&JustActive=true&vpcUri={{ vpc }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.FORM_FIELDS.SG.FILL_INFO
+                        observe: vpc
+                        observeCallback:
+                          if: valued
+                          then:
+                            actions:
+                              - show
+                          else:
+                            actions:
+                              #- hide
+                              - clearSelection
+                        onInit: false
+                        disabledOnEdit: true
+                        key: securityGroup
+                        type: select
+                        required: true
+                        disabled: true
+                        prefillRules:
+                          duplicable: false
+              else: # AUTOCONFIG DISATTIVATO
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.VPC.LABEL
+                      input:
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/vpcs/select?field=name&JustActive=true&Location={{ location }}&ProjectId={{ project }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.VPC.FILL_INFO
+                        observe:
+                          - observeKey: location
+                          - observeKey: project
+                        onInit: true
+                        disabledOnEdit: true
+                        key: vpc
+                        type: select
+                        required: true
+                        prefillRules:
+                          duplicable: false
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.SUBNET.LABEL
+                      input:
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/subnets/select?field=name&JustActive=true&vpcUri={{ vpc }}&dhcp=true
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.SUBNET.FILL_INFO
+                        observe: vpc
+                        observeCallback:
+                          if: valued
+                          then:
+                            actions:
+                              - show
+                          else:
+                            actions:
+                              #- hide
+                              - clearSelection
+                        onInit: false
+                        disabledOnEdit: true
+                        key: subnet
+                        type: select
+                        required: true
+                        prefillRules:
+                          duplicable: false
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.FORM_FIELDS.NAME.LABEL
+                      input:
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/securitygroups/select?field=name&JustActive=true&vpcUri={{ vpc }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.FORM_FIELDS.SG.FILL_INFO
+                        observe: vpc
+                        observeCallback:
+                          if: valued
+                          then:
+                            actions:
+                              - show
+                          else:
+                            actions:
+                              #- hide
+                              - clearSelection
+                        onInit: false
+                        disabledOnEdit: true
+                        key: securityGroup
+                        type: select
+                        required: true
+                        prefillRules:
+                          duplicable: false
+
+          else: # "IN ASSENZA DI VPC" -> SUL PROGETTO DI DESTINAZIONE
+            - layout: form
+              initializeOn:
+                - create
+              elements:
+                - input:
+                    key: autoConfig
+                    onInit: true
+                    datasource: "context"
+                    model:
+                      value: true
+                      disabled: true
+                    disabledOnEdit: true
+                    type: toggle
+                    options:
+                      - value: "true"
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.VPCPRESET.OPTIONS.ACTIVE.TITLE
+                      - value: "false"
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.VPCPRESET.OPTIONS.NOT_ACTIVE.TITLE
+            - layout: form
+              initializeOn:
+                - create
+              elements:
+                - summaryType: inputValue
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.VPC.LABEL
+                  input:
+                    key: vpc
+                    type: text
+                    datasource: "context.vpc[location]"
+                    observe: location
+                    observeValuePath: location
+                    model:
+                      value: "{{ name }}"
+                    required: true
+                    disabled: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.VPC.PLACEHOLDER
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.VPC.FILL_INFO
+                    prefillRules:
+                      duplicable: false
+            - layout: form
+              initializeOn:
+                - create
+              elements:
+                - summaryType: inputValue
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.SUBNET.LABEL
+                  input:
+                    key: subnet
+                    type: text
+                    datasource: "context.subnetPreset[location]"
+                    observe: location
+                    observeValuePath: location
+                    model:
+                      value: "{{ name }}"
+                    required: true
+                    disabled: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.SUBNET.PLACEHOLDER
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.SUBNET.FILL_INFO
+                    prefillRules:
+                      duplicable: false
+            - layout: form
+              initializeOn:
+                - create
+              elements:
+                - summaryType: inputValue
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.SG.LABEL
+                  input:
+                    key: securityGroup
+                    type: text
+                    datasource: "context.securityGroup[location]"
+                    observe: location
+                    observeValuePath: location
+                    model:
+                      value: "{{ name }}"
+                    required: true
+                    disabled: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.SG.PLACEHOLDER
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.SG.FILL_INFO
+        #            EDIT
+        - layout: form
+          initializeOn:
+            - edit
+          elements:
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.VPC.LABEL
+              input:
+                api:
+                  verb: get
+                  service: deployment
+                  url: /web/vpcs/select?field=name&JustActive=true&Location={{ location }}&ProjectId={{ project }}
+                model:
+                  value: "{{ key }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                selected: default
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.VPC.FILL_INFO
+                #                    observe:
+                #                      - observeKey: location
+                #                      - observeKey: project
+                disabledOnEdit: true
+                key: vpc
+                type: select
+                required: true
+                disabled: true
+        - layout: form
+          initializeOn:
+            - edit
+          elements:
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.SUBNET.LABEL
+              input:
+                api:
+                  verb: get
+                  service: deployment
+                  url: /web/subnets/select?field=name&JustActive=true&vpcUri={{ vpc }}&dhcp=true
+                model:
+                  value: "{{ key }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                selected: default
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.PRESET.SUBNET.FILL_INFO
+                #                    observe:
+                #                      - observeKey: vpc
+                key: subnet
+                type: select
+                required: true
+                disabled: true
+        - layout: form
+          initializeOn:
+            - edit
+          elements:
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.FORM_FIELDS.NAME.LABEL
+              input:
+                api:
+                  verb: get
+                  service: deployment
+                  url: /web/securitygroups/select?field=name&JustActive=true&vpcUri={{ vpc }}
+                model:
+                  value: "{{ key }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                selected: default
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.FORM_FIELDS.SG.FILL_INFO
+                #                    observe:
+                #                      - observeKey: vpc
+                disabledOnEdit: true
+                key: securityGroup
+                type: select
+                required: true
+                disabled: true
+
+
+        # ELASTIC IP
+        - layout: form
+          initializeOn:
+            - create
+          elements:
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.ELASTIC_IP.TITLE
+              input:
+                key: addElasticIp
+                type: toggle
+                #model:
+                #  hidden: "{{ hidden }}"
+                #  value: "{{ value }}"
+                value: false
+                disabledOnEdit: true
+                onCart: true
+                options:
+                  - value: "true"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.ELASTIC_IP.OPTIONS.ACTIVE.TITLE
+                  - value: "false"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.ELASTIC_IP.OPTIONS.NOT_ACTIVE.TITLE
+        - layout: conditional
+          initializeOn:
+            - create
+          onInit: true
+          observe: addElasticIp
+          observeCallback:
+            if: true
+            then:
+              - enable
+            else:
+              - disable
+          then:
+            - layout: form
+              elements:
+                - input:
+                    key: addElasticIpType
+                    type: radio
+                    required: true
+                    disabledOnEdit: true
+                    onCart: true
+                    selected: "Upselling"
+                    radioList:
+                      - label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.ELASTIC_IP.OPTIONS.ACTIVE.CHOICES.BUY_IP.TITLE
+                        value: "Upselling"
+                      - label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.ELASTIC_IP.OPTIONS.ACTIVE.CHOICES.SELECT_IP.TITLE
+                        value: "User"
+            - layout: conditional
+              onInit: true
+              observe: addElasticIpType
+              observeValuePath: value
+              observeCallback:
+                if: "User"
+                then:
+                  - enable
+                else:
+                  - disable
+              then:
+                - layout: form
+                  elements:
+                    - input:
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/elasticIps/select?field=name&status=NotUsed&Location={{ location }}&ProjectId={{ project }}
+                        observe:
+                          - observeKey: location
+                          - observeKey: project
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                        #selected: default
+                        onInit: true
+                        onCart: true
+                        disabledOnEdit: true
+                        key: elasticIp
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.ELASTIC_IP.OPTIONS.ACTIVE.CHOICES.SELECT_IP.PLACEHOLDER
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.ELASTIC_IP.OPTIONS.ACTIVE.CHOICES.SELECT_IP.FILL_INFO
+                        #prefillRules:
+                        #  duplicable: false
+
+    # Pricing plan
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.PRICING_PLAN.TITLE
+      widget:
+        - layout: cards
+          observe: location
+          onInit: true
+          onCart: true
+          updateOnItemChange:
+            - engine
+            - flavor
+            - storageSizeGb
+          api:
+            verb: get
+            service: deployment
+            url: /web/dbaas/ecommerce/plans?resource={{ provisioning }}
+            model:
+              summaryType: label
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.PRICING_PLAN.RATE.{{ name }}
+              price:
+                current:
+                  label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.PRICING_PLAN.PRICE.{{ name }}
+                  value: "{{ price }}"
+                  currency: "{{ currency }}"
+                oldValue:
+                  label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.SECTION.PRICING_PLAN.RATE.MONTHLY_PROJECTION
+                  value: "{{ monthlyProjection }}"
+                  currency: "{{ currency }}"
+              input:
+                value: "{{ name }}"
+                key: billingPeriod
+                required: true
+                checked: "{{ default }}"
+
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.MODALS_DBAAS.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.MODALS_DBAAS.CANCEL.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.MODALS_DBAAS.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.MODALS_DBAAS.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.MODALS_DBAAS.CANCEL_EDIT.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.MODALS_DBAAS.CANCEL_EDIT.PARAGRAPHS_1
+    duplicate:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.MODALS_DBAAS.CANCEL_DUPLICATION.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.MODALS_DBAAS.CANCEL_DUPLICATION.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.SPEC.MODALS_DBAAS.CANCEL_DUPLICATION.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.ACTION_MESSAGES.PENDING.MESSAGE
+      duplicate: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.ACTION_MESSAGES.DUPLICATE.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.ACTION_MESSAGES.EDIT.MESSAGE
+    buttons: >-
+      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.ACTION_MESSAGES.PENDING.GHOST_BUTTON

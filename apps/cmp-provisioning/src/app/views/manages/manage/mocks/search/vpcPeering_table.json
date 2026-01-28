@@ -1,0 +1,457 @@
+{
+    "_id": {
+      "$oid": "66f40bb416a337780eaf9b34"
+    },
+    "entity": "vpcPeering",
+    "api": {
+      "verb": "get",
+      "service": "deployment",
+      "endpoint": "/web/vpcPeerings/search?vpcUri={uri}&filter=vpc.id:eq({parentId})",
+      "parameters": {
+        "filters": [],
+        "limit": 8,
+        "orders": [
+          {
+            "dir": "desc",
+            "prop": "default"
+          },
+          {
+            "dir": "desc",
+            "prop": "creationdate"
+          }
+        ],
+        "page": 0,
+        "search": "",
+        "dataLimits": [
+          {
+            "name": "8",
+            "Value": 8
+          },
+          {
+            "name": "15",
+            "Value": 15
+          },
+          {
+            "name": "25",
+            "Value": 25
+          },
+          {
+            "name": "50",
+            "Value": 50
+          }
+        ]
+      }
+    },
+    "filters": {
+      "data": [
+        {
+          "key": "vpcOrigin",
+          "name": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.VPC_SOURCE",
+          "path": "properties.configuration",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/vpcPeerings/select?field=vpcOrigin&vpcUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": false,
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.REFACTOR_VALUE.CONFIG"
+        },
+        {
+          "key": "remoteVpc",
+          "name": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.VPC_DESTINATION",
+          "path": "",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/vpcPeerings/select?field=remoteVpc&vpcUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": true,
+            "clearable": true,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "routesNumber",
+          "name": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.ROUTES_NUMBER",
+          "path": "properties.range.gateway",
+          "type": "number_array_count",
+          "nameTranslate": true,
+          "filter_type": "fromToNumber",
+          "filter_function": "between",
+          "filter_options": {
+            "items": {
+              "endpoint": null,
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "tag",
+          "name": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.TAG",
+          "path": "tag",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "in",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/vpcPeerings/select?field=tag&vpcUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": true,
+            "clearable": true,
+            "multiple": true,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "status",
+          "name": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.STATUS",
+          "path": "state.name",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/vpcPeerings/select?field=status&vpcUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true,
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+        },
+        {
+          "key": "creationDate",
+          "name": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.DATE",
+          "path": "creationDate",
+          "type": "datetime",
+          "nameTranslate": true,
+          "filter_type": "calendar",
+          "filter_function": "between",
+          "filter_options": {
+            "items": {
+              "endPoint": null,
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.CALENDAR_PLACEHOLDER",
+            "state": "default",
+            "singleDatePicker": false,
+            "isDisabled": false
+          },
+          "readFE": true
+        }
+      ],
+      "search": {
+        "keys": [
+          "name"
+        ],
+        "name": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.FILTER_TABLE.SEARCH_PLACEHOLDER"
+      },
+      "buttons": [],
+      "manageColumns": true,
+      "selectionType": "none"
+    },
+    "multipleActions": [
+      {
+        "name": "PROJECT.DETAIL.RESOURCES.TABLE.MULTIPLE_ACTION.XLS",
+        "key": "export",
+        "endpoint": "/api/v1/user/deployments/typology/{typologyId}/export-deployments",
+        "service": "deployment",
+        "verb": "get",
+        "tame": null,
+        "disabled": false,
+        "opaPropertyName": null
+      }
+    ],
+    "actions": [
+      {
+        "name": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.MORE_ACTION.DETAIL",
+        "key": "detail",
+        "deploymentParentId": true
+      },
+      {
+        "name": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.MORE_ACTION.DELETE",
+        "key": "delete",
+        "endpoint": "{uri}",
+        "service": "resource",
+        "verb": "delete",
+        "toast": {
+          "message": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.ACTION_MESSAGES.DELETE.MESSAGE"
+        }
+      }
+    ],
+    "columns": [
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.NAME",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": true,
+        "frozenRight": false,
+        "key": "name",
+        "sort": true,
+        "type": "link",
+        "show": {
+          "value": true,
+          "disabled": true
+        },
+        "tags": [
+          {
+            "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.DEFAULT",
+            "key": "properties.default",
+            "class": "bg-blue-gradient",
+            "condition": {
+              "key": "state.name",
+              "differentValue": "InCreation"
+            }
+          }
+        ],
+        "more": [],
+        "optionsType": {
+          "opaKey": "detail",
+          "deploymentParentId": true
+        },
+        "sortFieldKey": "name"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.VPC_SOURCE",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "vpc.vpcOrigin",
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": false,
+          "disabled": true
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {},
+        "sortFieldKey": "vpcOrigin"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.VPC_DESTINATION",
+        "flexGrow": 2,
+        "width": 200,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "vpc.vpcDestination",
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {
+          "concatString": [
+            "properties.network.rete",
+            "properties.network.host"
+          ],
+          "concatStringSeparator": "/"
+        },
+        "sortFieldKey": "remoteVpc"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.ROUTES_NUMBER",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "route.routeNumber",
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "sortFieldKey": "routesNumber"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.TAG",
+        "flexGrow": 2,
+        "width": 200,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "tag",
+        "sort": true,
+        "type": "arrayToString",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "sortFieldKey": "tag"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.STATUS",
+        "flexGrow": 2,
+        "width": 200,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "state.name",
+        "sort": true,
+        "type": "state",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE",
+          "state": {
+            "skin": "state.badge",
+            "text": "state.name"
+          }
+        },
+        "sortFieldKey": "status"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.COLUMN.DATE",
+        "flexGrow": 2,
+        "width": 200,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "creationDate",
+        "refactorValue": null,
+        "sort": true,
+        "type": "date",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null,
+        "sortFieldKey": "creationDate"
+      },
+      {
+        "label": null,
+        "flexGrow": 1,
+        "width": 100,
+        "frozenLeft": false,
+        "frozenRight": true,
+        "key": "",
+        "refactorValue": null,
+        "sort": false,
+        "type": "more",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null
+      }
+    ],
+    "emptyTemplate": {
+      "titles": [
+        {
+          "label": "PROVISIONING.MANAGE.NETWORKING.PEERING.TABLE.EMPTY_TEMPLATE_TABLE.TITLE.ROW_1",
+          "classCustom": "fw-bold"
+        }
+      ],
+      "buttons": [],
+      "icon": "cloud-peering"
+    },
+    "modal": {
+      "deleteAction": {
+        "button": [
+          {
+            "label": "PROVISIONING.MANAGE.NETWORKING.PEERING.DETAIL.MODAL.DELETE.BUTTON_DELETE",
+            "skin": "danger"
+          },
+          {
+            "label": "PROVISIONING.DEPLOYMENT_MODAL.DELETE.BUTTON_CANCEL",
+            "skin": "primary"
+          }
+        ],
+        "title": "PROVISIONING.MANAGE.NETWORKING.PEERING.DETAIL.MODAL.DELETE.TITLE",
+        "keyword": true,
+        "widget": [
+          {
+            "layout": "paragraph",
+            "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.DETAIL.MODAL.DELETE.PARAGRAPH",
+            "listStyle": "dots",
+            "list": "{{ rowSelected.name }}"
+          },
+          {
+            "layout": "conditional",
+            "if": "{{ rowSelected.route.routeNumber }}",
+            "then": [
+              {
+                "layout": "message",
+                "type": "warning",
+                "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.PEERING.DETAIL.MODAL.DELETE.BANNER.MESSAGE",
+                "direction": "vertical"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }

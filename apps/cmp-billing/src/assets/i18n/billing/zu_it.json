@@ -1,0 +1,276 @@
+{
+  "BILLING_FILE": {
+    "LOADING": "crwdns1186461:0crwdne1186461:0",
+    "BILLING": {
+      "TITLE": "crwdns1186463:0crwdne1186463:0",
+      "BACKLINK": "crwdns1647900:0crwdne1647900:0",
+      "ALERT": "crwdns1186465:0crwdne1186465:0",
+      "ALERT_MFE": "crwdns1246580:0crwdne1246580:0",
+      "MORE_INFO": "crwdns1186467:0crwdne1186467:0",
+      "WALLET": {
+        "HEADER": "crwdns1186469:0crwdne1186469:0",
+        "TITLE": "crwdns1186471:0crwdne1186471:0",
+        "RECHARGE": "crwdns1595302:0crwdne1595302:0",
+        "TEXT": "crwdns1186473:0crwdne1186473:0",
+        "FIDO_TITLE": "crwdns1218750:0crwdne1218750:0",
+        "PLAFOND_TITLE": "crwdns1186475:0crwdne1186475:0",
+        "FIDO_TEXT": "crwdns1186477:0crwdne1186477:0",
+        "PLAFOND_TEXT": "crwdns1186479:0crwdne1186479:0"
+      },
+      "SERVICE": {
+        "TITLE": "crwdns1186481:0crwdne1186481:0",
+        "ACTIVE_SERVICES": "crwdns1186483:0crwdne1186483:0",
+        "ALL_SERVICES": "crwdns1186485:0crwdne1186485:0",
+        "LIST_TABLE": {
+          "HEADER_COLUMN": {
+            "NAME": "crwdns1186487:0crwdne1186487:0",
+            "CATEGORY": "crwdns1186489:0crwdne1186489:0",
+            "TIPOLOGY": "crwdns1186491:0crwdne1186491:0",
+            "FIRST_ACTIVATION": "crwdns1186493:0crwdne1186493:0",
+            "BILLING_FREQUENCY": "crwdns1186495:0crwdne1186495:0",
+            "VALID_UNTIL": "crwdns1186497:0crwdne1186497:0",
+            "STATE": "crwdns1186499:0crwdne1186499:0"
+          }
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+          "ACTIVE_SERVICES": {
+            "TITLE": {
+              "ROW_1": "crwdns1186501:0crwdne1186501:0",
+              "ROW_2": "crwdns1186503:0crwdne1186503:0"
+            }
+          },
+          "ALL_SERVICES": {
+            "TITLE": {
+              "ROW_1": "crwdns1186505:0crwdne1186505:0",
+              "ROW_2": "crwdns1186507:0crwdne1186507:0"
+            }
+          }
+        }
+      },
+      "CHARGE": {
+        "TITLE": "crwdns1186509:0crwdne1186509:0",
+        "TITLE_2": "crwdns1239010:0crwdne1239010:0",
+        "LIST_TABLE": {
+          "HEADER_COLUMN": {
+            "NAME": "crwdns1186511:0crwdne1186511:0",
+            "CATEGORY": "crwdns1186513:0crwdne1186513:0",
+            "TIPOLOGY": "crwdns1186515:0crwdne1186515:0",
+            "DATA_CENTER": "crwdns1186517:0crwdne1186517:0",
+            "CHARGE_DATA": "crwdns1186519:0crwdne1186519:0",
+            "QUANTITY": "crwdns1186521:0crwdne1186521:0",
+            "TOTAL_PRICE": "crwdns1186523:0crwdne1186523:0"
+          }
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+          "TITLE": {
+            "ROW_1": "crwdns1186525:0crwdne1186525:0",
+            "ROW_2": "crwdns1186527:0crwdne1186527:0",
+            "ROW_2_MFE": "crwdns1323812:0crwdne1323812:0"
+          }
+        },
+        "CHART": {
+          "TITLE": "crwdns1186529:0crwdne1186529:0",
+          "TOTAL_AMOUNT": "crwdns1239012:0crwdne1239012:0",
+          "LABEL": {
+            "DAY": "crwdns1339338:0crwdne1339338:0",
+            "WEEK": "crwdns1339340:0crwdne1339340:0",
+            "MONTH": "crwdns1339342:0crwdne1339342:0"
+          },
+          "FILTERS": {
+            "SELECT_INTERVAL": "crwdns1186531:0crwdne1186531:0",
+            "CHOSE_INTERVAL": "crwdns1186533:0crwdne1186533:0",
+            "CONFIRM_INTERVAL": "crwdns1186535:0crwdne1186535:0",
+            "SELECT_PRODUCT": "crwdns1186537:0crwdne1186537:0",
+            "SELECT_PRODUCT_CATEGORY": "crwdns1186539:0crwdne1186539:0",
+            "SELECT_PRODUCT_TIPOLOGY": "crwdns1186541:0crwdne1186541:0",
+            "LAST_HOUR": "crwdns1186543:0crwdne1186543:0",
+            "LAST_DAY": "crwdns1186545:0crwdne1186545:0",
+            "LAST_WEEK": "crwdns1186723:0crwdne1186723:0",
+            "LAST_MONTH": "crwdns1186549:0crwdne1186549:0",
+            "ALL": "crwdns1198794:0crwdne1198794:0",
+            "ALL_CATEGORIES": "crwdns1239014:0crwdne1239014:0",
+            "REMOVE_ALL_FILTERS": "crwdns1239016:0crwdne1239016:0",
+            "PRODUCT": "crwdns1239018:0crwdne1239018:0",
+            "INTERVAL": "crwdns1239020:0crwdne1239020:0"
+          },
+          "ACTIONS": {
+            "HANDLE_CHARTS": "crwdns1186551:0crwdne1186551:0",
+            "RESET": "crwdns1186553:0crwdne1186553:0",
+            "APPLY": "crwdns1186555:0crwdne1186555:0",
+            "UPDATE_DATA": "crwdns1186557:0crwdne1186557:0",
+            "DATA_UPDATED_TO": "crwdns1186559:0crwdne1186559:0",
+            "FULLSCREEN": "crwdns1186561:0crwdne1186561:0",
+            "SIZE": {
+              "SMALL": "crwdns1186563:0crwdne1186563:0",
+              "MEDIUM": "crwdns1186565:0crwdne1186565:0",
+              "LARGE": "crwdns1186567:0crwdne1186567:0"
+            },
+            "EXPORT": "crwdns1186569:0crwdne1186569:0",
+            "DOWNLOAD": "crwdns1186571:0crwdne1186571:0"
+          },
+          "MODAL": {
+            "INFO": {
+              "HEADER": "crwdns1186573:0crwdne1186573:0",
+              "TITLE": "crwdns1186575:0crwdne1186575:0",
+              "TEXT": "crwdns1186577:0crwdne1186577:0",
+              "TEXT_MFE": "crwdns1339344:0crwdne1339344:0"
+            },
+            "DOWNLOAD": {
+              "HEADER": "crwdns1186579:0crwdne1186579:0",
+              "TEXT": "crwdns1186581:0crwdne1186581:0",
+              "JPG": "crwdns1186583:0crwdne1186583:0",
+              "PNG": "crwdns1186585:0crwdne1186585:0"
+            },
+            "EXPORT": {
+              "HEADER": "crwdns1186589:0crwdne1186589:0",
+              "TEXT": "crwdns1186591:0crwdne1186591:0",
+              "XLS": "crwdns1186593:0crwdne1186593:0",
+              "CSV": "crwdns1186595:0crwdne1186595:0"
+            }
+          },
+          "FULLSCREEN": {
+            "INTERVAL": "crwdns1198796:0crwdne1198796:0",
+            "CATEGORY": "crwdns1198798:0crwdne1198798:0",
+            "TYPOLOGY": "crwdns1198800:0crwdne1198800:0",
+            "PRODUCTS": "crwdns1198802:0crwdne1198802:0",
+            "PRODUCT": "crwdns1198804:0crwdne1198804:0"
+          }
+        }
+      },
+      "CHARGE_SUM_CARD": {
+        "HEADER": "crwdns1198806:0crwdne1198806:0",
+        "TITLE": "crwdns1198808:0crwdne1198808:0",
+        "TEXT": "crwdns1198810:0crwdne1198810:0"
+      },
+      "CHARGE_DETAIL": {
+        "TITLE": "crwdns1186597:0crwdne1186597:0",
+        "BACK": "crwdns1186599:0crwdne1186599:0",
+        "PROJECT": "crwdns1339346:0crwdne1339346:0",
+        "LIST_TABLE": {
+          "HEADER_COLUMN": {
+            "ID": "crwdns1186601:0crwdne1186601:0",
+            "CHARGE_DATA": "crwdns1186603:0crwdne1186603:0",
+            "CATEGORY": "crwdns1186605:0crwdne1186605:0",
+            "TIPOLOGY": "crwdns1186607:0crwdne1186607:0",
+            "POSITION": "crwdns1194903:0crwdne1194903:0",
+            "NAME": "crwdns1186609:0crwdne1186609:0",
+            "UNIT_PRICE": "crwdns1186611:0crwdne1186611:0",
+            "PROJECT": "crwdns1186613:0crwdne1186613:0",
+            "BILLING_TIMING": "crwdns1186615:0crwdne1186615:0",
+            "PAYMENT_METHOD": "crwdns1186617:0crwdne1186617:0",
+            "BILLING_PERIOD": "crwdns1186619:0crwdne1186619:0",
+            "PROMO": "crwdns1186621:0crwdne1186621:0",
+            "HOUR": "crwdns1216784:0crwdne1216784:0",
+            "DISCOUNTED_PRICE": "crwdns1186623:0crwdne1186623:0",
+            "PAYMENT_STATUS": "crwdns1186625:0crwdne1186625:0",
+            "DATE": "crwdns1186627:0crwdne1186627:0"
+          },
+          "VALUES": {
+            "ORARIA": "crwdns1239022:0crwdne1239022:0",
+            "MENSILE": "crwdns1239024:0crwdne1239024:0",
+            "INATTIVO": "crwdns1239026:0crwdne1239026:0",
+            "SOSPESO": "crwdns1239028:0crwdne1239028:0",
+            "NON_PAGATO": "crwdns1339348:0crwdne1339348:0",
+            "PAGATO": "crwdns1239032:0crwdne1239032:0",
+            "CARTA_DI_CREDITO": "crwdns1239034:0crwdne1239034:0",
+            "PORTAFOGLIO": "crwdns1239036:0crwdne1239036:0",
+            "BETA": "crwdns1239038:0crwdne1239038:0",
+            "ANTICIPATA": "crwdns1239040:0crwdne1239040:0",
+            "POSTICIPATA": "crwdns1239042:0crwdne1239042:0",
+            "ATTIVO": "crwdns1339350:0crwdne1339350:0",
+            "NON_ATTIVO": "crwdns1344416:0crwdne1344416:0",
+            "ELASTIC_IP": "crwdns1344418:0crwdne1344418:0",
+            "CLUSTER_KUBERNETES": "crwdns1344420:0crwdne1344420:0",
+            "CLOUD_SERVER": "crwdns1344628:0crwdne1344628:0",
+            "KMS": "crwdns1344424:0crwdne1344424:0",
+            "SNAPSHOT": "crwdns1344426:0crwdne1344426:0",
+            "SSH": "crwdns1344428:0crwdne1344428:0",
+            "BLOCK_STORAGE": "crwdns1344430:0crwdne1344430:0",
+            "VOLUMES": "crwdns1344432:0crwdne1344432:0",
+            "VOLUMES_SNAPSHOTS": "crwdns1682726:0crwdne1682726:0",
+            "LOAD_BALANCER": "crwdns1344434:0crwdne1344434:0",
+            "VPC": "crwdns1344436:0crwdne1344436:0",
+            "SECURITY_GROUP": "crwdns1344438:0crwdne1344438:0",
+            "SUBNET": "crwdns1344440:0crwdne1344440:0",
+            "SECURITY": "crwdns1344442:0crwdne1344442:0",
+            "CONTAINER": "crwdns1344444:0crwdne1344444:0",
+            "STORAGE": "crwdns1344448:0crwdne1344448:0",
+            "COMPUTING": "crwdns1596406:0crwdne1596406:0",
+            "NETWORKING": "crwdns1596408:0crwdne1596408:0",
+            "VOLUME_SNAPSHOTS": "crwdns1681798:0crwdne1681798:0"
+          }
+        },
+        "MODAL": {
+          "TITLE": "crwdns1186629:0crwdne1186629:0",
+          "INFO_TITLE": "crwdns1186631:0crwdne1186631:0",
+          "INFO_TEXT": "crwdns1186633:0crwdne1186633:0",
+          "AMOUNT_TITLE": "crwdns1198812:0crwdne1198812:0",
+          "AMOUNT_TITLE_MFE": "crwdns1339352:0crwdne1339352:0",
+          "AMOUNT_TEXT": "crwdns1186637:0crwdne1186637:0"
+        },
+        "INFO": {
+          "TITLE": "crwdns1186639:0crwdne1186639:0",
+          "NAME": "crwdns1186641:0crwdne1186641:0",
+          "CATEGORY": "crwdns1186643:0crwdne1186643:0",
+          "TIPOLOGY": "crwdns1186645:0crwdne1186645:0",
+          "PROJECT_NAME": "crwdns1339354:0crwdne1339354:0",
+          "QUANTITY": "crwdns1186647:0crwdne1186647:0",
+          "POSITION": "crwdns1186649:0crwdne1186649:0",
+          "DATE": "crwdns1186651:0crwdne1186651:0"
+        },
+        "AMOUNT": {
+          "TITLE": "crwdns1186653:0crwdne1186653:0",
+          "TITLE_MFE": "crwdns1339356:0crwdne1339356:0"
+        }
+      }
+    },
+    "SHARED": {
+      "TABLE": {
+        "LENGTHMENU": "crwdns1186655:0crwdne1186655:0",
+        "INFO": "crwdns1186657:0{{startPage}}crwdnd1186657:0{{endPage}}crwdnd1186657:0{{maxPage}}crwdne1186657:0",
+        "PAGE_INFO": "crwdns1186659:0{{curPage}}crwdnd1186659:0{{maxPage}}crwdne1186659:0",
+        "NO_DATA_TO_DISPLAY": "crwdns1186661:0crwdne1186661:0",
+        "FILTER_NO_DATA_TO_DISPLAY_TITLE": "crwdns1186663:0crwdne1186663:0",
+        "FILTER_NO_DATA_TO_DISPLAY_SUBTITLE": "crwdns1186665:0crwdne1186665:0",
+        "CLEAR_FILTER": "crwdns1186667:0crwdne1186667:0",
+        "SELECT_ALL": "crwdns1186669:0{{length}}crwdne1186669:0",
+        "SELECTED_ITEMS": "crwdns1186671:0crwdne1186671:0"
+      },
+      "MODAL": {
+        "BTN_LABEL": {
+          "CANCEL": "crwdns1186673:0crwdne1186673:0",
+          "EXPORT": "crwdns1186675:0crwdne1186675:0"
+        }
+      }
+    },
+    "FILTER_TABLE": {
+      "FILTERS": "crwdns1186677:0crwdne1186677:0",
+      "SHOW_SELECT_ELEMENTS": "crwdns1186679:0crwdne1186679:0",
+      "SELECT_FILTER": "crwdns1186681:0crwdne1186681:0",
+      "EXPORT_XLS": "crwdns1186683:0crwdne1186683:0",
+      "REMOVE_ALL_FILTERS": "crwdns1186685:0crwdne1186685:0",
+      "MANAGE_COLUMNS": "crwdns1186687:0crwdne1186687:0",
+      "SEARCH_PLACEHOLDER": "crwdns1186689:0crwdne1186689:0",
+      "DATE_PLACEHOLDER": "crwdns1188383:0crwdne1188383:0",
+      "EXPORT_DATA": {
+        "TITLE": "crwdns1186691:0crwdne1186691:0",
+        "EXPORT": "crwdns1186693:0crwdne1186693:0",
+        "CLOSE": "crwdns1186695:0crwdne1186695:0",
+        "BODY_TITLE": "crwdns1186697:0crwdne1186697:0",
+        "BODY_TITLE_ROW": "crwdns1186699:0crwdne1186699:0",
+        "BODY_TITLE_COLUMNS": "crwdns1186701:0crwdne1186701:0",
+        "RADIO_ALL_COLUMNS": "crwdns1186703:0crwdne1186703:0",
+        "RADIO_SHOW_COLUMNS": "crwdns1186705:0crwdne1186705:0",
+        "RADIO_RESOURCE_FILTERED": "crwdns1186707:0crwdne1186707:0",
+        "RADIO_RESOURCE_SELECTED": "crwdns1186709:0crwdne1186709:0",
+        "RADIO_CHARGE_FILTERED": "crwdns1186711:0crwdne1186711:0",
+        "RADIO_CHARGE_SELECTED": "crwdns1186713:0crwdne1186713:0",
+        "RADIO_ROW_ALL": "crwdns1186715:0crwdne1186715:0",
+        "RADIO_ROW_ALL_AMOUNT": "crwdns1201652:0crwdne1201652:0"
+      },
+      "CONFIRM_FILTER": "crwdns1186717:0crwdne1186717:0",
+      "KEYWORD": "crwdns1186719:0crwdne1186719:0",
+      "RESET_COLUMNS_FILTER": "crwdns1186721:0crwdne1186721:0"
+    }
+  }
+}

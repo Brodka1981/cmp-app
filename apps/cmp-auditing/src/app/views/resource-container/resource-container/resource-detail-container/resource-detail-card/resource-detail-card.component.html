@@ -1,0 +1,240 @@
+<ng-container *transloco="let t; read: 'AUDITING_FILE'">
+  <aru-card-custom [hasFooter]="false" [childTemplate]="template">
+    <ng-template #template>
+      <div class="info-list">
+        <ul class="info-list info-list-left">
+          <li>
+            <span class="info-list__name">
+              {{ t('AUDITING.CHARGE_DETAIL.INFO.CATEGORY_E') }}
+            </span>
+            <span class="info-list__value"> {{ charge.operation?.value }}</span>
+          </li>
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.TIPOLOGY_E')
+            }}</span>
+            <span class="info-list__value"> {{ charge.event?.value }}</span>
+          </li>
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.OPERATION_TYPE')
+            }}</span>
+            <span class="info-list__value"> {{ charge.event?.type }}</span>
+          </li>
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.CATEGORY_RES')
+            }}</span>
+            <span class="info-list__value">
+              {{ charge.properties?.cloud?.resourceCategory }}</span
+            >
+          </li>
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.TIPOLOGY_RES')
+            }}</span>
+            <span class="info-list__value">
+              {{ charge.properties?.cloud?.resourceTypology }}</span
+            >
+          </li>
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.NAME')
+            }}</span>
+            <div class="info-list__value text-break">
+              @if (isLink) {
+                <a class="card-value-link" (click)="openOptionalLink(charge)">
+                  {{ charge.properties?.cloud?.resourceName }}
+                </a>
+              } @else {
+                <span class="info-list__value">
+                  {{ charge.properties?.cloud?.resourceName }}</span
+                >
+              }
+            </div>
+          </li>
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.IMPACTED_RES')
+            }}</span>
+            @for (item of impactedResources; track item; let i = $index) {
+              <a
+                class="card-value-link"
+                (click)="openImpactedResourceDetail(item)">
+                {{ item.name
+                }}{{ i < impactedResources.length - 1 ? ',&nbsp;' : '' }}
+              </a>
+            }
+          </li>
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.CRITICALITY')
+            }}</span>
+            <aru-tag
+              [skin]="
+                charge.severityLevel == 'Informational' ? 'info' : 'danger'
+              "
+              [text]="charge.severityLevel || ''"></aru-tag>
+          </li>
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.OUTCOME')
+            }}</span>
+            <span class="info-list__value"> {{ charge.status.value }}</span>
+          </li>
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.CHARGE_DATA')
+            }}</span>
+            <span class="info-list__value">
+              {{ charge['@timestamp'] | dateFormatter }}</span
+            >
+          </li>
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.CODE_RES')
+            }}</span>
+            <span class="info-list__value"> {{ charge.status?.code }}</span>
+          </li>
+          @if (tab) {
+            <li>
+              <span class="info-list__name">{{
+                t('AUDITING.CHARGE_DETAIL.INFO.CHANNEL')
+              }}</span>
+              <span class="info-list__value"> {{ charge.channel }}</span>
+            </li>
+          }
+          @if (tab) {
+            <li>
+              <span class="info-list__name">{{
+                t('AUDITING.CHARGE_DETAIL.INFO.ORIGIN')
+              }}</span>
+              <span class="info-list__value"> {{ charge.origin }}</span>
+            </li>
+          }
+        </ul>
+        <ul class="info-list info-list-right">
+          @if (!tab) {
+            <li>
+              <span class="info-list__name">{{
+                t('AUDITING.CHARGE_DETAIL.INFO.CHANNEL')
+              }}</span>
+              <span class="info-list__value"> {{ charge.channel }}</span>
+            </li>
+          }
+          @if (!tab) {
+            <li>
+              <span class="info-list__name">{{
+                t('AUDITING.CHARGE_DETAIL.INFO.ORIGIN')
+              }}</span>
+              <span class="info-list__value"> {{ charge.origin }}</span>
+            </li>
+          }
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.USERNAME')
+            }}</span>
+            <span class="info-list__value">
+              {{ charge.identity?.caller?.subject }}</span
+            >
+          </li>
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.SDO')
+            }}</span>
+            <span class="info-list__value">{{
+              charge?.properties?.cloud?.incognitoImpersonator
+            }}</span>
+          </li>
+          <li>
+            <span class="info-list__name">{{
+              t('AUDITING.CHARGE_DETAIL.INFO.TICKET')
+            }}</span>
+            <span class="info-list__value">{{
+              charge?.properties?.cloud?.ticket
+            }}</span>
+          </li>
+        </ul>
+      </div>
+    </ng-template>
+  </aru-card-custom>
+
+  <aru-card-custom
+    class="info-card"
+    [hasFooter]="false"
+    [childTemplate]="templateInfo">
+    <ng-template #templateInfo>
+      <div>
+        <aru-title
+          [titleTag]="3"
+          [text]="t('AUDITING.CHARGE_DETAIL.INFO_CARD')">
+        </aru-title>
+        <div class="pt-2">
+          @for (key of infoKeys; track key) {
+            <div class="d-flex">
+              <div class="d-flex">
+                @for (
+                  info of key | keyvalue: originalOrder;
+                  let idx = $index;
+                  track info
+                ) {
+                  <aru-text
+                    [text]="
+                      (idx ? '&nbsp;- ' : '') +
+                      t(info.key) +
+                      ' ' +
+                      (info?.value || '')
+                    "></aru-text>
+                }
+              </div>
+              <div>;</div>
+            </div>
+          }
+        </div>
+      </div>
+    </ng-template>
+  </aru-card-custom>
+
+  <aru-card-custom
+    class="info-card"
+    [hasFooter]="false"
+    [hasInfo]="'more'"
+    [childTemplate]="templateLog">
+    <ng-template #templateLog>
+      <div>
+        <div class="chart-card__header">
+          <aru-title
+            [titleTag]="3"
+            [text]="t('AUDITING.CHARGE_DETAIL.LOG')"></aru-title>
+          <aru-menu
+            #actionsChartMenuEl
+            [inputData]="actionsChartMenu"
+            direction="y"
+            buttonKind="ghost">
+            <div slot="test-slot">
+              <aru-panel>
+                <div slot="body" class="panel-body">
+                  <aru-button
+                    class="dropdownSelect"
+                    [kind]="'ghost'"
+                    [skin]="'secondary'"
+                    [text]="t('AUDITING.CHARGE_DETAIL.COPY')"
+                    (click)="copyTextToClipboard()">
+                  </aru-button>
+                  <aru-button
+                    [kind]="'ghost'"
+                    [skin]="'secondary'"
+                    [text]="t('AUDITING.CHARGE_DETAIL.DOWNLOAD')"
+                    (click)="downloadTextAsFile()">
+                  </aru-button>
+                </div>
+              </aru-panel>
+            </div>
+          </aru-menu>
+        </div>
+        <aru-json-editor-wrapper [json]="log" [options]="jsonEditorOptions">
+        </aru-json-editor-wrapper>
+      </div>
+    </ng-template>
+  </aru-card-custom>
+</ng-container>

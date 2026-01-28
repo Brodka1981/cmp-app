@@ -1,0 +1,8 @@
+<svg id="icona_modifica" data-name="icona / modifica" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <rect id="Rettangolo_132" data-name="Rettangolo 132" width="16" height="16" fill="none"/>
+  <g id="icona_modifica-2" data-name="icona / modifica" transform="translate(0.065 0.065)">
+    <rect id="Rettangolo_132-2" data-name="Rettangolo 132" width="16" height="16" transform="translate(-0.065 -0.065)" fill="none"/>
+    <path id="Tracciato_419" data-name="Tracciato 419" d="M2.211,2.211,0,0" transform="translate(9.229 4.496)" fill="none" stroke="#1474bd" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Tracciato_420" data-name="Tracciato 420" d="M1.964,10.624H0V8.66a.6.6,0,0,1,.177-.427L8.232.177a.6.6,0,0,1,.854,0l1.36,1.36a.6.6,0,0,1,0,.854L2.391,10.447a.6.6,0,0,1-.427.177Z" transform="translate(2.656 2.656)" fill="none" stroke="#1474bd" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+@if (!resourceListEmpty) {
+  <aru-section-header
+    *transloco="let t; read: 'PROVISIONING_FILE'"></aru-section-header>
+  <aru-project-resources-list
+    [projectDetail]="projectDetail"
+    (showimportResource)="showModalImportResources()"
+    (existResources)="showResourceList($event)"></aru-project-resources-list>
+}
+@if (resourceListEmpty) {
+  <aru-project-create-resource
+    [projectDetail]="projectDetail"
+    [existResource]="existResource"
+    (showImportResource)="showModalImportResources()">
+  </aru-project-create-resource>
+}
+
+<aru-custom-modal
+  *transloco="let t; read: 'PROVISIONING_FILE'"
+  #importResourceModal
+  [title]="t('PROJECT.DETAIL.TABS.RESOURCES.MODALS.IMPORT_RESOURCE.TITLE')"
+  [btnStylePosition]="'d-flex flex-row justify-content-start'"
+  [btnDismissLabel]="
+    t('PROJECT.DETAIL.TABS.RESOURCES.MODALS.IMPORT_RESOURCE.BTN_LABEL.CONFIRM')
+  "
+  [btnDismissCallBack]="dismissCallbackImportResource.bind(this)"
+  [btnCloseCallBack]="closeCallbackImportResource.bind(this)"
+  [btnCloseLabel]="t('SHARED.MODAL.BTN_LABEL.CANCEL')"
+  [childTemplate]="importResourceTemplate">
+  <ng-template #importResourceTemplate let-childTemplateData="id">
+    <aru-import-resources
+      [projectDetail]="projectDetail"
+      [actionData]="childTemplateData"
+      (importResource)="
+        handleImportResourceValue($event)
+      "></aru-import-resources>
+  </ng-template>
+</aru-custom-modal>

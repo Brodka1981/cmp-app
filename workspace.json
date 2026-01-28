@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/nx/schemas/workspace-schema.json",
+  "version": 2,
+  "projects": {
+    "cmp-apikeys": "apps/cmp-apikeys",
+    "cmp-auditing": "apps/cmp-auditing",
+    "cmp-billing": "apps/cmp-billing",
+    "cmp-dashboard": "apps/cmp-dashboard",
+    "cmp-monitoring": "apps/cmp-monitoring",
+    "cmp-observability": "apps/cmp-observability",
+    "cmp-provisioning": "apps/cmp-provisioning",
+    "cmp-shell": "apps/cmp-shell",
+    "shared-lib": "libs/shared-lib"
+  }
+}

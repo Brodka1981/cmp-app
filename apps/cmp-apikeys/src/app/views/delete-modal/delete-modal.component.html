@@ -1,0 +1,47 @@
+<ng-container *transloco="let t; read: 'APIKEYS_FILE'">
+  <cmp-modal
+    #cmpModal
+    [buttons]="buttons | translocoObject: 'text'"
+    (onClose)="close()"
+    [header]="'APIKEYS_FILE.SHARED.MODAL.DELETE_MODAL.HEADER' | transloco">
+    <aru-text
+      class="textSpace"
+      [text]="
+        'APIKEYS_FILE.SHARED.MODAL.DELETE_MODAL.TEXT_1' | transloco
+      "></aru-text>
+
+    @if (keyNames.length) {
+      <ul class="my-2">
+        @for (name of keyNames; track name) {
+          <li>
+            {{ name }}
+          </li>
+        }
+      </ul>
+    }
+
+    <p class="my-2">
+      <span>{{
+        'APIKEYS_FILE.SHARED.MODAL.DELETE_MODAL.TEXT_INSERT_KEYWORD' | transloco
+      }}</span>
+      <span
+        ><b>{{
+          'APIKEYS_FILE.SHARED.MODAL.DELETE_MODAL.KEYWORD' | transloco
+        }}</b></span
+      >.
+    </p>
+
+    <aru-text
+      class="textSpace bold"
+      [text]="
+        'APIKEYS_FILE.SHARED.MODAL.DELETE_MODAL.HEADER_KEYWORD_INPUT'
+          | transloco
+      "></aru-text>
+
+    <form name="keyConfig" [formGroup]="keyConfig" class="max-w-50">
+      <cmp-input-string
+        [placeHolder]="t('SHARED.MODAL.DELETE_MODAL.PLACEHOLDER_KEYWORD')"
+        [formControlName]="'keyword'"></cmp-input-string>
+    </form>
+  </cmp-modal>
+</ng-container>

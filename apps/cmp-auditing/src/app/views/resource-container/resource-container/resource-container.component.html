@@ -1,0 +1,108 @@
+<ul
+  class="nav nav-tabs"
+  id="resource-list-billing"
+  role="tablist"
+  *transloco="let t; read: 'AUDITING_FILE'">
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link active"
+      id="nav-user-operations-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#nav-user-operations"
+      type="button"
+      role="tab"
+      aria-controls="nav-user-operations"
+      aria-selected="true"
+      (click)="tabChange('userOperations')">
+      <span
+        class="w-fix"
+        [attr.data-title]="t('AUDITING.OPERATIONS.USER_OPERATIONS')">
+        {{ t('AUDITING.OPERATIONS.USER_OPERATIONS') }}
+      </span>
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link"
+      id="nav-system-operations-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#nav-system-operations"
+      type="button"
+      role="tab"
+      aria-controls="nav-system-operations"
+      aria-selected="false"
+      (click)="tabChange('systemOperations')">
+      <span
+        class="w-fix"
+        [attr.data-title]="t('AUDITING.OPERATIONS.SYSTEM_OPERATIONS')">
+        {{ t('AUDITING.OPERATIONS.SYSTEM_OPERATIONS') }}
+      </span>
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link"
+      id="nav-exportLog-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#nav-exportLog"
+      type="button"
+      role="tab"
+      aria-controls="nav-exportLog"
+      aria-selected="false"
+      (click)="tabChange('exportLog')">
+      <span class="w-fix" [attr.data-title]="t('AUDITING.OPERATIONS.PUSH')">
+        {{ t('AUDITING.OPERATIONS.PUSH') }}
+      </span>
+    </button>
+  </li>
+</ul>
+<ng-container *transloco="let t; read: 'AUDITING_FILE'">
+  <div
+    class="tab-content auditing-resource-content"
+    id="auditing-resource-tab-content">
+    @if (tabSelected === OperationsEnum.User; as active) {
+      <div
+        [ngClass]="active ? 'show active' : ''"
+        class="tab-pane fade"
+        id="nav-user-operations"
+        role="tabpanel"
+        aria-labelledby="nav-user-operations-tab">
+        <aru-table-master
+          [id]="'table-master-auditing-' + tableDataUser.tableTemplateId"
+          [readTransloco]="'AUDITING_FILE'"
+          [parameters]="parameters"
+          [tableData]="tableDataUser"
+          (handleTableActions)="gotoDetail($event)"
+          (handleTableColumnActions)="goToResource($event)">
+        </aru-table-master>
+      </div>
+    }
+    @if (tabSelected === OperationsEnum.System; as active) {
+      <div
+        [ngClass]="active ? 'show active' : ''"
+        class="tab-pane fade"
+        id="nav-system-operations"
+        role="tabpanel"
+        aria-labelledby="nav-system-operations-tab">
+        <aru-table-master
+          [id]="'table-master-auditing-' + tableDataSystem.tableTemplateId"
+          [readTransloco]="'AUDITING_FILE'"
+          [parameters]="parameters"
+          [tableData]="tableDataSystem"
+          (handleTableActions)="gotoDetail($event)"
+          (handleTableColumnActions)="goToResource($event)">
+        </aru-table-master>
+      </div>
+    }
+    @if (tabSelected === OperationsEnum.Push; as active) {
+      <div
+        [ngClass]="active ? 'show active' : ''"
+        class="tab-pane fade"
+        id="nav-exportLog"
+        role="tabpanel"
+        aria-labelledby="nav-exportLog-tab">
+        <aru-auditing-export-log></aru-auditing-export-log>
+      </div>
+    }
+  </div>
+</ng-container>

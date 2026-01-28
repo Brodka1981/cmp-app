@@ -1,0 +1,13 @@
+<svg id="icona_modifica" data-name="icona / modifica" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <rect id="Rettangolo_132" data-name="Rettangolo 132" width="16" height="16" fill="none"/>
+  <g id="icona_elimina" data-name="icona / elimina">
+    <rect id="Rettangolo_133" data-name="Rettangolo 133" width="16" height="16" fill="none"/>
+    <path id="Tracciato_432" data-name="Tracciato 432" d="M0,.5H.667" transform="translate(12 4.168)" fill="none" stroke="#ff4b3d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Tracciato_433" data-name="Tracciato 433" d="M.5,0V4.04" transform="translate(5.5 7.295)" fill="none" stroke="#ff4b3d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Tracciato_434" data-name="Tracciato 434" d="M.5,0V5.513" transform="translate(7.5 6.521)" fill="none" stroke="#ff4b3d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Tracciato_435" data-name="Tracciato 435" d="M.5,0V4.04" transform="translate(9.5 7.295)" fill="none" stroke="#ff4b3d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Tracciato_436" data-name="Tracciato 436" d="M6.53,9.3H1.47A1.47,1.47,0,0,1,0,7.826V0H8V7.826A1.47,1.47,0,0,1,6.53,9.3Z" transform="translate(4 4.667)" fill="none" stroke="#ff4b3d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Tracciato_437" data-name="Tracciato 437" d="M5.333,2,4.841.463A.667.667,0,0,0,4.207,0H1.127A.666.666,0,0,0,.492.463L0,2" transform="translate(5.333 2.667)" fill="none" stroke="#ff4b3d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    <path id="Tracciato_438" data-name="Tracciato 438" d="M0,.5H.667" transform="translate(3.333 4.168)" fill="none" stroke="#ff4b3d" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+</svg>

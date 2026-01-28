@@ -1,0 +1,195 @@
+{
+  "name": "cmp-apikeys",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/cmp-apikeys/src",
+  "prefix": "aru-apikeys",
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:webpack-browser",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/cmp-apikeys",
+        "index": "apps/cmp-apikeys/src/index.html",
+        "main": "apps/cmp-apikeys/src/main.ts",
+        "polyfills": "apps/cmp-apikeys/src/polyfills.ts",
+        "tsConfig": "apps/cmp-apikeys/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          "apps/cmp-apikeys/src/favicon.ico",
+          "apps/cmp-apikeys/src/assets"
+        ],
+        "styles": [
+          "apps/cmp-apikeys/src/styles.scss",
+          "node_modules/ngx-bootstrap/datepicker/bs-datepicker.css"
+        ],
+        "scripts": ["node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"],
+        "customWebpackConfig": {
+          "path": "apps/cmp-apikeys/webpack.config.js"
+        },
+        "commonChunk": false,
+        "buildLibsFromSource": false
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "8mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-apikeys/webpack.prod.config.js"
+          }
+        },
+        "development": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        },
+        "stage": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "8mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-apikeys/webpack.prod.config.js"
+          }
+        },
+        "dev": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "8mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-apikeys/webpack.prod.config.js"
+          }
+        },
+        "local": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true,
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1mb",
+              "maximumError": "4mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "5kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-apikeys/webpack.prod.config.js"
+          }
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@nx/angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "cmp-apikeys:build:production"
+        },
+        "development": {
+          "buildTarget": "cmp-apikeys:build:development"
+        },
+        "stage": {
+          "buildTarget": "cmp-apikeys:build:stage"
+        },
+        "dev": {
+          "buildTarget": "cmp-apikeys:build:dev"
+        },
+        "local": {
+          "buildTarget": "cmp-apikeys:build:local"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4209,
+        "publicHost": "http://localhost:4209",
+        "host": "0.0.0.0",
+        "disableHostCheck": true,
+        "liveReload": true,
+        "hmr": false,
+        "forceEsbuild": false
+      }
+    },
+    "extract-i18n": {
+      "executor": "ngx-build-plus:extract-i18n",
+      "options": {
+        "buildTarget": "cmp-apikeys:build",
+        "extraWebpackConfig": "apps/cmp-apikeys/webpack.config.js"
+      }
+    },
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "apps/cmp-apikeys/src/**/*.ts",
+          "apps/cmp-apikeys/src/**/*.html"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/apps/cmp-apikeys"],
+      "options": {
+        "jestConfig": "apps/cmp-apikeys/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/angular:file-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "cmp-apikeys:build",
+        "port": 4209
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "cmp-apikeys:build:development"
+        },
+        "production": {
+          "buildTarget": "cmp-apikeys:build:production"
+        }
+      }
+    }
+  },
+  "tags": []
+}

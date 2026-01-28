@@ -1,0 +1,40 @@
+<aru-card-custom
+  *transloco="let t"
+  [hasSymbol]="card.icon"
+  [header]="t(card.title)"
+  [bodyDescription]="t(card.description)"
+  [buttons]="card.buttons | translocoObject: 'text'"
+  [hasFooter]="false"
+  [childTemplate]="childTemplate"
+  [attr.anchor]="'dashboard-config-services'"
+  (handleSubmitButton)="handleSubmitButton($event)">
+  <ng-template #childTemplate>
+    <div class="row">
+      @for (service of data; track service) {
+        <div class="serviceC col-lg-4 col-sm-6">
+          <div class="d-flex align-items-center">
+            <aru-symbol-custom [symbol]="service?.icon"> </aru-symbol-custom>
+            <div class="serviceC__title">
+              {{ t(service?.title + service?.id?.toUpperCase()) }}
+            </div>
+          </div>
+          <div class="serviceC__description">
+            {{ t(service?.description + service?.id?.toUpperCase()) }}
+          </div>
+          <div class="serviceC__btn">
+            <aru-button-custom
+              (click)="handleBtnConfig(service)"
+              [morningstar]="true"
+              [attr.id]="'servicesC-btn-' + service.id"
+              [kind]="'outline'"
+              [text]="t('DASHBOARD_FILE.CONFIG_SERVICES.CARD.ELEMENTS.BTN')"
+              [contentEnd]="{
+                symbol: 'arrow-right'
+              }">
+            </aru-button-custom>
+          </div>
+        </div>
+      }
+    </div>
+  </ng-template>
+</aru-card-custom>

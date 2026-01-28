@@ -1,0 +1,112 @@
+<ng-container *transloco="let t">
+  @if (deploymentDetail) {
+    <div class="pb-3">
+      @for (
+        widget of deploymentDetail.spec.banners;
+        track widget;
+        let i = $index
+      ) {
+        <ng-container
+          aruWidgetHost
+          [sectionIndex]="i"
+          [widgetParams]="widget"></ng-container>
+      }
+      <div class="deployment-detail-container bg-white b-gray rounded-3">
+        <div class="info-container">
+          <div class="info-container__left">
+            <div class="info-container__top">
+              <div class="info-container__title">
+                <div class="server-icon">
+                  @if (deploymentDetail.spec.details?.icon) {
+                    <aru-symbol-custom
+                      [symbol]="deploymentDetail.spec.details.icon">
+                    </aru-symbol-custom>
+                  }
+                  @if (deploymentDetail.spec.details?.iconsvg) {
+                    <img [src]="deploymentDetail.spec.details.iconsvg" />
+                  }
+                </div>
+                <div class="detail-name-align pb-3">
+                  <h3 class="fw-bold mb-0">
+                    {{ deploymentDetail.spec.details.name | transloco }}
+                  </h3>
+                  @if (isDefault) {
+                    <aru-badge-custom
+                      [bgColor]="'bg-blue-gradient'"
+                      [text]="t('SHELL_FILE.SHARED.DEFAULT')">
+                    </aru-badge-custom>
+                  }
+                </div>
+              </div>
+              <aru-deployment-detail-info-list
+                [infoList]="deploymentDetail.spec.details.elements" />
+            </div>
+            @if (
+              deploymentDetail.spec.details.dashboardState;
+              as dashboardState
+            ) {
+              <div class="dashboard">
+                <div class="dashboard__content">
+                  <div class="dashboard__btnList">
+                    @for (
+                      btn of dashboardState.btn;
+                      track btn;
+                      let i = $index
+                    ) {
+                      <button
+                        class="btn btn-outline-primary"
+                        [attr.id]="'btn-dashboard-state-' + i"
+                        [disabled]="btn.disabled">
+                        <img [src]="btn.icon" />
+                        {{ t(btn.label) }}
+                      </button>
+                    }
+                  </div>
+                  @if (dashboardState.info) {
+                    <span class="dashboard__label pt-1">{{
+                      t(dashboardState.info)
+                    }}</span>
+                  }
+                </div>
+              </div>
+            }
+            @for (
+              widget of deploymentDetail.spec.details.widgetAfterList;
+              track widget;
+              let i = $index
+            ) {
+              <ng-container
+                aruWidgetHost
+                [sectionIndex]="i"
+                [widgetParams]="widget"
+                [reload]="reloadAruWidgetHost">
+              </ng-container>
+            }
+          </div>
+          <div class="info-container__right">
+            <aru-deployment-detail-info-right
+              [deploymentDetail]="deploymentDetail"
+              [opaActions]="opaActions"
+              (handleCustomAction)="customAction($event)" />
+          </div>
+        </div>
+      </div>
+      @for (
+        widget of deploymentDetail.spec.details.widget;
+        track widget;
+        let i = $index
+      ) {
+        <ng-container
+          aruWidgetHost
+          [sectionIndex]="i"
+          [widgetParams]="widget"
+          [reload]="reloadAruWidgetHost">
+        </ng-container>
+      }
+    </div>
+  }
+  <aru-dynamic-modal #dynamicModal> </aru-dynamic-modal>
+  <aru-custom-folder-modal #customFolderModal> </aru-custom-folder-modal>
+</ng-container>
+
+<ng-container #dynamicHostComponent />

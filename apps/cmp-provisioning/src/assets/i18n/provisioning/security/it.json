@@ -1,0 +1,490 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "MANAGE": {
+        "SECURITY": {
+          "KMS": {
+            "METADATA": {
+              "TITLE": "SECURITY"
+            },
+            "SPEC": {
+              "TITLE": "Crea nuovo KMS",
+              "TITLE_ON_EDIT": "Modifica KMS",
+              "SECTION": {
+                "INFORMATION_KMS": {
+                  "TITLE": "Informazioni KMS",
+                  "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per il tuo KMS.",
+                  "FORM_FIELDS": {
+                    "NAME": {
+                      "LABEL": "Nome KMS",
+                      "PLACEHOLDER": "Nome KMS",
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": " [[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+                      }
+                    },
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": " (opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "DUPLICATE": "Tag inserito più volte.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "MISSING_REQUIRED_CHARS_FOR_TAGS": "Il tag che hai inserito deve contenere almeno una lettera.",
+                        "MAXLENGTH": "Il tag del kms può essere composto da un massimo di {{maxLength}} caratteri.",
+                        "MAX5TAGS": "Il massimo numero di tag è 5"
+                      }
+                    },
+                    "PROJECT": {
+                      "LABEL": "Progetto di destinazione",
+                      "PLACEHOLDER": "Seleziona un progetto",
+                      "FILL_INFO": "Seleziona il progetto al quale assegnare questo KMS. Se non effettuerai una selezione, il KMS verrà assegnato al progetto di default."
+                    },
+                    "OTHER_ERROR_MESSAGES": {
+                      "INVALID_PROJECT_ID": "Project ID non valido",
+                      "ORDER_REQUIRED": "Ordine richiesto",
+                      "INVALID_STATUS": "Stato non valido",
+                      "KEY_INVALID_STATUS": "Stato non valido",
+                      "KEY_MUST_BE_CREATED_ON_CMP": "La chiave deve essere creata sulla CMP",
+                      "KEY_NOT_FOUND": "La chiave non è stata trovata"
+                    }
+                  },
+                  "DESCRIPTION_EDIT": "Puoi modificare nome e tag per il tuo KMS."
+                },
+                "POSITION": {
+                  "TITLE": "Posizione KMS",
+                  "INFO_MESSAGE": "Una volta scelta, la posizione del KMS non potrà essere modificata.",
+                  "DESCRIPTION": "Indica in quale region sarà posizionato il tuo KMS."
+                },
+                "PRICING_PLAN": {
+                  "TITLE": "Frequenza di tariffazione",
+                  "PRICE": {
+                    "HOUR": "{{value}}/ora",
+                    "MONTH": "{{value}}/mese",
+                    "MONTH_WITHOUT_CURRENCY": "mese",
+                    "HOUR_WITHOUT_CURRENCY": "ora"
+                  },
+                  "RATE": {
+                    "HOUR": "Oraria",
+                    "MONTH": "Tariffazione oraria",
+                    "MONTHLY_PROJECTION": "( {{value}}/ora)"
+                  }
+                },
+                "KMS_VERSION": {
+                  "TITLE": "Piano"
+                },
+                "BUNDLE": {
+                  "TITLE": "Piano",
+                  "DESCRIPTION": "Scegli il piano per il tuo nuovo KMS. Sarà possibile cambiarlo anche successivamente all'attivazione.",
+                  "BOTTOM_LABEL": "Funzionalità essenziali di creazione, conservazione e gestione di chiavi crittografiche. Utilizza un modulo HSM Virtuale interno per la generazione delle chiavi.",
+                  "FORM_FIELDS": {
+                    "CLIENT": {
+                      "LABEL": " Client",
+                      "DESCRIPTION": "Scegli il piano per il tuo nuovo KMS. Sarà possibile cambiarlo anche successivamente all'attivazione."
+                    },
+                    "DATA_CENTER": {
+                      "LABEL": " Zone"
+                    }
+                  },
+                  "TILE_TITLE": "KMS Base"
+                },
+                "INTEGRATION_SERVICE": {
+                  "TITLE": "Collegamento servizi",
+                  "BANNER": "I servizi possono essere collegati dopo la creazione del KMS dalla scheda di dettaglio",
+                  "HEADER": "Costi di collegamento servizi",
+                  "COST_PER_LICENSE": {
+                    "TITLE": "Il costo per singola licenza è di:",
+                    "PARAGRAPH": "{{formattedValue}}/ora"
+                  }
+                }
+              },
+              "MODALS_KMS": {
+                "CANCEL": {
+                  "TITLE": "Annulla creazione KMS",
+                  "PARAGRAPHS_1": "Confermando questa azione, annullerai la creazione del KMS. </br>Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la creazione del KMS?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla creazione"
+                  }
+                },
+                "CANCEL_EDIT": {
+                  "TITLE": "Annulla la modifica",
+                  "PARAGRAPHS_1": "Confermando questa azione, annullerai la modifica del KMS. </br>Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la modifica del KMS?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla la modifica"
+                  }
+                }
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione del KMS {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La creazione del KMS {{name}} non è stata presa in carico correttamente."
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica al KMS {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La modifica al KMS {{name}} non è stata presa in carico correttamente."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione del KMS {{name}} è stata presa in carico correttamente.",
+                "ERROR": "L'eliminazione del KMS {{name}} non è stata presa in carico correttamente."
+              },
+              "LINKED_SERVICE": {
+                "PENDING": {
+                  "MESSAGE": "La creazione del servizio collegato {{name}} è stata presa in carico correttamente.",
+                  "ERROR": "La creazione del servizio collegato {{name}} non è stata presa in carico correttamente."
+                },
+                "UPDATE": {
+                  "MESSAGE": "La modifica al servizio collegato {{name}} è avvenuta correttamente.",
+                  "ERROR": "La creazione del servizio collegato {{name}} è fallita."
+                },
+                "DELETE": {
+                  "MESSAGE": "L'eliminazione del servizio collegato {{name}} è stata presa in carico correttamente.",
+                  "ERROR": "L'eliminazione del servizio collegato {{name}} non è stata presa in carico correttamente."
+                }
+              },
+              "CERTIFICATE": {
+                "DOWNLOAD": {
+                  "MESSAGE": "Il certificato {{name}} è stato scaricato correttamente.",
+                  "ERROR": "Il certificato {{name}} non è stato scaricato correttamente."
+                }
+              },
+              "KEY": {
+                "COPY": {
+                  "MESSAGE": "La chiave ID {{name}} è stata copiata correttamente",
+                  "ERROR": "La chiave ID {{name}} non è stata copiata correttamente."
+                },
+                "COPY_PRIVATE_ID": {
+                  "MESSAGE": "La chiave ID privata {{name}} è stata copiata correttamente",
+                  "ERROR": "La chiave ID privata {{name}} non è stata copiata correttamente."
+                },
+                "UPDATE": {
+                  "MESSAGE": "La modifica del nome della chiave {{name}} è avvenuta correttamente.",
+                  "ERROR": "La modifica del nome della chiave {{name}} è fallita."
+                },
+                "DELETE": {
+                  "MESSAGE": "L'eliminazione della chiave {{name}} è stata presa in carico correttamente.",
+                  "ERROR": "L'eliminazione della chiave {{name}} non è stata presa in carico correttamente."
+                },
+                "PENDING": {
+                  "MESSAGE": "La creazione della chiave {{name}} è stata presa in carico correttamente.",
+                  "ERROR": "La creazione della chiave {{name}} non è stata presa in carico correttamente."
+                }
+              }
+            },
+            "KMS_TABLE": {
+              "COLUMN": {
+                "NAME": "Nome KMS",
+                "TAG": "Tag",
+                "STATUS": "Stato",
+                "LOCATION": "Posizione",
+                "PLAN": "Piano scelto",
+                "ID": "ID KMS"
+              },
+              "MORE_ACTION": {
+                "DELETE": "Elimina",
+                "MANAGE": " Gestisci"
+              },
+              "MODALS": {
+                "DELETE": {
+                  "TITLE": " Elimina KMS",
+                  "PARAGRAPH": "Il seguente KMS sarà eliminato definitivamente:",
+                  "ELEMENT": " {{elementName}}",
+                  "DISCLAIMER": "Questa operazione non è reversibile.",
+                  "CONFIRM_ELIMINATION": "Digita la parola chiave per confermare: ",
+                  "KEYWORD": "ELIMINA",
+                  "PLACEHOLDER_CONFIRM_ELIMINATION": "Inserisci testo",
+                  "BUTTON_DELETE": "Elimina KMS",
+                  "BANNER": "Con l'eliminazione del KMS saranno cancellate anche le chiavi di crittografia salvate al suo interno. Tieni presente che non facciamo alcun controllo sulle chiavi attive, che smetteranno di funzionare con l'eliminazione"
+                },
+                "MULTIPLE_DELETE": {
+                  "TITLE": " Elimina KMS",
+                  "ELEMENT": " {{elementName}}",
+                  "DISCLAIMER": "Questa operazione non è reversibile.",
+                  "KEYWORD": "ELIMINA KMS",
+                  "PLACEHOLDER_CONFIRM_ELIMINATION": "Inserisci testo",
+                  "BUTTON_DELETE": "Elimina KMS"
+                }
+              },
+              "TOOLTIP": "Credito insufficiente"
+            },
+            "DETAIL": {
+              "TITLE": "KMS",
+              "INFO_LIST_LABELS": {
+                "STATE": "Stato",
+                "ID": "ID",
+                "TAG": "Tag",
+                "POSITION": "Posizione",
+                "PLAN": "Piano",
+                "PROJECT": "Progetto",
+                "CREATION_DATE": "Data di creazione",
+                "USERNAME": "Username",
+                "MOUNTPATH": "Mount path"
+              },
+              "COSTS": "Costo KMS",
+              "PRICING_LABEL": "Tariffazione",
+              "PRICING_MONTH": "Tariffazione mensile",
+              "PRICING_HOUR": "Tariffazione oraria",
+              "PRICING_LINK_LABEL": "Modifica tariffazione",
+              "ACTIONS": {
+                "TITLE": " Azioni",
+                "BTN_LABEL": {
+                  "DELETE": "Elimina",
+                  "EDIT": "Modifica",
+                  "CONNECT": "Collega servizio"
+                }
+              },
+              "TABS": {
+                "PLAN": {
+                  "TITLE": "Costi",
+                  "TITLE_CONTENT": "Piano",
+                  "BADGE": " Il tuo piano",
+                  "PLAN_NAME": "KMS",
+                  "PRICE_LABEL": " Costo totale",
+                  "KMS_COST": "Costo KMS",
+                  "SERVICE_COST_HEADER": "Costo servizi collegati",
+                  "SERVICE_COST": "Costo servizi collegati",
+                  "MONTH_PROJECTION": "Proiezione mensile",
+                  "HOUR_PROJECTION": "Proiezione oraria"
+                },
+                "MONITORING": {
+                  "TITLE": "Registro attività"
+                },
+                "KEYS": {
+                  "TITLE": "Chiavi create",
+                  "TABLE": {
+                    "COLUMN": {
+                      "ID": "Key ID",
+                      "NAME": "Nome chiave",
+                      "TYPE": "Key Type",
+                      "STATUS": "Stato",
+                      "SERVICE": "Nome servizio",
+                      "SOURCE": "Sorgente",
+                      "ALGORITHM": "Algoritmo"
+                    },
+                    "SEARCH_PLACEHOLDER": "Cerca...",
+                    "ACTIONS": {
+                      "COPY": "Copia Key ID pubblica",
+                      "COPY_PRIVATE_ID": "Copia Key ID privata",
+                      "MODIFY_NAME": "Modifica nome chiave",
+                      "DELETE": "Elimina chiave"
+                    },
+                    "REFACTOR_VALUE": {
+                      "SOURCE": {
+                        "CMP": "CMP",
+                        "OTHER": "Altro servizio"
+                      },
+                      "ALGORITHM": {
+                        "AES": "AES - 256",
+                        "RSA": "RSA - 1024"
+                      }
+                    }
+                  },
+                  "HEADER_BTN": "Crea nuova chiave",
+                  "EMPTY_TEMPLATE_TABLE": {
+                    "TITLE": {
+                      "ROW_1": "Crea una nuova chiave",
+                      "ROW_2": "Crea una nuova chiave utilizzando il pulsante Crea nuova chiave"
+                    }
+                  },
+                  "MODALS": {
+                    "MODIFY_NAME": {
+                      "DESCRIPTION": "Cambia il nome associato alla tua chiave",
+                      "INPUT": {
+                        "TITLE": "Nuovo nome Chiave",
+                        "PLACEHOLDER": "Nome chiave",
+                        "DESCRIPTION": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito."
+                      }
+                    },
+                    "CREATE_KEY": {
+                      "TITLE": "Crea nuova Chiave",
+                      "TITLE_ON_EDIT": "Modifica nome Chiave",
+                      "DESCRIPTION": "Inserisci un nome per la nuova chiave e seleziona l'algoritmo da associare.",
+                      "INPUT": {
+                        "TITLE": "Nome chiave",
+                        "PLACEHOLDER": "Nome chiave",
+                        "DESCRIPTION": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito."
+                      },
+                      "ALGORITHM": {
+                        "TITLE": "Seleziona algoritmo",
+                        "INFO": "Seleziona una delle voci",
+                        "PLACEHOLDER": "Elenco algoritmi",
+                        "DESCRIPTION": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito."
+                      },
+                      "BUTTONS": {
+                        "BTN_CONFIRM": "Crea nuova chiave",
+                        "BTN_CONFIRM_ON_EDIT": "Modifica nome",
+                        "CANCEL": "Annulla"
+                      },
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": " [[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+                      }
+                    },
+                    "DELETE": {
+                      "TITLE": "Elimina chiave",
+                      "BANNER": "Con l'eliminazione di questa chiave alcuni servizi smetteranno di funzionare.",
+                      "PARAGRAPH": "Questa chiave sarà eliminata definitivamente.",
+                      "TOAST_MESSAGE": "Questa chiave sarà eliminata definitivamente.",
+                      "BUTTON": {
+                        "DELETE": "Elimina chiave",
+                        "CANCEL": "Annulla"
+                      }
+                    }
+                  }
+                },
+                "SERVICES": {
+                  "TITLE": "Servizi collegati",
+                  "EMPTY_TEMPLATE_TABLE": {
+                    "ROW_1": "Non hai nessun Servizio collegato",
+                    "ROW_2": "In seguito al collegamento sarà necessario scaricare certificato e chiave privata",
+                    "BTN": "Collega servizio"
+                  },
+                  "TABLE": {
+                    "COLUMN": {
+                      "NAME": "Nome",
+                      "TYPE": "Tipologia servizio",
+                      "STATUS": "Stato",
+                      "CREATION_DATE": "Data di creazione"
+                    },
+                    "SEARCH_PLACEHOLDER": "Cerca...",
+                    "ACTIONS": {
+                      "COPY": "Scarica/Copia",
+                      "MODIFY_NAME": "Modifica nome",
+                      "DELETE": "Elimina"
+                    },
+                    "TYPE": {
+                      "KMIPVPC": "Virtual Private Cloud VMware"
+                    },
+                    "STATUS": {
+                      "INCREATION": "Creazione in corso",
+                      "FAILED": "Fallito",
+                      "CERTIFICATEAVAILABLE": "Certificato disponibile",
+                      "ACTIVE": "Attivo",
+                      "DELETING": "Eliminazione in corso",
+                      "DELETED": "Eliminato",
+                      "UPDATING": "Aggiornamento in corso",
+                      "BLOCKING": "Blocco in corso",
+                      "BLOCKED": "Bloccato"
+                    }
+                  },
+                  "MODALS": {
+                    "MODIFY_NAME": {
+                      "BUTTONS": {
+                        "CONFIRM_ON_EDIT": "Modifica nome"
+                      },
+                      "INPUT": {
+                        "TITLE": "Nuovo nome collegamento",
+                        "PLACEHOLDER": "Nome collegamento",
+                        "DESCRIPTION": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito."
+                      },
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": " [[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    },
+                    "DELETE": {
+                      "TITLE": "Elimina servizio collegato",
+                      "PARAGRAPH": "Il seguente servizio collegato sarà eliminato definitivamente.",
+                      "BUTTON": {
+                        "DELETE": "Elimina servizio collegato",
+                        "CANCEL": "Annulla"
+                      },
+                      "KEYWORD": "ELIMINA"
+                    },
+                    "DOWNLOAD_COPY": {
+                      "TITLE": "Scarica/copia certificato",
+                      "WARNING_PARAGRAPH": "Scarica o copia il certificato e/o la chiave privata, in caso contrario non potrai visualizzarli in seguito e dovrai creare un nuovo collegamento.",
+                      "INPUT": {
+                        "CERTIFICATE_TITLE": "Certificato",
+                        "PRIVATE_KEY_TITLE": "Chiave privata",
+                        "DOWNLOAD_BUTTON": "Scarica file"
+                      },
+                      "BUTTONS": {
+                        "CANCEL": "Chiudi"
+                      }
+                    }
+                  }
+                }
+              },
+              "MODAL_DELETE": {
+                "TITLE": "Elimina KMS"
+              },
+              "BANNER": "Non è possibile eliminare un KMS con servizi collegati attivi e chiavi attive, prima di procedere è necessario eliminare tutti i servizi collegati.",
+              "INFO_DESCRIPTION": "Prima di eliminare un progetto, assicurati che non contenga risorse. Non è possibile eliminare un KMS con connessioni attive.",
+              "MODAL_CONNECT": {
+                "TITLE": "Collega servizio",
+                "BANNER": "Puoi ripetere il collegamento senza limiti per lo stesso o per altri servizi. Certificato e chiave privata saranno scaricabili quando, nel tab Servizi collegati, lo stato del servizio collegato sarà \"Certificato disponibile\".",
+                "PARAGRAPH": "Seleziona il servizio da collegare a inserisci un nome per il collegamento.",
+                "HEADER_SELECT": "Servizi",
+                "SELECT_PLACEHOLDER": "Seleziona il servizio da connettere",
+                "HEADER_INPUT": "Nome collegamento",
+                "INPUT_PLACEHOLDER": "Nome collegamento",
+                "INPUT_PATTERN_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                "BTN_CONFIRM": "Collega servizio",
+                "BTN_CANCEL": "Annulla",
+                "TITLE_ON_EDIT": "Modifica nome",
+                "BTN_CONFIRM_ON_EDIT": "Modifica nome"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "SHARED": {
+    "BACKEND_ERROR_MESSAGES": {
+      "KMS": {
+        "LINKED_SERVICE": {
+          "VALIDATION": {
+            "NAME": {
+              "MAXLENGTH": "Il nome del servizio può essere composto da un massimo di {{maxLength}} caratteri.",
+              "MINLENGTH": "Il nome del servizio deve essere composto da un minimo di {{minLength}} caratteri.",
+              "DUPLICATE": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente.",
+              "PATTERN": "Il nome del servizio collegato contiene un carattere non ammesso.",
+              "REQUIRED": "Il nome del servizio collegato è un dato obbligatorio.",
+              "LOWERCASELETTER": "Il nome del servizio collegato deve contenere almeno una lettera minuscola."
+            }
+          }
+        },
+        "KEY": {
+          "VALIDATION": {
+            "NAME": {
+              "MAXLENGTH": "Il nome della chiave può essere composto da un massimo di {{maxLength}} caratteri.",
+              "MINLENGTH": "Il nome della chiave deve essere composto da un minimo di {{minLength}} caratteri.",
+              "DUPLICATE": "Hai già creato una chiave con lo stesso nome.",
+              "PATTERN": "Il nome della chiave contiene un carattere non ammesso.",
+              "REQUIRED": "Il nome della chiave è un dato obbligatorio.",
+              "LOWERCASELETTER": "Il nome della chiave deve contenere almeno una lettera minuscola."
+            },
+            "ALGORITHM": {
+              "MAXLENGTH": "L'algoritmo può essere composto da un massimo di {{maxLength}} caratteri.",
+              "MINLENGTH": "L'algoritmo deve essere composto da un minimo di {{minLength}} caratteri.",
+              "PATTERN": "L'algoritmo contiene un carattere non ammesso.",
+              "REQUIRED": "L'algoritmo è un dato obbligatorio."
+            }
+          }
+        },
+        "RENEWAL": {
+          "NO_CREDIT": "Il KMS {{name}} è stato disattivato a causa del credito non sufficiente. Ricarica il credito per riattivare il KMS {{name}}.",
+          "7_DAYS_FOR_RENEWAL": "Il KMS {{name}} non è stato riattivato e verrà sospeso fra {{remainingDays}} giorni. Ricarica il credito per riattivare il KMS {{name}}.",
+          "END_GRACE_PERIOD": "Il KMS {{name}} non è stato riattivato e verrà sospeso fra {{remainingDays}} giorno. Hai ancora possibilità di riattivare KMS {{name}} ricaricando il credito.",
+          "FREEZED": "Il KMS {{name}} è stato sospeso e non è più possibile riattivarlo.\nHai ancora {{remainingDays}} giorno a disposizione per scaricare i tuoi dati, prima dell'eliminazione definitiva di KMS {{name}}."
+        }
+      }
+    }
+  }
+}

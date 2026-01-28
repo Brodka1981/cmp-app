@@ -1,0 +1,33 @@
+<div class="dynamic-checkbox" *transloco="let t">
+  @if (attributes?.title) {
+    <span class="bold_label">{{ t(attributes?.title) }}</span>
+  }
+  <div [formGroup]="formGroupRef">
+    <cmp-input-checkbox
+      [attr.w-readOnly]="attributes.disabled || false"
+      [id]="attributes.key"
+      [type]="'checkbox'"
+      [formControlName]="attributes.key"
+      [checked]="attributes.value"
+      [isDisabled]="attributes.disabled"
+      [value]="attributes.value"
+      [slotName]="'label'"
+      [marginBottom]="3"
+      (onCheckChange)="updateValue($event)">
+      <aru-text style="--aru-text-font-weight: bold"
+        >{{ attributes.label | transloco }}
+      </aru-text>
+      @if (
+        (attributes?.description && !attributes?.descriptionHidden) ||
+        (attributes?.description &&
+          attributes?.descriptionHidden &&
+          attributes?.descriptionHidden === false)
+      ) {
+        <aru-text
+          [innerHTML]="t(attributes.description, attributes?.params)"
+          [size]="'sm'">
+        </aru-text>
+      }
+    </cmp-input-checkbox>
+  </div>
+</div>

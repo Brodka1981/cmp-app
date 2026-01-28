@@ -1,0 +1,21 @@
+<aru-card-custom
+  *transloco="let t"
+  [hasSymbol]="card?.icon"
+  [header]="t(card.title)"
+  [bodyDescription]="t(card.description)"
+  [buttons]="card.buttons | translocoObject: 'text'"
+  [hasFooter]="false"
+  [childTemplate]="childTemplate"
+  (handleSubmitButton)="handleSubmitButton($event)">
+  <ng-template #childTemplate>
+    <div
+      [innerHtml]="t('DASHBOARD_FILE.SECTION_CONSIP.CARD.DESCRIPTION')"></div>
+    <aru-button-custom
+      [morningstar]="true"
+      [isLink]="true"
+      [isLinkUnderline]="true"
+      [text]="t('DASHBOARD_FILE.SECTION_CONSIP.CARD.BTN')"
+      (handleClickSubmitEvent)="handleClickSubmitEvent()">
+    </aru-button-custom>
+  </ng-template>
+</aru-card-custom>

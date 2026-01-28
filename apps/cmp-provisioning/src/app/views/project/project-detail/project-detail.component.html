@@ -1,0 +1,39 @@
+<div *transloco="let t; read: 'PROVISIONING_FILE'">
+  @if (projectDetail) {
+    <div class="project-detail bg-white b-gray rounded-3">
+      <div class="content__detail">
+        <div class="content__left">
+          <div class="content__top">
+            <div class="d-flex gap-2 align-items-center pb-3">
+              <h3 class="fw-bold mb-0">
+                {{ projectDetail.name }}
+              </h3>
+              @if (projectDetail.defaultProject) {
+                <aru-badge-custom
+                  [bgColor]="'bg-blue-gradient'"
+                  [text]="t('PROJECT.DEFAULT')">
+                </aru-badge-custom>
+              }
+            </div>
+            <aru-project-info-list [projectDetail]="projectDetail">
+            </aru-project-info-list>
+          </div>
+        </div>
+        <div class="content__right">
+          <aru-project-cost
+            (debitModeEdited)="setDebitModeEdited($event)"
+            [projectId]="projectDetail.id">
+          </aru-project-cost>
+          <aru-project-dashboard
+            (projectDetailEdited)="updateInfoList($event)"
+            [projectDetail]="projectDetail">
+          </aru-project-dashboard>
+        </div>
+      </div>
+    </div>
+  }
+  @if (projectDetail) {
+    <aru-project-info-tabs [projectDetail]="projectDetail">
+    </aru-project-info-tabs>
+  }
+</div>

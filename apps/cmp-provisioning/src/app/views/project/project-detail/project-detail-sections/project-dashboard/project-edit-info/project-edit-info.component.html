@@ -1,0 +1,7 @@
+<form class="prj-edit-info" [formGroup]="formData">
+  @for (widget of template; track widget; let i = $index) {
+    <div>
+      <div aruWidgetHost [sectionIndex]="i" [widgetParams]="widget"></div>
+    </div>
+  }
+</form>

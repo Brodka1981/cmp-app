@@ -1,0 +1,33 @@
+<ng-container *transloco="let t">
+  <div [ngClass]="fieldset.paddingBottom ? 'padding-bottom' : ''">
+    <list-on-columns
+      [leftTextPrefix]="fieldset?.data?.leftTextPrefix"
+      [leftText]="fieldset?.data?.leftText"
+      [leftTextSuffix]="fieldset?.data?.leftTextSuffix"
+      [minDigitsPriceLeftPrefix]="fieldset?.data?.minDigitsPriceLeftPrefix"
+      [minDigitsPriceLeft]="fieldset?.data?.minDigitsPriceLeft"
+      [minDigitsPriceLeftSuffix]="fieldset?.data?.minDigitsPriceLeftSuffix"
+      [maxDigitsPriceLeftPrefix]="fieldset?.data?.maxDigitsPriceLeftPrefix"
+      [maxDigitsPriceLeft]="fieldset?.data?.maxDigitsPriceLeft"
+      [maxDigitsPriceLeftSuffix]="fieldset?.data?.maxDigitsPriceLeftSuffix"
+      [leftCurrency]="fieldset?.data?.leftCurrency"
+      [leftPrefixSeparator]="fieldset?.data?.leftPrefixSeparator"
+      [leftSuffixSeparator]="fieldset?.data?.leftSuffixSeparator"
+      [colorLeft]="fieldset?.data?.colorLeft"
+      [leftTextWeigh]="fieldset?.data?.leftTextWeigh"
+      [rightTextPrefix]="fieldset?.data?.rightTextPrefix"
+      [rightText]="fieldset?.data?.rightText"
+      [rightTextSuffix]="fieldset?.data?.rightTextSuffix"
+      [minDigitsPriceRightPrefix]="fieldset?.data?.minDigitsPriceRightPrefix"
+      [minDigitsPriceRight]="fieldset?.data?.minDigitsPriceRight"
+      [minDigitsPriceRightSuffix]="fieldset?.data?.minDigitsPriceRightSuffix"
+      [maxDigitsPriceRightPrefix]="fieldset?.data?.maxDigitsPriceRightPrefix"
+      [maxDigitsPriceRight]="fieldset?.data?.maxDigitsPriceRight"
+      [maxDigitsPriceRightSuffix]="fieldset?.data?.maxDigitsPriceRightSuffix"
+      [rightCurrency]="fieldset?.data?.rightCurrency"
+      [rightPrefixSeparator]="fieldset?.data?.rightPrefixSeparator"
+      [rightSuffixSeparator]="fieldset?.data?.rightSuffixSeparator"
+      [colorRight]="fieldset?.data?.colorRight"
+      [rightTextWeigh]="fieldset?.data?.rightTextWeigh"></list-on-columns>
+  </div>
+</ng-container>

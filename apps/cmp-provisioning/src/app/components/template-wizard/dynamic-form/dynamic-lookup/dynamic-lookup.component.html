@@ -1,0 +1,37 @@
+<ng-container *transloco="let t">
+  <div class="dynamic-lookup" [formGroup]="formGroupRef">
+    @if (loader) {
+      <div class="content-spinner-custom">
+        <aru-spinner-custom [width]="'1.3rem'" [height]="'1.3rem'">
+        </aru-spinner-custom>
+      </div>
+    }
+    <div class="dynamic-lookup__content">
+      <cmp-input-lookup
+        [attr.w-readOnly]="attributes.disabled || false"
+        [id]="attributes.key"
+        [localizeItems]="true"
+        [noResultText]="attributes.noResultLabel"
+        [selectAllText]="attributes.selectAllLabel"
+        [inputGroupType]="attributes.inputType ?? 'button'"
+        [onInputGroup]="this.attributes.onInputGroup"
+        [inputGroupStatus]="this.attributes.inputGroupStatus"
+        [placeHolder]="t(attributes.placeholder)"
+        [multiple]="attributes.multiple ?? attributes.inputType == 'checkbox'"
+        [inputSearchIsDisabled]="attributes.disabled"
+        [inputGroupBehaviour]="attributes.behavior ?? 'menu'"
+        [inputSearchPlaceholder]="t(attributes.placeholder)"
+        [positionPanel]="attributes.positionPanel ?? 'fixed'"
+        [formControlName]="attributes.key"
+        [items]="
+          attributes?.options.length > 0
+            ? (attributes.options | translocoObject: 'label')
+            : []
+        "
+        [footer]="t(attributes?.patternInfo || attributes?.infoLabel)"
+        (ngModelChange)="onSelectChange($event)"
+        (open)="preventOpenOnDisabled()">
+      </cmp-input-lookup>
+    </div>
+  </div>
+</ng-container>

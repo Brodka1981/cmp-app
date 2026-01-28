@@ -1,0 +1,79 @@
+<ul
+  class="nav nav-tabs"
+  id="resource-list-billing"
+  role="tablist"
+  *transloco="let t; read: 'BILLING_FILE'">
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link active px-2 mx-0"
+      id="activeServices-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#activeServices"
+      type="button"
+      role="tab"
+      aria-controls="activeServices"
+      aria-selected="true"
+      (click)="tabChange(ServicesTabEnum.Services)">
+      <span
+        class="w-fix"
+        [attr.data-title]="t('BILLING.SERVICE.ACTIVE_SERVICES')">
+        {{ t('BILLING.SERVICE.ACTIVE_SERVICES') }}
+      </span>
+    </button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button
+      class="nav-link px-2 mx-0"
+      id="allServices-tab"
+      data-bs-toggle="tab"
+      data-bs-target="#allServices"
+      type="button"
+      role="tab"
+      aria-controls="allServices"
+      aria-selected="false"
+      (click)="tabChange(ServicesTabEnum.ServicesAll)">
+      <div class="d-flex justify-content-center align-items-center">
+        <span
+          class="w-fix"
+          [attr.data-title]="t('BILLING.SERVICE.ALL_SERVICES')">
+          {{ t('BILLING.SERVICE.ALL_SERVICES') }}
+        </span>
+      </div>
+    </button>
+  </li>
+</ul>
+<div
+  class="tab-content billing-resource-content"
+  id="billing-resource-tab-content"
+  *transloco="let t; read: 'BILLING_FILE'">
+  @if (tabSelected === ServicesTabEnum.Services; as active) {
+    <div
+      [ngClass]="active ? 'show active' : ''"
+      class="tab-pane fade"
+      id="activeServices"
+      role="tabpanel"
+      aria-labelledby="activeServices-tab">
+      <aru-table-master
+        [id]="'table-master-billing-' + tableData.tableTemplateId"
+        [readTransloco]="'BILLING_FILE'"
+        [tableData]="tableData"
+        (handleTableColumnActions)="handleTableColumnActions($event)">
+      </aru-table-master>
+    </div>
+  }
+  @if (tabSelected === ServicesTabEnum.ServicesAll; as active) {
+    <div
+      [ngClass]="active ? 'show active' : ''"
+      class="tab-pane fade"
+      id="allServices"
+      role="tabpanel"
+      aria-labelledby="allServices-tab">
+      <aru-table-master
+        [id]="'table-master-billing-' + tableDataAll.tableTemplateId"
+        [readTransloco]="'BILLING_FILE'"
+        [tableData]="tableDataAll"
+        (handleTableColumnActions)="handleTableColumnActions($event)">
+      </aru-table-master>
+    </div>
+  }
+</div>

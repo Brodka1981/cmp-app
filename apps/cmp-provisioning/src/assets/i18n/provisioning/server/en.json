@@ -1,0 +1,553 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "SERVER": {
+        "LIST": {
+          "EMPTY_TEMPLATE_TABLE": {
+            "ROW_1": "Configure new server",
+            "ROW_2": "Create your first server and customize it with the services offered.",
+            "BTN": "Add server"
+          },
+          "TEMPLATE_TABLE": {
+            "COLUMN": {
+              "NAME": "Server name",
+              "MODEL": "Model",
+              "SERVER": "Server",
+              "PROCESSOR": "CPU/GPU",
+              "STATUS": "Status",
+              "LOCATION": "Location",
+              "OPERATING_SYSTEM": "Operating system",
+              "DUE_DATE": "Expiry date"
+            },
+            "MORE_ACTION": {
+              "DELETE": "Delete",
+              "MANAGE": "Manage server",
+              "MODIFY_NAME": "Edit name"
+            }
+          },
+          "CARDS": {
+            "TITLE": "You might like"
+          }
+        },
+        "DETAIL": {
+          "COSTS": "Cost per month",
+          "EXPIRATION_DATE": "Expiry",
+          "INFO_LIST_LABELS": {
+            "ADMIN": "Admin",
+            "STATE": "Status",
+            "MODEL": "Model",
+            "SERVER": "Server",
+            "PROCESSOR": "Processor",
+            "GPU": "GPU",
+            "RAM": "RAM",
+            "DISK": "Disks",
+            "POSITION": "Location",
+            "OPERATING_SYSTEM": "Operating system",
+            "MAIN_IP": "Main IP",
+            "CREATION_DATE": "Date activated",
+            "PRESENT_IN": "Found in"
+          },
+          "ACTIONS": {
+            "TITLE": "Server actions",
+            "EDIT_NAME": "Edit name",
+            "RENEW_NOW": "Renew now",
+            "UPGRADE": "Upgrade",
+            "UPGRADE_RENEW": "Upgrade and renew",
+            "RESTART": "Restart"
+          },
+          "MODAL": {
+            "RENEW": {
+              "TITLE": "Enable automatic renewal",
+              "PARAGRAPH": "Choose the renewal frequency and payment method",
+              "CONFIRM_BTN": "Renew",
+              "CANCEL_BTN": "Cancel",
+              "RENEWAL_DURATION_DESCRIPTION": "Renewal frequency",
+              "PAYMENT_METHOD_DESCRIPTION": "Payment method",
+              "NO_PAYMENT_METHOD": "<b>No method selected</b></br>You can add a payment method from your <a href={{text1}} target='blank'>customer area</a>",
+              "BANNER": {
+                "TITLE": "You are enabling automatic renewal.",
+                "DESCRIPTION": "You can change your payment method and billing frequency preferences at any time from the management tabs of each individual service."
+              },
+              "SUCCESS_MESSAGE": "Automatic renewal enabled",
+              "SELECT_PLACEHOLDER": "Select"
+            },
+            "CHANGE_NAME": {
+              "TITLE_ON_EDIT": "Edit server name",
+              "PARAGRAPH": "Edit the name of your server",
+              "PATTERN_INFO": "Enter a name containing at least 50 characters.",
+              "INPUT": {
+                "TITLE": "Server name",
+                "PLACEHOLDER": "Server name",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "This field is required.",
+                  "PATTERN": "Forbidden character entered. </br>The following special characters are permitted: .,;:?!@#$%^&*\\_~'()-/+",
+                  "STARTENDWITH": "The \"{{character}}\" symbol cannot be used at the beginning or end of the name.",
+                  "LOWERCASELETTER": "The name entered must contain at least one lower case letter.",
+                  "MINLENGTH": "Enter a name with at least {{minLength}} characters.",
+                  "MAXLENGTH": "Enter a name containing a maximum of {{maxLength}} characters.",
+                  "ALREADY_EXIST": "The name you entered already exists. Please use a different one."
+                }
+              },
+              "BTN_CONFIRM_ON_EDIT": "Edit server name",
+              "BTN_CANCEL": "Cancel",
+              "CANCEL_EDIT": {
+                "TITLE": "Cancel editing name",
+                "PARAGRAPHS_1": "Data entered will be deleted and can no longer be recovered.",
+                "BTN_CONFIRM": "Cancel changes"
+              }
+            },
+            "RESTART": {
+              "TITLE": "Restart server",
+              "PARAGRAPH": "Continue if you want to restart the dedicated server.",
+              "CONFIRM_BTN": "Restart server",
+              "CANCEL_BTN": "Cancel"
+            },
+            "INFO_RENEW": {
+              "TITLE": "Automatic renewal",
+              "CONFIRM_BTN": "Confirm",
+              "CANCEL_BTN": "Close"
+            },
+            "DISABLE_RENEW": {
+              "TITLE_DISABLE": "Disable automatic renewal",
+              "PARAGRAPH_DISABLE_1": "Do you want to disable automatic renewal?",
+              "PARAGRAPH_DISABLE_2": "After {{date}} the service will no longer be automatically renewed.",
+              "TITLE": "Disable automatic renewal",
+              "PARAGRAPH_1": "Automatic renewal is enabled on this service and linked to the following payment method: <b>{{value}}</b>",
+              "TITLE_BANNER": "You are disabling automatic renewal.",
+              "INFO_BANNER": "The payment service provider returns tokens to Aruba containing the payment data in encrypted form, allowing credit card and PayPal transactions to be handled in complete security, as the tokens would be unusable by third parties. \n All communication between Aruba and the payment service providers takes place on an HTTPS encrypted channel.",
+              "PARAGRAPH_3": "<b>Do you want to disable automatic renewal?</b>",
+              "PARAGRAPH_4": "Please note that on the next renewal date, {{date}}, the service will not be renewed automatically.",
+              "CONFIRM_BUTTON": "Disable renewal",
+              "CANCEL_BUTTON": "Cancel",
+              "SUCCESS_MESSAGE": "Automatic renewal disabled",
+              "PARAGRAPH_2": "With automatic renewal enabled, the cost of renewing your service is debited directly from the payment method selected. Please note that Aruba <b>does not save</b> your credit card or PayPal account details, which are only held by the payment service provider: <b>Banca Sella</b> (for credit card payments) or <b>PayPal</b>."
+            }
+          },
+          "MANAGE_PAYMENT": "Manage payment",
+          "TOGGLE": {
+            "TRUE": "Automatic renewal enabled",
+            "FALSE": "Automatic renewal disabled",
+            "DESCRIPTION": "When the service expires, it will be automatically renewed for the period selected."
+          },
+          "TABS": {
+            "CONFIGURATION": {
+              "TAB_TITLE": "Configuration and accessories",
+              "QUANTITY": "Quantity: {{value}}"
+            },
+            "PLESK": {
+              "TAB_TITLE": "Plesk",
+              "LICENSE_CODE": "License code",
+              "DESCRIPTION": "Description",
+              "ACTIVATION_DATE": "Date activated",
+              "IP_SERVER": "Server IP",
+              "ACTIVATION_CODE": "Activation code",
+              "BTN_DONE": "Terminate",
+              "NO_PLESK": "No Plesk licenses found",
+              "END_MODAL": {
+                "TITLE": "Terminate license",
+                "BTN_CONFIRM": "Terminate license",
+                "BTN_CANCEL": "Cancel",
+                "KEYWORD": "TERMINATE",
+                "DISCLAIMER": "This action cannot be undone.",
+                "TEXT_CONFIRM": "Are you sure you want to terminate Plesk license {{value}}?"
+              },
+              "ADDONS": {
+                "TEXT": "License Add-on",
+                "DESCRIPTION": "{{name}} / Activation date: {{date}}"
+              }
+            },
+            "IP_ADDRESS": {
+              "TAB_TITLE": "IP addresses",
+              "BTN_CREATE": "Add IP addresses",
+              "TABLE": {
+                "COLUMN": {
+                  "IP": "IP",
+                  "TYPE": "Type",
+                  "DESCRIPTION": "Description",
+                  "DNS": "Reverse DNS",
+                  "DOMAIN": "Domain"
+                },
+                "TYPOLOGY_VALUE": {
+                  "PRIMARY": "Main IP",
+                  "MANAGEMENT": "IP management interface",
+                  "ADDITIONAL": "Additional IP"
+                },
+                "STATUS": {
+                  "INCREATION": "Creating",
+                  "FAILED": "Failed",
+                  "ACTIVE": "Active",
+                  "DELETING": "Deleting",
+                  "DELETED": "Deleted",
+                  "UPDATING": "Updating",
+                  "INACTIVE": "Not active"
+                },
+                "MORE_ACTION": {
+                  "MANAGE": "Manage IP"
+                }
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "ROW_1": "No IP address"
+              },
+              "SEARCH_PLACEHOLDER": "Search...",
+              "MULTIPLE_ACTION": {
+                "MOVE_RESOURCE": "Move resources ({{length}} items)",
+                "XLS": "Export XLS ({{length}} items)"
+              },
+              "MODAL": {
+                "OPTIONAL_LABEL": "(optional)",
+                "TITLE_ON_EDIT": "Manage IP {{value}}",
+                "BANNER": "Changes will be applied within 48 hours.",
+                "HEADER_DESCRIPTION": "Edit description for this IP",
+                "PLACEHOLDER_DESCRIPTION": "Enter description",
+                "TEXT_HOST": "Add new host to the Reverse DNS table.",
+                "HEADER_HOSTNAME": "Hostname",
+                "PLACEHOLDER_HOSTNAME": "New hostname",
+                "DELETE_BTN": "Delete",
+                "ADD_BTN": "Add hostname",
+                "BTN_CONFIRM_ON_EDIT": "Confirm",
+                "CANCEL_BTN": "Cancel",
+                "CANCEL_CONFIRM": "Cancel adding IP address",
+                "VALIDATION": {
+                  "DESCRIPTION": {
+                    "ERRORS_MESSAGE": {
+                      "PATTERN": "Forbidden character entered. </br>The following special characters are permitted: .,;:?!@#$%^&*\\_~'()-/+",
+                      "LOWERCASELETTER": "The name entered must contain at least one lower case letter.",
+                      "MAXLENGTH": "Enter a name containing a maximum of {{maxLength}} characters.",
+                      "MINLENGTH": "Enter a name with at least {{minLength}} characters."
+                    }
+                  },
+                  "HOSTNAME": {
+                    "ERRORS_MESSAGE": {
+                      "MINLENGTH": "Enter a name with at least {{minLength}} characters.",
+                      "PATTERN_HOSTNAME": "Invalid hostname entered. Enter a valid hostname such as .example.com",
+                      "REQUIRED": "This field is required."
+                    }
+                  }
+                },
+                "ACTION_MESSAGES": {
+                  "PENDING": {
+                    "MESSAGE": "Server {{name}} is in the process of being edited.",
+                    "ERROR": "Server {{name}} could not be edited."
+                  },
+                  "EDIT": {
+                    "MESSAGE": "Server {{name}} is in the process of being edited.",
+                    "ERROR": "Server {{name}} could not be edited.",
+                    "ERR_REVERSE_DNS_IP_EDITING_IN_PROGRESS": "The requested changes could not be made as changes are already in progress."
+                  },
+                  "DELETE": {
+                    "MESSAGE": "Server {{name}} is in the process of being deleted.",
+                    "ERROR": "Server {{name}} could not be deleted."
+                  }
+                },
+                "IP": "<strong>IP</strong>: {{ipAddress}}"
+              }
+            }
+          },
+          "GUIDE_BANNER": {
+            "TITLE": "Download AI guide in PDF",
+            "DESCRIPTION": "Learn more about the Ollama Framework + WebUI and how to experience text, image and document-based generative AI on your GPU Server: download the guide and discover how to use the Framework directly on your server.",
+            "BTN": "Download the guide",
+            "HREF": "https://mediacdn.aruba.it/documents/serverdedicati/DedicatedServersbyAruba-HowtoimplementGene.pdf"
+          }
+        },
+        "ACTION_MESSAGES": {
+          "PENDING": {
+            "ERROR": "Server {{name}} could not be edited.",
+            "MESSAGE": "The name of server {{name}} has been edited."
+          },
+          "EDIT": {
+            "MESSAGE": "The name of server {{name}} has been edited.",
+            "ERROR": "The name of server {{name}} could not be edited."
+          },
+          "DELETE": {
+            "MESSAGE": "Server {{name}} is in the process of being deleted.",
+            "ERROR": "Server {{name}} could not be deleted."
+          }
+        },
+        "LEGACY": {
+          "INPUT": {
+            "ERRORS_MESSAGE": {
+              "ERR_CLOUDDCS_SETCUSTOMNAME_INVALID_LENGTH": "Must contain between 4 and 50 characters",
+              "ERR_CLOUDDCS_SERVER_REBOOT_MANAGED": "A managed server cannot be restarted. Please contact support",
+              "ERR_CLOUDDCS_SERVER_REBOOT_WEBMATRIX": "A webmatrix server cannot be restarted. Please contact support",
+              "ERR_CLOUDDCS_SERVER_REBOOT_OFFLINE": "An offline server cannot be restarted. Please contact support",
+              "ERR_CLOUDDCS_SERVER_REBOOT_REBOOT_IN_PROGRESS": "Server restarting",
+              "ERR_CLOUDDCS_SERVER_REBOOT_SERVICE_EXPIRED": "An error has occurred",
+              "ERR_CLOUDDCS_INVALID_AUTORENEW_INPUT_DATA": "An error has occurred",
+              "VLD_PAYMENT_PUTAUTOMATICRENEWAL_EXPIRE_DATE_OUT_OF_RANGE": "An error occurred. Service about to expire",
+              "ERR_PAYMENT_PUTAUTOMATICRENEWAL_FAILED": "An error has occurred"
+            }
+          }
+        },
+        "VALIDATION_ERROR_MESSAGES": {
+          "SERVICETYPE": {
+            "REQUIRED": "Service type required."
+          },
+          "PAYMENT_METHOD": {
+            "REQUIRED": "Payment method required."
+          },
+          "MONTHS": {
+            "REQUIRED": "Number of months is required.",
+            "PATTERN": "[[ MismatchCharacterResolver(e, The character {{character}} is not allowed., Characters {{characters}} are not allowed., </br>You can use lower case alphanumeric characters and the \"-\" symbol.) ]]"
+          }
+        },
+        "ASYNC_BE_ERROR_MESSAGES": {
+          "FRAUD_RISK": "An error has occurred",
+          "SDD_NOT_ALLOWED": "An error occurred. Forbidden payment method"
+        },
+        "SPEC": {
+          "TITLE": "Add server"
+        }
+      },
+      "SERVER_FAMILIES": {
+        "EMPTY_TEMPLATE_TABLE": {
+          "ROW_1": "No item found"
+        },
+        "TABLE": {
+          "SEARCH_PLACEHOLDER": "Model",
+          "COLUMN": {
+            "SERVER_NAME": "Model",
+            "SERVER": "Server",
+            "PROCESSOR": "CPU/GPU",
+            "RAM": "RAM",
+            "HDD": "Disks",
+            "CONNECTIVITY": "Connectivity",
+            "LOCATION": "Location",
+            "PRICE": "Price / month"
+          },
+          "REFACTOR_VALUE": {
+            "RAM_VALUE": "{{ram}} GB",
+            "RAM_VALUE_FROM": "from {{ramFrom}} GB",
+            "RAM_VALUE_TO": "from {{ramFrom}} GB to {{ramTo}} GB",
+            "HDD_VALUE": "{{hdd}} GB",
+            "HDD_VALUE_FROM": "from {{hddFrom}} GB",
+            "HDD_VALUE_TO": "from {{hddFrom}} GB to {{hddTo}} GB",
+            "PRICE_VALUE": "€{{price}}",
+            "PRICE_VALUE_FROM": "from €{{price}}",
+            "SETUP_PRICE_VALUE": "Setup: €{{setupFeePrice}}"
+          },
+          "INFO_PRICE_TOOLTIP": "Free set up on orders of at least 6 months.",
+          "MORE_ACTION": {
+            "CONFIGURE": "Configure"
+          }
+        },
+        "HEADER": {
+          "TITLE": "Add Server"
+        }
+      },
+      "DEPLOYMENT_TABLE": {
+        "REFACTOR_VALUE": {
+          "COLUMN_MAPPING": {
+            "AIA108_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Central Italy",
+              "PROCESSOR": "AMD Ryzen7 7700x or higher 8 Core; GPU: GeForce RTX 4070S",
+              "RAM": "from 64 GB to 128 GB",
+              "HDD": "2x 2 TB"
+            },
+            "AIA109_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Central Italy",
+              "PROCESSOR": "AMD Ryzen9 7900x or higher 12 Core; GPU: GeForce RTX 4080S",
+              "RAM": "128 GB",
+              "HDD": "2x 2 TB"
+            },
+            "AIA110_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Central Italy",
+              "PROCESSOR": "2x AMD EPYC 9124 16 Core; GPU: Nvidia L40S",
+              "RAM": "from 128 GB to 1536 GB",
+              "HDD": "2x 480 GB"
+            },
+            "AVA105_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Central Italy",
+              "PROCESSOR": "AMD Ryzen5 7600x or higher 6 Core",
+              "RAM": "from 32 GB to 64 GB",
+              "HDD": "2x 500 GB"
+            },
+            "AVA1061_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Central Italy",
+              "PROCESSOR": "AMD Ryzen7 7700x or higher 8 Core",
+              "RAM": "from 64 GB to 128 GB",
+              "HDD": "2x 1 TB"
+            },
+            "AVA1071_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Central Italy",
+              "PROCESSOR": "AMD Ryzen9 7900x or higher 12 Core",
+              "RAM": "128 GB",
+              "HDD": "2x 1 TB"
+            },
+            "AVI101_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "Intel Xeon E-2324G or higher 4 Core",
+              "RAM": "from 32 GB to 128 GB",
+              "HDD": "2x 480 GB"
+            },
+            "AVI103_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "Intel Xeon Silver 4309y or higher 8 Core",
+              "RAM": "from 64 GB to 512 GB",
+              "HDD": "2x 480 GB"
+            },
+            "AVI104_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Central Italy",
+              "PROCESSOR": "Intel Raptor Lake I5 13500 or higher 14 Core",
+              "RAM": "from 32 GB to 64 GB",
+              "HDD": "2x 500 GB"
+            },
+            "PRA10316C_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "AMD EPYC 7313p 16 Core",
+              "RAM": "from 64 GB to 1024 GB",
+              "HDD": "2x 480 GB"
+            },
+            "PRA1034_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "AMD EPYC 7543P or higher 32 Core",
+              "RAM": "from 64 GB to 768 GB",
+              "HDD": "2x 480 GB"
+            },
+            "PRA104_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "AMD EPYC 9124 16 Core",
+              "RAM": "from 128 GB to 768 GB",
+              "HDD": "2x 480 GB"
+            },
+            "PRA105_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "2x AMD EPYC 9124 16 Core",
+              "RAM": "from 128 GB to 1536 GB",
+              "HDD": "2x 480 GB"
+            },
+            "PRI101_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "Intel Xeon Silver 4314 or higher 16 Core",
+              "RAM": "from 64 GB to 128 GB",
+              "HDD": "2x 480 GB"
+            },
+            "OF-78-SRV": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Central Italy",
+              "HDD": "**xxxxxxxxxxxxxxxxx",
+              "RAM": "**xxxxxxxxxxxxxxxxx",
+              "PROCESSOR": "**xxxxxxxxxxxxxxxxx"
+            },
+            "STI1011_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "Intel Xeon E-2324G or higher 4 Core",
+              "RAM": "from 16 GB to 128 GB",
+              "HDD": "4x 8 TB"
+            },
+            "STI1021_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "Intel Xeon Silver 4309y or higher 8 Core",
+              "RAM": "from 32 GB to 512 GB",
+              "HDD": "4x 8 TB"
+            },
+            "AVI201_22D": {
+              "HDD": "2x 480 GB",
+              "RAM": "from 32 GB to 128 GB",
+              "PROCESSOR": "Xeon 6325P 4 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            },
+            "AVI203_22D": {
+              "HDD": "2x 480 GB",
+              "RAM": "from 128 GB to 1024 GB",
+              "PROCESSOR": "Intel Xeon 4509Y 8 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            },
+            "PRI201_22D": {
+              "HDD": "2x 480 GB",
+              "RAM": "from 128 GB to 1024 GB",
+              "PROCESSOR": "Intel Xeon 6542Y 24 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            },
+            "PRI202_22D": {
+              "HDD": "2x 480 GB",
+              "RAM": "from 128 GB to 1024 GB",
+              "PROCESSOR": "2x Intel Xeon 6542Y 24 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            },
+            "STI201_22D": {
+              "HDD": "2x 8 TB",
+              "RAM": "from 32 GB to 128 GB",
+              "PROCESSOR": "Xeon 6325P 4 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            },
+            "STI202_22D": {
+              "HDD": "4x 8 TB",
+              "RAM": "from 64 GB to 1024 GB",
+              "PROCESSOR": "Intel Xeon 4509Y 8 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            },
+            "STI203_22D": {
+              "HDD": "4x 8 TB",
+              "RAM": "from 64 GB to 1024 GB",
+              "PROCESSOR": "Intel Xeon Gold 6526Y 16 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            }
+          }
+        }
+      },
+      "PAYMENT_METHOD_OPTIONS": {
+        "1": "1 month",
+        "2": "2 months",
+        "3": "3 months",
+        "4": "4 months",
+        "5": "5 months",
+        "6": "6 months",
+        "7": "7 months",
+        "8": "8 months",
+        "9": "9 months",
+        "10": "10 months",
+        "11": "11 months",
+        "12": "12 months",
+        "13": "13 months",
+        "14": "14 months",
+        "15": "15 months",
+        "16": "16 months",
+        "17": "17 months",
+        "18": "18 months",
+        "19": "19 months",
+        "20": "20 months",
+        "21": "21 months",
+        "22": "22 months",
+        "23": "23 months",
+        "24": "24 months",
+        "25": "25 months",
+        "26": "26 months",
+        "27": "27 months",
+        "28": "28 months",
+        "29": "29 months",
+        "30": "30 months"
+      },
+      "LAYOUT": {
+        "HEADER": {
+          "TITLE": {
+            "SERVER": "Dedicated Servers"
+          }
+        }
+      }
+    }
+  }
+}

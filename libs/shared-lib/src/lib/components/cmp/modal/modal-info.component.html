@@ -1,0 +1,16 @@
+<aru-modal
+  [size]="size"
+  [header]="data.header | transloco"
+  [hasHeader]="hasHeader"
+  [hasFooter]="data.buttons?.length"
+  [isOpen]="true"
+  [buttons]="
+    data.buttons ? (data.buttons | translocoObject: 'text') : data.buttons
+  "
+  (onclick)="click($event)"
+  (close)="close()">
+  @if (data.title) {
+    <aru-title [titleTag]="4" [text]="data.title | transloco"> </aru-title>
+  }
+  <aru-text class="textSpace" [text]="data.text | transloco"> </aru-text>
+</aru-modal>

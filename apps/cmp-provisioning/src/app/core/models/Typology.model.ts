@@ -1,0 +1,27 @@
+export type Typology = {
+  id: string;
+  idReference: string;
+  title: string;
+  description: string;
+  category: string;
+  categoryId: string;
+  otherCategories?: string[];
+  icon: string;
+  name: string;
+  controllerNameBff?: string;
+  controllerName: string;
+  showInCreationCard: boolean;
+  showInCategory: boolean;
+  enableEcommerce: boolean;
+  availableParents: string[];
+  vpcRequired: boolean;
+  subnetRequired: boolean;
+  securityGroupRequired: boolean;
+  projectRequired: boolean;
+  enableDetailPage: boolean;
+  daysForDeleteAfterDisabling?: number;
+  daysForShutdownAfterDisabling?: number;
+  navigate?: string;
+  enableGuard: boolean;
+  parentId?: string;
+};

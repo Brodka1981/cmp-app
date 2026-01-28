@@ -1,0 +1,35 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.form-check-label {
+  &.w-select {
+    @include media-breakpoint-down(lg) {
+      flex-direction: column-reverse;
+
+      .icon {
+        margin-left: unset;
+      }
+    }
+  }
+}
+
+.widget {
+  &__form--tiles {
+    .l-col2 {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+
+      @include media-breakpoint-down(md) {
+        gap: 10px 40px;
+      }
+
+      cmp-input-card {
+        flex-basis: 11rem;
+      }
+    }
+
+    .colored-text {
+      color: rgb(var(--tkn-color-primary-500));
+    }
+  }
+}

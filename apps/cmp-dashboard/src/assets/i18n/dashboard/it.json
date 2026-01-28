@@ -1,0 +1,334 @@
+{
+  "DASHBOARD_FILE": {
+    "LANG": "it",
+    "DASHBOARD": "Dashboard",
+    "MANAGE_WIDGET": {
+      "TECHNICALPANEL": "Nuova Piattaforma di Gestione Cloud",
+      "MANAGEDVPC": "Virtual Private Cloud Network",
+      "NOTIFICATIONS": "Le tue notifiche",
+      "PROJECTS": "Progetti recenti",
+      "RESIDUALPORTFOLIO": "Residuo del portafoglio",
+      "SERVICES": "I tuoi servizi",
+      "CONFIGSERVICES": "Configura un nuovo servizio",
+      "ACCOUNT": "Il tuo account",
+      "SUPPORT": "Hai bisogno di aiuto?",
+      "MANAGEDKUBERNETES": "{{prefixProduct}} Managed Kubernetes",
+      "CLOUDSERVER": "{{prefixProduct}} Cloud Server"
+    },
+    "HEADER": {
+      "DATA_UPDATED_TO": "Dati aggiornati al",
+      "UPDATE": "Aggiorna dati"
+    },
+    "RESOURCE_CONSUMPTION": {
+      "RESOURCE_AND_CONSUMPTION": "Risorse e consumi",
+      "CONSUMPTION": "Consumi",
+      "RESOURCE": "Elenco risorse"
+    },
+    "TECHNICAL_PANEL": {
+      "CARD": {
+        "TITLE": "Nuova Piattaforma di Gestione Cloud",
+        "DESCRIPTION": "Scopri l'overview e approfondisci il funzionamento delle sezioni che compongono la Nuova Piattaforma di Gestione Cloud.",
+        "BUTTONS": {
+          "FIRST": "Vai alla sezione"
+        }
+      }
+    },
+    "BANNER": {
+      "DESCRIPTION": "Presto renderemo disponibili nuove funzionalità della dashboard.",
+      "WARNING": "Stai utilizzando la versione beta della nuova Piattaforma di Gestione Cloud. Per maggiori dettagli puoi consultare Termini e Condizioni.",
+      "TERMS_CONDITION": "Vedi termini e condizioni"
+    },
+    "MENU": {
+      "TITLE": "Gestisci Dashboard",
+      "APPLY": "Applica",
+      "RESET": "Ripristina vista originale"
+    },
+    "MANAGED_KUBERNETES": {
+      "CARD": {
+        "DESCRIPTION": "Semplicità, sicurezza e scalabilità per i tuoi container.",
+        "BUTTONS": {
+          "FIRST": "Vai alla sezione"
+        },
+        "TITLE": "{{prefixProduct}} Managed Kubernetes"
+      }
+    },
+    "MANAGED_VPC": {
+      "CARD": {
+        "TITLE": "Virtual Private Cloud Network",
+        "DESCRIPTION": "Crea un VPC Network per avere uno spazio di rete segregato.",
+        "BUTTONS": {
+          "FIRST": "Vai alla sezione"
+        }
+      }
+    },
+    "RESIDUAL_PORTFOLIO": {
+      "CARD": {
+        "TITLE": "Il tuo credito",
+        "BUTTONS": {
+          "FIRST": "Vai alla sezione",
+          "WALLET": "Ricarica account"
+        },
+        "ELEMENTS": {
+          "CREDIT": "CREDITO DISPONIBILE",
+          "CREDIT_COMMERCIAL": "CONSUMI DA RENDICONTARE",
+          "CREDIT_GG": "Il credito è sufficiente per <strong>{{num}} giorni</strong>",
+          "CONSUMPTION_PRE": "CONSUMO DEGLI ULTIMI 30 GIORNI",
+          "CONSUMPTION_POST": "CONSUMO PREVISTO PER I PROSSIMI 30 GIORNI",
+          "PLAFOND": "PLAFOND",
+          "FIDO": "Fido"
+        }
+      }
+    },
+    "PROJECTS": {
+      "CARD": {
+        "TITLE": "Progetti recenti",
+        "BUTTONS": {
+          "FIRST": "Vai alla sezione",
+          "OPEN_PROJECT": "Vai al progetto"
+        }
+      }
+    },
+    "NOTIFICATIONS": {
+      "CARD": {
+        "TITLE": "Le tue notifiche",
+        "BUTTONS": {
+          "FIRST": "Vai alla sezione"
+        },
+        "EMPTY": "Nessuna nuova notifica"
+      }
+    },
+    "WIDGETS": {
+      "CLOUD_SERVER": {
+        "CARD": {
+          "DESCRIPTION": "La soluzione completa, affidabile e conveniente per la creazione di infrastrutture virtuali, scalabili e dai costi certi.",
+          "BUTTONS": {
+            "FIRST": "Vai alla sezione"
+          },
+          "TITLE": "{{prefixProduct}} Cloud Server"
+        }
+      }
+    },
+    "SERVICES": {
+      "CARD": {
+        "TITLE": "I tuoi servizi",
+        "TABS": {
+          "ALL": "Tutti",
+          "ELEMENTS": {
+            "TITLE": {
+              "DBAAS": "Database as a Service",
+              "DBAASLEGACY": "DBaaS",
+              "KEYPAIR": "Chiavi SSH",
+              "VPCPEERINGROUTE": "VPC Peering Route",
+              "VPCPEERING": "VPC Peering",
+              "VPC": "Virtual Private Cloud Network",
+              "VPCLEGACY": "Virtual Private Cloud",
+              "VOLUME": "Volume",
+              "SUBNET": "Subnet",
+              "ELASTICIP": "Elastic IP",
+              "SECURITYGROUP": "Security Group",
+              "CLOUDSERVERPRO": "Cloud Server Pro",
+              "CLOUDSERVERVPS": "Cloud VPS",
+              "CLOUDSERVERSNAPSHOT": "Cloud Server Snapshot",
+              "VPS": "Cloud VPS",
+              "SNAPSHOT": "Snapshot",
+              "SWITCH": "Switch Fisici",
+              "KMS": "Key Management System",
+              "SWAAS": "Switch as a Service",
+              "FIREWALL": "Firewall",
+              "BLOCKSTORAGE": "Block Storage",
+              "DOMAIN": "Domini",
+              "BACKUPCLOUD": "Cloud Backup - Evault/Commvault",
+              "BACKUP": "Cloud Backup",
+              "DNS": "DNS",
+              "UNIFIEDSTORAGE": "Unified Storage",
+              "HYBRIDLINK": "Hybrid Link",
+              "LOADBALANCER": "LBaaS",
+              "STORAGE": "Object Storage",
+              "PAAS": "Application Platform",
+              "VIRTUALPRIVATECLOUD": "Virtual Private Cloud",
+              "BAASM365": "Backup for Microsoft 365",
+              "KAAS": "{{prefixProduct}} Managed Kubernetes",
+              "CLOUDSERVER": "{{prefixProduct}} Cloud Server",
+              "SERVER": "Server Dedicati",
+              "VPNTUNNEL": "VPN Tunnel",
+              "VPNROUTE": "VPN Route",
+              "OTHERSERVICESCOMPUTE": "Altre tipologie di Cloud Server",
+              "CONTAINERREGISTRY": "Container Registry",
+              "BLOCKSTORAGEBACKUP": "Backup Agentless",
+              "KAASBACKUP": "KaaS Etcd Backup"
+            },
+            "RESOURCES": "{{resources}} Servizi",
+            "DATACENTER": {
+              "ALL": "{{ first }} + altre {{ num }} region",
+              "FIRST": "{{ first }}",
+              "SECOND": "{{ first }} e {{ second}}"
+            },
+            "BTN": "Gestisci",
+            "ERROR": "Attualmente impossibile recuperare le informazioni."
+          },
+          "EMPTY": {
+            "TITLES": {
+              "ROW_1": "Non hai servizi in questa region",
+              "ALL": "Non hai servizi attivi"
+            },
+            "BUTTONS": {
+              "START_NOW": "Inizia ora"
+            }
+          }
+        },
+        "MODAL": {
+          "TITLE": "Scegli la region",
+          "DESCRIPTION": "Su quale region vuoi gestire il servizio?",
+          "BTN_LABEL": {
+            "CANCEL": "Annulla",
+            "CONFIRM": "Conferma"
+          }
+        },
+        "TOAST": {
+          "TITLE": "Seleziona il servizio in cui desideri gestire {{name}}"
+        }
+      }
+    },
+    "CONFIG_SERVICES": {
+      "CARD": {
+        "TITLE": "Configura un nuovo servizio",
+        "ELEMENTS": {
+          "TITLE": {
+            "VPS": "Cloud VPS",
+            "OBJECTSTORAGE": "Cloud Object Storage",
+            "VIRTUALPRIVATECLOUD": "Virtual Private Cloud",
+            "BACKUPCLOUD": "Cloud Backup",
+            "KAAS": "{{prefixProduct}} Managed Kubernetes",
+            "CLOUDSERVER": "{{prefixProduct}} Cloud Server"
+          },
+          "DESCRIPTION": {
+            "CLOUDSERVER": "Hardware di ultima generazione, data center italiani e risorse garantite.",
+            "KAAS": "Semplicità, sicurezza e scalabilità per i tuoi container.",
+            "VPS": "Ampia scelta di configurazione, tecnologia di ultima generazione e convenienza.",
+            "OBJECTSTORAGE": "L'archiviazione ideale per i tuoi dati.",
+            "VIRTUALPRIVATECLOUD": "Costruisci virtual data center scalabili con server virtuali, firewall e reti.",
+            "BACKUPCLOUD": "I tuoi dati sempre al sicuro."
+          },
+          "BTN": "Configura"
+        }
+      }
+    },
+    "ACCOUNT": {
+      "CARD": {
+        "TITLE": "Il tuo Account",
+        "ELEMENTS": {
+          "TITLE": {
+            "OTP": {
+              "ACTIVE": "ACCESSO CON OTP ATTIVO",
+              "NOT_ACTIVE": "ATTIVA L'ACCESSO CON OTP",
+              "INFO": "SEZIONE OTP"
+            },
+            "EMAIL_CELL": {
+              "VERIFIED": "CONTATTI VERIFICATI",
+              "NOT_VERIFIED": "CONTATTI NON VERIFICATI",
+              "INFO": "SEZIONE E-MAIL E NUMERO DI TELEFONO"
+            }
+          },
+          "DESCRIPTION": {
+            "OTP": {
+              "ACTIVE": "Garantisce una maggiore sicurezza di accesso al Pannello di Controllo.",
+              "NOT_ACTIVE": "Garantisce una maggiore sicurezza di accesso al Pannello di Controllo.",
+              "INFO": "Attualmente impossibile recuperare le informazioni."
+            },
+            "EMAIL_CELL": {
+              "VERIFIED": "I tuoi contatti sono stati verificati.",
+              "NOT_VERIFIED": "I tuoi contatti non sono verificati.",
+              "INFO": "Attualmente impossibile recuperare le informazioni."
+            }
+          },
+          "BTN_DETAIL": {
+            "EMAIL_CELL": {
+              "VERIFIED": "Dettagli",
+              "NOT_VERIFIED": "Verifica",
+              "INFO": "Dettagli"
+            },
+            "OTP": {
+              "ACTIVE": "Dettagli",
+              "NOT_ACTIVE": "Attiva",
+              "INFO": "Dettagli"
+            }
+          }
+        }
+      }
+    },
+    "SUPPORT": {
+      "CARD": {
+        "TITLE": "Hai bisogno di aiuto?",
+        "ELEMENTS": {
+          "TITLE": "Supporto clienti specializzato",
+          "DESCRIPTION_ROW1": "Saremo lieti di rispondere a tutte le tue domande, possiamo fornirti assistenza personalizzata e aiutarti a risolvere problemi con i servizi che hai acquistato.",
+          "BTN_ASSISTANCE": "Richiedi assistenza",
+          "BTN_GUIDE": "Usa le guide",
+          "BTN_TEL": "Chiama il +39 0575 050032",
+          "KNOW_BASE": "Knowledge Base",
+          "DESCRIPTION_ROW2": "Oltre al supporto, leggendo le nostre guide potrai trovare materiale informativo, per scoprire come utilizzare al meglio i servizi che offriamo."
+        }
+      }
+    },
+    "SECTION_CONSIP": {
+      "CARD": {
+        "TITLE": "** Servizi e infrastruttura qualificati da ACN",
+        "DESCRIPTION": "** <strong>L'Agenzia per la Cybersicurezza Nazionale (ACN)</strong> ha qualificato l'infrastruttura Aruba Cloud per ospitare servizi digitali e dati e delle Pubbliche Amministrazioni. Siamo inoltre Cloud Service Provider per la PA con servizi IaaS, PaaS e SaaS qualificati da ACN e disponibili nel catalogo dei servizi cloud.",
+        "BTN": "** Maggiori informazioni"
+      }
+    },
+    "CAROUSEL": {
+      "CARD_0": {
+        "TITLE": "Promo 50% OpenStack VPS",
+        "DESCRIPTION": "Approfitta del 50% di sconto sui primi 3 mesi di utilizzo delle VPS con tecnologia OpenStack.",
+        "BTN": "CONFIGURA"
+      },
+      "CARD_1": {
+        "TITLE": "Unified Storage: nuovi pacchetti",
+        "DESCRIPTION": "Scopri tutti i vantaggi dei nuovi pacchetti, più spazio e replica per i tuoi dati.",
+        "BTN": "CONFIGURA"
+      },
+      "CARD_2": {
+        "TITLE": "Siamo nel MarketScape Report IDC 2024",
+        "DESCRIPTION": "Aruba Cloud è fra i major player nell'IDC MarketScape 2024.",
+        "BTN": "APPROFONDISCI"
+      },
+      "CARD_3": {
+        "BTN": "CONFIGURA",
+        "TITLE": "Scopri Virtual Private Cloud",
+        "DESCRIPTION": "Gestione efficiente tramite VMware Cloud Director e canone mensile senza sorprese."
+      },
+      "CARD_4": {
+        "BTN": "APPROFONDISCI",
+        "TITLE": "VMware on Aruba Cloud",
+        "DESCRIPTION": "Semplifica la migrazione con costi prevedibili, configurazioni ibride e un ecosistema VMware integrato."
+      },
+      "CARD_5": {
+        "BTN": "CONFIGURA",
+        "TITLE": "Database as a Service",
+        "DESCRIPTION": "DBaaS gestito con risorse dedicate, offre prestazioni garantite e integrazione completa nell'ecosistema digitale Aruba Cloud."
+      },
+      "CARD_6": {
+        "BTN": "CONFIGURA",
+        "TITLE": "Block Storage: nuovi pacchetti",
+        "DESCRIPTION": "Provalo subito con Virtual Data Center o Aruba Managed Kubernetes."
+      },
+      "CARD_7": {
+        "BTN": "CONFIGURA",
+        "TITLE": "Promo 50% Cloud Backup",
+        "DESCRIPTION": "Fino al 30.11 puoi utilizzare il codice sconto BLACKCLOUD25 e ottenere uno sconto del 50% per 3 mesi sui pacchetti con agent Commvault."
+      },
+      "CARD_8": {
+        "BTN": "CONFIGURA",
+        "TITLE": "** Container Registry",
+        "DESCRIPTION": "** Archivia, gestisci e distribuisci i tuoi container in modo sicuro e integrato."
+      },
+      "CARD_9": {
+        "BTN": "CONFIGURA",
+        "TITLE": "** Backup Agentless",
+        "DESCRIPTION": "** Provalo subito con Virtual Data Center o Aruba Managed Kubernetes."
+      },
+      "TITLE": "In evidenza"
+    }
+  }
+}

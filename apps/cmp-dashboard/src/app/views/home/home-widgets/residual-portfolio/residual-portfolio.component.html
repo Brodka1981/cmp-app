@@ -1,0 +1,105 @@
+<aru-card-custom
+  *transloco="let t"
+  [hasSymbol]="card.icon"
+  [header]="t(card.title)"
+  [bodyDescription]="t(card.description)"
+  [buttons]="card.buttons | translocoObject: 'text'"
+  [childTemplate]="childTemplate"
+  [hasFooter]="profileService.getPermissionRole()"
+  (handleSubmitButton)="handleSubmitButton($event)">
+  <ng-template #childTemplate>
+    <div class="card__label">
+      {{
+        t(
+          profileService.getPermissionRole()
+            ? 'DASHBOARD_FILE.RESIDUAL_PORTFOLIO.CARD.ELEMENTS.CREDIT'
+            : 'DASHBOARD_FILE.RESIDUAL_PORTFOLIO.CARD.ELEMENTS.CREDIT_COMMERCIAL'
+        )
+      }}
+    </div>
+    @if (loaderWallet) {
+      <cmp-skeleton [width]="'50%'" />
+    }
+    @if (!loaderWallet) {
+      <div class="card__currency">
+        {{
+          wallet?.balance || wallet?.balance === 0
+            ? (wallet?.balance
+              | currencyFormat: wallet?.currency || 'EUR' : 2 : 2)
+            : '--'
+        }}
+      </div>
+    }
+    <!--<div
+    class="card__text"
+      [innerHTML]="
+        t('DASHBOARD_FILE.RESIDUAL_PORTFOLIO.CARD.ELEMENTS.CREDIT_GG', {
+          num: 10
+        })
+      "></div>-->
+    @if (profileService.getPermissionRole(RoleEnum.COMMERCIAL_USER)) {
+      <div class="card__label pt-4">
+        {{ t('DASHBOARD_FILE.RESIDUAL_PORTFOLIO.CARD.ELEMENTS.PLAFOND') }}
+      </div>
+      @if (loaderWallet) {
+        <cmp-skeleton [width]="'50%'" />
+      }
+      @if (!loaderWallet) {
+        <div class="card__currency_sec">
+          {{
+            wallet?.limit || wallet?.limit === 0
+              ? (wallet?.limit
+                | currencyFormat: wallet?.currency || 'EUR' : 2 : 2)
+              : '--'
+          }}
+        </div>
+      }
+    }
+    @if (profileService.getPermissionRole() && wallet?.limit > 0) {
+      <div class="card__label pt-4">
+        {{ t('DASHBOARD_FILE.RESIDUAL_PORTFOLIO.CARD.ELEMENTS.FIDO') }}
+      </div>
+      @if (loaderWallet) {
+        <cmp-skeleton [width]="'50%'" />
+      }
+      @if (!loaderWallet) {
+        <div class="card__currency_sec">
+          {{
+            wallet?.limit
+              ? (wallet?.limit
+                | currencyFormat: wallet?.currency || 'EUR' : 2 : 2)
+              : '--'
+          }}
+        </div>
+      }
+    }
+    <div class="card__label pt-4">
+      {{ t('DASHBOARD_FILE.RESIDUAL_PORTFOLIO.CARD.ELEMENTS.CONSUMPTION_PRE') }}
+    </div>
+    @if (loaderWalletInfo) {
+      <cmp-skeleton [width]="'50%'" />
+    }
+    @if (!loaderWalletInfo) {
+      <div class="card__currency_sec">
+        {{
+          walletInfo?.consumptionLastMonth ||
+          walletInfo?.consumptionLastMonth === 0
+            ? (walletInfo?.consumptionLastMonth
+              | currencyFormat
+                : walletInfo?.currency || user?.currency || 'EUR'
+                : 2
+                : 2)
+            : '--'
+        }}
+      </div>
+    }
+    <!--<div class="card__label pt-4">
+  {{
+  t('DASHBOARD_FILE.RESIDUAL_PORTFOLIO.CARD.ELEMENTS.CONSUMPTION_POST')
+  }}
+</div>
+<div class="card__currency_sec">
+  {{ wallet?.balance | currencyFormat : 'EUR' : 2 : 2 }}
+</div>-->
+  </ng-template>
+</aru-card-custom>

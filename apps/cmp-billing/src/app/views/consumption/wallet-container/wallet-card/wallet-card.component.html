@@ -1,0 +1,36 @@
+<ng-container *transloco="let t; read: 'BILLING_FILE'">
+  <aru-card-custom
+    class="col-sm-6 col-xs-12 pb-4"
+    [buttons]="getCart() ? btn : []"
+    [childTemplate]="walletTemplate"
+    (handleSubmitButton)="handleSubmitButton($event)">
+    <ng-template #walletTemplate>
+      <div class="d-flex pb-4">
+        <aru-title [text]="t('BILLING.WALLET.TITLE')"> </aru-title>
+        <aru-button-custom
+          [morningstar]="true"
+          [isLink]="true"
+          [skin]="'primary'"
+          [id]="'info'"
+          [kind]="'ghost'"
+          [contentStart]="{symbol: 'info'}">
+        </aru-button-custom>
+      </div>
+      <div class="card-content">
+        @if(!wallet){
+          <cmp-skeleton [width]="'10rem'" />
+        }
+        @if(wallet){
+          <aru-title
+            [text]="
+              wallet.balance
+                | currencyFormat : wallet.currency : 2 : 2
+                | whitespace
+            "
+            [titleTag]="3">
+          </aru-title>
+        }
+      </div>
+    </ng-template>
+  </aru-card-custom>
+</ng-container>

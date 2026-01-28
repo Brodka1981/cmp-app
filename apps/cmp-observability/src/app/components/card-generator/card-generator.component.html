@@ -1,0 +1,43 @@
+<!-- cluster template -->
+<ng-container class="monitoring-container">
+  <div class="d-flex flex-wrap mb-3 gap-3">
+    <ng-container>
+      @for (
+        chartDataWrapper of filteredChartsDataWrapper;
+        track chartDataWrapper;
+        let i = $index
+      ) {
+        <cmp-chart-card-extended
+          [timeFrameOrPeriod]="timeFrameOrPeriod"
+          [timeFrameOrPeriodFormatter]="timeFrameOrPeriodFormatter"
+          [sliderInterval]="sliderInterval"
+          [sizeRadioOptions]="sizeRadioOptionsSDefault"
+          [chartDataWrapper]="chartDataWrapper"
+          [metricOptions]="metricOptions"
+          [index]="i"
+          [selectedOption]="metricOpsionSelected[chartDataWrapper.metricType]"
+          [callback]="callBack"
+          [chartConfig]="chartConfig"
+          [queryParams]="queryParams"
+          (exportData)="emitQueryParams($event)"
+          (submitMetric)="submitMetric($event)"
+          [headerTemplate]="header"
+          [metricOptionsList]="allMetricOptionList"
+          [dataSource]="dataSource"
+          [cardConfig]="getchartCard(chartDataWrapper)">
+          <ng-template #header>
+            <div class="overlay__header__chips">
+              @for (chip of chips; track chip) {
+                <aru-chip
+                  [removable]="false"
+                  [disabled]="true"
+                  [text]="chip.text">
+                </aru-chip>
+              }
+            </div>
+          </ng-template>
+        </cmp-chart-card-extended>
+      }
+    </ng-container>
+  </div>
+</ng-container>

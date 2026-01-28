@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
+  <g id="icona_arrow_" data-name="icona / arrow " transform="translate(0 0)">
+    <g id="arrow_bottom" data-name="arrow / bottom" transform="translate(16 0) rotate(90)">
+      <rect id="Rettangolo_129" data-name="Rettangolo 129" width="16" height="16" transform="translate(0 0)" fill="none"/>
+      <path id="Tracciato_527" data-name="Tracciato 527" d="M0,0V9.333" transform="translate(3.333 7.999) rotate(-90)" fill="none" stroke="#1474bd" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      <path id="Tracciato_528" data-name="Tracciato 528" d="M6.667,3.334,3.333,0,0,3.334" transform="translate(3.333 11.333) rotate(-90)" fill="none" stroke="#1474bd" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,215 @@
+kind: Template_DeploymentDetail_Volumes
+metadata:
+  version: v1
+spec:
+  banners:
+    - layout: conditional
+      if: "{{ storageBackupInProgress }}"
+      then:
+      - layout: message
+        type: warning
+        description: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.BANNERS.BACKUP
+        buttons:
+          - text: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.BANNERS.BUTTONS.INFO
+            kind: ghost
+            href: "{{KB_storageBackupInProgress}}"
+  details:
+    icon: web
+    name: "{{ name }}"
+    elements:
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.STATE
+        type: state
+        value: "{{ state }}"
+        badge: "{{ badge }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.ID
+        type: id
+        value: "{{ id }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.TAGS
+        type: tag
+        value: "{{ tag }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.SIZE
+        type: text
+        value: "{{ size }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.BOOTABLE
+        type: text
+        value: "PROVISIONING_FILE.SHARED.STATE.{{ bootable }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.IMAGE
+        type: text
+        value: "{{ image }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.POSITION
+        type: location
+        attributes:
+          value: "{{ location.name }}"
+          icon: "{{ location.flag }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.ZONE
+        type: text
+        value: "{{ dataCenter }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.VOLUME_TYPOLOGY
+        type: text
+        value: "{{ type }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.RELATED_TYPOLOGY
+        type: text
+        value: "{{ linkedResourceType }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.RELATED_RESOURCE_NAME
+        type: text
+        value: "{{ linkedResourceName }}"
+      # - label: >-
+      #     PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.CREATION_SOURCE
+      #   type: text
+      #   value: CMP # "{{ deployment.source }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.INFO_LIST_LABELS.CREATION_DATE
+        type: date
+        value: "{{ creationDate }}"
+    costList:
+      labelCost: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.COSTS
+      valueCost: "{{ totalPrice }}"
+      currency: "{{ currency }}"
+    actions:
+      sectionTitle: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.ACTIONS.TITLE
+      btn:
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.ACTIONS.BUTTONS.SNAPSHOT
+          icon: >-
+            data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMiAxMC41QzExLjE3MTYgMTAuNSAxMC41IDExLjE3MTYgMTAuNSAxMkMxMC41IDEyLjgyODQgMTEuMTcxNiAxMy41IDEyIDEzLjVDMTIuODI4NCAxMy41IDEzLjUgMTIuODI4NCAxMy41IDEyQzEzLjUgMTEuMTcxNiAxMi44Mjg0IDEwLjUgMTIgMTAuNVpNOSAxMkM5IDEwLjM0MzEgMTAuMzQzMSA5IDEyIDlDMTMuNjU2OSA5IDE1IDEwLjM0MzEgMTUgMTJDMTUgMTMuNjU2OSAxMy42NTY5IDE1IDEyIDE1QzEwLjM0MzEgMTUgOSAxMy42NTY5IDkgMTJaIiBmaWxsPSIjMjIyMjIyIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNOS43NzAxNiA1LjU0MDMyQzEwLjE1MiA1LjM0OTQgMTAuNTczMSA1LjI1IDExIDUuMjVIMTNDMTMuNDI2OSA1LjI1IDEzLjg0OCA1LjM0OTQgMTQuMjI5OCA1LjU0MDMyQzE0LjYxMTcgNS43MzEyNSAxNC45NDM4IDYuMDA4NDYgMTUuMiA2LjM1TDE1Ljg3NSA3LjI1SDE3QzE3LjcyOTMgNy4yNSAxOC40Mjg4IDcuNTM5NzMgMTguOTQ0NSA4LjA1NTQ2QzE5LjQ2MDMgOC41NzExOCAxOS43NSA5LjI3MDY1IDE5Ljc1IDEwVjE1QzE5Ljc1IDE1LjcyOTMgMTkuNDYwMyAxNi40Mjg4IDE4Ljk0NDUgMTYuOTQ0NUMxOC40Mjg4IDE3LjQ2MDMgMTcuNzI5MyAxNy43NSAxNyAxNy43NUg3QzYuMjcwNjUgMTcuNzUgNS41NzExOCAxNy40NjAzIDUuMDU1NDYgMTYuOTQ0NUM0LjUzOTczIDE2LjQyODggNC4yNSAxNS43MjkzIDQuMjUgMTVWMTBDNC4yNSA5LjI3MDY1IDQuNTM5NzMgOC41NzExOCA1LjA1NTQ2IDguMDU1NDZDNS41NzExOCA3LjUzOTczIDYuMjcwNjUgNy4yNSA3IDcuMjVIOC4xMjVMOC44IDYuMzVDOS4wNTYxNSA2LjAwODQ2IDkuMzg4MzEgNS43MzEyNSA5Ljc3MDE2IDUuNTQwMzJaTTExIDYuNzVDMTAuODA1OSA2Ljc1IDEwLjYxNDYgNi43OTUxOCAxMC40NDEgNi44ODE5N0MxMC4yNjc0IDYuOTY4NzUgMTAuMTE2NCA3LjA5NDc1IDEwIDcuMjVMOS4yNSA4LjI1QzkuMTMzNTcgOC40MDUyNCA4Ljk4MjU5IDguNTMxMjUgOC44MDkwMiA4LjYxODAzQzguNjM1NDUgOC43MDQ4MiA4LjQ0NDA2IDguNzUgOC4yNSA4Ljc1SDdDNi42Njg0OCA4Ljc1IDYuMzUwNTQgOC44ODE3IDYuMTE2MTIgOS4xMTYxMkM1Ljg4MTcgOS4zNTA1NCA1Ljc1IDkuNjY4NDggNS43NSAxMFYxNUM1Ljc1IDE1LjMzMTUgNS44ODE3IDE1LjY0OTUgNi4xMTYxMiAxNS44ODM5QzYuMzUwNTQgMTYuMTE4MyA2LjY2ODQ4IDE2LjI1IDcgMTYuMjVIMTdDMTcuMzMxNSAxNi4yNSAxNy42NDk1IDE2LjExODMgMTcuODgzOSAxNS44ODM5QzE4LjExODMgMTUuNjQ5NSAxOC4yNSAxNS4zMzE1IDE4LjI1IDE1VjEwQzE4LjI1IDkuNjY4NDggMTguMTE4MyA5LjM1MDU0IDE3Ljg4MzkgOS4xMTYxMkMxNy42NDk1IDguODgxNyAxNy4zMzE1IDguNzUgMTcgOC43NUgxNS43NUMxNS41NTU5IDguNzUgMTUuMzY0NiA4LjcwNDgyIDE1LjE5MSA4LjYxODAzQzE1LjAxNzQgOC41MzEyNSAxNC44NjY0IDguNDA1MjQgMTQuNzUgOC4yNUwxNCA3LjI1QzEzLjg4MzYgNy4wOTQ3NSAxMy43MzI2IDYuOTY4NzUgMTMuNTU5IDYuODgxOTdDMTMuMzg1NCA2Ljc5NTE4IDEzLjE5NDEgNi43NSAxMyA2Ljc1SDExWiIgZmlsbD0iIzIyMjIyMiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTIgMTcuMjVDMi40MTQyMSAxNy4yNSAyLjc1IDE3LjU4NTggMi43NSAxOFYxOUMyLjc1IDE5LjMzMTUgMi44ODE3IDE5LjY0OTUgMy4xMTYxMiAxOS44ODM5QzMuMzUwNTQgMjAuMTE4MyAzLjY2ODQ4IDIwLjI1IDQgMjAuMjVINUM1LjQxNDIxIDIwLjI1IDUuNzUgMjAuNTg1OCA1Ljc1IDIxQzUuNzUgMjEuNDE0MiA1LjQxNDIxIDIxLjc1IDUgMjEuNzVINEMzLjI3MDY1IDIxLjc1IDIuNTcxMTggMjEuNDYwMyAyLjA1NTQ2IDIwLjk0NDVDMS41Mzk3MyAyMC40Mjg4IDEuMjUgMTkuNzI5MyAxLjI1IDE5VjE4QzEuMjUgMTcuNTg1OCAxLjU4NTc5IDE3LjI1IDIgMTcuMjVaIiBmaWxsPSIjMjIyMjIyIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTguMjUgM0MxOC4yNSAyLjU4NTc5IDE4LjU4NTggMi4yNSAxOSAyLjI1SDIwQzIwLjcyOTMgMi4yNSAyMS40Mjg4IDIuNTM5NzMgMjEuOTQ0NSAzLjA1NTQ2QzIyLjQ2MDMgMy41NzExOCAyMi43NSA0LjI3MDY1IDIyLjc1IDVWNkMyMi43NSA2LjQxNDIxIDIyLjQxNDIgNi43NSAyMiA2Ljc1QzIxLjU4NTggNi43NSAyMS4yNSA2LjQxNDIxIDIxLjI1IDZWNUMyMS4yNSA0LjY2ODQ4IDIxLjExODMgNC4zNTA1NCAyMC44ODM5IDQuMTE2MTJDMjAuNjQ5NSAzLjg4MTcgMjAuMzMxNSAzLjc1IDIwIDMuNzVIMTlDMTguNTg1OCAzLjc1IDE4LjI1IDMuNDE0MjEgMTguMjUgM1oiIGZpbGw9IiMyMjIyMjIiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMiAxNy4yNUMyMi40MTQyIDE3LjI1IDIyLjc1IDE3LjU4NTggMjIuNzUgMThWMTlDMjIuNzUgMTkuNzI5MyAyMi40NjAzIDIwLjQyODggMjEuOTQ0NSAyMC45NDQ1QzIxLjQyODggMjEuNDYwMyAyMC43MjkzIDIxLjc1IDIwIDIxLjc1SDE5QzE4LjU4NTggMjEuNzUgMTguMjUgMjEuNDE0MiAxOC4yNSAyMUMxOC4yNSAyMC41ODU4IDE4LjU4NTggMjAuMjUgMTkgMjAuMjVIMjBDMjAuMzMxNSAyMC4yNSAyMC42NDk1IDIwLjExODMgMjAuODgzOSAxOS44ODM5QzIxLjExODMgMTkuNjQ5NSAyMS4yNSAxOS4zMzE1IDIxLjI1IDE5VjE4QzIxLjI1IDE3LjU4NTggMjEuNTg1OCAxNy4yNSAyMiAxNy4yNVoiIGZpbGw9IiMyMjIyMjIiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yLjA1NTQ2IDMuMDU1NDZDMi41NzExOCAyLjUzOTczIDMuMjcwNjUgMi4yNSA0IDIuMjVINUM1LjQxNDIxIDIuMjUgNS43NSAyLjU4NTc5IDUuNzUgM0M1Ljc1IDMuNDE0MjEgNS40MTQyMSAzLjc1IDUgMy43NUg0QzMuNjY4NDggMy43NSAzLjM1MDU0IDMuODgxNyAzLjExNjEyIDQuMTE2MTJDMi44ODE3IDQuMzUwNTQgMi43NSA0LjY2ODQ4IDIuNzUgNVY2QzIuNzUgNi40MTQyMSAyLjQxNDIxIDYuNzUgMiA2Ljc1QzEuNTg1NzkgNi43NSAxLjI1IDYuNDE0MjEgMS4yNSA2VjVDMS4yNSA0LjI3MDY1IDEuNTM5NzMgMy41NzExOCAyLjA1NTQ2IDMuMDU1NDZaIiBmaWxsPSIjMjIyMjIyIi8+Cjwvc3ZnPgo=
+          action:
+            type: create
+            alias: createSnapshot
+            typologyId: snapshot
+            manageParams:
+              deploymentParentId: "{{location.value}}"
+              deploymentName: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TITLE
+              initValues:
+                - property: volume
+                  value: "{{ id }}"
+                  disabled: true
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.ACTIONS.BUTTONS.BACKUP
+          icon: >-
+            data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjIiIGhlaWdodD0iMTciIHZpZXdCb3g9IjAgMCAyMiAxNyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zLjc5OTY2IDUuNDY5NDhDNC4xNzA0NCAyLjUzNDMzIDYuNjcxNTQgMC4yNSA5LjcwNCAwLjI1QzEyLjM1NzcgMC4yNSAxNC42MTQ3IDIuMDAwNTMgMTUuMzcwNSA0LjQxMjI5QzE1Ljc0MjQgNC4zMjAwNCAxNi4xMjk3IDQuMjc1IDE2LjUyMyA0LjI3NUMxOS4xMzM5IDQuMjc1IDIxLjI1IDYuMzk4NSAyMS4yNSA5LjAxMkMyMS4yNSAxMS42MjUyIDE5LjEzNDIgMTMuNzUgMTYuNTIzIDEzLjc1SDE1Ljk4OEMxNS41NzM4IDEzLjc1IDE1LjIzOCAxMy40MTQyIDE1LjIzOCAxM0MxNS4yMzggMTIuNTg1OCAxNS41NzM4IDEyLjI1IDE1Ljk4OCAxMi4yNUgxNi41MjNDMTguMzAxOCAxMi4yNSAxOS43NSAxMC44MDA3IDE5Ljc1IDkuMDEyQzE5Ljc1IDcuMjIzNSAxOC4zMDIxIDUuNzc1IDE2LjUyMyA1Ljc3NUMxNi4wMTUyIDUuNzc1IDE1LjU1NTMgNS44ODA0OSAxNS4xNjc5IDYuMDc0NTVDMTQuOTUzMyA2LjE4MjEgMTQuNzAwMSA2LjE4MDM3IDE0LjQ4NjkgNi4wNjk5QzE0LjI3MzggNS45NTk0MyAxNC4xMjY0IDUuNzUzNTggMTQuMDkwNCA1LjUxNjE5QzEzLjc2ODIgMy4zODYwMSAxMS45MTkyIDEuNzUgOS43MDQgMS43NUM3LjI5MDM0IDEuNzUgNS4zMTU0OCAzLjY5NDE3IDUuMjUzNzYgNi4xMDgxN0M1LjI0NDI5IDYuNDc4MjQgNC45NjYyNCA2Ljc4NjA1IDQuNTk5MDMgNi44MzI5NUMzLjI4MDY1IDcuMDAxMzYgMi4yNSA4LjEyODI5IDIuMjUgOS41MzVDMi4yNDkyMiAxMS4wMzU0IDMuNDYzMTEgMTIuMjUgNC45NTQgMTIuMjVINS4wMTdDNS40MzEyMSAxMi4yNSA1Ljc2NyAxMi41ODU4IDUuNzY3IDEzQzUuNzY3IDEzLjQxNDIgNS40MzEyMSAxMy43NSA1LjAxNyAxMy43NUg0Ljk1NEMyLjYzMTAyIDEzLjc1IDAuNzQ4OTk2IDExLjg2MDQgMC43NSA5LjUzNU0zLjc5OTY2IDUuNDY5NDhDMi4wMzk3MSA1Ljk2ODE4IDAuNzUwMTczIDcuNTg4NCAwLjc1IDkuNTM1TDMuNzk5NjYgNS40Njk0OFoiIGZpbGw9IiM3MTcxNzEiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMy43MzM1IDEzLjE1MzlDMTQuMTI2OCAxMy4yODQgMTQuMzQwMSAxMy43MDgzIDE0LjIxIDE0LjEwMTZDMTQuMDI0NCAxNC42NjI1IDEzLjcxMTcgMTUuMTczIDEzLjI5NjMgMTUuNTkzMkwxMy4yOTMyIDE1LjU5NjRDMTEuNzUwNSAxNy4xMzg4IDkuMjQ5NDUgMTcuMTM4NSA3LjcwNzA3IDE1LjU5NTdDNy40Mzk2NiAxNS4zMjgyIDcuMjEyMDYgMTUuMDIzNyA3LjAzMTIyIDE0LjY5MTZDNi44MzMxOCAxNC4zMjc4IDYuOTY3NTUgMTMuODcyMyA3LjMzMTM0IDEzLjY3NDJDNy42OTUxNCAxMy40NzYyIDguMTUwNjEgMTMuNjEwNiA4LjM0ODY2IDEzLjk3NDRDOC40NjA4MiAxNC4xODA0IDguNjAxOTkgMTQuMzY5MyA4Ljc2Nzg1IDE0LjUzNTJDOS43MjM5OSAxNS40OTE1IDExLjI3NCAxNS40OTIyIDEyLjIzMTEgMTQuNTM3MkMxMi40ODMyIDE0LjI4MTYgMTIuNjczMSAxMy45NzEzIDEyLjc4NTkgMTMuNjMwNEMxMi45MTYgMTMuMjM3MSAxMy4zNDAzIDEzLjAyMzggMTMuNzMzNSAxMy4xNTM5WiIgZmlsbD0iIzcxNzE3MSIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTguNjExODYgOS4zMjg3N0MxMC41Mjc5IDguMjg1NzIgMTIuOTI2NyA4Ljk5MzQxIDEzLjk2OTcgMTAuOTA5NEMxNC4xNjc4IDExLjI3MzIgMTQuMDMzNCAxMS43Mjg3IDEzLjY2OTYgMTEuOTI2N0MxMy4zMDU4IDEyLjEyNDggMTIuODUwMyAxMS45OTA0IDEyLjY1MjMgMTEuNjI2NkMxMi4wMDUzIDEwLjQzODIgMTAuNTE3NSA5Ljk5OTI2IDkuMzI5MDYgMTAuNjQ2MkM5LjEyMzU3IDEwLjc1ODEgOC45MzUxNyAxMC44OTg4IDguNzY5NTkgMTEuMDY0MUM4LjUxNjQgMTEuMzIwMSA4LjMyNTQzIDExLjYzMDkgOC4yMTE0MiAxMS45NzI1QzguMDgwMjcgMTIuMzY1NCA3LjY1NTQ1IDEyLjU3NzYgNy4yNjI1NCAxMi40NDY0QzYuODY5NjQgMTIuMzE1MyA2LjY1NzQ0IDExLjg5MDUgNi43ODg1OCAxMS40OTc2QzYuOTc1NjggMTAuOTM3IDcuMjg5MjkgMTAuNDI3MSA3LjcwNTEzIDEwLjAwNzJMNy43MDc3MyAxMC4wMDQ2QzcuOTc1MTkgOS43MzcyIDguMjc5NjkgOS41MDk2MSA4LjYxMTg2IDkuMzI4NzdaIiBmaWxsPSIjNzE3MTcxIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMTMuNDk3MSA5LjEwNEMxMy45MTEzIDkuMTA0IDE0LjI0NzEgOS40Mzk3OSAxNC4yNDcxIDkuODU0VjExLjI2OUMxNC4yNDcxIDExLjY4MzIgMTMuOTExMyAxMi4wMTkgMTMuNDk3MSAxMi4wMTlIMTIuMDgwMUMxMS42NjU5IDEyLjAxOSAxMS4zMzAxIDExLjY4MzIgMTEuMzMwMSAxMS4yNjlDMTEuMzMwMSAxMC44NTQ4IDExLjY2NTkgMTAuNTE5IDEyLjA4MDEgMTAuNTE5SDEyLjc0NzFWOS44NTRDMTIuNzQ3MSA5LjQzOTc5IDEzLjA4MjkgOS4xMDQgMTMuNDk3MSA5LjEwNFoiIGZpbGw9IiM3MTcxNzEiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02Ljc1OTc3IDE0LjMzQzYuNzU5NzcgMTMuOTE1NyA3LjA5NTU1IDEzLjU4IDcuNTA5NzcgMTMuNThIOC45MjM3N0M5LjMzNzk4IDEzLjU4IDkuNjczNzcgMTMuOTE1NyA5LjY3Mzc3IDE0LjMzQzkuNjczNzcgMTQuNzQ0MiA5LjMzNzk4IDE1LjA4IDguOTIzNzcgMTUuMDhIOC4yNTk3N1YxNS43NDVDOC4yNTk3NyAxNi4xNTkyIDcuOTIzOTggMTYuNDk1IDcuNTA5NzcgMTYuNDk1QzcuMDk1NTUgMTYuNDk1IDYuNzU5NzcgMTYuMTU5MiA2Ljc1OTc3IDE1Ljc0NVYxNC4zM1oiIGZpbGw9IiM3MTcxNzEiLz4KPC9zdmc+Cg==
+          action:
+            type: create
+            alias: createBackup
+            typologyId: blockStorageBackup
+            manageParams:
+              typologyParent: blockStorage
+              deploymentParentId: "{{location.value}}"
+              deploymentName: PROVISIONING_FILE.PROVISIONING.LAYOUT.CARD.TITLE.BLOCK_STORAGE
+              initValues:
+                - property: volume
+                  value: "{{ uri }}"
+                  disabled: true
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.ACTIONS.BUTTONS.EDIT
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAjVBMVEUAAAAAVaoAgL8AZswAgKokbbYAcaocccYSbbYRd7sPeMMUgMQVc70Ucr4Tc74TdL0UdL0Uc7wTdL4TcrwTdLwUc7wUdL4Tc7wVdL0Udb0UdLwTdLwVdL0Udb0UdL0Uc70UdL0UdLwVdL0UdL0UdL4Udb0UdL0UdL0UdL0UdL0UdL0UdL0UdL0UdL3///872ZX7AAAALXRSTlMAAwQFBgcJCQ4PERpJTmpscHN5hpGZnJ2ur7C4ubzIyczO09be4+vu9Pj5+v4uVz44AAAAAWJLR0QuVNMQhwAAAGZJREFUGNNjYCAesIirCSDz2WR05HUFkeQVdUUZZTWY4XwpHRVtYS1pGJ9ZUoefQ1lXiQuJz8CjqcqNylfgwsFnENPhY+DVkuOE8Zm0RFD4DKy6EkLIfAZGdV1daU5kR7NzceDzIwBY4ghZvrJGCQAAAABJRU5ErkJggg==
+          action:
+            type: edit
+            deploymentParentId: "{{ id }}"
+          messages: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.ACTION_MESSAGES.EDIT.MESSAGE
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.ACTIONS.BUTTONS.DELETE
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAmFJREFUWEftVztsE0EQfbOXpKGABgpokEIBTWKqSICDS3QESEtSBEQBHaSPhCPRJ3RQINJAWpOEE6WxAYmKhAYKkGiggAIoaHB2h7k9O/HZ91krkSwkn2Sdbmfmzdt365k5Qp8v6nN+/H8EeLp0CFqPJyrneVtUqf7qRVVnBWziv/qxaDadmYBRwYh33ZWIOwH/3DKIbjvtjvk+Ba/uuPg6EbC7b+ifO4CMl4nghPOtdXped8JOdeJLpZPQ2wdB6hiUOQVD95rgn6FwI5GAwSNZH7U2xQsw6gPYfIU39JvWqx+TYhIJcC9yu+gc+qS8lmQCU8UtMMZcsZ38CO9po97170lTYEZkXgLTkQicfwA0LLv4I/dP2Qn5hBzWA+LTkN9h60v4DsPzcjCfdsamn4GpybIkvBsB0CJt1MqdwewXr1lzUF/psjnER9xSLs4BYH/yJogfRALRLQpqD9uh8uJbvs4EJOCJKLLaVOQqjJkVZSKFmBehVNwOzOYp2JMCkpAlYfQamMM7xQjIasyuFO03gfAs7O44Ohvpz0qFRDPPUK8KDAgMFBgo0GcFtH4r1S6whcgYX2rARKwOMMftnjexr3UgbEZ8+exRWzzWXn/ji8Vw5Fpq1vR5mYCWY/Y9N6N4gmeSoGsYlYa0YAkFtda0tNOPhGBFHq60E2xvVvnNyD9TAHnvdhFl2gVvJoF0r5HEtk3PrE9T8CYxNnNwlF2sCPicW9IUr5wJOZuA/RbYLjuP450cJDlGhspZ3whOozNfKB3HsC7I4FFwUoPkVTW8TXpR/ZLn70QgD2Qv9r4T+Afx5bUwhmrE6gAAAABJRU5ErkJggg==
+          action:
+            verb: delete
+            service: deployment
+            url: >-
+              /web/blockStorages/{{ id }}
+            type: delete
+            deploymentParentId: "{{ blockStorageId }}"
+            modal:
+              title: PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.MODALS.DELETE.TITLE
+              widget:
+                - layout: paragraph
+                  description: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.MODALS.DELETE.PARAGRAPH
+                  listStyle: dots
+                  list: "{{ name }}"
+              button:
+                - label: PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.MODALS.DELETE.BUTTONS.CONFIRM
+                  skin: danger
+                - label: PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.MODALS.DELETE.BUTTONS.CANCEL
+                  skin: primary
+              keyword: true
+            messages: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.ACTION_MESSAGES.DELETE.MESSAGE
+            param:
+              name: "{{ name }}"
+    widget:
+      - layout: tabs
+        tabData:
+          - tabKey: backup
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.TABS.BACKUP.TITLE
+            widget:
+              # - layout: header
+              #   actions:
+              #     - label: >-
+              #         PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.TABS.BACKUP.ACTIONS.CREATE
+              #       skin: primary
+              #       contentStart:
+              #         symbol: add
+              #       action:
+              #         type: create
+              #         alias: createBackup
+              #         manageParams:
+              #           typologyId: blockStorageBackup
+              #           typologyParent: blockStorage
+              #           deploymentParentId: "{{location.value}}"
+              #           deploymentName: PROVISIONING_FILE.PROVISIONING.LAYOUT.CARD.TITLE.BLOCK_STORAGE
+              #           initValues:
+              #             - property: volume
+              #               value: "{{ uri }}"
+              #               disabled: true
+              - layout: table
+                tableTemplateId: volumeBackups
+                deploymentId: "{{ id }}"
+                uri: "{{ uri }}"
+          - tabKey: folders
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.FOLDER.EXTERNAL_TAB.TAB_TITLE
+            widget:
+              - layout: header
+                actions:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.FOLDER.EXTERNAL_TAB.CREATE_BTN
+                    kind: outline
+                    skin: primary
+                    action:
+                      type: customFolderModal
+                      alias: createFolder
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.FOLDER.EXTERNAL_TAB.CONNECT_BTN
+                    skin: primary
+                    action:
+                      type: customFolderModal
+                      alias: connectFolder
+              - layout: table
+                tableTemplateId: connectedFolders
+                deploymentId: "{{ id }}"
+                typologyId: "{{ deployment.typology.id }}"
+          - tabKey: activity_log
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.DETAIL.TABS.ACTIVITY_LOG.TITLE
+            widget:
+              - layout: mfe
+                app: cmpAuditing
+                module: Component
+                component: Auditing
+                data:
+                  dataSection: "volume"
+                  deploymentId: "{{ id }}"

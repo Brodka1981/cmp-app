@@ -1,0 +1,11 @@
+# Add files here to ignore them from prettier formatting
+
+/dist
+/coverage
+
+
+urls.*
+shared-lib.module.ts
+widgets.model.ts
+get-feedback.service.ts
+widgetList.ts

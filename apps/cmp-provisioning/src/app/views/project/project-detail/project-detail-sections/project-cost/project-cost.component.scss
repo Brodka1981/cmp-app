@@ -1,0 +1,51 @@
+.cost {
+  padding-left: 0;
+  margin-bottom: 0;
+
+  &__content {
+    padding-left: 0;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0.5rem;
+  }
+
+  &__value {
+    span {
+      color: rgb(var(--tkn-color-light-blue-default));
+      font-weight: bold;
+      font-size: 1.5rem;
+      font-family: var(--tkn-typo-family-primary);
+    }
+  }
+}
+
+.btn-margin {
+  margin-left: calc(-1.5 * (var(--tkn-layout-size-8)));
+}
+
+.payment-text-style {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.section-icon {
+  width: 1.5rem;
+}
+
+.imgandtext {
+  img {
+    float: left;
+    margin-right: 1rem;
+  }
+
+  text {
+    overflow: hidden;
+  }
+}
+
+.button-mod {
+  --bs-btn-padding-x: -1rem;
+}

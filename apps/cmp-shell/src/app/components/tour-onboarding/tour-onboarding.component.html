@@ -1,0 +1,60 @@
+<tour-step-template>
+  <ng-template #tourStep let-step="step">
+    <ng-container *transloco="let t; read: 'SHELL_FILE'">
+      <div class="tour-step-content">
+        <div class="tour-step-content__header gap-1">
+          <p class="tour-step-content__title" [innerHTML]="t(step?.title)"></p>
+          <p class="tour-step-content__count">
+            {{
+              t('ON_BOARDING.TOUR.STEP_COUNTER', {
+                step: getCorruntStepIndex(tourService.currentStep) + 1,
+                total: tourService.steps.length
+              })
+            }}
+          </p>
+        </div>
+        <p class="tour-step-content__body" [innerHTML]="t(step?.content)"></p>
+      </div>
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <aru-select-custom
+            class="tour-step-content__select--skip"
+            [options]="skipOptions"
+            [placeholder]="t('ON_BOARDING.TOUR.SKIP_SELECT.PLACEHOLDER')"
+            [readTransloco]="'SHELL_FILE'"
+            [valueSelected]="null"
+            [id]="'skip-tour'"
+            (handleChange)="skip($event)">
+          </aru-select-custom>
+        </div>
+        <div class="tour-step-navigation d-flex align-items-center">
+          @if (tourService.hasPrev(step)) {
+            <aru-button-custom
+              [id]="'prevStep'"
+              [morningstar]="true"
+              [kind]="'ghost'"
+              [contentStart]="{symbol: 'arrow-left', color: '#fff'}"
+              [text]="''"
+              (handleClickSubmitEvent)="tourService.prev()">
+            </aru-button-custom>
+          }
+          @if (tourService.hasNext(step)) {
+            <aru-button-custom
+              [id]="'nextStep'"
+              [morningstar]="true"
+              [kind]="'ghost'"
+              [contentStart]="{symbol: 'arrow-right', color: '#fff'}"
+              [text]="''"
+              (handleClickSubmitEvent)="tourService.next()">
+            </aru-button-custom>
+          }
+          @if (!tourService.hasNext(step)) {
+            <span class="p-1" role="button" (click)="tourService.end()">
+              {{ t('ON_BOARDING.TOUR.END_BUTTON') }}
+            </span>
+          }
+        </div>
+      </div>
+    </ng-container>
+  </ng-template>
+</tour-step-template>

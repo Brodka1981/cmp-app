@@ -1,0 +1,337 @@
+<ng-container *transloco="let tn">
+  <div class="dataTables__filter" *transloco="let t; read: readTransloco">
+    <div class="d-flex align-items-center">
+      <!-- Dropdown Filters -->
+      @if (filters?.data && filters?.data.length > 0) {
+        <div class="dropdown">
+          <button
+            class="btn btn-link dropdown-toggle"
+            role="button"
+            id="dropdownFilters-{{ id }}"
+            data-bs-toggle="dropdown"
+            data-bs-auto-close="outside"
+            aria-expanded="false"
+            (click)="handleClickFilter()">
+            <span class="dropdown__icon">
+              <aru-symbol-custom [symbol]="'filter'"> </aru-symbol-custom>
+            </span>
+            {{ t('FILTER_TABLE.FILTERS') }}
+          </button>
+          <ul class="dropdown-menu p-2" aria-labelledby="dropdownMenuLink">
+            <p class="mb-1">{{ t('FILTER_TABLE.SHOW_SELECT_ELEMENTS') }}</p>
+            <aru-select-custom
+              [options]="filters && filters.data"
+              [placeholder]="t('FILTER_TABLE.SELECT_FILTER')"
+              [readTransloco]="readTransloco"
+              [valueSelected]="valueFilterColumnSelect"
+              [id]="'ng-select-filter-columns'"
+              (handleChange)="handleChange($event)">
+            </aru-select-custom>
+            @if (objFilterSelected) {
+              <p class="mb-1 mt-2">
+                {{ t(objFilterSelected.name) }}
+              </p>
+            }
+            <!-- Select -->
+            @if (
+              objFilterSelected && objFilterSelected.filter_type === 'select'
+            ) {
+              <aru-select-custom
+                [options]="objFilterSelected ? objFilterSelected['data'] : []"
+                [readTransloco]="readTransloco"
+                [valueSelected]="valueFilterDataColumnSelect"
+                [placeholder]="t(objFilterSelected.filter_options.placeholder)"
+                [searchable]="objFilterSelected.filter_options.searchable"
+                [clearable]="objFilterSelected.filter_options.clearable"
+                [crowdinBase]="objFilterSelected.crowdinBase"
+                [id]="'ng-select-filter-data-columns'"
+                (handleChange)="handleChangeAfter($event)">
+              </aru-select-custom>
+            }
+            <!-- Calendar -->
+            @if (
+              objFilterSelected && objFilterSelected.filter_type === 'calendar'
+            ) {
+              <aru-calendar-custom
+                [isDisabled]="objFilterSelected.filter_options.isDisabled"
+                [state]="objFilterSelected.filter_options.state"
+                [placeholder]="t(objFilterSelected.filter_options.placeholder)"
+                [singleDatePicker]="
+                  objFilterSelected.filter_options.singleDatePicker
+                "
+                [minDate]="getMinDateCalendar(objFilterSelected.filter_options)"
+                [maxDate]="objFilterSelected.filter_options.maxDate"
+                [startDate]="objFilterSelected.filter_options.startDate ?? ''"
+                [endDate]="objFilterSelected.filter_options.endDate ?? ''"
+                (handleChangeCalendar)="handleChangeValueCalendar($event)">
+              </aru-calendar-custom>
+            }
+            <!-- FromToNumber -->
+            @if (
+              objFilterSelected &&
+              objFilterSelected.filter_type === 'fromToNumber'
+            ) {
+              <input
+                type="number"
+                class="form-control"
+                min="0"
+                (change)="handleChangeValueFromNumber($event)"
+                (keydown)="omitSpecialCharNumberInput($event)"
+                [placeholder]="t('FILTER_TABLE.FROM')" />
+            }
+            @if (
+              objFilterSelected &&
+              objFilterSelected.filter_type === 'fromToNumber'
+            ) {
+              <input
+                type="number"
+                class="form-control mt-1"
+                [(ngModel)]="tempValueToNumber"
+                [min]="+tempValueFromNumber"
+                (change)="handleChangeValueToNumber($event)"
+                (keydown)="omitSpecialCharNumberInput($event)"
+                [disabled]="!tempValueFromNumber"
+                [placeholder]="t('FILTER_TABLE.TO')" />
+            }
+            @if (this.errorValueFromNumber) {
+              <div class="invalid-feedback-custom">
+                {{ errorValueFromNumber }}
+              </div>
+            }
+            <div>
+              <hr />
+              <div class="d-flex justify-content-center">
+                @if (showButtonExcel()) {
+                  <aru-button-custom
+                    [id]="'button-filter-confirm'"
+                    [morningstar]="true"
+                    [kind]="'outline'"
+                    [disabled]="tempFilterSelected.length === 0"
+                    [text]="t('FILTER_TABLE.CONFIRM_FILTER')"
+                    (handleClickSubmitEvent)="addNewFilter()">
+                  </aru-button-custom>
+                }
+              </div>
+            </div>
+          </ul>
+        </div>
+      }
+
+      <!-- Search Input Filters -->
+      @if (filters && filters?.search?.keys?.length) {
+        <div class="input-group">
+          <span class="input-group-icon" id="basic-addon1">
+            <aru-symbol-custom [symbol]="'input-search'" [color]="'#3d4d59'">
+            </aru-symbol-custom>
+          </span>
+          <input
+            type="text"
+            class="form-control input-icon"
+            (keyup)="filterSearch($event)"
+            [(ngModel)]="initFilterInputSearch"
+            maxlength="50"
+            [attr.id]="'project-search'"
+            [placeholder]="t(placeholderSearch)" />
+        </div>
+      }
+    </div>
+
+    <div class="d-flex flex-wrap align-items-center">
+      <!-- Dropdown Manage Columns -->
+      @if (filters?.manageColumns) {
+        <div class="dropdown">
+          <button
+            class="btn btn-link dropdown-toggle"
+            role="button"
+            id="dropdownColumnsFilter-{{ id }}"
+            data-bs-toggle="dropdown"
+            data-bs-auto-close="outside"
+            aria-expanded="false"
+            (click)="setTempColumnsFilter()">
+            <span class="dropdown__icon">
+              <aru-symbol-custom [symbol]="'edit-table'"> </aru-symbol-custom>
+            </span>
+            {{ t('FILTER_TABLE.MANAGE_COLUMNS') }}
+          </button>
+          <ul
+            class="dropdown-menu dropdown-menu__manage p-2"
+            aria-labelledby="dropdownMenuLink"
+            id="dropdownColumnsFilterMenu-{{ id }}">
+            <ng-template
+              #itemTemplateSortable
+              let-item="item"
+              let-index="index">
+              @if (
+                !item.initData.show.disabled &&
+                item.initData.type !== 'more' &&
+                item.initData.type !== 'moreCTAs' &&
+                item.initData.type !== 'moreButton'
+              ) {
+                <div class="content-sortable">
+                  <div>
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      value="{{ item.initData.show.value }}"
+                      [checked]="item.initData.show.value"
+                      [disabled]="item.initData.show.disabled"
+                      (click)="setColumns(item.initData)" />
+                    <label class="form-check-label">
+                      {{ t(item.value) }}
+                    </label>
+                  </div>
+                  <div>
+                    <span class="icon-sortable">
+                      <aru-symbol-custom [symbol]="'draggable'">
+                      </aru-symbol-custom>
+                    </span>
+                  </div>
+                </div>
+              }
+            </ng-template>
+            <bs-sortable
+              [(ngModel)]="tempFilterColumns"
+              [itemTemplate]="itemTemplateSortable"
+              fieldName="label"
+              itemClass="sortable-item"
+              itemActiveClass="sortable-item-active"
+              placeholderItem="Drag here"
+              placeholderClass="placeholderStyle text-center"
+              wrapperClass="sortable-wrapper"></bs-sortable>
+            <div class="managed-footer">
+              <aru-button-custom
+                [id]="'button-filter-column-reset'"
+                [morningstar]="true"
+                [isLink]="true"
+                [isLinkUnderline]="true"
+                [text]="t('FILTER_TABLE.RESET_COLUMNS_FILTER')"
+                (handleClickSubmitEvent)="
+                  resetColumnsFilter()
+                "></aru-button-custom>
+              <hr class="hr-divider" />
+              <aru-button-custom
+                [id]="'button-filter-column-confirm'"
+                [morningstar]="true"
+                [kind]="'outline'"
+                [text]="t('FILTER_TABLE.CONFIRM_FILTER')"
+                (handleClickSubmitEvent)="
+                  changeColumnsFilter()
+                "></aru-button-custom>
+            </div>
+          </ul>
+        </div>
+      }
+
+      <!-- Buttons Filter -->
+      @if (filters && filters.buttons) {
+        @for (btn of filters.buttons; track btn) {
+          <div class="me-2">
+            <aru-button-custom
+              [id]="btn.id"
+              [morningstar]="true"
+              [disabled]="btn.disabled"
+              [kind]="btn.kind"
+              [skin]="btn['skin']"
+              [size]="btn.size"
+              [contentStart]="btn['contentStart']"
+              [contentEnd]="btn['contentEnd']"
+              [text]="tn(btn.text)"
+              (handleClickSubmitEvent)="filtersButton(btn)">
+            </aru-button-custom>
+          </div>
+        }
+      }
+
+      <!-- Da eliminare dopo refactor template -->
+      @if (showButtonExcel() && false) {
+        <aru-button-custom
+          [id]="'button-filter-excel'"
+          [morningstar]="true"
+          [kind]="'ghost'"
+          [skin]="'secondary'"
+          [size]="'md'"
+          [contentStart]="{symbol: 'download'}"
+          [text]="t('FILTER_TABLE.EXPORT_XLS')"
+          (handleClickSubmitEvent)="btnDownloadExcel()">
+        </aru-button-custom>
+      }
+    </div>
+  </div>
+
+  <!-- Container Filters selected -->
+  <ng-container *transloco="let t; read: readTransloco">
+    @if (filterSelected.length > 0 || filterInputSearch !== '') {
+      <div class="filter__content">
+        @for (obj of filterSelected; track obj) {
+          <span class="filter__span">
+            {{ t(obj.name) }}:
+            {{ tn(getValueFilterNameSelected(obj)) }}
+            <button
+              type="button"
+              class="btn-close filter__button"
+              aria-label="Close"
+              (click)="deleteObjFilterSelected(obj)"></button>
+          </span>
+        }
+        @if (filterInputSearch !== '') {
+          <span class="filter__span">
+            {{ t('FILTER_TABLE.KEYWORD') }}:
+            {{ filterInputSearch }}
+            <button
+              type="button"
+              class="btn-close filter__button"
+              aria-label="Close"
+              (click)="deleteFilterInputSearch()"></button>
+          </span>
+        }
+        <aru-button-custom
+          [id]="'button-filter-remove'"
+          [morningstar]="true"
+          [size]="'md'"
+          [isLink]="true"
+          [isLinkUnderline]="true"
+          [text]="t('FILTER_TABLE.REMOVE_ALL_FILTERS')"
+          (handleClickSubmitEvent)="resetFilters()">
+        </aru-button-custom>
+      </div>
+    }
+  </ng-container>
+
+  <!-- Modal Download Excel -->
+  <ng-container *transloco="let t; read: readTransloco">
+    <aru-custom-modal
+      #operationExcel
+      [title]="t('FILTER_TABLE.EXPORT_DATA.TITLE')"
+      [btnStylePosition]="'d-flex justify-content-start'"
+      [btnDismissLabel]="t('FILTER_TABLE.EXPORT_DATA.EXPORT')"
+      [btnCloseLabel]="t('FILTER_TABLE.EXPORT_DATA.CLOSE')"
+      [btnDismissCallBack]="exportExcel.bind(this)"
+      [btnCloseCallBack]="closeExportExcel.bind(this)">
+      <div class="mb-2">
+        {{ t('FILTER_TABLE.EXPORT_DATA.BODY_TITLE') }}
+      </div>
+      @if (showRowModalExcel()) {
+        <div>
+          {{ t('FILTER_TABLE.EXPORT_DATA.BODY_TITLE_ROW') }}
+        </div>
+        <aru-radio-button-custom
+          [id]="'rows'"
+          [data]="tempModalExcelOptions"
+          [readTransloco]="readTransloco"
+          (handleRadioSelected)="handleRadioSelectedExportExcel($event)">
+        </aru-radio-button-custom>
+      }
+      @if (showColumnsModalExcel()) {
+        <div class="mt-2">
+          {{ t('FILTER_TABLE.EXPORT_DATA.BODY_TITLE_COLUMNS') }}
+        </div>
+        <aru-radio-button-custom
+          [id]="'columns'"
+          [data]="tempModalExcelColumnsOptions"
+          [readTransloco]="readTransloco"
+          (handleRadioSelected)="handleRadioSelectedExportColumnsExcel($event)">
+        </aru-radio-button-custom>
+      }
+    </aru-custom-modal>
+  </ng-container>
+</ng-container>

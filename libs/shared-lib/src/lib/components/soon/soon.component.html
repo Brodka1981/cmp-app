@@ -1,0 +1,16 @@
+<ng-container *transloco="let t">
+  <aru-section-header [title]="title" [badge]="badge"> </aru-section-header>
+  <aru-alert [description]="description"> </aru-alert>
+  <aru-card-custom [hasFooter]="false" [childTemplate]="childTemplate">
+    <ng-template #childTemplate>
+      <div class="soon_custom__card__body">
+        <div class="title">
+          {{ bodyTitle }}
+        </div>
+        <div class="description">
+          {{ bodyDescription }}
+        </div>
+      </div>
+    </ng-template>
+  </aru-card-custom>
+</ng-container>

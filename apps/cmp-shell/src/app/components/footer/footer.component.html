@@ -1,0 +1,47 @@
+@if (webPageInfo?.footer) {
+  <div>
+    {{ webPageInfo?.footer }}
+    @if (webPageInfo?.privacyPolicyDisclaimer) {
+      <span>
+        -
+        <a
+          class="footer-label__link"
+          [href]="webPageInfo.privacyPolicyDisclaimer"
+          target="_blank"
+          >Privacy</a
+        >
+      </span>
+    }
+    @if (webPageInfo?.policyCookiesURL) {
+      <span>
+        -
+        <a
+          class="footer-label__link"
+          [href]="webPageInfo.policyCookiesURL"
+          target="_blank"
+          >Cookie</a
+        >
+      </span>
+    }
+  </div>
+} @else {
+  <div class="footer-label">
+    ©{{ year }} Aruba S.p.A.
+    <span class="footer-label__info">
+      - P.IVA 01573850516 - REA: BG-434483 -
+    </span>
+    <a
+      class="footer-label__link"
+      href="https://www.aruba.it/documents/tc-files/it/11_it_privacy_policy_aruba_spa.pdf"
+      target="_blank"
+      >Privacy</a
+    >
+    <span class="footer-label__info"> - All rights reserved</span>
+  </div>
+}
+@let footerConsip = user.tenant === 'CNSP';
+@if (footerConsip) {
+  <div *transloco="let t" class="footer-label__consip">
+    {{ t('SHELL_FILE.FOOTER.CONSIP') }}
+  </div>
+}

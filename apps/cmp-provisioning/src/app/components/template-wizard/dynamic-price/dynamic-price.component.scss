@@ -1,0 +1,11 @@
+.price {
+  display: inline;
+  padding: 0.75rem;
+}
+
+.price-container{
+  display: inline-flex;
+  border-radius: 0.25rem;
+  border: rgb(var(--tkn-color-gray-200)) solid;
+  border-width: 0.01rem;
+}

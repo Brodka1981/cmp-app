@@ -1,0 +1,72 @@
+<div *ngIf="fieldset?.rows">
+  <aru-card-custom
+    *transloco="let t"
+    [hasFooter]="fieldset?.card?.buttons?.length > 0"
+    [buttons]="fieldset?.card?.buttons | translocoObject: 'text'"
+    (handleSubmitButton)="handleSubmitButton($event, fieldset)"
+    [childTemplate]="childTemplate">
+    <ng-template #childTemplate>
+      <div *transloco="let t" class="d-flex flex-column bg-white">
+        <div *ngIf="fieldset?.title" class="matrix__title">
+          {{ t(fieldset?.title) }}
+          <aru-badge-custom
+            *ngIf="fieldset?.badge"
+            [bgColor]="'bg-blue-gradient text-uppercase'"
+            [text]="t(fieldset?.badge)"></aru-badge-custom>
+        </div>
+
+        <div *ngIf="fieldset?.useForm">
+          <form [formGroup]="formData" (ngSubmit)="onSubmit(formData)">
+            <div
+              class="space-between"
+              [ngClass]="{'border-bottom': !isLast}"
+              *ngFor="let row of fieldset?.rows; let i; last as isLast">
+              <div
+                class="container"
+                [ngClass]="{
+                  'justify-end': widget.justifyEnd,
+                  'align-self-start': widget.alignSelfStart
+                }"
+                *ngFor="let widget of row; let j">
+                <ng-container
+                  aruWidgetHost
+                  [widgetParams]="widget"></ng-container>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div *ngIf="!fieldset?.useForm">
+          <div
+            class="space-between"
+            *ngFor="let row of fieldset?.rows; let i; last as isLast">
+            <div
+              class="container"
+              [ngClass]="{
+                'justify-end': widget.justifyEnd,
+                'align-self-start': widget.alignSelfStart
+              }"
+              *ngFor="let widget of row; let j">
+              <ng-container
+                aruWidgetHost
+                [widgetParams]="widget"></ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-template>
+  </aru-card-custom>
+</div>
+
+<div
+  *ngIf="fieldset?.card && (!fieldset?.rows || fieldset?.rows?.length === 0)">
+  <aru-card-custom
+    *transloco="let t"
+    [hasSymbol]="fieldset?.card?.icon"
+    [header]="t(fieldset?.card?.title)"
+    [hasFooter]="fieldset?.card?.buttons?.length > 0"
+    [bodyDescription]="t(fieldset?.card?.description)"
+    [buttons]="fieldset?.card?.buttons | translocoObject: 'text'"
+    (handleSubmitButton)="handleSubmitButton($event, fieldset)">
+  </aru-card-custom>
+</div>

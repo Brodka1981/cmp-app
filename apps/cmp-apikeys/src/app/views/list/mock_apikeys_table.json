@@ -1,0 +1,421 @@
+{
+  "_id": {
+    "$oid": "65c9fe89a6a5d1231135fbcf"
+  },
+  "entity": "apikeys",
+  "emptyTemplate": {
+    "icon": "security-lock",
+    "titles": [
+      {
+        "label": "APIKEYS.TABLE.EMPTY_TEMPLATE_TABLE.TITLE.ROW_1",
+        "classCustom": "fw-bold"
+      },
+      {
+        "label": "APIKEYS.TABLE.EMPTY_TEMPLATE_TABLE.TITLE.ROW_2",
+        "classCustom": ""
+      }
+    ],
+    "buttons": [
+      {
+        "id": "create",
+        "label": "APIKEYS.TABLE.EMPTY_TEMPLATE_TABLE.BUTTON.CREATE",
+        "opaKey": "create"
+      }
+    ]
+  },
+  "api": {
+    "verb": "get",
+    "service": "deployment",
+    "endpoint": "/web/apiKeys/search",
+    "parameters": {
+      "externalPaging": true,
+      "externalSorting": true,
+      "page": 0,
+      "limit": 8,
+      "filters": [],
+      "orders": [],
+      "search": "",
+      "dataLimits": [
+        {
+          "name": "8",
+          "Value": 8
+        },
+        {
+          "name": "15",
+          "Value": 15
+        },
+        {
+          "name": "25",
+          "Value": 25
+        },
+        {
+          "name": "50",
+          "Value": 50
+        }
+      ]
+    }
+  },
+  "localSearch": true,
+  "filters": {
+    "data": [
+      {
+        "key": "tag",
+        "name": "APIKEYS.TABLE.LIST_TABLE.HEADER_COLUMN.TAG",
+        "path": "tag",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "endpoint": "/web/apiKeys/select?field=tag",
+            "verb": "get",
+            "service": "deployment",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 1,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "searchable": true,
+          "clearable": true,
+          "multiple": true,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER"
+        },
+        "readFE": true
+      },
+      {
+        "key": "status",
+        "name": "APIKEYS.TABLE.LIST_TABLE.HEADER_COLUMN.STATUS",
+        "path": "status",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "endpoint": "/web/apiKeys/select?field=status",
+            "verb": "get",
+            "service": "deployment",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 1,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "searchable": false,
+          "clearable": true,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER"
+        },
+        "readFE": true,
+        "crowdinBase": "APIKEYS_FILE.APIKEYS.TABLE.LIST_TABLE"
+      },
+      {
+        "key": "creationDate",
+        "name": "APIKEYS.TABLE.LIST_TABLE.HEADER_COLUMN.CREATION_DATE",
+        "path": "creationDate",
+        "type": "datetime",
+        "nameTranslate": true,
+        "filter_type": "calendar",
+        "filter_function": "between",
+        "filter_options": {
+          "items": {
+            "endPoint": null,
+            "data": [
+              {
+                "key": "1",
+                "name": "calendar",
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": null,
+                "type": "calendar"
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": true,
+          "clearable": true,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.CALENDAR_PLACEHOLDER",
+          "state": "default",
+          "singleDatePicker": false,
+          "isDisabled": false
+        },
+        "readFE": true
+      }
+    ],
+    "search": {
+      "keys": ["name"],
+      "name": "FILTER_TABLE.SEARCH_PLACEHOLDER"
+    },
+    "manageColumns": true,
+    "localSearch": true,
+    "loadContext": true
+  },
+  "multipleActions": [
+    {
+      "name": "PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MULTIPLE_ACTION.XLS",
+      "key": "export",
+      "endpoint": "/typology/{typologyId}/export-deployments",
+      "verb": "get",
+      "service": "deployment",
+      "tame": null,
+      "disabled": false,
+      "opaPropertyName": null
+    }
+  ],
+  "excelOptions": {
+    "rows": [
+      {
+        "id": 1,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_CHARGE_FILTERED",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 2,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_CHARGE_SELECTED",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 3,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_ROW_ALL",
+        "nameTranslate": true,
+        "checked": true
+      }
+    ],
+    "columns": [
+      {
+        "id": 4,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_SHOW_COLUMNS",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 5,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_ALL_COLUMNS",
+        "nameTranslate": true,
+        "checked": true
+      }
+    ]
+  },
+  "columns": [
+    {
+      "label": "APIKEYS.TABLE.LIST_TABLE.HEADER_COLUMN.ID",
+      "flexGrow": 1,
+      "width": 100,
+      "frozenLeft": true,
+      "frozenRight": false,
+      "key": "id",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "APIKEYS.TABLE.LIST_TABLE.HEADER_COLUMN.NAME",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "name",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "APIKEYS.TABLE.LIST_TABLE.HEADER_COLUMN.TAG",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "tags",
+      "refactorValue": null,
+      "sort": true,
+      "type": "arrayToString",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [
+        {
+          "name": "APIKEYS.TABLE.LIST_TABLE.API_SECA",
+          "key": "isSeca",
+          "class": "bg-blue-gradient"
+        }
+      ],
+      "more": [],
+      "endPoint": null,
+      "optionsType": {}
+    },
+    {
+      "label": "APIKEYS.TABLE.LIST_TABLE.HEADER_COLUMN.STATUS",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "status",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "optionsType": {
+        "crowdinBase": "APIKEYS_FILE.APIKEYS.TABLE.LIST_TABLE"
+      }
+    },
+    {
+      "label": "APIKEYS.TABLE.LIST_TABLE.HEADER_COLUMN.CREATION_DATE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "creationTime",
+      "refactorValue": null,
+      "sort": true,
+      "type": "date",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": null,
+      "flexGrow": 1,
+      "width": 100,
+      "frozenLeft": false,
+      "frozenRight": true,
+      "key": "",
+      "refactorValue": null,
+      "sort": false,
+      "type": "more",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    }
+  ],
+  "actions": [
+    {
+      "name": "APIKEYS.TABLE.LIST_TABLE.MORE_ACTION.ACTIVE",
+      "key": "enable",
+      "endpoint": "",
+      "opaPropertyName": null,
+      "scrollTo": {
+        "fragment": "{{id}}"
+      }
+    },
+    {
+      "name": "APIKEYS.TABLE.LIST_TABLE.MORE_ACTION.DEACTIVE",
+      "key": "disable",
+      "endpoint": "",
+      "opaPropertyName": null,
+      "scrollTo": {
+        "fragment": "{{id}}"
+      }
+    },
+    {
+      "name": "APIKEYS.TABLE.LIST_TABLE.MORE_ACTION.DELETE",
+      "key": "delete",
+      "endpoint": "",
+      "opaPropertyName": null,
+      "alias": "deleteapikeys",
+      "scrollTo": {
+        "fragment": "{{id}}",
+        "callBack": "delete"
+      }
+    }
+  ],
+  "modal": {
+    "deleteAction": {
+      "title": "PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MODALS.DELETE.TITLE",
+      "keyword": true,
+      "button": [
+        {
+          "label": "PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MODALS.DELETE.BUTTON_DELETE",
+          "skin": "danger"
+        },
+        {
+          "label": "SHARED.MODAL.BTN_LABEL.CANCEL",
+          "skin": "primary"
+        }
+      ],
+      "widget": [
+        {
+          "layout": "paragraph",
+          "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MODALS.DELETE.PARAGRAPH",
+          "listStyle": "dots",
+          "list": "{{ rowSelected.name }}",
+          "info": {
+            "text": "PROVISIONING_FILE.PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MODALS.DELETE.DISCLAIMER"
+          }
+        }
+      ]
+    },
+    "deleteMultipleAction": {
+      "title": "PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MODALS.MULTIPLE_DELETE.TITLE",
+      "paragraph": "PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MODALS.MULTIPLE_DELETE.PARAGRAPH",
+      "element": "PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MODALS.MULTIPLE_DELETE.ELEMENT",
+      "disclaimer": "PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MODALS.MULTIPLE_DELETE.DISCLAIMER",
+      "confirmElimination": "PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MODALS.MULTIPLE_DELETE.CONFIRM_ELIMINATION",
+      "keyword": "PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MODALS.MULTIPLE_DELETE.KEYWORD",
+      "placeholderConfirmElimination": "PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MODALS.MULTIPLE_DELETE.PLACEHOLDER_CONFIRM_ELIMINATION",
+      "button": [
+        {
+          "label": "PROVISIONING.MANAGE.SECURITY.KMS.KMS_TABLE.MODALS.MULTIPLE_DELETE.BUTTON_DELETE",
+          "type": "dismiss"
+        },
+        {
+          "label": "SHARED.MODAL.BTN_LABEL.CANCEL",
+          "type": "close"
+        }
+      ]
+    }
+  }
+}

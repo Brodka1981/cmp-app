@@ -1,0 +1,127 @@
+include:
+  - project: 'dev-ops/cicd/templates'
+    ref: 'v2.34'
+    file: '/monorepo/nx/node22-monorepo-mm-sa-docker.gitlab-ci.yaml'
+
+check-images:merge:
+  allow_failure: true
+
+quality-scan:
+  allow_failure: true
+
+unit-test:
+  allow_failure: true
+  tags:
+    - monorepo
+
+.values-check-matrix:
+  parallel:
+    matrix:
+      - SUB_APP_NAME: cmp-dashboard
+      - SUB_APP_NAME: cmp-provisioning
+      - SUB_APP_NAME: cmp-shell
+      - SUB_APP_NAME: cmp-billing
+      - SUB_APP_NAME: cmp-observability
+      - SUB_APP_NAME: cmp-monitoring
+      - SUB_APP_NAME: cmp-auditing
+      - SUB_APP_NAME: cmp-apikeys 
+check-values-lint:merge:
+  allow_failure: true
+
+variables:
+  CI_SUB_APP_PROJECTS_ID: '{"cmp-dashboard":3542,"cmp-provisioning":3543 ,"cmp-shell":3544, "cmp-billing":4092, "cmp-auditing":4380, "cmp-monitoring":3937, "cmp-observability":4991, "cmp-apikeys":5516 }'
+  #WEBHOOK_URL: "https://release.devops.aruba.it/webhooks/merge_request_v1"
+  FF_USE_FASTZIP: "true"
+  ARTIFACT_COMPRESSION_LEVEL: "fast"
+  CACHE_COMPRESSION_LEVEL: "fast"
+  NODE_IMAGE: "node:22.14.0"
+  GIT_DEPTH: 0
+  GIT_STRATEGY: clone
+
+# build:
+#   stage: build
+#   image: $NPS_NODE_22_SLIM_IMAGE
+#   variables:
+#     PARALLEL: 1
+#   before_script:
+#     - VERSIONING_BRANCH_MAJOR_SCRIPT=$(echo $VERSIONING_BRANCH_MAJOR_RULES | sed 's/^..//;s/..$//')
+#     - VERSIONING_BRANCH_SCRIPT=$(echo $VERSIONING_BRANCH_RULES | sed 's/^..//;s/..$//')
+#     - VERSIONING_BRANCH_PATCH_SCRIPT=$(echo $VERSIONING_BRANCH_PATCH_RULES | sed 's/^..//;s/..$//')
+#     - VERSIONING_BRANCH_HOTFIX_SCRIPT=$(echo $VERSIONING_BRANCH_HOTFIX_RULES | sed 's/^..//;s/..$//')
+#     - |
+#       if [[ "$CI_COMMIT_BRANCH" =~ ^($VERSIONING_BRANCH_MAJOR_SCRIPT|$VERSIONING_BRANCH_SCRIPT|$VERSIONING_BRANCH_PATCH_SCRIPT|$VERSIONING_BRANCH_HOTFIX_SCRIPT)$ ]]
+#       then
+#         echo "fetching new version"
+#         git config user.email "$GITLAB_USER_EMAIL"
+#         git config user.name "$GITLAB_USER_NAME"
+#         git fetch
+#         git pull origin $CI_COMMIT_BRANCH
+#       fi
+#     - |
+#       if [[ -d "node_modules" ]]
+#       then
+#         echo "directory node_modules exist"
+#         if [[ ! "$(ls -A "node_modules")" ]]
+#         then
+#           npm i --no-progress --prefer-offline
+#         fi
+#       else
+#         echo "directory node_modules not exist"
+#         npm i --no-progress --prefer-offline
+#       fi
+#     - NX_HEAD=$CI_COMMIT_SHA
+#     - NX_BASE=${CI_MERGE_REQUEST_DIFF_BASE_SHA:-$CI_COMMIT_BEFORE_SHA}
+#   script:
+#     - echo "NX_HEAD -> $NX_HEAD"
+#     - echo "NX_BASE -> $NX_BASE"
+#     - |
+#       if [[ "$NX_BASE" == "0000000000000000000000000000000000000000" ]]
+#       then
+#         PROJECTS=$(ls -m apps | tr '\n' ' ' | sed 's| ||g')
+#       else
+#         npx nx show projects --affected --base=$NX_BASE --head=$NX_HEAD --type=app --select=projects > affected.json
+#         PROJECTS=$(cat affected.json | paste -sd "," -)
+#         if [[ "$PROJECTS" == "" ]]
+#         then
+#           echo "Nothing to do"
+#           exit 0
+#         fi
+#       fi
+#     - echo "PROJECTS -> $PROJECTS"
+#     # create unique project list
+#     - |
+#       for project in $(echo $PROJECTS | tr "," "\n"); do
+#         project_id=$(echo "$CI_SUB_APP_PROJECTS_ID" | sed -n "s/.*\"$project\"\\s*:\\s*\\([0-9]*\\).*/\\1/p")
+#         if [ ! -z $project_id ] ; then
+#           PROJECTS_UNIQUE="$PROJECTS_UNIQUE$project-$project_id,"
+#         fi
+#       done
+#     - PROJECTS_UNIQUE=$(echo "$PROJECTS_UNIQUE" | sed 's/.$//')
+#     - echo "PROJECTS_UNIQUE -> $PROJECTS_UNIQUE"
+#     - |
+#       if [[ ($CI_COMMIT_BRANCH && $CI_COMMIT_BRANCH != "main") || ($CI_PIPELINE_SOURCE == 'merge_request_event' && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME != 'main') ]]
+#       then
+#         echo "PARALLEL -> $PARALLEL"
+#         npx nx run-many --target=build --projects=$PROJECTS --maxParallel=$PARALLEL
+#       else
+#         echo "build not performed"
+#         mkdir -p dist
+#       fi
+#     - echo "PROJECTS=$PROJECTS" >> build.env
+#     - echo "PROJECTS_UNIQUE=$PROJECTS_UNIQUE" >> build.env
+#   cache:
+#     key: "${CI_PROJECT_NAME}-${CI_COMMIT_REF_SLUG}"
+#     paths:
+#       - node_modules
+#     policy: pull
+#     when: on_success
+#   artifacts:
+#     expire_in: 1 week
+#     reports:
+#       dotenv:
+#         - build.env
+#     paths:
+#       - dist
+#       - affected.json
+#   tags:
+#    - monorepo

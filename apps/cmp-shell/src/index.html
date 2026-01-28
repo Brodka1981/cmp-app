@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+    </script>
+    <!-- Google Tag Manager -->
+    <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-K5LPKP8');
+    </script>
+    <!-- End Google Tag Manager -->
+    <meta charset="utf-8" />
+    <title>Aruba CMP</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="preconnect" href="//fonts.googleapis.com" />
+    <link rel="preconnect" href="//fonts.gstatic.com" crossorigin />
+    <link
+      href="//fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&display=swap"
+      rel="stylesheet" />
+    <script type="text/javascript">
+      var _jipt = [];
+      _jipt.push(['project', 'arubacloud-nuovacmp']);
+      _jipt.push(['preload_texts', false]);
+      _jipt.push([
+        'edit_strings_context',
+        function (context) {
+          var separator = '\n';
+          var lineStart = '* ';
+          var contextParts = context.split(separator);
+          var linkCount = 0;
+
+          for (var i in contextParts) {
+            var line = contextParts[i];
+            if (lineStart + window.location.href === line) {
+              return context;
+            }
+
+            if (line.indexOf(lineStart) === 0) {
+              linkCount++;
+            }
+
+            if (line === 'And more...') {
+              return context;
+            }
+          }
+
+          if (linkCount < 5) {
+            return context + separator + lineStart + window.location.href;
+          }
+
+          return context + separator + 'And more...';
+        }
+      ]);
+    </script>
+    <script
+      type="text/javascript"
+      src="//script.crazyegg.com/pages/scripts/0060/4408.js"
+      async="async"></script>
+    <!--<script
+      type="text/javascript"
+      id="carousel_script"
+      src="https://admin.services.cloud.it/news/javascript/carosello.js"></script>-->
+  </head>
+  <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-K5LPKP8"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <!-- ChatBot SDO -->
+    <script type="text/javascript">
+      ((window.DocsBotAI = window.DocsBotAI || {}),
+        (DocsBotAI.init = function (e) {
+          return new Promise((t, r) => {
+            var n = document.createElement('script');
+            ((n.type = 'text/javascript'),
+              (n.async = !0),
+              (n.src = 'https://widget.docsbot.ai/chat.js'));
+            let o = document.getElementsByTagName('script')[0];
+            (o.parentNode.insertBefore(n, o),
+              n.addEventListener('load', () => {
+                let n;
+                Promise.all([
+                  new Promise((t, r) => {
+                    window.DocsBotAI.mount(Object.assign({}, e))
+                      .then(t)
+                      .catch(r);
+                  }),
+                  (n = function e(t) {
+                    return new Promise((e) => {
+                      if (document.querySelector(t))
+                        return e(document.querySelector(t));
+                      let r = new MutationObserver((n) => {
+                        if (document.querySelector(t))
+                          return (e(document.querySelector(t)), r.disconnect());
+                      });
+                      r.observe(document.body, {childList: !0, subtree: !0});
+                    });
+                  })('#docsbotai-root')
+                ])
+                  .then(() => t())
+                  .catch(r);
+              }),
+              n.addEventListener('error', (e) => {
+                r(e.message);
+              }));
+          });
+        }));
+    </script>
+    <!-- End ChatBot SDO -->
+    <aru-root></aru-root>
+  </body>
+</html>

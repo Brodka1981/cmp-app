@@ -1,0 +1,49 @@
+<ng-container *transloco="let t">
+  <div id="login" class="d-flex justify-content-between align-items-center">
+    <div>
+      <span id="hostname">Host Console</span>
+    </div>
+    <div>
+      <button
+        id="goBack"
+        class="consoleButton whiteButton custom-height"
+        (click)="goBackToDetail()">
+        <svg style="height: 20px; width: 20px">
+          <use
+            href="assets/symbols-webadmin.svg#aru-symbol-arrow-left-outline"></use>
+        </svg>
+        {{
+          t(
+            'PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.CONSOLE.BUTTON.GOBACK'
+          )
+        }}
+      </button>
+      <button
+        id="setPassword"
+        class="consoleButton blueButton custom-height"
+        (click)="setPassword()">
+        {{
+          t(
+            'PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.CONSOLE.BUTTON.SETPASSWORD'
+          )
+        }}
+      </button>
+      <button
+        id="sendCtrlAltDel"
+        class="consoleButton custom-height"
+        (click)="sendCtrlAltDel()">
+        {{
+          t(
+            'PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.CONSOLE.BUTTON.CTRLALTDEL'
+          )
+        }}
+      </button>
+    </div>
+  </div>
+  <div id="spice-area">
+    <div id="spice-screen" class="spice-screen"></div>
+  </div>
+  <div id="message-div" class="spice-message" style="display: none"></div>
+  <div id="debug-div" style="display: none"></div>
+  <aru-dynamic-modal #setPasswordModal></aru-dynamic-modal>
+</ng-container>

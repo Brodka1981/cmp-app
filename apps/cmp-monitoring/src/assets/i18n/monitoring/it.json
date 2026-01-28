@@ -1,0 +1,91 @@
+{
+  "MONITORING_FILE": {
+    "LOADING": "Caricamento...",
+    "MONITORING": {
+      "FILTERS": {
+        "TIME": {
+          "TEXT": "Seleziona intervallo",
+          "BTN": {
+            "HOUR": "Ultima ORA",
+            "DAY": "Ultimo GIORNO",
+            "WEEK": "Ultima SETTIMANA",
+            "MONTH": "Ultimo MESE"
+          },
+          "CHART": {
+            "HOUR": "Intervallo temporale",
+            "DAY": "Intervallo temporale",
+            "WEEK": "Intervallo temporale",
+            "MONTH": "Intervallo temporale"
+          }
+        },
+        "INTERVAL": {
+          "TEXT": "Inserisci intervallo",
+          "APPLY": "Applica"
+        },
+        "TYPE_RESOURCES": {
+          "TEXT": "Seleziona tipologia di visualizzazione",
+          "CLUSTER": "Cluster",
+          "NODEPOOLS": "Node Pool",
+          "NODES": "Nodi"
+        },
+        "RESOURCES": {
+          "TEXT": "Seleziona Node Pool",
+          "SELECT_ALL_VALUE": "Tutti"
+        },
+        "MEMORY": "Memoria",
+        "NET": "Rete",
+        "CPU": "CPU",
+        "DISK": "Disco",
+        "NO_RESULT": "Nessun Node Pool",
+        "REMOVE_ALL_FILTERS": "Cancella tutti i filtri"
+      },
+      "CHART": {
+        "INCOMING": "(Ricezione)",
+        "OUTGOING": "(Trasmissione)",
+        "READ": "(Lettura)",
+        "WRITE": "(Scrittura)",
+        "METRIC": {
+          "CPU": "Utilizzo in %",
+          "MEMORY": "Utilizzo in GB",
+          "NET": "Throughput in kB/s",
+          "DISK": "Disco I/O in kB/s"
+        }
+      },
+      "CHARTS": {
+        "MANAGE": "Gestisci grafici",
+        "REFRESH": "Aggiorna dati",
+        "DATE_REFRESH": "Dati aggiornati al",
+        "ALERT": {
+          "CLUSTER": "L'andamento mostrato nel grafico è il risultato della somma dei Node Pool selezionati. ",
+          "NODEPOOLS": "L'andamento mostrato nel grafico è il risultato della somma dei nodi associati ai Node Pool selezionati. ",
+          "NODES": "Il grafico mostra l’andamento di ciascun nodo associato ai Node Pool selezionati. ",
+          "MORE_INFO": "Maggiori informazioni"
+        },
+        "RESTORE_BUTTON": "Ripristina vista originale",
+        "APPLY_BUTTON": "Applica"
+      },
+      "DATEPICKER": {
+        "PLACEHOLDER": "gg/mm/aaaa - gg/mm/aaaa"
+      },
+      "MODAL": {
+        "INFO": {
+          "HEADER": "Informazioni",
+          "MEMORY_TITLE": "Memoria",
+          "MEMORY": "Il grafico mostra la memoria utilizzata in GB.",
+          "NET_TITLE": "Rete",
+          "NET": "Il grafico mostra l'utilizzo della rete in kB/s.",
+          "CPU_TITLE": "CPU",
+          "CPU": "Il grafico mostra l'utilizzo in percentuale della CPU.",
+          "DISK_TITLE": "Disco",
+          "DISK": "Il grafico mostra le operazioni sul disco in scrittura e in lettura in kB/s."
+        }
+      },
+      "CHIPS": {
+        "INTERVAL": "Intervallo: ",
+        "GROUP": "Tipologia visualizzazione: ",
+        "NODEPOOLNAME": "Node Pool: ",
+        "NODENAME": "Nome nodo: "
+      }
+    }
+  }
+}

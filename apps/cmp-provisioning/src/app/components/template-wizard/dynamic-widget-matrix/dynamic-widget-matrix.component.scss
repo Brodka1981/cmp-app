@@ -1,0 +1,27 @@
+.matrix__title {
+  &__title{
+    padding: 24px 0px;
+    font-weight: bold;
+  }
+}
+
+.space-between {
+  display: flex;
+  justify-content: space-between;
+}
+
+.container {
+  align-self: center;
+  padding: 0 5px 0 0 ;
+  width: 100%;
+}
+
+.justify-end {
+  display: flex;
+  justify-content: end;
+  place-items: self-end;
+}
+
+.align-self-start {
+  align-self: flex-start
+}

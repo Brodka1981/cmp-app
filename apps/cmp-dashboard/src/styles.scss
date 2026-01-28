@@ -1,0 +1,93 @@
+.bs-datepicker-container .bs-datepicker-head {
+  background-color: #0397d7 !important;
+}
+.bs-datepicker-head,
+.bs-datepicker-head,
+.bs-datepicker button:active,
+.bs-datepicker-body table td span.selected,
+.bs-datepicker-body table td.selected span,
+.bs-datepicker-body table td span[class*='select-']:after,
+.bs-datepicker-body table td[class*='select-'] span:after,
+.bs-datepicker-body table td.active-week span:hover {
+  background-color: #0397d7 !important;
+}
+.bs-datepicker-body table td.week span {
+  color: #0397d7 !important;
+}
+
+.table-dashboard-group-row {
+  .datatable-header {
+    background-color: #f9f9f9;
+    color: #666666;
+    font-weight: bold;
+    font-size: 14px;
+    border: 1px solid #dddddd;
+    min-height: 60px !important;
+    align-items: center;
+    display: flex !important;
+    .datatable-header-inner {
+      .datatable-header-cell {
+        border: 0;
+      }
+    }
+  }
+  .datatable-body {
+    .datatable-row-wrapper {
+      display: flex;
+      flex-direction: column;
+      height: auto;
+      min-height: 60px;
+      border-bottom: 1px solid lightgray;
+      border-left: 1px solid #dddddd;
+      border-right: 1px solid #dddddd;
+      //border-left: 2px solid #222222;
+      .datatable-group-header {
+        display: flex;
+        align-items: center;
+        min-height: 60px;
+        margin-bottom: -30px;
+        z-index: 100;
+        a {
+          color: #222222;
+          text-decoration: none;
+        }
+        &:last-child {
+          margin-bottom: 0;
+        }
+      }
+    }
+    .datatable-body-row {
+      border: 0 !important;
+      border-left: 3px solid #222222 !important;
+    }
+  }
+}
+
+.table-dashboard-custom {
+  .datatable-header {
+    background-color: #f9f9f9;
+    color: #666666;
+    font-weight: bold;
+    font-size: 14px;
+    border: 1px solid #dddddd;
+    min-height: 60px !important;
+    align-items: center;
+    display: flex !important;
+    .datatable-header-inner {
+      .datatable-header-cell {
+        border: 0;
+      }
+    }
+  }
+  .datatable-body {
+    .datatable-row-wrapper {
+      border: 1px solid #dddddd;
+      border-top: 0;
+    }
+  }
+  .datatable-body-row {
+    background-color: white !important;
+    border: 0 !important;
+    border-right: 2px solid #dddddd !important;
+  }
+}

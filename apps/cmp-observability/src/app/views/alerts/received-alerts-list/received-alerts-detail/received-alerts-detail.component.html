@@ -1,0 +1,308 @@
+<ng-container *transloco="let t; read: 'OBSERVABILITY_FILE'">
+  <aru-section-header
+    [title]="t('ALERTS.RECEIVED_ALERT_DETAIL')"></aru-section-header>
+
+  <div class="deployment-detail-container bg-white b-gray rounded-3">
+    <div class="info-container">
+      <div class="info-container__left">
+        <div class="info-list">
+          <ul class="info-list info-list-left">
+            <li>
+              <span class="info-list__name">
+                {{ t('ALERTS.ALERT_LIST.TABLE.CREATED_ALERT_NAME') + ': ' }}
+              </span>
+              @if (!checkLinkRule()) {
+                <span>
+                  {{ alert ? alert.eventName : '' }}
+                </span>
+              }
+              @if (checkLinkRule()) {
+                <a class="card-value-link" (click)="openRuleLink()">
+                  {{ alert ? alert.eventName : '' }}
+                </a>
+              }
+            </li>
+            <li>
+              <span class="info-list__name">{{
+                t('ALERTS.ALERT_LIST.TABLE.RECEIVED_ALERT_ID') + ': '
+              }}</span>
+              <span>
+                {{ alert ? alert.id : '' }}
+              </span>
+            </li>
+            @if (!tmpResourceTypology) {
+              <li>
+                <span class="info-list__name">{{
+                  t('ALERTS.ALERT_LIST.TABLE.SERVICE_CATEGORY') + ': '
+                }}</span>
+                <span>
+                  {{
+                    alert
+                      ? t(
+                          'ALERTS.CATEGORY.' +
+                            alert.serviceCategory.toUpperCase()
+                        )
+                      : ''
+                  }}
+                </span>
+              </li>
+              <li>
+                <span class="info-list__name">{{
+                  t('ALERTS.ALERT_LIST.TABLE.SERVICE_TYPOLOGY') + ': '
+                }}</span>
+                <span>
+                  {{ alert ? mapResourceTypology(alert.serviceTypology) : '' }}
+                </span>
+              </li>
+            }
+            <li>
+              <span class="info-list__name">{{
+                t('ALERTS.ALERT_LIST.TABLE.SERVICE_NAME') + ': '
+              }}</span>
+              <span
+                >{{
+                  alert.serviceTypology === 'vpnTunnels'
+                    ? t('ALERTS.ALERT_LIST.TABLE.SERVICE_NAME_VPN_LABEL')
+                    : ''
+                }}
+              </span>
+              @if (isLink) {
+                <a class="card-value-link" (click)="optionalLink()">
+                  {{ alert ? alert.serviceName : '' }}</a
+                >
+              } @else {
+                <span> {{ alert ? alert.serviceName : '' }}</span>
+              }
+              <!-- <a class="card-value-link" (click)="optionalLink()">
+                {{ alert ? alert.serviceName : '' }}</a
+                > -->
+            </li>
+            @if (alert && alert.serviceTypology == 'vpc' && alert.component) {
+              <li>
+                <span class="info-list__name">{{
+                  t('ALERTS.ALERT_LIST.TABLE.COMPONENT') + ': '
+                }}</span>
+                <ul>
+                  @for (item of alert.component.split(','); track item) {
+                    <li>
+                      <span> {{ item }}</span>
+                    </li>
+                  }
+                </ul>
+              </li>
+            }
+            @if (
+              alertCreated?.request?.clusterTypology == 'node' ||
+              alertCreated?.request?.clusterTypology == 'nodePool'
+            ) {
+              <li>
+                <span class="info-list__name">{{
+                  t('ALERTS.ALERT_LIST.TABLE.COMPONENT') + ': '
+                }}</span>
+                <ul>
+                  @for (
+                    item of alertCreated?.request?.resourceName;
+                    track item
+                  ) {
+                    <li>
+                      <span>
+                        {{ item }}
+                      </span>
+                    </li>
+                  }
+                </ul>
+              </li>
+            }
+            @if (alertCreated?.request?.vm?.length) {
+              <li>
+                <span class="info-list__name">{{
+                  t('ALERTS.ALERT_LIST.TABLE.COMPONENT') + ': '
+                }}</span>
+                <ul>
+                  @for (item of alertCreated?.request?.vm; track item) {
+                    <li>
+                      <span>
+                        {{ item }}
+                      </span>
+                    </li>
+                  }
+                </ul>
+              </li>
+            }
+            <li>
+              <span class="info-list__name">{{
+                t('ALERTS.ALERT_LIST.TABLE.RESOURCE') + ': '
+              }}</span>
+              <span class="info-list__name">
+                {{ alert ? mapResource(alert.resourceTypology) : '' }}
+              </span>
+            </li>
+            <li>
+              <span class="info-list__name">{{
+                t('ALERTS.ALERT_LIST.TABLE.METRIC') + ': '
+              }}</span>
+              <span class="info-list__name"> {{ t(label) }} </span>
+            </li>
+          </ul>
+          <ul class="info-list info-list-right">
+            <li>
+              <span class="info-list__name">{{
+                t('ALERTS.ALERT_LIST.TABLE.RECEPTION_DATE') + ': '
+              }}</span>
+              <span class="info-list__name">
+                {{ alert ? (alert.lastReception | dateFormatter) : '' }}
+              </span>
+            </li>
+            <li>
+              <span class="info-list__name">{{
+                t('ALERTS.ALERT_LIST.TABLE.RULE') + ': '
+              }}</span>
+              <span>
+                {{
+                  alert
+                    ? t('ALERTS.ACCORDIONS.CONFIGURATION.FORM.' + alert.rule)
+                    : ''
+                }}
+              </span>
+            </li>
+            <li>
+              <span class="info-list__name">{{
+                t('ALERTS.ALERT_LIST.TABLE.THESHOLD') + ': '
+              }}</span>
+              <span>
+                {{ alert ? alert.theshold + ' ' + alert.um : '' }}
+              </span>
+            </li>
+            <li>
+              <span class="info-list__name">{{
+                t('ALERTS.ALERT_LIST.TABLE.DURATION') + ': '
+              }}</span>
+              <span>
+                {{
+                  alert
+                    ? t(
+                        'ALERTS.ACCORDIONS.CONFIGURATION.FORM.TIME.' +
+                          alert.duration
+                      )
+                    : ''
+                }}
+              </span>
+            </li>
+            <li>
+              <span class="info-list__name">{{
+                t('ALERTS.ALERT_LIST.TABLE.CHANNEL') + ': '
+              }}</span>
+              <ul>
+                <li>
+                  <span>
+                    {{
+                      alert && alert.panel
+                        ? t('ALERTS.ACCORDIONS.COMUNICATION.FORM.PANEL_TEXT')
+                        : ''
+                    }}
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    {{
+                      alert && alert.sms
+                        ? t('ALERTS.ACCORDIONS.COMUNICATION.FORM.SMS_TEXT', {
+                            userNumber: alert ? alert.smsValue : ''
+                          })
+                        : ''
+                    }}
+                  </span>
+                </li>
+                <li>
+                  <span>
+                    {{
+                      alert && alert.email
+                        ? t('ALERTS.ACCORDIONS.COMUNICATION.FORM.EMAIL_TEXT', {
+                            userNumber: alert ? alert.emailValue : ''
+                          })
+                        : ''
+                    }}
+                  </span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="info-container__right">
+        <ul class="info-list info-list-left">
+          <li>
+            <h3 class="fw-bold">
+              {{ t('ALERTS.ALERT_LIST.TABLE.THRESHOLD_EXCEEDED') }}
+            </h3>
+          </li>
+          <li>
+            <h2 class="info-list__name fw-bold">
+              {{ thesholdExceedence + ' %' }}
+            </h2>
+          </li>
+          <li>
+            <h2 class="info-list__name fw-bold">
+              {{ valueExceedence + unit }}
+            </h2>
+          </li>
+          <li>
+            <!-- <h2 class="info-list__name fw-bold">
+              150 MB
+            </h2> -->
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="pb-2">
+    <aru-card-custom [hasFooter]="false" [childTemplate]="templateNotes">
+      <ng-template #templateNotes>
+        <div>
+          <aru-title
+            [titleTag]="3"
+            [text]="t('ALERTS.RECEIVED_ALERT_DETAIL_NOTES')"></aru-title>
+          <aru-text
+            class="textSpace"
+            [text]="
+              alert && alert && alert.description && alert.description != ''
+                ? alert.description
+                : t('ALERTS.NOTES_NOT_FOUND')
+            "></aru-text>
+        </div>
+      </ng-template>
+    </aru-card-custom>
+  </div>
+
+  @if (chartDataWrapper) {
+    <div>
+      <div class="d-flex flex-wrap mb-3 padding-card gap-3">
+        <cmp-chart-card-extended
+          [timeFrameOrPeriod]="''"
+          [timeFrameOrPeriodFormatter]="'H'"
+          [chartDataWrapper]="chartDataWrapper"
+          [sliderInterval]="true"
+          [callback]="true"
+          [chartConfig]="chartConfig"
+          [queryParams]="queryParams"
+          [headerTemplate]="header"
+          [cardConfig]="chartCard"
+          [defaultClass]="'col-12'"
+          (exportData)="emitQueryParams($event)">
+          <ng-template #header>
+            <div class="overlay__header__chips">
+              @for (item of chips; track item) {
+                <aru-chip
+                  [removable]="false"
+                  [disabled]="true"
+                  [text]="item.text">
+                </aru-chip>
+              }
+            </div>
+          </ng-template>
+        </cmp-chart-card-extended>
+      </div>
+    </div>
+  }
+</ng-container>

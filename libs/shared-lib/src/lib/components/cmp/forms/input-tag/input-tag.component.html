@@ -1,0 +1,31 @@
+<cmp-input-wrap
+  [header]="showLabel ? (localizeLabel ? (label | transloco) : label) : ''"
+  [errorMessage]="errors | translocoError"
+  [footer]="footer"
+  [state]="state">
+  <div *transloco="let t">
+    <tag-input
+      class="form-control"
+      [class.disabled]="disabled"
+      [modelAsStrings]="true"
+      [allowDupes]="false"
+      [(ngModel)]="value"
+      [inputClass]="'aru-custom-tag'"
+      [clearOnBlur]="false"
+      [addOnBlur]="true"
+      [separatorKeyCodes]="separatorKeyCodes"
+      (keydown)="handleKeyDown($event, $event.target)"
+      [disable]="disabled"
+      [maxItems]="maxItems"
+      [class.is-invalid]="!beValidating && state === 'danger'"
+      [class.is-valid]="!beValidating && state === 'success'"
+      [animationDuration]="{enter: '0ms', leave: '0ms'}"
+      [placeholder]="placeHolder ? placeHolder : '+ Tag'"
+      [secondaryPlaceholder]="secondaryPlaceholder || 'Tag'"
+      (input)="markAsPendingOnDigit()"
+      (onBlur)="onblur($event)"
+      (onAdd)="onAddTag($event)"
+      (onRemove)="onRemoveTag($event)">
+    </tag-input>
+  </div>
+</cmp-input-wrap>

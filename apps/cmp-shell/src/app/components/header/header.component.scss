@@ -1,0 +1,221 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.aru-header {
+  z-index: 100;
+  border-bottom: $aru-navbar-border-width solid
+    rgb(var(--tkn-color-light-interactive-pressed)) !important;
+
+  .aru-text {
+    color: #3d4d59;
+    font-family: var(--tkn-typo-family-primary);
+  }
+
+  .navbar-brand {
+    max-width: ($offcanvas-horizontal-width - ($spacer * 0.5)) - 0.125rem +
+      0.5rem;
+    display: flex;
+    justify-content: center;
+    height: 100%;
+
+    .aru-brand {
+      &__image {
+        object-fit: cover;
+        height: 50px;
+        width: auto;
+      }
+    }
+  }
+
+  &__container {
+    padding: 10px;
+  }
+
+  &__nav-item {
+    .dropdown-item {
+      width: max-content;
+      min-width: 100%;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+
+      &:hover {
+        color: #1474bd;
+        .aru-icon {
+          color: #1474bd;
+        }
+      }
+      &:active {
+        color: $tkn-color-gray-100;
+        .aru-icon {
+          color: $tkn-color-gray-100;
+        }
+      }
+    }
+
+    a {
+      color: $tkn-color-gray-900;
+      svg-icon {
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    .nav-link:hover {
+      svg-icon {
+        color: #1474bd;
+      }
+    }
+
+    .show {
+      svg-icon {
+        color: #1474bd;
+      }
+    }
+
+    .aru-icon {
+      color: $tkn-color-gray-900;
+    }
+
+    .dropdown-menu {
+      width: 350px;
+      margin-top: 4px;
+      box-shadow: 0px 4px 8px rgba(34, 34, 34, 0.16);
+      border-radius: 4px;
+      svg-icon {
+        color: $tkn-color-gray-700;
+      }
+    }
+  }
+
+  &__nav-item::after {
+    content: '';
+    display: block;
+    height: 4px;
+    width: -webkit-fill-available;
+    position: absolute;
+    bottom: -4px;
+  }
+
+  &__nav-item:hover::after {
+    background-color: rgb(var(--tkn-color-secondary-900));
+  }
+
+  &__nav-item:focus-within::after {
+    background-color: rgb(var(--tkn-color-secondary-900));
+  }
+
+  .notification-item-nav {
+    .dropdown-toggle::after {
+      display: none;
+    }
+    .dropdown-menu {
+      width: 350px;
+      margin-left: -80px;
+    }
+
+    .notification-footer {
+      .more-notifications {
+        font-weight: 700;
+        color: #666666;
+        padding-bottom: 24px;
+      }
+      border-top: solid var(--tkn-layout-border-size-1)
+        rgb(var(--tkn-color-neutral-300));
+      padding: var(--tkn-layout-spacing-sm);
+    }
+  }
+
+  .divider {
+    margin: 0.5rem 1rem;
+    border-bottom: 1px solid rgb(var(--tkn-color-gray-200));
+  }
+
+  @include media-breakpoint-up(lg) {
+    padding-right: 0;
+    padding-left: 0;
+
+    .navbar-brand {
+      width: $offcanvas-horizontal-width;
+      margin: 0;
+    }
+  }
+  .aru-icon-notification-badge {
+    background-color: #1474bd;
+    font-size: 0.625rem;
+    left: 65%;
+    top: 40%;
+  }
+
+  .touranchor--is-active {
+    position: relative;
+  }
+
+  &__notification-menu {
+    height: 100%;
+  }
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #666666;
+}
+
+.notification-skeleton {
+  padding-right: 1.5rem;
+}
+
+.notification-wrapper {
+  overflow: auto;
+  max-height: 85vh;
+  &__item {
+    border-bottom: 1px solid lightgray;
+  }
+}
+
+.notification-custom {
+  display: flex;
+  padding: 8px 24px 8px 16px;
+  &:hover {
+    background-color: #f7f9fa;
+  }
+  &__toRead {
+    background-color: #f3f9fe;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  &__label {
+    margin-right: 10px;
+  }
+  &__type {
+    padding: 2px 8px;
+    gap: 0.5rem;
+    width: max-content;
+    background: #dddddd;
+    border-radius: 6.25rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    font-size: 0.625rem;
+    color: #222222;
+  }
+  &__data {
+    display: flex;
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: #666666;
+  }
+  &__badge {
+    &__value {
+      border-radius: 50%;
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background-color: #1474bd;
+    }
+  }
+}

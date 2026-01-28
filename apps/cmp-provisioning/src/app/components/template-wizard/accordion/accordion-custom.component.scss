@@ -1,0 +1,80 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.accordion-item {
+  position: relative;
+  border: 1px solid rgb(var(--tkn-color-gray-200));
+  &.open {
+    box-shadow: 0px 2px 8px #00000026;
+    border: 1px solid #dddddd;
+    border-radius: 4px;
+    opacity: 1;
+  }
+
+  .accordion-header {
+    font-family: var(--tkn-typo-family-primary);
+    background-color: #fff;
+    padding: 1rem 2rem;
+    cursor: default;
+    &:after {
+      display: none;
+      right: 1rem;
+      left: auto;
+    }
+  }
+  .accordion-body {
+    background-color: #fff;
+    padding: 2rem;
+
+    &--footer {
+      border-top: 1px solid rgb(var(--tkn-color-gray-200));
+      padding-top: 1.5rem;
+    }
+  }
+
+  .accordion-body-no-padding {
+    padding: 0rem;
+  }
+}
+
+.accordion-collapse {
+  overflow: hidden;
+  position: relative;
+}
+
+.accordion-heading {
+  &__title {
+    position: relative;
+    pointer-events: none;
+    font-size: 18px;
+    color: rgb(var(--tkn-color-gray-900));
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+.widget {
+  &__form--fields {
+    .form-label {
+      margin-bottom: 0;
+      font-weight: bold;
+      .optional-label {
+        font-weight: normal;
+        font-style: italic;
+        color: rgb(var(--tkn-color-gray-iron));
+      }
+    }
+  }
+
+  & .widget-card {
+    .form-group {
+      display: flex;
+      flex: 0 0 calc(50% - 25px);
+      flex-wrap: wrap;
+      gap: 10px 15px;
+      .form-check {
+        flex: 0 0 calc(25% - 12.5px);
+      }
+    }
+  }
+}

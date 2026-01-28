@@ -1,0 +1,30 @@
+<cmp-input-wrap
+  [header]="showLabel ? (localizeLabel ? (label | transloco) : label) : ''"
+  [errorMessage]="errors | translocoError"
+  [footer]="footer"
+  [state]="state">
+  <aru-input-lookup
+    [state]="beValidating || inputSearchIsDisabled ? 'default' : state"
+    [isOpen]="isOpen ?? false"
+    [isSearchable]="isSearchable ?? true"
+    [filterOnSearch]="false"
+    [showResultsOnFocus]="true"
+    [inputGroupSelectAll]="selectAll ? true : false"
+    [noResultText]="_noResultLabel | transloco"
+    allSelectedLabel
+    [inputSearchClearInput]="inputSearchClearInput"
+    [inputSearchShowSearchButton]="inputSearchShowSearchButton"
+    [inputSearchPlaceholder]="
+      valueSelected || inputSearchPlaceholder | transloco
+    "
+    [inputSearchIsDisabled]="inputSearchIsDisabled"
+    [inputSearchShowSearchButton]="!inputSearchIsDisabled"
+    [inputGroupSelectAllText]="_selectAllLabel | transloco"
+    [inputGroupInputs]="innerItems"
+    [inputGroupType]="inputGroupType"
+    [inputGroupBehaviour]="inputGroupBehaviour"
+    [positionPanel]="positionPanel"
+    (aru-change)="selectItems($event)"
+    (aru-selected)="selectItems($event)"
+    (aru-selected-all)="selectItems($event)" />
+</cmp-input-wrap>

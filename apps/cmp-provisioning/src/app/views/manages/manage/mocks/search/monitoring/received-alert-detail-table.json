@@ -1,0 +1,250 @@
+{
+  "_id": {
+    "$oid": "673dff112f782d17ada8b324"
+  },
+  "entity": "received-alert-detail-table",
+  "api": {
+    "endpoint": "/web/alerts/search?filter=eventId:eq({eventID})&api-version=1.0",
+    "verb": "get",
+    "service": "deployment",
+    "parameters": {
+      "page": 0,
+      "limit": 8,
+      "filters": [],
+      "orders": [],
+      "search": "",
+      "dataLimits": [
+        {
+          "name": "8",
+          "Value": 8
+        },
+        {
+          "name": "15",
+          "Value": 15
+        },
+        {
+          "name": "25",
+          "Value": 25
+        },
+        {
+          "name": "50",
+          "Value": 50
+        }
+      ]
+    }
+  },
+  "filters": {
+    "data": [
+      {
+        "key": "serviceName",
+        "name": "ALERTS.ALERT_LIST.TABLE.SERVICE_NAME",
+        "path": "serviceName",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "endpoint": "/web/alerts/select?eventId={eventID}&field=serviceName&api-version=1.0",
+            "verb": "get",
+            "service": "deployment",
+            "data": []
+          },
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "ALERTS.ALERT_LIST.TABLE.SELECT_FILTER"
+        },
+        "readFE": true
+      },
+      {
+        "key": "component",
+        "name": "ALERTS.ALERT_LIST.TABLE.COMPONENT",
+        "path": "component",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "endpoint": "/web/alerts/select?eventId={eventID}&field=component&api-version=1.0",
+            "verb": "get",
+            "service": "deployment",
+            "data": []
+          },
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "ALERTS.ALERT_LIST.TABLE.SELECT_FILTER"
+        },
+        "readFE": true
+      },
+      {
+        "key": "lastReception",
+        "name": "ALERTS.ALERT_LIST.TABLE.RECEPTION_DATE_TIME",
+        "path": "lastReception",
+        "type": "datetime",
+        "nameTranslate": true,
+        "filter_type": "calendar",
+        "filter_function": "between",
+        "filter_options": {
+          "items": {
+            "endpoint": "",
+            "data": [
+              {
+                "key": "1",
+                "name": "calendar",
+                "nameTranslate": false,
+                "disabled": true,
+                "manageType": null,
+                "type": "calendar"
+              }
+            ]
+          },
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "state": "default",
+          "placeholder": "ALERTS.ALERT_LIST.TABLE.CALENDAR_PLACEHOLDER"
+        },
+        "readFE": true
+      }
+    ],
+    "search": {
+      "keys": [
+        "category"
+      ],
+      "name": "FILTER_TABLE.SEARCH_PLACEHOLDER"
+    },
+    "manageColumns": true,
+    "selectionType": "none"
+  },
+  "multipleActions": [
+    {
+      "name": "ALERTS.EXPORT_XLS",
+      "key": "export"
+    }
+  ],
+  "excelOptions": {
+    "rows": []
+  },
+  "columns": [
+    {
+      "label": "ALERTS.ALERT_LIST.TABLE.RECEIVED_ALERT_ID",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": true,
+      "frozenRight": false,
+      "key": "id",
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": [],
+      "endpoint": "{id}"
+    },
+    {
+      "label": "ALERTS.ALERT_LIST.TABLE.SERVICE_NAME",
+      "flexGrow": 2,
+      "width": 350,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "serviceName",
+      "sort": true,
+      "type": "optionalLink",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "optionsType": {
+        "isLabel": "isParentName",
+        "label": "OBSERVABILITY_FILE.ALERTS.ALERT_LIST.TABLE.SERVICE_NAME_VPN_LABEL"
+      }
+    },
+    {
+      "label": "ALERTS.ALERT_LIST.TABLE.COMPONENT",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "component",
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": []
+    },
+    {
+      "label": "ALERTS.ALERT_LIST.TABLE.RECEPTION_DATE_TIME",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "lastReception",
+      "sort": true,
+      "type": "date",
+      "optionsType": {
+        "format": "L LTS"
+      },
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": []
+    },
+    {
+      "flexGrow": 1,
+      "width": 100,
+      "frozenLeft": false,
+      "frozenRight": true,
+      "key": "",
+      "sort": false,
+      "type": "moreCTAs",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [
+        {
+          "key": "detail",
+          "icon": "arrow-right",
+          "endpoint": "{id}",
+          "disble": "false"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "name": "ALERTS.ALERT_LIST.TABLE.MANAGE",
+      "key": "detail",
+      "endpoint": "{id}",
+      "icon": "arrow-right"
+    }
+  ],
+  "emptyTemplate": {
+    "icon": "statistics",
+    "titles": [
+      {
+        "label": "ALERTS.ALERT_LIST.EMPTY_TEMPLATE.RECEIVED_ROW1",
+        "classCustom": "fw-bold"
+      },
+      {
+        "label": "ALERTS.ALERT_LIST.EMPTY_TEMPLATE.RECEIVED_ROW2",
+        "classCustom": ""
+      }
+    ],
+    "buttons": []
+  },
+  "modal": {}
+}

@@ -1,0 +1,156 @@
+kind: Template_ExternalDetailNested_Database
+metadata:
+  version: v1
+externaDetailParent:
+  - dbaas
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DETAIL.TITLE
+  details:
+    icon: >-
+      database
+    name: "{{ name }}"
+    elements:
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.CREATION_DATE
+        type: date
+        value: "{{ creationDate }}"
+    actions:
+      sectionTitle: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DETAIL.ACTIONS.TITLE
+      btn:
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DETAIL.ACTIONS.CREATE_BACKUP
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAjVBMVEUAAAAAVaoAgL8AZswAgKokbbYAcaocccYSbbYRd7sPeMMUgMQVc70Ucr4Tc74TdL0UdL0Uc7wTdL4TcrwTdLwUc7wUdL4Tc7wVdL0Udb0UdLwTdLwVdL0Udb0UdL0Uc70UdL0UdLwVdL0UdL0UdL4Udb0UdL0UdL0UdL0UdL0UdL0UdL0UdL0UdL3///872ZX7AAAALXRSTlMAAwQFBgcJCQ4PERpJTmpscHN5hpGZnJ2ur7C4ubzIyczO09be4+vu9Pj5+v4uVz44AAAAAWJLR0QuVNMQhwAAAGZJREFUGNNjYCAesIirCSDz2WR05HUFkeQVdUUZZTWY4XwpHRVtYS1pGJ9ZUoefQ1lXiQuJz8CjqcqNylfgwsFnENPhY+DVkuOE8Zm0RFD4DKy6EkLIfAZGdV1daU5kR7NzceDzIwBY4ghZvrJGCQAAAABJRU5ErkJggg==
+          action:
+            type: create
+            alias: dbaasBackupCreate
+            typologyId: dbaasBackup
+            deploymentParentId: true
+            manageParams:
+              initValues:
+                - property: engine
+                  value: "{{ engine }}"
+                  disabled: true
+                - property: dbaasId
+                  value: "{{ parentId }}"
+                  disabled: true
+                - property: database
+                  value: "{{ name }}"
+                  disabled: true
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DETAIL.ACTIONS.ADD_USER
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAjVBMVEUAAAAAVaoAgL8AZswAgKokbbYAcaocccYSbbYRd7sPeMMUgMQVc70Ucr4Tc74TdL0UdL0Uc7wTdL4TcrwTdLwUc7wUdL4Tc7wVdL0Udb0UdLwTdLwVdL0Udb0UdL0Uc70UdL0UdLwVdL0UdL0UdL4Udb0UdL0UdL0UdL0UdL0UdL0UdL0UdL0UdL3///872ZX7AAAALXRSTlMAAwQFBgcJCQ4PERpJTmpscHN5hpGZnJ2ur7C4ubzIyczO09be4+vu9Pj5+v4uVz44AAAAAWJLR0QuVNMQhwAAAGZJREFUGNNjYCAesIirCSDz2WR05HUFkeQVdUUZZTWY4XwpHRVtYS1pGJ9ZUoefQ1lXiQuJz8CjqcqNylfgwsFnENPhY+DVkuOE8Zm0RFD4DKy6EkLIfAZGdV1daU5kR7NzceDzIwBY4ghZvrJGCQAAAABJRU5ErkJggg==
+          action:
+            type: manageContent
+            alias: databaseConnectUserDbaas
+            manageParams:
+              manageMode: create
+              typologyId: databaseConnectUserDbaas
+              refreshDataExternalDetailNested: true
+              deploymentParentId: "{{ parentId }}"
+              projectParentId: "{{ projectParentId }}"
+              deploymentId: "{{ name }}"
+              enableCancelCreationModal: false
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DETAIL.ACTIONS.DISCONNECT_USER
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAjVBMVEUAAAAAVaoAgL8AZswAgKokbbYAcaocccYSbbYRd7sPeMMUgMQVc70Ucr4Tc74TdL0UdL0Uc7wTdL4TcrwTdLwUc7wUdL4Tc7wVdL0Udb0UdLwTdLwVdL0Udb0UdL0Uc70UdL0UdLwVdL0UdL0UdL4Udb0UdL0UdL0UdL0UdL0UdL0UdL0UdL0UdL3///872ZX7AAAALXRSTlMAAwQFBgcJCQ4PERpJTmpscHN5hpGZnJ2ur7C4ubzIyczO09be4+vu9Pj5+v4uVz44AAAAAWJLR0QuVNMQhwAAAGZJREFUGNNjYCAesIirCSDz2WR05HUFkeQVdUUZZTWY4XwpHRVtYS1pGJ9ZUoefQ1lXiQuJz8CjqcqNylfgwsFnENPhY+DVkuOE8Zm0RFD4DKy6EkLIfAZGdV1daU5kR7NzceDzIwBY4ghZvrJGCQAAAABJRU5ErkJggg==
+          action:
+            type: manageContent
+            alias: databaseDisconnectUserDbaas
+            manageParams:
+              manageMode: create
+              typologyId: databaseDisconnectUserDbaas
+              refreshDataExternalDetailNested: true
+              deploymentParentId: "{{ parentId }}"
+              projectParentId: "{{ projectParentId }}"
+              deploymentId: "{{ name }}"
+              enableCancelCreationModal: false
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DETAIL.ACTIONS.DELETE
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAmFJREFUWEftVztsE0EQfbOXpKGABgpokEIBTWKqSICDS3QESEtSBEQBHaSPhCPRJ3RQINJAWpOEE6WxAYmKhAYKkGiggAIoaHB2h7k9O/HZ91krkSwkn2Sdbmfmzdt365k5Qp8v6nN+/H8EeLp0CFqPJyrneVtUqf7qRVVnBWziv/qxaDadmYBRwYh33ZWIOwH/3DKIbjvtjvk+Ba/uuPg6EbC7b+ifO4CMl4nghPOtdXped8JOdeJLpZPQ2wdB6hiUOQVD95rgn6FwI5GAwSNZH7U2xQsw6gPYfIU39JvWqx+TYhIJcC9yu+gc+qS8lmQCU8UtMMZcsZ38CO9po97170lTYEZkXgLTkQicfwA0LLv4I/dP2Qn5hBzWA+LTkN9h60v4DsPzcjCfdsamn4GpybIkvBsB0CJt1MqdwewXr1lzUF/psjnER9xSLs4BYH/yJogfRALRLQpqD9uh8uJbvs4EJOCJKLLaVOQqjJkVZSKFmBehVNwOzOYp2JMCkpAlYfQamMM7xQjIasyuFO03gfAs7O44Ohvpz0qFRDPPUK8KDAgMFBgo0GcFtH4r1S6whcgYX2rARKwOMMftnjexr3UgbEZ8+exRWzzWXn/ji8Vw5Fpq1vR5mYCWY/Y9N6N4gmeSoGsYlYa0YAkFtda0tNOPhGBFHq60E2xvVvnNyD9TAHnvdhFl2gVvJoF0r5HEtk3PrE9T8CYxNnNwlF2sCPicW9IUr5wJOZuA/RbYLjuP450cJDlGhspZ3whOozNfKB3HsC7I4FFwUoPkVTW8TXpR/ZLn70QgD2Qv9r4T+Afx5bUwhmrE6gAAAABJRU5ErkJggg==
+          action:
+            verb: delete
+            service: deployment
+            url: /web/dbaas/projects/{{projectParentId}}/dbaas/{{parentId}}/databases/{{name}} # /web/dbaas/projects/{{ deployment.project.id }}/dbaas/{{ deployment.deploymentId }}
+            #            queryParams:
+            #              - deleteOnCascade
+            type: delete
+            alias: deleteDatabase
+            deploymentParentId: "{{ parentId }}"
+            condition:
+              value: "{{ grantedUsersCount }}"
+              modal:
+                #                button:
+                #                  - label: SHARED.MODAL.BTN_LABEL.CANCEL
+                #                    skin: primary
+                title: PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DBAAS_DATABASE_TABLE.MODAL.DELETE.TITLE
+                widget:
+                  - layout: paragraph
+                    description: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DBAAS_DATABASE_TABLE.MODAL.DELETE.PARAGRAPH_INFO
+                    params:
+                     name: "{{ name }}"
+            modal:
+              button:
+                - label: PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DBAAS_DATABASE_TABLE.MODAL.DELETE.BUTTON_DELETE
+                  skin: danger
+                - label: SHARED.MODAL.BTN_LABEL.CANCEL
+                  skin: primary
+              title: PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DBAAS_DATABASE_TABLE.MODAL.DELETE.TITLE
+              keyword: true
+              widget:
+                - layout: paragraph
+                  description: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DBAAS_DATABASE_TABLE.MODAL.DELETE.PARAGRAPH
+                  listStyle: dots
+                  list: "{{ name }}"
+            messages: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DBAAS_DATABASE_TABLE.ACTION_MESSAGES.DELETE.MESSAGE
+            messagesNested: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.ACTION_MESSAGES.DELETE_NESTED.MESSAGE
+            param:
+              name: "{{ name }}"
+    #    costList:
+    #      labelCost: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.COSTS
+    #      valueCost: 0
+    #      currency: "EUR"
+    #      labelPricing: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.PRICING_LABEL
+    #      valuePricing:
+    #        "HOUR"
+    widget:
+      - layout: tabs
+        tabData:
+          - tabKey: user
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DETAIL.TABS.USER.TITLE
+            widget:
+              - layout: table
+                tableTemplateId: dbaasDetailDatabaseUser
+                deploymentId: "{{ parentId }}"
+                projectId: "{{ projectParentId }}"
+                databaseName: "{{ name }}"
+          - tabKey: backup
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DETAIL.TABS.BACKUP.TITLE
+            widget:
+              #          - layout: message
+              #            type: info
+              #            description: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.BACKUP.DESCRIPTION
+              - layout: header
+                title: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.DETAIL.TABS.BACKUP.HEADER.TITLE
+                styles:
+                  fontSize: '18px'
+              - layout: table
+                tableTemplateId: dbaasDetailDatabaseBackup
+                deploymentId: "{{ parentId }}"
+                projectId: "{{ projectParentId }}"
+                databaseName: "{{ name }}"
+  services:
+    deploymentData:
+      verb: 'get'
+      service: 'deployment'
+      url: '/web/dbaas/{{deploymentId}}/databases/{{detailId}}'

@@ -1,0 +1,56 @@
+<div *transloco="let t">
+  <h1 class="fw-bold fs-4 pb-1">
+    {{
+      t(
+        'PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.DETAIL.NETWORKING.SUBNET_SECTION.TITLE'
+      )
+    }}
+  </h1>
+  @for (subnet of subnetWithFakes; track subnet; let i = $index) {
+    <div class="d-flex justify-content-between pb-2">
+      <div class="flex-column">
+        <div>
+          {{
+            t(
+              'PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.DETAIL.NETWORKING.SUBNET_SECTION.LABEL'
+            )
+          }}
+          {{ i + 1 | number: '2.0' }}
+        </div>
+        <div class="fw-bold">{{ subnet.name }}</div>
+      </div>
+      <div class="d-flex align-items-center fw-bold text-primary">
+        @if (subnet.linked) {
+          <div>
+            <aru-button-custom
+              [id]="'btn-dis-' + index"
+              [morningstar]="true"
+              [skin]="'primary'"
+              [kind]="'ghost'"
+              [text]="
+                t(
+                  'PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.DETAIL.NETWORKING.SUBNET_SECTION.BUTTONS.DISCONNECT'
+                )
+              "
+              [disabled]="disabledDisconnect"
+              (handleClickSubmitEvent)="openModalDisconnect(subnet.id)" />
+          </div>
+        } @else {
+          <aru-button-custom
+            [id]="'btn-sel-' + index"
+            [morningstar]="true"
+            [skin]="'primary'"
+            [kind]="'ghost'"
+            [text]="
+              t(
+                'PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.DETAIL.NETWORKING.SUBNET_SECTION.BUTTONS.SELECT'
+              )
+            "
+            [disabled]="disabledConnect"
+            (handleClickSubmitEvent)="openModalSelect()" />
+        }
+      </div>
+    </div>
+  }
+</div>
+<aru-dynamic-modal #subnetModal></aru-dynamic-modal>

@@ -1,0 +1,19 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.datatable-header-cell .datatable-header-cell-template-wrap {
+  display: flex;
+  flex-direction: row;
+}
+
+.custom-header {
+  padding-right: 0.5rem;
+
+  &__label {
+    font-weight: bold;
+  }
+
+  &__description {
+    font-weight: normal;
+    color: rgb(var(--tkn-color-gray-500));
+  }
+}

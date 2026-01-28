@@ -1,0 +1,22 @@
+.serviceC{
+  display: grid;
+  height: 200px;
+  padding: 12px;
+  &__title{
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 16px;
+    padding-left: 10px;
+  }
+  &__description {
+    font-family: Arial;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    padding-top: 10px;
+  }
+  &__btn{
+    padding-bottom: 10px;
+    align-content: end;
+  }
+}

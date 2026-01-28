@@ -1,0 +1,11 @@
+<aru-modal
+  [size]="size"
+  [header]="header | transloco"
+  [hasFooter]="hasFooter"
+  [hasHeader]="hasHeader"
+  [isOpen]="true"
+  [buttons]="buttons"
+  (onclick)="click($event)"
+  (close)="close()">
+  <ng-content></ng-content>
+</aru-modal>

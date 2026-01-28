@@ -1,0 +1,55 @@
+<div
+  class="onBoarding__wrapper container"
+  *transloco="let t; read: 'SHELL_FILE.ON_BOARDING'">
+  <div class="onBoarding__header__title">
+    {{ t('HEADER.TITLE') }}
+  </div>
+  <div class="onBoarding__header__description">
+    {{ t('HEADER.DESCRIPTION') }}
+  </div>
+  <div class="onBoarding__panel">
+    <div>{{ t('PANEL.TITLE') }}</div>
+    <div>
+      <aru-button-custom
+        [morningstar]="true"
+        [contentEnd]="{
+          symbol: 'arrow-right',
+          color: 'neutral'
+        }"
+        [disabled]="tecnicalPanelDisabled"
+        [text]="t('PANEL.BUTTON')"
+        (handleClickSubmitEvent)="handleClickButtonPanel()"></aru-button-custom>
+    </div>
+  </div>
+  <div class="onBoarding__widget">
+    <div class="onBoarding__widget__description">
+      {{ t('WIDGET.DESCRIPTION') }}
+    </div>
+    <div class="onBoarding__widget__title">
+      {{ t('WIDGET.TITLE') }}
+    </div>
+    <div class="row">
+      @for (obj of widgets; track obj) {
+        <div class="col-md-6 col-sm-12 mb-2">
+          <aru-card-custom
+            [hasSymbol]="obj.icon"
+            [header]="t(obj.title)"
+            [bodyDescription]="t(obj.description)"
+            [buttons]="[
+              {
+                id: obj?.buttons[0].id,
+                text: t(obj?.buttons[0].text),
+                skin: obj?.buttons[0].skin,
+                hasBackground: obj?.buttons[0].hasBackground,
+                kind: obj?.buttons[0].kind,
+                openPath: obj?.buttons[0].openPath,
+                contentEnd: obj?.buttons[0]?.contentEnd
+              }
+            ]"
+            (handleSubmitButton)="handleSubmitButtonWidget($event, obj)">
+          </aru-card-custom>
+        </div>
+      }
+    </div>
+  </div>
+</div>

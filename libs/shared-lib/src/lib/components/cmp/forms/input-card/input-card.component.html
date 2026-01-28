@@ -1,0 +1,25 @@
+<aru-input-card
+  [id]="id"
+  [direction]="direction"
+  [choicePlacement]="choicePlacement"
+  [spacing]="spacing"
+  [type]="type"
+  [checked]="checked"
+  [class.checked]="checked"
+  [disabled]="isDisabled"
+  [class.disabled]="isDisabled"
+  [iconTooltipText]="iconTooltipText"
+  [symbol]="symbol"
+  [notUncheckable]="notUncheckable"
+  [tagText]="tagText"
+  [title]="title"
+  [description]="description"
+  [symbolSize]="symbolSize"
+  [tagSkin]="tagSkin"
+  [showButtonInfo]="showButtonInfo"
+  (aru-input-card)="updateChecked($event)">
+  <div class="card-wrap-content text-center" slot="content-top">
+    <ng-content select=".content-top"></ng-content>
+    <ng-content select=".content-bottom"></ng-content>
+  </div>
+</aru-input-card>

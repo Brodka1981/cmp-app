@@ -1,0 +1,930 @@
+kind: Template
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.TITLE
+  steps:
+    #information accordion
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.TITLE
+      widget:
+        - layout: text
+          initializeOn:
+            - create
+          labels:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.DESCRIPTION
+        - layout: text
+          initializeOn:
+            - edit
+          labels:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.DESCRIPTION_ON_EDIT
+        #Information form
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.CONTAINER_REGISTRY_NAME.LABEL
+              input:
+                key: name
+                type: text
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.CONTAINER_REGISTRY_NAME.PLACEHOLDER
+                minLength: 4
+                maxLength: 50
+                pattern:
+                  - pattern: '^[a-z\d-]{0,50}$'
+                  - startEndWith: "^(?!-).*[^-]$"
+                  - lowerCaseLetter: "[a-z]"
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.CONTAINER_REGISTRY_NAME.FILL_INFO
+                markAsCopyOnDuplicate: true
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/registries/validate?id={{ deploymentId }}
+                  body: provisioning
+                  filterErrorByKey: Name
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.CONTAINER_REGISTRY_NAME.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.CONTAINER_REGISTRY_NAME.ERRORS_MESSAGE.PATTERN
+                  startEndWith: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.CONTAINER_REGISTRY_NAME.ERRORS_MESSAGE.STARTENDWITH
+                  lowerCaseLetter: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.CONTAINER_REGISTRY_NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.CONTAINER_REGISTRY_NAME.ERRORS_MESSAGE.MINLENGTH
+            - summaryType: lengthWithLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.TAG.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.TAG.OPTIONAL_LABEL
+              input:
+                key: tag
+                type: tag
+                required: false
+                maxItems: 5
+                minLength: 4
+                maxLength: 20
+                separatorKeysCode:
+                  - 32
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER
+                secondaryPlaceholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER_2
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.TAG.FILL_INFO
+                pattern: '^[A-Za-z\d-]+$'
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/registries/validate
+                  body: provisioning
+                  filterErrorByKey: Tags
+                errors:
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.MINLENGTH
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.PROJECT.LABEL
+              input:
+                key: project
+                type: select
+                required: true
+                disabledOnEdit: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.PROJECT.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.PROJECT.PLACEHOLDER
+                selected: default
+                fallBackOnFirstNoDefault: true
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONTAINER_REGISTRY_INFORMATION.FORM_FIELDS.PROJECT.FILL_INFO
+                datasource: projects
+                model:
+                  value: "{{ id }}"
+                  label: "{{ name }}"
+                  default: "{{ defaultProject }}"
+    # position accordion
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.POSITION.TITLE
+      widget:
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.POSITION.INFO_MESSAGE
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.POSITION.DESCRIPTION
+        - layout: tiles
+          datasource: regions
+          model:
+            summaryType: customLabel
+            customLabel: "PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SUMMARY_LABEL"
+            shortLabel: "PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SHORT_LABEL"
+            label: "PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.LABEL"
+            input:
+              checked: false
+              value: "{{ value }}"
+              key: location
+              required: true
+              icon: "{{ flag }}"
+              disabled: "{{ unavailable }}"
+              disabledOnEdit: true
+    #configuration accordion
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.TITLE
+      widget:
+        - layout: paragraph
+          title:
+            label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.SIZE.TITLE
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.SIZE.INFO_MESSAGE
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.SIZE.DESCRIPTION
+        # scelta taglia
+        - layout: cards
+          onInit: true
+          onCart: true
+          api:
+            verb: get
+            service: deployment
+            url: /web/registries/ecommerce/sizes?resource={{ provisioning }}
+            model:
+              summaryOrder: 1
+              summaryType: customLabel
+              customLabel: "{{ name }}"
+              label: "{{ name }}"
+              reversePricePosition: true
+              list:
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.SIZE.ATTRIBUTES.CPU
+                  value: "{{ attributes.cpu }}"
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.SIZE.ATTRIBUTES.RAM
+                  value: "{{ attributes.ram }}"
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.SIZE.ATTRIBUTES.CONNECTIONS
+                  value: "{{ attributes.connections }}"
+              price:
+                style: primary
+                bold: true
+                current:
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.SIZE.PERIOD.{{ billingPeriod }}
+                  value: "{{ price }}"
+                  currency: "{{ currency }}"
+              input:
+                value: "{{ id }}"
+                key: size
+                required: true
+                disabledOnEdit: true
+        - layout: divider
+        - layout: paragraph
+          title:
+            label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.STORAGE.TITLE
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.STORAGE.DESCRIPTION
+        - layout: message
+          initializeOn:
+            - create
+          type: warning
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.STORAGE.INFO_MESSAGE
+        # scelta volume
+        - layout: form
+          initializeOn:
+            - create
+          elements:
+            - summaryType: optionLabel
+              summaryOrder: 2
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.STORAGE.FORM_FIELDS.VOLUME.LABEL
+              input:
+                api:
+                  verb: get
+                  service: deployment
+                  url: /web/blockStorages/select?field=name&location={{ location }}&projectId={{ project }}&notUsed=true
+                model:
+                  value: "{{ key }}"
+                  label: "{{ name }}"
+                sortByAttribute: label
+                observe:
+                  - observeKey: project
+                  - observeKey: location
+                key: volume
+                type: select
+                required: true
+                disabledOnEdit: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.STORAGE.FORM_FIELDS.VOLUME.PLACEHOLDER
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.STORAGE.FORM_FIELDS.VOLUME.FILL_INFO
+        - layout: form
+          initializeOn:
+            - edit
+          elements:
+            - summaryType: inputValue
+              summaryOrder: 2
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.STORAGE.FORM_FIELDS.VOLUME.LABEL
+              input:
+                key: volume
+                type: text
+                disabled: true
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.STORAGE.FORM_FIELDS.VOLUME.PLACEHOLDER
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.CONFIGURATION.STORAGE.FORM_FIELDS.VOLUME.FILL_INFO
+                prefillRules:
+                  provisioning: volumeName
+    # network accordion
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.TITLE
+      widget:
+        - layout: containerCard
+          classData: col-md-12 p-0
+          data:
+            - id: block_networking
+              title: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.BOX_INFO.TITLE
+              bodyCustom:
+                description: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.BOX_INFO.ROW_1
+                rowsDescription:
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.BOX_INFO.ROW_2
+                    class: text-gray
+              icon: web
+              hasInfo: link-external
+              hasFooter: false
+              infoClick:
+                external: false
+                type: typology
+                typologyId: vpc
+                openTarget: _blank
+        - layout: message
+          type: warning
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.WARNING_MESSAGE.INFO_MESSAGE
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.INFO_MESSAGE.INFO_MESSAGE
+          buttons:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.INFO_MESSAGE.BUTTONS.INFO
+              kind: ghost
+              href: "{{KB_ContainerRegistryInfo}}"
+        - layout: conditional
+          observe:
+            - observeKey: project
+            - observeKey: location
+          datasource: "regions[value={{location}}].networking[project={{project}}]"
+          model:
+            if: "{{preset}}"
+          then: # PRESET
+            - layout: form
+              elements:
+                - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.VPC.TITLE
+                  input:
+                    key: autoConfig
+                    disabledOnEdit: true
+                    disabled: true
+                    value: true
+                    type: toggle
+                    options:
+                      - value: "true"
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.AUTOCONFIG.PRESET
+                      - value: "false"
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.AUTOCONFIG.NO_PRESET
+                - summaryType: inputValue
+                  summaryOrder: 1
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.VPC.LABEL
+                  input:
+                    key: vpc
+                    type: text
+                    datasource: "preset.vpc[location]"
+                    observe: location
+                    observeValuePath: location
+                    model:
+                      value: "{{ name }}"
+                    required: true
+                    disabled: true
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.VPC.FILL_INFO.PRESET
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SUBNET.LABEL
+                  input:
+                    key: subnet
+                    type: text
+                    datasource: "preset.subnet[location]"
+                    observe: location
+                    observeValuePath: location
+                    model:
+                      value: "{{ name }}"
+                    required: true
+                    disabled: true
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SUBNET.FILL_INFO.PRESET
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SG.LABEL
+                  input:
+                    key: securityGroup
+                    type: text
+                    datasource: "preset.securityGroup[location]"
+                    observe: location
+                    observeValuePath: location
+                    model:
+                      value: "{{ name }}"
+                    required: true
+                    disabled: true
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SG.FILL_INFO.PRESET
+          else: # NON PRESET
+            - layout: form
+              elements:
+                - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.VPC.TITLE
+                  input:
+                    key: autoConfig
+                    disabledOnEdit: true
+                    disabled: false
+                    type: toggle
+                    options:
+                      - value: "true"
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.AUTOCONFIG.PRESET
+                      - value: "false"
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.AUTOCONFIG.NO_PRESET
+                    prefillRules:
+                      duplicable: false
+                    observe:
+                      - observeKey: project
+                      - observeKey: location
+                    datasource: "regions[value={{location}}].networking[project={{project}}].autoConfig"
+                    model:
+                      value: "{{ value }}"
+                      disabled: "{{ disabled }}"
+            - layout: conditional
+              onInit: true
+              observe: autoConfig
+              observeCallback:
+                if: true
+                then:
+                  - enable
+                else:
+                  - disable
+              then: # CRAZIONE VPC IN AUTOCONFIG ATTIVO - DEFAULT PREPOPOLATO E DISABILITATO
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      summaryOrder: 1
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.VPC.LABEL
+                      input:
+                        api:
+                          verb: get
+                          service: deployment # web
+                          url: /web/vpcs/select?field=name&JustActive=true&Location={{ location }}&ProjectId={{ project }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        #fallBackOnFirstNoDefault: true
+                        observe:
+                          - observeKey: location
+                          - observeKey: project
+                        onInit: true
+                        disabledOnEdit: true
+                        disabled: true
+                        key: vpc
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.VPC.PLACEHOLDER
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.VPC.FILL_INFO.NO_PRESET
+                - layout: form
+                  elements:
+                    - label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SUBNET.LABEL
+                      input:
+                        onInit: false
+                        disabledOnEdit: true
+                        disabled: true
+                        key: subnet
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SUBNET.PLACEHOLDER
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SUBNET.FILL_INFO.NO_PRESET
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/subnets/select?field=name&JustActive=true&ParentUri={{ vpc }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        observe: vpc
+                        observeCallback:
+                          if: valued
+                          # then:
+                          else:
+                            actions:
+                              - clearSelection
+                        selected: default
+                - layout: form
+                  elements:
+                    - label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SG.LABEL
+                      input:
+                        onInit: false
+                        disabledOnEdit: true
+                        disabled: true
+                        key: securityGroup
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SG.PLACEHOLDER
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SG.FILL_INFO.NO_PRESET
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/securityGroups/select?field=name&JustActive=true&ParentUri={{ vpc }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        observe: vpc
+                        observeCallback:
+                          if: valued
+                          # then:
+                          else:
+                            actions:
+                              - clearSelection
+              else: # CREAZIONE IN AUTOCONFIG NON ATTIVO - DEFAULT PREPOPOLATO "SE ESISTE" E CAMPI ABILITATI
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      summaryOrder: 1
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.VPC.LABEL
+                      input:
+                        api:
+                          verb: get
+                          service: deployment # web
+                          url: /web/vpcs/select?field=name&JustActive=true&Location={{ location }}&ProjectId={{ project }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        #fallBackOnFirstNoDefault: true
+                        observe:
+                          - observeKey: location
+                          - observeKey: project
+                        onInit: true
+                        disabledOnEdit: true
+                        key: vpc
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.VPC.PLACEHOLDER
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.VPC.FILL_INFO.NO_PRESET
+                - layout: form
+                  elements:
+                    - label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SUBNET.LABEL
+                      input:
+                        onInit: false
+                        disabledOnEdit: true
+                        key: subnet
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SUBNET.PLACEHOLDER
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SUBNET.FILL_INFO.NO_PRESET
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/subnets/select?field=name&JustActive=true&ParentUri={{ vpc }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        observe: vpc
+                        observeCallback:
+                          if: valued
+                          # then:
+                          else:
+                            actions:
+                              - clearSelection
+                        selected: default
+                - layout: form
+                  elements:
+                    - label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SG.LABEL
+                      input:
+                        onInit: false
+                        disabledOnEdit: true
+                        key: securityGroup
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SG.PLACEHOLDER
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.VIRTUAL_PRIVATE_CLOUD.SG.FILL_INFO.NO_PRESET
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/securityGroups/select?field=name&JustActive=true&ParentUri={{ vpc }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        observe: vpc
+                        observeCallback:
+                          if: valued
+                          # then:
+                          else:
+                            actions:
+                              - clearSelection
+        - layout: space
+          padding: "10px"
+        - layout: paragraph
+          title:
+            label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.TITLE
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.DESCRIPTION
+          paddingButton: "0"
+        # toggle elasticIp collegabili
+        - layout: form
+          initializeOn:
+            - create
+          elements:
+            - input:
+                key: elasticIpConnected
+                type: toggle
+                options:
+                  - value: "true"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.NOT_USED_ADDABLE.LABEL_TRUE
+                  - value: "false"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.NOT_USED_ADDABLE.LABEL_FALSE
+                observe:
+                  - observeKey: project
+                  - observeKey: location
+                datasource: "regions[value={{location}}].networking[project={{project}}].elasticIp"
+                model:
+                  value: "{{notUsedAddable}}"
+                  disabled: "{{ reverse(notUsedAddable) }}"
+        # condizione per gestire le 3 casistiche degli elasticIp collegabili - ON CREATE
+        - layout: conditional
+          initializeOn:
+            - create
+          observe:
+            - observeKey: project
+            - observeKey: location
+          datasource: "regions[value={{location}}].networking[project={{project}}].elasticIp"
+          model:
+            if: "{{notUsedAddable}}"
+          # elasticIp collegabili SI (l'utente può segliere se fare il collegamento o meno)
+          then:
+            - layout: conditional
+              onInit: true
+              observe: elasticIpConnected
+              observeCallback:
+                if: true
+                then:
+                  - enable
+                else:
+                  - disable
+              then:
+                # elasticIp collegabili - SCELTA SI DELL'UTENTE
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      summaryOrder: 2
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.LABEL
+                      input:
+                        key: elasticIp
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.PLACEHOLDER.NOT_USED_ADDABLE_TRUE
+                        patternInfo: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.FILL_INFO.NOT_USED_ADDABLE_TRUE
+                        api:
+                          verb: get
+                          service: deployment # web
+                          url: /web/elasticIps/select?field=name&JustActive=true&Location={{ location }}&ProjectId={{ project }}&status=NotUsed
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                        # fallBackOnFirstNoDefault: true
+                        observe:
+                          - observeKey: location
+                          - observeKey: project
+              else:
+                # elasticIp collegabili - SCELTA NO DELL'UTENTE
+                - layout: form
+                  elements:
+                    - summaryType: inputValue
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.LABEL
+                      input:
+                        key: elasticIp
+                        type: text
+                        required: false
+                        disabled: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.PLACEHOLDER.NOT_USED_ADDABLE_TRUE
+                        patternInfo: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.FILL_INFO.NOT_USED_ADDABLE_TRUE
+          # elasticIp collegabili NO (l'utente non può fare collegamenti)
+          else:
+            - layout: form
+              elements:
+                - summaryType: inputValue
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.LABEL
+                  input:
+                    key: elasticIp
+                    type: text
+                    required: false
+                    disabled: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.PLACEHOLDER.NOT_USED_ADDABLE_FALSE
+                    patternInfo: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.FILL_INFO.NOT_USED_ADDABLE_FALSE
+        ############################################
+        # condizione elasticIp  - ON EDIT
+        ############################################
+        - layout: form
+          initializeOn:
+            - edit
+          elements:
+            - input:
+                key: elasticIpConnected
+                type: toggle
+                options:
+                  - value: "true"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.NOT_USED_ADDABLE.LABEL_TRUE
+                  - value: "false"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.NOT_USED_ADDABLE.LABEL_FALSE
+                observe:
+                  - observeKey: project
+                  - observeKey: location
+                datasource: "regions[value={{location}}].networking[project={{project}}].elasticIp"
+                model:
+                  disabled: "{{ reverse(notUsedAddable) }}"
+        ############################################
+        # verifica condizione pre-esistente per primo atterraggio in pagina
+        # legge una sola volta il valore originale della risorsa (provisioning)  - ON EDIT
+        ############################################
+        - layout: conditional
+          onInit: true
+          initializeOn:
+            - edit
+          initSourceValues: :root
+          model:
+            if: "{{elasticIpConnected}}"
+          then:
+            - layout: conditional
+              onInit: true
+              initializeOn:
+                - edit
+              observe: elasticIpConnected
+              observeCallback:
+                if: true
+                then:
+                  - enable
+                else:
+                  - disable
+              then:
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      summaryOrder: 2
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.LABEL
+                      input:
+                        key: elasticIp
+                        type: select
+                        required: true
+                        disabled: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.PLACEHOLDER.NOT_USED_ADDABLE_TRUE
+                        patternInfo: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.FILL_INFO.NOT_USED_ADDABLE_TRUE
+                        api:
+                          verb: get
+                          service: deployment # web
+                          url: /web/elasticIps/select?field=name&JustActive=true&Location={{ location }}&ProjectId={{ project }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                        observe:
+                          - observeKey: location
+                          - observeKey: project
+              else:
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      summaryOrder: 2
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.LABEL
+                      input:
+                        key: elasticIp
+                        type: select
+                        disabled: true
+                        required: false
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.PLACEHOLDER.NOT_USED_ADDABLE_TRUE
+                        patternInfo: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.FILL_INFO.NOT_USED_ADDABLE_TRUE
+                        prefillRules:
+                          excludeOnEdit: true
+          else:
+            # condizione per gestire eventuali variazioni sul toogle elasticIpConnect dopo l'atterraggio in pagina di modifica
+            - layout: conditional
+              onInit: true
+              initializeOn:
+                - edit
+              observe: elasticIpConnected
+              observeCallback:
+                if: true
+                then:
+                  - enable
+                else:
+                  - disable
+              then:
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      summaryOrder: 2
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.LABEL
+                      input:
+                        key: elasticIp
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.PLACEHOLDER.NOT_USED_ADDABLE_TRUE
+                        patternInfo: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.FILL_INFO.NOT_USED_ADDABLE_TRUE
+                        api:
+                          verb: get
+                          service: deployment # web
+                          url: /web/elasticIps/select?field=name&JustActive=true&Location={{ location }}&ProjectId={{ project }}&status=NotUsed
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                        observe:
+                          - observeKey: location
+                          - observeKey: project
+                          # - observeKey: elasticIpConnected
+                          #   observeCallback:
+                          #     if: true
+                          #     then:
+                          #       actions:
+                          #         - enable
+                          #     else:
+                          #       actions:
+                          #         - disable
+              else:
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      summaryOrder: 2
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.LABEL
+                      input:
+                        key: elasticIp
+                        type: select
+                        disabled: true
+                        required: false
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.PLACEHOLDER.NOT_USED_ADDABLE_TRUE
+                        patternInfo: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.NETWORK.ELASTIC_IP.FILL_INFO.NOT_USED_ADDABLE_TRUE
+                        prefillRules:
+                          excludeOnEdit: true
+    # account accordion
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.ACCOUNT.TITLE
+      widget:
+        - layout: text
+          labels:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.ACCOUNT.DESCRIPTION
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.ACCOUNT.FORM_FIELDS.USERNAME.LABEL
+              input:
+                key: userName
+                type: text
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.ACCOUNT.FORM_FIELDS.USERNAME.PLACEHOLDER
+                minLength: 3
+                maxLength: 128
+                disabledOnEdit: true
+                pattern:
+                  - pattern: '^[A-Za-z\d]{0,128}$'
+                  - noAdmin: "^(?!admin|ADMIN$).*$"
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.ACCOUNT.FORM_FIELDS.USERNAME.FILL_INFO
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.ACCOUNT.FORM_FIELDS.USERNAME.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.ACCOUNT.FORM_FIELDS.USERNAME.ERRORS_MESSAGE.PATTERN
+                  noAdmin: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.ACCOUNT.FORM_FIELDS.USERNAME.ERRORS_MESSAGE.NO_ADMIN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.ACCOUNT.FORM_FIELDS.USERNAME.ERRORS_MESSAGE.MINLENGTH
+    # pricing plan accordion
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.PRICING_PLAN.TITLE
+      widget:
+        - layout: cards
+          observe: location
+          onInit: true
+          onCart: true
+          updateOnItemChange:
+            - size
+          api:
+            verb: get
+            service: deployment
+            url: /web/registries/ecommerce/plans?resource={{ provisioning }}
+            model:
+              summaryType: label
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.PRICING_PLAN.RATE.{{ name }}
+              price:
+                current:
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.PRICING_PLAN.PRICE.{{ name }}
+                  value: "{{ price }}"
+                  currency: "{{ currency }}"
+                oldValue:
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.SECTION.PRICING_PLAN.RATE.MONTHLY_PROJECTION
+                  value: "{{ monthlyProjection }}"
+                  currency: "{{ currency }}"
+              input:
+                value: "{{ name }}"
+                key: price
+                required: true
+                checked: "{{ default }}"
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.MODALS.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.MODALS.CANCEL.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.MODALS.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.MODALS.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.MODALS.CANCEL_EDIT.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.SPEC.MODALS.CANCEL_EDIT.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTION_MESSAGES.PENDING.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTION_MESSAGES.EDIT.MESSAGE
+    buttons: >-
+      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTION_MESSAGES.PENDING.GHOST_BUTTON

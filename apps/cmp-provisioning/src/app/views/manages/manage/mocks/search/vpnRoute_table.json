@@ -1,0 +1,388 @@
+{
+  "_id": {
+    "$oid": "6798e14b3cc7ab2ab1c2e7c1"
+  },
+  "entity": "vpnRoute",
+  "api": {
+    "verb": "get",
+    "service": "deployment",
+    "endpoint": "/web/vpnRoutes/search?filter=vpnTunnel.id:eq({parentId})",
+    "parameters": {
+      "filters": [],
+      "limit": 8,
+      "orders": [
+        {
+          "dir": "desc",
+          "prop": "default"
+        },
+        {
+          "dir": "desc",
+          "prop": "creationdate"
+        }
+      ],
+      "page": 0,
+      "search": "",
+      "dataLimits": [
+        {
+          "name": "8",
+          "Value": 8
+        },
+        {
+          "name": "15",
+          "Value": 15
+        },
+        {
+          "name": "25",
+          "Value": 25
+        },
+        {
+          "name": "50",
+          "Value": 50
+        }
+      ]
+    }
+  },
+  "filters": {
+    "data": [
+      {
+        "key": "tag",
+        "name": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.COLUMN.TAG",
+        "path": "tag",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "in",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/vpnRoutes/select?field=tag&vpnTunnelId={parentId}",
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": true,
+          "clearable": true,
+          "multiple": true,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "cloudSubnet.uri",
+        "name": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.COLUMN.SUBNET",
+        "path": "",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/vpnRoutes/select?field=subnet&vpnTunnelId={parentId}",
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "onPremSubnet.cidr",
+        "name": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.COLUMN.PRIVATE_CUSTOMER_SUBNET",
+        "path": "",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/vpnRoutes/select?field=privateCustomerSubnet&vpnTunnelId={parentId}",
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": true,
+          "clearable": true,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "status",
+        "name": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.COLUMN.STATUS",
+        "path": "state.name",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/vpnRoutes/select?field=status&vpnTunnelId={parentId}",
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+      },
+      {
+        "key": "creationDate",
+        "name": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.COLUMN.CREATION_DATE",
+        "path": "creationDate",
+        "type": "datetime",
+        "nameTranslate": true,
+        "filter_type": "calendar",
+        "filter_function": "between",
+        "filter_options": {
+          "items": {
+            "endPoint": null,
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.CALENDAR_PLACEHOLDER",
+          "state": "default",
+          "singleDatePicker": false,
+          "isDisabled": false
+        },
+        "readFE": true
+      }
+    ],
+    "search": {
+      "keys": [
+        "name"
+      ],
+      "name": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.FILTER_TABLE.SEARCH_PLACEHOLDER"
+    },
+    "buttons": [],
+    "manageColumns": true,
+    "selectionType": "none"
+  },
+  "multipleActions": [
+    {
+      "name": "PROJECT.DETAIL.RESOURCES.TABLE.MULTIPLE_ACTION.XLS",
+      "key": "export",
+      "endpoint": "/api/v1/user/deployments/typology/{typologyId}/export-deployments",
+      "service": "deployment",
+      "verb": "get",
+      "tame": null,
+      "disabled": false,
+      "opaPropertyName": null
+    }
+  ],
+  "actions": [
+    {
+      "name": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.MORE_ACTION.EDIT",
+      "key": "edit",
+      "opaPropertyName": null,
+      "manageParams": {
+        "typologyId": "vpnRoute",
+        "deploymentParentId": "{{deploymentParentId}}",
+        "deploymentId": "{{deploymentId}}"
+      }
+    },
+    {
+      "name": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.MORE_ACTION.DELETE",
+      "key": "delete",
+      "endpoint": "{uri}",
+      "service": "resource",
+      "verb": "delete",
+      "toast": {
+        "message": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.ACTION_MESSAGES.DELETE.MESSAGE"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "label": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.COLUMN.NAME",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": true,
+      "frozenRight": false,
+      "key": "name",
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": [],
+      "sortFieldKey": "name"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.COLUMN.TAG",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "tag",
+      "sort": true,
+      "type": "arrayToString",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "optionsType": {},
+      "sortFieldKey": "tag"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.COLUMN.SUBNET",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "subnet",
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "optionsType": {},
+      "sortFieldKey": "cloudSubnet"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.COLUMN.PRIVATE_CUSTOMER_SUBNET",
+      "flexGrow": 2,
+      "width": 250,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "privateCustomerSubnet",
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "sortFieldKey": "onPremSubnet"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.COLUMN.STATUS",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "state.name",
+      "sort": true,
+      "type": "state",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "optionsType": {
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE",
+        "state": {
+          "skin": "state.badge",
+          "text": "state.name"
+        }
+      },
+      "sortFieldKey": "status"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.COLUMN.CREATION_DATE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "creationDate",
+      "refactorValue": null,
+      "sort": true,
+      "type": "date",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "sortFieldKey": "creationDate"
+    },
+    {
+      "label": null,
+      "flexGrow": 1,
+      "width": 100,
+      "frozenLeft": false,
+      "frozenRight": true,
+      "key": "",
+      "refactorValue": null,
+      "sort": false,
+      "type": "more",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    }
+  ],
+  "emptyTemplate": {
+    "titles": [
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TABLE.EMPTY_TEMPLATE_TABLE.TITLE.ROW_1",
+        "classCustom": "fw-bold"
+      }
+    ],
+    "buttons": [],
+    "iconsvg": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMjYiIHZpZXdCb3g9IjAgMCAzMCAyNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xMS4wNTEgMC45MDQ5NTVDMTEuNDU3OCAwLjc2Nzg5MyAxMS45MDY3IDAuOTA1Njk5IDEyLjE2NjQgMS4yNDczOUwxMy4zMzM1IDIuNzgyNTFWMS44NTI2QzEzLjMzMzUgMS4zMDAzMiAxMy43ODEyIDAuODUyNjAyIDE0LjMzMzUgMC44NTI2MDJDMTQuODg1OCAwLjg1MjYwMiAxNS4zMzM1IDEuMzAwMzIgMTUuMzMzNSAxLjg1MjZWNS43NTAyQzE1LjMzMzUgNi4xNzk0MyAxNS4wNTk2IDYuNTYwNzkgMTQuNjUyOCA2LjY5Nzg1QzE0LjI0NjEgNi44MzQ5MSAxMy43OTcyIDYuNjk3MTEgMTMuNTM3NCA2LjM1NTQxTDEyLjM3MDQgNC44MjAyOVY1Ljc1MDJDMTIuMzcwNCA2LjMwMjQ5IDExLjkyMjYgNi43NTAyIDExLjM3MDQgNi43NTAyQzEwLjgxODEgNi43NTAyIDEwLjM3MDQgNi4zMDI0OSAxMC4zNzA0IDUuNzUwMlYxLjg1MjZDMTAuMzcwNCAxLjQyMzM3IDEwLjY0NDMgMS4wNDIwMiAxMS4wNTEgMC45MDQ5NTVaIiBmaWxsPSIjMjIyMjIyIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNi4xODQ0OSAwLjg1NDMyOUM2LjczNjc3IDAuODU0MzI5IDcuMTg0NDkgMS4zMDIwNCA3LjE4NDQ5IDEuODU0MzNWNS43NTAzM0M3LjE4NDQ5IDYuMzAyNjEgNi43MzY3NyA2Ljc1MDMzIDYuMTg0NDkgNi43NTAzM0M1LjYzMjIgNi43NTAzMyA1LjE4NDQ5IDYuMzAyNjEgNS4xODQ0OSA1Ljc1MDMzVjEuODU0MzNDNS4xODQ0OSAxLjMwMjA0IDUuNjMyMiAwLjg1NDMyOSA2LjE4NDQ5IDAuODU0MzI5WiIgZmlsbD0iIzIyMjIyMiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTUuMTg1MyAxLjg1MjdDNS4xODUzIDEuMzAwNDIgNS42MzMwMiAwLjg1MjcwMiA2LjE4NTMgMC44NTI3MDJINy45OTA3QzkuMjI4NjIgMC44NTI3MDIgMTAuMTQ4NCAxLjg5NDMyIDEwLjE0ODQgMy4wNzExQzEwLjE0ODQgNC4yNDYyMSA5LjIzMDIxIDUuMjg5NSA3Ljk5MDcgNS4yODk1SDYuMTg1M0M1LjYzMzAyIDUuMjg5NSA1LjE4NTMgNC44NDE3OSA1LjE4NTMgNC4yODk1QzUuMTg1MyAzLjczNzIyIDUuNjMzMDIgMy4yODk1IDYuMTg1MyAzLjI4OTVINy45OTA3QzguMDE2NyAzLjI4OTUgOC4wNDk2NCAzLjI4MDA1IDguMDg0MjMgMy4yNDM2NEM4LjExOTY5IDMuMjA2MyA4LjE0ODQ0IDMuMTQ3MjYgOC4xNDg0NCAzLjA3MTFDOC4xNDg0NCAyLjk5NDc1IDguMTE5NjYgMi45MzU4NCA4LjA4NDI1IDIuODk4NkM4LjA0OTYgMi44NjIxNSA4LjAxNjU1IDIuODUyNyA3Ljk5MDcgMi44NTI3SDYuMTg1M0M1LjYzMzAyIDIuODUyNyA1LjE4NTMgMi40MDQ5OSA1LjE4NTMgMS44NTI3WiIgZmlsbD0iIzIyMjIyMiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTAuNjk3NzY4IDAuNzk3MTE5QzEuMjI0MTggMC42MzAwNTMgMS43ODYzNSAwLjkyMTM1OCAxLjk1MzQyIDEuNDQ3NzdMMi40ODE2OCAzLjExMjI2TDMuMDEwMyAxLjQ0NzZDMy4xNzc0NiAwLjkyMTIyMiAzLjczOTY4IDAuNjMwMDE0IDQuMjY2MDcgMC43OTcxNzJDNC43OTI0NSAwLjk2NDMyOSA1LjA4MzY1IDEuNTI2NTUgNC45MTY1IDIuMDUyOTNMMy42NDYyNiA2LjA1MjkzQzMuNTE0MzkgNi40NjgxOSAzLjEyODg1IDYuNzUwMjcgMi42OTMxNiA2Ljc1MDI3SDIuMjY5NzVDMS44MzQgNi43NTAyNyAxLjQ0ODQxIDYuNDY4MSAxLjMxNjYgNi4wNTI3N0wwLjA0NzExOTMgMi4wNTI3N0MtMC4xMTk5NDcgMS41MjYzNiAwLjE3MTM1OCAwLjk2NDE4NiAwLjY5Nzc2OCAwLjc5NzExOVoiIGZpbGw9IiMyMjIyMjIiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik05Ljc0NjUxIDE3LjA0MzJDMTAuMTM3IDE2LjY1MjcgMTAuNzcwMiAxNi42NTI3IDExLjE2MDcgMTcuMDQzMkwxMy44Mjc0IDE5LjcwOTlDMTQuMjE3OSAyMC4xMDA0IDE0LjIxNzkgMjAuNzMzNiAxMy44Mjc0IDIxLjEyNDFMMTEuMTYwNyAyMy43OTA4QzEwLjc3MDIgMjQuMTgxMyAxMC4xMzcgMjQuMTgxMyA5Ljc0NjUxIDIzLjc5MDhDOS4zNTU5OCAyMy40MDAyIDkuMzU1OTggMjIuNzY3MSA5Ljc0NjUxIDIyLjM3NjZMMTEuNzA2MSAyMC40MTdMOS43NDY1MSAxOC40NTc0QzkuMzU1OTggMTguMDY2OSA5LjM1NTk4IDE3LjQzMzcgOS43NDY1MSAxNy4wNDMyWiIgZmlsbD0iIzIyMjIyMiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTMuNjY2OTEgMTAuMDgzN0M0LjIxOTIgMTAuMDgzNyA0LjY2NjkxIDEwLjUzMTQgNC42NjY5MSAxMS4wODM3VjE2LjY4MzdDNC42NjY5MSAxNy41NjE1IDQuODg2NTkgMTguMzA3NyA1LjE4OTA1IDE4LjgwMTdDNS41MDE3NCAxOS4zMTI0IDUuODAwMjMgMTkuNDE3IDUuOTUyNjMgMTkuNDE3SDExLjY2NjlDMTIuMjE5MiAxOS40MTcgMTIuNjY2OSAxOS44NjQ3IDEyLjY2NjkgMjAuNDE3QzEyLjY2NjkgMjAuOTY5MyAxMi4yMTkyIDIxLjQxNyAxMS42NjY5IDIxLjQxN0g1Ljk1MjYzQzQuODQyMTYgMjEuNDE3IDMuOTk3OCAyMC42ODYzIDMuNDgzMzUgMTkuODQ2QzIuOTU4NjYgMTguOTg5IDIuNjY2OTEgMTcuODY4NSAyLjY2NjkxIDE2LjY4MzdWMTEuMDgzN0MyLjY2NjkxIDEwLjUzMTQgMy4xMTQ2MyAxMC4wODM3IDMuNjY2OTEgMTAuMDgzN1oiIGZpbGw9IiMyMjIyMjIiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMy4wNDA3IDEuMDQzMjJDMjMuNDMxMiAxLjQzMzc0IDIzLjQzMTIgMi4wNjY5MSAyMy4wNDA3IDIuNDU3NDNMMjEuMDgxMSA0LjQxNjk5TDIzLjA0MDcgNi4zNzY1NUMyMy40MzEyIDYuNzY3MDggMjMuNDMxMiA3LjQwMDI0IDIzLjA0MDcgNy43OTA3N0MyMi42NTAyIDguMTgxMjkgMjIuMDE3IDguMTgxMjkgMjEuNjI2NSA3Ljc5MDc3TDE4Ljk1OTggNS4xMjQxQzE4LjU2OTMgNC43MzM1OCAxOC41NjkzIDQuMTAwNDEgMTguOTU5OCAzLjcwOTg5TDIxLjYyNjUgMS4wNDMyMkMyMi4wMTcgMC42NTI2OTQgMjIuNjUwMiAwLjY1MjY5NCAyMy4wNDA3IDEuMDQzMjJaIiBmaWxsPSIjMjIyMjIyIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNMjAuMDAwMiA0LjQxNjk5QzIwLjAwMDIgMy44NjQ3MSAyMC40NDggMy40MTY5OSAyMS4wMDAyIDMuNDE2OTlIMjYuNzE0NUMyOC42Njg3IDMuNDE2OTkgMzAuMDAwMiA1LjIwODIyIDMwLjAwMDIgNy4wODM2NlYxMS4wODM3QzMwLjAwMDIgMTEuNjM1OSAyOS41NTI1IDEyLjA4MzcgMjkuMDAwMiAxMi4wODM3QzI4LjQ0OCAxMi4wODM3IDI4LjAwMDIgMTEuNjM1OSAyOC4wMDAyIDExLjA4MzdWNy4wODM2NkMyOC4wMDAyIDYuMDEyNDQgMjcuMjg2IDUuNDE2OTkgMjYuNzE0NSA1LjQxNjk5SDIxLjAwMDJDMjAuNDQ4IDUuNDE2OTkgMjAuMDAwMiA0Ljk2OTI4IDIwLjAwMDIgNC40MTY5OVoiIGZpbGw9IiMyMjIyMjIiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yMi4zMzM2IDE2LjA4MzdDMjEuNDEyNSAxNi4wODM3IDIwLjY2NjkgMTYuODI5MyAyMC42NjY5IDE3Ljc1MDNWMjEuNzUwM0MyMC42NjY5IDIyLjY3MTQgMjEuNDEyNSAyMy40MTcgMjIuMzMzNiAyMy40MTdIMjYuMzMzNkMyNy4yNTQ2IDIzLjQxNyAyOC4wMDAyIDIyLjY3MTQgMjguMDAwMiAyMS43NTAzVjE3Ljc1MDNDMjguMDAwMiAxNi44MjkzIDI3LjI1NDYgMTYuMDgzNyAyNi4zMzM2IDE2LjA4MzdIMjIuMzMzNlpNMTguNjY2OSAxNy43NTAzQzE4LjY2NjkgMTUuNzI0NyAyMC4zMDggMTQuMDgzNyAyMi4zMzM2IDE0LjA4MzdIMjYuMzMzNkMyOC4zNTkyIDE0LjA4MzcgMzAuMDAwMiAxNS43MjQ3IDMwLjAwMDIgMTcuNzUwM1YyMS43NTAzQzMwLjAwMDIgMjMuNzc1OSAyOC4zNTkyIDI1LjQxNyAyNi4zMzM2IDI1LjQxN0gyMi4zMzM2QzIwLjMwOCAyNS40MTcgMTguNjY2OSAyMy43NzU5IDE4LjY2NjkgMjEuNzUwM1YxNy43NTAzWiIgZmlsbD0iIzIyMjIyMiIvPgo8L3N2Zz4K"
+  },
+  "modal": {
+    "deleteAction": {
+      "button": [
+        {
+          "label": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.MODAL.DELETE.BUTTON_DELETE",
+          "skin": "danger"
+        },
+        {
+          "label": "PROVISIONING.DEPLOYMENT_MODAL.DELETE.BUTTON_CANCEL",
+          "skin": "primary"
+        }
+      ],
+      "title": "PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.MODAL.DELETE.TITLE",
+      "keyword": true,
+      "widget": [
+        {
+          "layout": "paragraph",
+          "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.MODAL.DELETE.PARAGRAPH",
+          "listStyle": "dots",
+          "list": "{{ rowSelected.name }}"
+        }
+      ]
+    }
+  }
+}

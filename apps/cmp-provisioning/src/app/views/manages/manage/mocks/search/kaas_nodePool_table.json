@@ -1,0 +1,262 @@
+{
+  "_id": {
+    "$oid": "63ef8ebdb0ab9ed48e6834f4"
+  },
+  "entity": "k8sNodePool",
+  "api": {
+    "verb": "",
+    "service": "",
+    "endpoint": "",
+    "parameters": {
+      "page": 0,
+      "limit": 8,
+      "filters": [],
+      "orders": [],
+      "search": "",
+      "dataLimits": [
+        {
+          "name": "8",
+          "Value": 8
+        },
+        {
+          "name": "15",
+          "Value": 15
+        },
+        {
+          "name": "25",
+          "Value": 25
+        },
+        {
+          "name": "50",
+          "Value": 50
+        }
+      ]
+    }
+  },
+  "filters": {
+    "data": [],
+    "search": {
+      "keys": []
+    },
+    "buttons": [],
+    "manageColumns": true,
+    "selectionType": "none"
+  },
+  "multipleActions": [],
+  "excelOptions": {
+    "rows": [],
+    "colums": []
+  },
+  "columns": [
+    {
+      "label": null,
+      "flexGrow": 1,
+      "width": 1,
+      "frozenLeft": true,
+      "frozenRight": false,
+      "key": "detailRow",
+      "sort": false,
+      "type": "detailRow",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": [],
+      "optionsType": {
+        "detailRow": {
+          "layouts": [
+            {
+              "type": "text",
+              "texts": [
+                {
+                  "value": "PROVISIONING.MANAGE.CONTAINER.DETAIL.NODE_POOLS_TABLE.DETAIL_ROW.IP.TEXT.TITLE",
+                  "weight": "bold"
+                },
+                {
+                  "value": "PROVISIONING.MANAGE.CONTAINER.DETAIL.NODE_POOLS_TABLE.DETAIL_ROW.IP.TEXT.DESCRIPTION"
+                },
+                {
+                  "value": "PROVISIONING.MANAGE.CONTAINER.DETAIL.NODE_POOLS_TABLE.DETAIL_ROW.IP.TEXT.PHASE"
+                }
+              ],
+              "condition": {
+                "hasValue": true,
+                "key": "nodes"
+              }
+            }
+          ],
+          "heightRow": 100,
+          "openDefault": true,
+          "hideToggle": true
+        }
+      }
+    },
+    {
+      "label": "PROVISIONING.NODE_POOL_TABLE.COLUMN.NODE_POOL",
+      "flexGrow": 1,
+      "width": 100,
+      "frozenLeft": true,
+      "frozenRight": false,
+      "key": "name",
+      "refactorValue": null,
+      "sort": false,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "PROVISIONING.MANAGE.CONTAINER.DETAIL.NODE_POOLS_TABLE.COLUMN.AUTOSCALING",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "replicasRange",
+      "refactorValue": null,
+      "sort": false,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "optionsType": {
+        "crowdinInterpolate": "PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.REPLICAS_RANGE"
+      }
+    },
+    {
+      "label": "PROVISIONING.NODE_POOL_TABLE.COLUMN.LENGTH",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "replicas",
+      "refactorValue": null,
+      "sort": false,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "PROVISIONING.NODE_POOL_TABLE.COLUMN.INSTANCE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "instance",
+      "refactorValue": null,
+      "sort": false,
+      "type": "rowsObject",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "optionsType": {
+        "title": "instance.name",
+        "description": [
+          {
+            "value": "instance.cpu",
+            "label": "vCPU"
+          },
+          {
+            "value": "instance.ram",
+            "label": "Gb RAM"
+          },
+          {
+            "value": "instance.hdd",
+            "label": "Gb HDD"
+          }
+        ]
+      }
+    },
+    {
+      "label": "PROVISIONING.NODE_POOL_TABLE.COLUMN.ZONE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "dataCenter.name",
+      "refactorValue": null,
+      "sort": false,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "PROVISIONING.NODE_POOL_TABLE.COLUMN.CREATION_DATE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "creationDate",
+      "refactorValue": null,
+      "sort": false,
+      "type": "date",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": null,
+      "flexGrow": 1,
+      "width": 100,
+      "frozenLeft": false,
+      "frozenRight": true,
+      "key": "",
+      "refactorValue": null,
+      "sort": false,
+      "type": "more",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    }
+  ],
+  "actions": [
+    {
+      "name": "PROVISIONING.NODE_POOL_TABLE.MORE_ACTION.EDIT",
+      "key": "edit",
+      "opaPropertyName": null,
+      "scrollTo": {
+        "fragment": "{{name}}"
+      }
+    },
+    {
+      "name": "PROVISIONING.NODE_POOL_TABLE.MORE_ACTION.DELETE",
+      "key": "edit",
+      "opaPropertyName": null,
+      "alias": "deletenodepool",
+      "scrollTo": {
+        "fragment": "{{name}}",
+        "callBack": "delete"
+      }
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "MONITORING_FILE": {
+    "LOADING": "crwdns1218220:0crwdne1218220:0",
+    "MONITORING": {
+      "FILTERS": {
+        "TIME": {
+          "TEXT": "crwdns1323712:0crwdne1323712:0",
+          "BTN": {
+            "HOUR": "crwdns1323714:0crwdne1323714:0",
+            "DAY": "crwdns1323716:0crwdne1323716:0",
+            "WEEK": "crwdns1323718:0crwdne1323718:0",
+            "MONTH": "crwdns1323720:0crwdne1323720:0"
+          },
+          "CHART": {
+            "HOUR": "crwdns1339358:0crwdne1339358:0",
+            "DAY": "crwdns1339360:0crwdne1339360:0",
+            "WEEK": "crwdns1339362:0crwdne1339362:0",
+            "MONTH": "crwdns1339364:0crwdne1339364:0"
+          }
+        },
+        "INTERVAL": {
+          "TEXT": "crwdns1323730:0crwdne1323730:0",
+          "APPLY": "crwdns1323732:0crwdne1323732:0"
+        },
+        "TYPE_RESOURCES": {
+          "TEXT": "crwdns1339366:0crwdne1339366:0",
+          "CLUSTER": "crwdns1323736:0crwdne1323736:0",
+          "NODEPOOLS": "crwdns1323738:0crwdne1323738:0",
+          "NODES": "crwdns1323740:0crwdne1323740:0"
+        },
+        "RESOURCES": {
+          "TEXT": "crwdns1323742:0crwdne1323742:0",
+          "SELECT_ALL_VALUE": "crwdns1323744:0crwdne1323744:0"
+        },
+        "MEMORY": "crwdns1323746:0crwdne1323746:0",
+        "NET": "crwdns1323748:0crwdne1323748:0",
+        "CPU": "crwdns1323750:0crwdne1323750:0",
+        "DISK": "crwdns1323752:0crwdne1323752:0",
+        "NO_RESULT": "crwdns1323754:0crwdne1323754:0",
+        "REMOVE_ALL_FILTERS": "crwdns1323756:0crwdne1323756:0"
+      },
+      "CHART": {
+        "INCOMING": "crwdns1339368:0crwdne1339368:0",
+        "OUTGOING": "crwdns1339370:0crwdne1339370:0",
+        "READ": "crwdns1339372:0crwdne1339372:0",
+        "WRITE": "crwdns1339374:0crwdne1339374:0",
+        "METRIC": {
+          "CPU": "crwdns1339376:0crwdne1339376:0",
+          "MEMORY": "crwdns1339378:0crwdne1339378:0",
+          "NET": "crwdns1339380:0crwdne1339380:0",
+          "DISK": "crwdns1339382:0crwdne1339382:0"
+        }
+      },
+      "CHARTS": {
+        "MANAGE": "crwdns1323768:0crwdne1323768:0",
+        "REFRESH": "crwdns1323770:0crwdne1323770:0",
+        "DATE_REFRESH": "crwdns1323772:0crwdne1323772:0",
+        "ALERT": {
+          "CLUSTER": "crwdns1339384:0crwdne1339384:0",
+          "NODEPOOLS": "crwdns1339386:0crwdne1339386:0",
+          "NODES": "crwdns1339388:0crwdne1339388:0",
+          "MORE_INFO": "crwdns1323780:0crwdne1323780:0"
+        },
+        "RESTORE_BUTTON": "crwdns1323782:0crwdne1323782:0",
+        "APPLY_BUTTON": "crwdns1323784:0crwdne1323784:0"
+      },
+      "DATEPICKER": {
+        "PLACEHOLDER": "crwdns1218290:0crwdne1218290:0"
+      },
+      "MODAL": {
+        "INFO": {
+          "HEADER": "crwdns1323786:0crwdne1323786:0",
+          "MEMORY_TITLE": "crwdns1323788:0crwdne1323788:0",
+          "MEMORY": "crwdns1323790:0crwdne1323790:0",
+          "NET_TITLE": "crwdns1323792:0crwdne1323792:0",
+          "NET": "crwdns1323794:0crwdne1323794:0",
+          "CPU_TITLE": "crwdns1323796:0crwdne1323796:0",
+          "CPU": "crwdns1323798:0crwdne1323798:0",
+          "DISK_TITLE": "crwdns1323800:0crwdne1323800:0",
+          "DISK": "crwdns1323802:0crwdne1323802:0"
+        }
+      },
+      "CHIPS": {
+        "INTERVAL": "crwdns1323804:0crwdne1323804:0",
+        "GROUP": "crwdns1339390:0crwdne1339390:0",
+        "NODEPOOLNAME": "crwdns1339392:0crwdne1339392:0",
+        "NODENAME": "crwdns1323810:0crwdne1323810:0"
+      }
+    }
+  }
+}

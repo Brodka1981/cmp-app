@@ -1,0 +1,31 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.chart-card {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--tkn-layout-size-8);
+    padding-bottom: var(--tkn-layout-size-16);
+
+    .panel-body {
+      display: flex;
+      flex-direction: column;
+      font-weight: var(--tkn-typo-weight-regular);
+      margin-top: var(--tkn-layout-size-8);
+      margin-bottom: var(--tkn-layout-size-8);
+
+      padding-left: var(--tkn-layout-size-16);
+      padding-right: var(--tkn-layout-size-16);
+
+      aru-button {
+        --aru-button-padding-y: var(--tkn-layout-size-4);
+        --aru-button-padding-x: var(--tkn-layout-size-0);
+        --aru-button-font-weight: var(--tkn-typo-weight-regular);
+      }
+    }
+  }
+}
+.textSpace {
+  margin: var(--tkn-layout-spacing-md);
+}

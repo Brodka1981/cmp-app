@@ -1,0 +1,62 @@
+<div *transloco="let t">
+  <h1 class="fw-bold fs-4 pb-1">
+    {{
+      t(
+        'PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.DETAIL.NETWORKING.SG_SECTION.TITLE'
+      )
+    }}
+  </h1>
+  @for (
+    securityGroup of securityGroupWithFakes;
+    track securityGroup;
+    let i = $index
+  ) {
+    <div class="d-flex justify-content-between pb-2">
+      <div class="flex-column">
+        <div>
+          {{
+            t(
+              'PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.DETAIL.NETWORKING.SG_SECTION.LABEL'
+            )
+          }}
+          {{ i + 1 | number: '2.0' }}
+        </div>
+        <div class="fw-bold">{{ securityGroup.name }}</div>
+      </div>
+      <div class="d-flex align-items-center fw-bold text-primary">
+        @if (securityGroup.linked) {
+          <div>
+            <aru-button-custom
+              [id]="'btn-dis-' + index"
+              [morningstar]="true"
+              [skin]="'primary'"
+              [kind]="'ghost'"
+              [text]="
+                t(
+                  'PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.DETAIL.NETWORKING.SG_SECTION.BUTTONS.DISCONNECT'
+                )
+              "
+              [disabled]="disabledDisconnect"
+              (handleClickSubmitEvent)="
+                openModalDisconnect(securityGroup.id)
+              " />
+          </div>
+        } @else {
+          <aru-button-custom
+            [id]="'btn-sel-' + index"
+            [morningstar]="true"
+            [skin]="'primary'"
+            [kind]="'ghost'"
+            [text]="
+              t(
+                'PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.DETAIL.NETWORKING.SG_SECTION.BUTTONS.SELECT'
+              )
+            "
+            [disabled]="disabledConnect"
+            (handleClickSubmitEvent)="openModalSelect()" />
+        }
+      </div>
+    </div>
+  }
+</div>
+<aru-dynamic-modal #securityGroupModal></aru-dynamic-modal>

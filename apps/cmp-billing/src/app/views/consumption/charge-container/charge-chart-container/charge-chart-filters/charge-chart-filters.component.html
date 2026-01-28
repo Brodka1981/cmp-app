@@ -1,0 +1,183 @@
+<ng-container *transloco="let t; read: 'BILLING_FILE'">
+  <div class="form">
+    <form name="chartForm" [formGroup]="chartForm">
+      <div class="form__interval">
+        <cmp-input-buttons
+          [label]="t('BILLING.CHARGE.CHART.FILTERS.SELECT_INTERVAL')"
+          [items]="timeframes"
+          formControlName="interval"
+          (onValueChanged)="selectInterval()"></cmp-input-buttons>
+        <aru-button-custom
+          class="mt-3"
+          [id]="'button-arrow-back'"
+          [morningstar]="true"
+          [kind]="'outline'"
+          [size]="'md'"
+          [contentStart]="{symbol: 'arrow-left'}"
+          [disabled]="disableLeftArrow"
+          (handleClickSubmitEvent)="changeIntervalSlider('left')">
+        </aru-button-custom>
+        <aru-button-custom
+          class="mt-3"
+          [id]="'button-arrow-forward'"
+          [morningstar]="true"
+          [kind]="'outline'"
+          [size]="'md'"
+          [disabled]="disableRightArrow"
+          [contentStart]="{symbol: 'arrow-right'}"
+          (handleClickSubmitEvent)="changeIntervalSlider('right')">
+        </aru-button-custom>
+        <cmp-input-calendar-range
+          [label]="t('BILLING.CHARGE.CHART.FILTERS.CHOSE_INTERVAL')"
+          formControlName="date"
+          [minDate]="minSelect"
+          [maxDate]="maxSelect"
+          (onPeriodChange)="updateCalendarData()">
+        </cmp-input-calendar-range>
+      </div>
+
+      <div class="row form__filters">
+        <cmp-select-box
+          [label]="t('BILLING.CHARGE.CHART.FILTERS.SELECT_PRODUCT_CATEGORY')"
+          class="col-md-3 col-sm-4 col-xs-12"
+          [id]="'category'"
+          formControlName="category"
+          [attr.disabled]="isDisabled"
+          [items]="categoryOptions"
+          (ngModelChange)="selectCategory($event)">
+        </cmp-select-box>
+
+        @if (categorySelected) {
+          <cmp-select-box
+            [label]="t('BILLING.CHARGE.CHART.FILTERS.SELECT_PRODUCT_TIPOLOGY')"
+            class="col-md-3 col-sm-4 col-xs-12"
+            [id]="'typology'"
+            formControlName="typology"
+            [items]="typologyOptions"
+            (ngModelChange)="selectTypology($event)">
+          </cmp-select-box>
+        }
+        @if (categorySelected && typologySelected) {
+          <cmp-input-lookup
+            #productsInput
+            class="col-md-3 col-sm-4 col-xs-12"
+            [label]="t('BILLING.CHARGE.CHART.FILTERS.SELECT_PRODUCT')"
+            [selectAll]="productsOption.length > 1 ? true : false"
+            [inputSearchPlaceholder]="
+              allSelectedProducts.length > 52
+                ? (allSelectedProducts | slice: 0 : 52) + '...'
+                : allSelectedProducts
+            "
+            [id]="'products-charge'"
+            formControlName="products"
+            [inputSearchIsDisabled]="productsOption.length == 0"
+            [noResultText]="t('BILLING.CHARGE.CHART.FILTERS.NO_RESULT')"
+            [selectAllText]="t('BILLING.CHARGE.CHART.FILTERS.ALL')"
+            [items]="productsOption"
+            [chosenChoiceType]="'checkbox'"
+            [multiple]="true"
+            (ngModelChange)="selectProducts($event)">
+          </cmp-input-lookup>
+        }
+      </div>
+
+      @if (productsSelected || showDateChip) {
+        <div class="form__chips">
+          @if (productsSelected) {
+            @for (
+              product of productsSelectedChip;
+              track product;
+              let i = $index
+            ) {
+              <aru-chip
+                [removable]="true"
+                [text]="
+                  t('BILLING.CHARGE.CHART.FILTERS.PRODUCT') +
+                  ': ' +
+                  product.label
+                "
+                (aru-remove-chip)="removeProduct(product)">
+              </aru-chip>
+            }
+          }
+          @if (showDateChip) {
+            <aru-chip
+              [removable]="true"
+              [text]="
+                t('BILLING.CHARGE.CHART.FILTERS.INTERVAL') + ': ' + dateChips
+              "
+              (aru-remove-chip)="removeDateChip()">
+            </aru-chip>
+          }
+          <aru-button-custom
+            [id]="'button-filter-remove'"
+            [morningstar]="true"
+            [size]="'md'"
+            [isLink]="true"
+            [isLinkUnderline]="true"
+            [text]="t('BILLING.CHARGE.CHART.FILTERS.REMOVE_ALL_FILTERS')"
+            (handleClickSubmitEvent)="resetFilters()">
+          </aru-button-custom>
+        </div>
+      }
+    </form>
+
+    <!-- Functions bar -->
+    <div class="form__functions">
+      <!-- Handle chart menu -->
+      <aru-menu
+        #handleChartMenuEl
+        [inputData]="handleChartMenu"
+        direction="y"
+        buttonKind="ghost">
+        <div slot="test-slot">
+          <aru-panel
+            [hasFooter]="true"
+            separatorSpacingX="xs"
+            separatorSpacingY="xs">
+            <div slot="body" class="panel-body">
+              <aru-input-choice-group
+                [inputs]="chartOptions"
+                [type]="'checkbox'"
+                [behaviour]="'checkbox'"
+                [inputChoiceSpace]="'xs'">
+              </aru-input-choice-group>
+              <aru-button
+                [kind]="'ghost'"
+                [text]="t('BILLING.CHARGE.CHART.ACTIONS.RESET')"
+                (click)="toggleMenu(true)">
+              </aru-button>
+            </div>
+            <div slot="footer">
+              <aru-button
+                [kind]="'outline'"
+                [text]="t('BILLING.CHARGE.CHART.ACTIONS.APPLY')"
+                (click)="toggleMenu()">
+              </aru-button>
+            </div>
+          </aru-panel>
+        </div>
+      </aru-menu>
+
+      <!-- Update data button -->
+      <aru-button
+        [disabled]="
+          chartForm.get('date')?.value && this.chartForm.get('date')?.invalid
+        "
+        [kind]="updateButton.kind"
+        [text]="t(updateButton.text)"
+        [skin]="updateButton.skin"
+        [contentStart]="updateButton.contentStart"
+        (click)="updateData()">
+      </aru-button>
+
+      <!-- Update data date -->
+      @if (updateDate) {
+        <div>
+          {{ t('BILLING.CHARGE.CHART.ACTIONS.DATA_UPDATED_TO') }}
+          {{ updateDate }}
+        </div>
+      }
+    </div>
+  </div>
+</ng-container>

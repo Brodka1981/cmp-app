@@ -1,0 +1,18 @@
+<div class="msg_wrapper">
+  <aru-cmp-text
+    [text]="'SHELL_FILE.ON_BOARDING.CREATING.TITLE' | transloco"
+    [size]="'xl'"
+    [weight]="'bold'" />
+
+  <aru-cmp-text
+    [text]="'SHELL_FILE.ON_BOARDING.CREATING.PARAGRAPH' | transloco" />
+
+  <aru-button-custom
+    type="submit"
+    class="pt-4"
+    [id]="'btn-retry'"
+    [morningstar]="true"
+    [kind]="'outline'"
+    [text]="'SHELL_FILE.ON_BOARDING.CREATING.RETRY' | transloco"
+    (handleClickSubmitEvent)="retryLogin()" />
+</div>

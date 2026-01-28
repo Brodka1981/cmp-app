@@ -1,0 +1,994 @@
+kind: Template_DeploymentDetail_Kubernetes
+metadata:
+  version: v1
+variables:
+  actions:
+    undoversion: &undoVersion
+      type: undo
+      alias: undoversion
+      verb: post
+      service: deployment
+      #url: /api/v1/user/deployments/undo-upgrade/{{ deployment.deploymentId }}?objectToUpgrade=version
+      url: /web/kaas/{{ deployment.deploymentId }}/actions/undoversionupgrade
+      modal:
+        title: PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.UPGRADE.UNDO_MODAL.TITLE
+        widget:
+          - layout: paragraph
+            description: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.UPGRADE.UNDO_MODAL.PARAGRAPH
+            info:
+              text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.UPGRADE.UNDO_MODAL.REQUEST
+            params:
+              name: "{{ deployment.name }}"
+              dateTime:
+                value: "{{ deployment.properties.version.scheduledUpdateDate }}"
+                formatDate:
+                  format: DD/MM/YYYY
+            paddingButton: "0"
+        button:
+          - label: PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.UPGRADE.UNDO_MODAL.BTN.UNDO_CONFIRM
+            skin: danger
+          - label: SHARED.MODAL.BTN_LABEL.CANCEL
+            skin: primary
+      messages: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.ACTION_MESSAGES.UNDO_UPGRADE.MESSAGE
+    upgrade: &upgrade
+      type: edit
+      alias: upgrade
+      scrollTo:
+        fragment: version
+    pluto: &pluto
+      text: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.API_BANNER.BUTTON
+      kind: ghost
+      href: "https://pluto.docs.fairwinds.com/"
+      contentEnd:
+        symbol: arrow-right
+        color: neutral
+  tooltips:
+    inactivenotupdatable: &inactiveNotUpdatable
+      showifDisabled: true
+      text: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.TOOLTIPS.INACTIVE_NOT_UPDATABLE
+      placement: top
+      trigger: mouseenter
+    inactiveupgradeinprogress: &inactiveUpgradeInProgress
+      showifDisabled: true
+      text: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.TOOLTIPS.INACTIVE_UPGRADE_INPROGRESS
+      placement: top
+      trigger: mouseenter
+  text:
+    currentversion: &currentVersion
+      layout: text
+      labels:
+        - text: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.TITLE
+          weight: bold
+        - text: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.NUMBER
+          value:
+            version: "{{ deployment.properties.version.currentValue }}"
+          dimension: xl
+          weight: bold
+          color: primary
+    updatemanagement: &updateManagement
+      layout: paragraph
+      title:
+        icon: >-
+          data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAHaSURBVHgBrZRLUsJAEIYngY0rpDiACRRr8QTiCdQTGE+gnkA5AXoDbgCegLBzJyfAYemKsHPBw+9PDVYKeaQKuqrTM/34ezLdPZ7ZQkEQnPq+H7E8Xy6XgXSe59nFYjFgGVtoU5ynQOTpyoF9QOALfOd8EnjMPgH4XL5O3wG8tQ5cxLGLnMI3YDU5VdfZWgR01gMyCSO4yfYel/jvhGEY9gHx5vP5C7LPKYbw7bZfygLLX0sSX61AU0ApyWYAEl9gTEwO0nUR14cFqjjrp6goHGhM1kdlzwOoxPobrYl7dtKfZnwiWIamyUnuat4Um57YHIHcfX6xfDoKoKharVpE3we8TWF65kDiLr+oQVgsFAohFTozBxJg7+qSIh/L5tIcSKPR6FVSk6JGftCUZDt+H7mRbaypbZEJ6VGhNsBql9jkJPdwtLM6DvZeSJLkp1wun2g2S6XSgL3NAziZTD4qlcoAkLFxfUuS73RSKIr+3+phyDslotlsZhF3qgMcp6D6aIQ04CwTQD/BjPaB4fMoXzf/Vyu9t+akee7CDZe1hXpIwuHKDsgN+ms9XfCAGkQav1qt1ks7ZlN2jBFGFSnYZHdAeis7/2xmB9Xr9QZXEQDecEAWoHjXW/kL/CEGavcjBXgAAAAASUVORK5CYII=
+        label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.TITLE
+      description: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.PARAGRAPH
+      #info:
+      #  text: >-
+      #    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.LINK_LABEL
+      #  linklabel: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.LINK_TEXT
+      #  url: ''
+    configbackupinfo: &configBackupInfo
+      layout: paragraph
+      description: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.INFO_CONFIG
+  banners:
+    apimanagement: &apiManagement
+      layout: message
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.API_BANNER.TITLE
+      description: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.API_BANNER.PARAGRAPH
+      type: info
+      direction: vertical
+      buttons:
+        - *pluto
+spec:
+  banners:
+    - layout: message
+      description: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.HEADER.BANNERS.SERVICE_INFO.PARAGRAPH
+      type: info
+      buttons:
+        - text: >-
+            PROVISIONING_FILE.PROVISIONING.LAYOUT.MESSAGE.BUTTONS.K8S.MORE_INFO
+          id: more-info-k8s
+          href: "{{KB_kubectl}}"
+          kind: ghost
+    - layout: conditional
+      if: "{{ deployment.properties.version.scheduledUpgrade }}"
+      # SCHEDULED UPGRADE: banner visible when an upgrade was scheduled
+      then:
+        - layout: message
+          paragraph:
+            text: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.HEADER.BANNERS.UPGRADE_SCHEDULED.PARAGRAPH
+            params:
+              dateTime:
+                value: "{{ deployment.properties.version.scheduledUpdateDate }}"
+                formatDate:
+                  format: "DD/MM/YYYY HH:mm"
+                  splitTime: true
+          type: info
+          isClosable: true
+          buttons:
+            - text: PROVISIONING_FILE.PROVISIONING.BTN.CANCEL
+              kind: outline
+              action: *undoVersion
+      else:
+        - layout: conditional
+          if: "{{ deployment.properties.version.notSupported }}"
+          # VERSION NOT SUPPORTED: banner visible when a version is out of date
+          then:
+            - layout: message
+              title:
+                text: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.HEADER.BANNERS.VERSION_EXPIRED.TITLE
+                params:
+                  dateTime:
+                    value: "{{ deployment.properties.version.endOfSupportDate }}"
+                    formatDate:
+                      format: DD/MM/YYYY
+              paragraph:
+                text: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.HEADER.BANNERS.VERSION_EXPIRED.PARAGRAPH
+                params:
+                  version: "{{ context.version.versionToUpdate.version }}"
+                  # dateTime:
+                  #   value: "{{ context.version.dateToForceUpgrade }}"
+                  #   formatDate:
+                  #     format: "DD/MM/YYYY HH:mm"
+                  #     splitTime: true
+              type: warning
+              direction: vertical
+              isClosable: true
+              buttons:
+                - text: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.HEADER.BANNERS.NEW_VERSION_AVAILABLE.BUTTONS.UPDATE
+                  kind: outline
+                  action: *upgrade
+          else:
+            # NEW VERSION AVAILABE: banner visible when the version is updatable
+            - layout: conditional
+              if: "{{ context.version.versionToUpdate }}"
+              then:
+                - layout: message
+                  title: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.HEADER.BANNERS.NEW_VERSION_AVAILABLE.TITLE
+                  description: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.HEADER.BANNERS.NEW_VERSION_AVAILABLE.PARAGRAPH
+                  parameters:
+                    version: "{{ context.version.versionToUpdate.version }}"
+                  type: info
+                  isClosable: true
+                  buttons:
+                    #- text: >-
+                    #    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.HEADER.BANNERS.NEW_VERSION_AVAILABLE.BUTTONS.INFO
+                    #  kind: ghost
+                    #  href: ''
+                    - text: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.HEADER.BANNERS.NEW_VERSION_AVAILABLE.BUTTONS.UPDATE
+                      kind: outline
+                      action: *upgrade
+
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TITLE
+  details:
+    icon: >-
+      cloud-cluster
+    name: "{{ deployment.name }}"
+    elements:
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.STATE
+        type: state
+        value: "{{ deployment.state.name }}"
+        badge: "{{ deployment.state.badge }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.ID
+        type: id
+        value: "{{ deployment.deploymentId }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.TAG
+        value: "{{ deployment.tag }}"
+        type: tag
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.CLUSTER_POSITION
+        type: location
+        attributes:
+          value: "{{ deployment.region.value }}"
+          icon: "{{ deployment.region.flag }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.NODES_NUMBER
+        type: count
+        value: "{{ deployment.properties.nodesPool }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.CONTROL_PLANE
+        value: "{{ deployment.properties.ha }}"
+        type: onoff
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.PROJECT
+        type: text
+        value: "{{ deployment.project.name }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.PROJECTID
+        type: text
+        value: "{{ deployment.project.id }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.VERSION
+        type: text
+        value: "{{ deployment.properties.version.currentValue }}"
+        # new #######################
+        extraWidgets:
+          - type: "symbol"
+            data:
+              showIf: "{{ deployment.properties.version.notSupported }}"
+              color: "#F5A623"
+              icon: warning
+          - type: "link"
+            data:
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.MANAGE_VERSION
+              anchor: version
+        #old #######################
+        #symbol:
+        #  showIf: '{{ deployment.properties.version.notSupported }}'
+        #  color: '#F5A623'
+        #  icon: warning
+        # link:
+        #   label: >-
+        #     PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.MANAGE_VERSION
+        #   anchor: version
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.IP_ADDRESS
+        type: text
+        value: "{{ deployment.properties.managementIp }}" #AMSNCS-6621
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.POD
+        type: text
+        value: "{{ deployment.properties.podcidr.rete }}/{{ deployment.properties.podcidr.host }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.CREATION_DATE
+        type: date
+        value: "{{ deployment.creationDate }}"
+    info: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO
+    widgetAfterList:
+      - layout: column
+        backgroundColor: "#f9f9f9"
+        padding: 2
+        columns:
+          - widgets:
+              - layout: text
+                labels:
+                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.AUTOSCALER.PARAGRAPH
+                    noPaddingBottom: true
+              - layout: button
+                paddingBottom: 0
+                buttons:
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.AUTOSCALER.CHART_ACTION
+                    isLinkUnderline: true
+                    action:
+                      skipOPA: true
+                      type: copyToClipboard
+                      modal:
+                        button:
+                          - label: PROVISIONING.MANAGE.CONTAINER.DETAIL.AUTOSCALER.MODAL.BUTTONS.COPY
+                            preventDefaultModalDismiss: true
+                          - label: PROVISIONING.MANAGE.CONTAINER.DETAIL.AUTOSCALER.MODAL.BUTTONS.UNDO
+                            skin: primary
+                        title: PROVISIONING.MANAGE.CONTAINER.DETAIL.AUTOSCALER.MODAL.TITLE
+                        widget:
+                          - layout: text
+                            labels:
+                              - text: >-
+                                  $ helm install my-release autoscaler/cluster-autoscaler -n kube-system \
+                                noPaddingBottom: true
+                              - text: >-
+                                  --set 'arubaClientID'='ClientID' \
+                                noPaddingBottom: true
+                                indent: 3
+                              - noPaddingBottom: true
+                                indent: 3
+                                text: >-
+                                  --set 'arubaClientSecret'='ClientSecret' \
+                              - noPaddingBottom: true
+                                indent: 3
+                                text: >-
+                                  --set 'arubaProjectID'='{{deployment.project.id}}' \
+                              - noPaddingBottom: true
+                                indent: 3
+                                text: >-
+                                  --set 'arubaClusterID'='{{deployment.deploymentId}}' \
+                              - noPaddingBottom: true
+                                indent: 3
+                                text: >-
+                                  --set 'arubaRegion'='{{deployment.region.value}}' \
+                              - noPaddingBottom: true
+                                indent: 3
+                                text: >-
+                                  --set 'image.tag'='v{{deployment.properties.version.currentValue}}'
+                      payload:
+                        text:
+                          "$ helm install my-release autoscaler/cluster-autoscaler -n kube-system \\
+                          \n    --set 'arubaClientID'='<ClientID>' \\
+                          \n    --set 'arubaClientSecret'='<ClientSecret>' \\
+                          \n    --set 'arubaProjectID'='{{deployment.project.id}}' \\
+                          \n    --set 'arubaClusterID'='{{deployment.deploymentId}}' \\
+                          \n    --set 'arubaRegion'='{{deployment.region.value}}' \\
+                          \n    --set 'image.tag'='v{{deployment.properties.version.currentValue}}'"
+    actions:
+      sectionTitle: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.TITLE
+      btn:
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.BTN_LABEL.EDIT
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAjVBMVEUAAAAAVaoAgL8AZswAgKokbbYAcaocccYSbbYRd7sPeMMUgMQVc70Ucr4Tc74TdL0UdL0Uc7wTdL4TcrwTdLwUc7wUdL4Tc7wVdL0Udb0UdLwTdLwVdL0Udb0UdL0Uc70UdL0UdLwVdL0UdL0UdL4Udb0UdL0UdL0UdL0UdL0UdL0UdL0UdL0UdL3///872ZX7AAAALXRSTlMAAwQFBgcJCQ4PERpJTmpscHN5hpGZnJ2ur7C4ubzIyczO09be4+vu9Pj5+v4uVz44AAAAAWJLR0QuVNMQhwAAAGZJREFUGNNjYCAesIirCSDz2WR05HUFkeQVdUUZZTWY4XwpHRVtYS1pGJ9ZUoefQ1lXiQuJz8CjqcqNylfgwsFnENPhY+DVkuOE8Zm0RFD4DKy6EkLIfAZGdV1daU5kR7NzceDzIwBY4ghZvrJGCQAAAABJRU5ErkJggg==
+          action:
+            type: edit
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.BTN_LABEL.DOWNLOAD_CONFIG
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAASCAMAAABl5a5YAAAApVBMVEUAAAAkbbYVar8UdsQXdLkWb7wUdroTcb0YeL8XdLkXcbwTdrsSc7wSd74Udr8Vdb4Uc74Udb0Tdb0VdL0TdLwTc70Vc74UdL0UdL0Udb0Tc7wVdL4VdLwUdL0Uc74TdL0Udb0UdL0TdL0VdbwUdL0Uc70UdL0UdL0Udb0UdL0UdL0VdL0UdL0UdL0UdL0UdL0Udb0UdL0UdL0Uc70UdL0UdL3///+dfpIOAAAANXRSTlMABwwNFhcaGyAhIikqKzRiZnR4iJGSlJaam52goaWoq6/ExcfI0OTl6Onr7O7v9PX19vf8/Afgt6gAAAABYktHRDZHv4jRAAAAiklEQVQY05XMyRqBUABA4RNluJSpUDJcqajQdN//1SzypZbO8l8caPJ9+kn5DxhCa0ATOjAOlHIa2Cp1HXF5rReTBqbL1fvM0+0+vIzSBmEgJYYAp6C0IYjmUs6iWwtWmoRhklotYMZVFZv8AJHngi6g6/Thm1PwOHbhdGdfHzZtfr1j6GWqLXMHH/epESYzHfpOAAAAAElFTkSuQmCC
+          action:
+            verb: get
+            service: deployment
+            url: /web/kaas/download?ids={{ deployment.deploymentId }}
+            type: downloadconfig
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.BTN_LABEL.DUPLICATE
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVCAMAAACeyVWkAAAAgVBMVEUAAAD////o8Pfc6fK/2u7K3/DG3vDG3u/D2+7C2+3D2+631eu61uu+2e2/2e2+2O241eyszue51Ou51uurzeev0Om41euqzeetz+ev0OnQ4/K91+yexeOjyOajyebE3O+dxuOiyOWdxeSkyeaszueVwOGYwuKBtNwUdL0ad78kfcEb6vHQAAAAKHRSTlMAECE6pKmqq7a3t7vAw8PEysvLy8zMzM3Oz9rb3d3d3d7e39/f4+PnXInc5wAAAAFiS0dEAf8CLd4AAACQSURBVBjTldHLEoIwDIXhWERRqnhBIYBy8cKp7/+ALpoylXHTf9X5FulMQkRERCq7P1z9ObJIGwOvg2iOeumq0IkWSMkVYwhStS2ZeZxpJr//aoNWa/2a6YD4z9xwPeKpXS0a0fXHW4PZiy5WF2Z+Y2TmMlGithSFvEK0QzVttkYuevWPYBLR6NRPF7vtlMUv/aEY2iydcikAAAAASUVORK5CYII=
+          action:
+            type: duplicate
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.BTN_LABEL.DELETE
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAmFJREFUWEftVztsE0EQfbOXpKGABgpokEIBTWKqSICDS3QESEtSBEQBHaSPhCPRJ3RQINJAWpOEE6WxAYmKhAYKkGiggAIoaHB2h7k9O/HZ91krkSwkn2Sdbmfmzdt365k5Qp8v6nN+/H8EeLp0CFqPJyrneVtUqf7qRVVnBWziv/qxaDadmYBRwYh33ZWIOwH/3DKIbjvtjvk+Ba/uuPg6EbC7b+ifO4CMl4nghPOtdXped8JOdeJLpZPQ2wdB6hiUOQVD95rgn6FwI5GAwSNZH7U2xQsw6gPYfIU39JvWqx+TYhIJcC9yu+gc+qS8lmQCU8UtMMZcsZ38CO9po97170lTYEZkXgLTkQicfwA0LLv4I/dP2Qn5hBzWA+LTkN9h60v4DsPzcjCfdsamn4GpybIkvBsB0CJt1MqdwewXr1lzUF/psjnER9xSLs4BYH/yJogfRALRLQpqD9uh8uJbvs4EJOCJKLLaVOQqjJkVZSKFmBehVNwOzOYp2JMCkpAlYfQamMM7xQjIasyuFO03gfAs7O44Ohvpz0qFRDPPUK8KDAgMFBgo0GcFtH4r1S6whcgYX2rARKwOMMftnjexr3UgbEZ8+exRWzzWXn/ji8Vw5Fpq1vR5mYCWY/Y9N6N4gmeSoGsYlYa0YAkFtda0tNOPhGBFHq60E2xvVvnNyD9TAHnvdhFl2gVvJoF0r5HEtk3PrE9T8CYxNnNwlF2sCPicW9IUr5wJOZuA/RbYLjuP450cJDlGhspZ3whOozNfKB3HsC7I4FFwUoPkVTW8TXpR/ZLn70QgD2Qv9r4T+Afx5bUwhmrE6gAAAABJRU5ErkJggg==
+          action:
+            verb: delete
+            service: resource
+            url: /projects/{{ deployment.project.id }}/providers/Aruba.Container/kaas/{{ deployment.deploymentId }}?api-version=1.1
+            queryParams:
+              - deleteElasticIpsOnCascade
+              - deleteVolumesOnCascade
+            loader: true
+            type: delete
+            modal:
+              button:
+                - label: PROVISIONING.DEPLOYMENT_MODAL.DELETE.BUTTON_DELETE
+                  skin: danger
+                - label: PROVISIONING.DEPLOYMENT_MODAL.DELETE.BUTTON_CANCEL
+                  skin: primary
+              title: PROVISIONING.DEPLOYMENT_MODAL.DELETE.TITLE
+              keyword: true
+              widget:
+                - layout: paragraph
+                  description: >-
+                    PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.PARAGRAPH
+                  listStyle: dots
+                  list: "{{ deployment.name }}"
+                  # info:
+                  #  text: PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.DISCLAIMER
+                - layout: conditional
+                  if: "{{ deployment.nestedResources }}"
+                  # if: true
+                  then:
+                    - layout: message
+                      type: warning
+                      description: PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.BANNER.MESSAGE
+                      direction: vertical
+                    - layout: conditional
+                      if: "{{ deployment.nestedElasticIps }}"
+                      #if: true
+                      then:
+                        - layout: form
+                          elements:
+                            - paragraph: PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.RADIO_LABEL
+                              input:
+                                key: deleteElasticIpsOnCascade
+                                type: radio
+                                required: true
+                                selected: true
+                                radioList:
+                                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.DELETE.OPTIONS.REMOVE_IP
+                                    value: true
+                                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.DELETE.OPTIONS.KEEP_IP
+                                    value: false
+                    - layout: conditional
+                      if: "{{ deployment.nestedVolumes }}"
+                      #if: true
+                      then:
+                        - layout: form
+                          elements:
+                            - paragraph: PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.RADIO_LABEL
+                              input:
+                                key: deleteVolumesOnCascade
+                                type: radio
+                                required: true
+                                selected: true
+                                radioList:
+                                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.DELETE.OPTIONS.REMOVE_VOLUME
+                                    value: true
+                                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.DELETE.OPTIONS.KEEP_VOLUME
+                                    value: false
+            messages: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.ACTION_MESSAGES.DELETE.MESSAGE
+            messagesNested: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.ACTION_MESSAGES.DELETE_NESTED.MESSAGE
+            param:
+              name: "{{ deployment.name }}"
+    costList:
+      labelCost: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.COSTS
+      valueCost: "{{ deployment.subscriptionServices.totalPrice }}"
+      currency: "{{ deployment.subscriptionServices.currency }}"
+      labelPricing: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.PRICING_LABEL
+      valuePricing:
+        "{{ deployment.subscriptionServices.billingPeriod }}"
+        # link:
+        # label: >-
+        # PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.PRICING_LINK_LABEL
+        # action:
+      # type: edit
+      # scrollTo:
+      # fragment: price
+    widget:
+      - layout: tabs
+        tabData:
+          # TAB - NODEPOOL
+          - tabKey: resource
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.RESOURCE.TITLE
+            widget:
+              - layout: header
+                actions:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.BTN_LABEL.ADD_NODE_POOLS
+                    icon: >-
+                      data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAABmJLR0QA/wD/AP+gvaeTAAADVUlEQVRoge2Zy29NURTGv90o0lbMxFuaFPUa6oC2IyFihlEZ8C+IaAjBTNMYEY/EgEhjUtXSSJihHlEjjIgOPMPMK2qgP4Nzrru7nce+55zL5HzJTdbde69vffvsdfbrSCVKlChRIgdM0YTAMklrJbVKag6Lv0uakPTcGPO66Ji5AawBTgITpOMV0A+s+t+6BbQDI8CUh3AXU8A1YGUeDZlSCGiQdEjSEUkzneofksYlvZH0KSybJ2mJpA5Js532PyUdl9RnjJnKoqcmAM3AzYgnOgxsB5pTfHcA1yP8byT5Fin+vhP4IbAhA9dG4JHDNVa3TgANEU/+NDAjB2cjcCZiJBqK1F4JdtgJtK9A7v0O98GiuCsBVgCTVoBThQYIYtgj8ZOcs5NLPuLkfGrahCm3O/ylznZhOj224lwtSvwaps/zXi9sKLyCXZ4+XZbPLzwWO5+XZa+q68WIMeaBjxhJbZa93MfBGHNP0qilbU+aj08Htlv2JR8hOXExJnYkEjsALFWwKZOCFfZ2Zln+uCVpMrTbgMVJjdNGYJ1ljxtjvudR5gNjzDcFW5EoDX8hbTZptey3UQ3CRadH0iKnaqNtA71O/TtJA8YYImjtWK0R9X+Q1oE5lv0hpk2PpMspPJvCnwskDUSUv7fsuUnExS/ZxcB7l5w2Al8se0FMmwEFT9LN1U5V0+i+pDGn/qmkKzGcCy37c4rGeADbrIXlTo2+xyzfYzX63rN8tya1TUuhZ5bdAbTUIiQLgDmS1sdo+AuJHQgP4BPh39mSNudS54ctkmaF9ktjTOTsV4HPSzxk2XsyiqoFdoyhuEbeAFY7m7lOT78sm7luZzPXnk99lfiaRfwIaPTwMcAuoKeG7fS4FWewEPEh+XKmH2guFEZejXHO4p+kyANNGOAg07G/QO4DDveBorjtIA0EB24bZ33SKYGzETjvcA77pFzWgE0EVx82HgNdGbi6nZwHuAs01UO7Hbg5YiQguKzaScJiB7SEbUYj/IeziM9ztdgr6aiqi04Fk5KeSHot6WNYNl/B1eL6mPZHJfXHbK3rB4LrliGCObtW/AIGgbb0SPXvyCqgD3jpIfwFcIKCFql6fOBYouoHjsqB6KuqHzgS9zYlSpQoUeKf4jdZFy59E16pZgAAAABJRU5ErkJggg==
+                    skin: primary
+                    contentStart:
+                      symbol: add
+                    action:
+                      type: edit
+                      alias: addnodepool
+                      scrollTo:
+                        fragment: nodesPool
+                        callBack: add
+              - layout: table
+                tableTemplateId: k8sNodePool
+                deploymentId: "{{ deployment.deploymentId }}"
+                data: "{{ deployment.properties.nodesPool }}"
+          # TAB - VERSION
+          - tabKey: version
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.VERSION.TITLE
+            bgColor: white
+            padding: true
+            widget:
+              - layout: header
+              - layout: message
+                title: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.SECTION_BANNER.TITLE
+                description: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.SECTION_BANNER.PARAGRAPH
+                type: info
+                direction: vertical
+              - layout: column
+                border: true
+                width: 2
+                columns:
+                  - widgets:
+                      - layout: conditional
+                        if: "{{ deployment.properties.version.scheduledUpgrade }}"
+                        # SCHEDULED UPGRADE: section visible when an upgrade was scheduled
+                        then:
+                          - *currentVersion
+                          - layout: message
+                            paragraph:
+                              text: >-
+                                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.HEADER.BANNERS.UPGRADE_SCHEDULED.PARAGRAPH
+                              params:
+                                dateTime:
+                                  value: "{{ deployment.properties.version.scheduledUpdateDate }}"
+                                  formatDate:
+                                    format: "DD/MM/YYYY HH:mm"
+                                    splitTime: true
+                            type: info
+                          - layout: divider
+                          - *updateManagement
+                          - *apiManagement
+                          - layout: divider
+                          - *configBackupInfo
+                          - layout: button
+                            buttons:
+                              - label: >-
+                                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.BUTTONS.UNDO
+                                kind: outline
+                                action: *undoVersion
+                        else:
+                          # VERSION NOT SUPPORTED: banner visible when a version is out of date
+                          - layout: conditional
+                            if: "{{ deployment.properties.version.notSupported }}"
+                            then:
+                              - *currentVersion
+                              - layout: message
+                                paragraph:
+                                  text: >-
+                                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.EXPIRATION_BANNER
+                                  params:
+                                    dateTime:
+                                      value: "{{ deployment.properties.version.endOfSupportDate }}"
+                                      formatDate:
+                                        format: DD MMMM YYYY
+                                type: warning
+                              - layout: divider
+                              - *updateManagement
+                              - *apiManagement
+                              - layout: divider
+                              # - layout: paragraph
+                              #   description: >-
+                              #     PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.PARAGRAPH
+                              #   params:
+                              #     version: "{{ context.version.versionToUpdate.version }}"
+                              - *configBackupInfo
+                              - layout: conditional
+                                if: "{{ deployment.state.name }}"
+                                equalTo: "updating"
+                                then:
+                                  - layout: button
+                                    buttons:
+                                      - label: >-
+                                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.BUTTONS.UPDATE
+                                        action: *upgrade
+                                        skin: primary
+                                        tooltip: *inactiveUpgradeInProgress
+                                else:
+                                  - layout: button
+                                    buttons:
+                                      - label: >-
+                                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.BUTTONS.UPDATE
+                                        action: *upgrade
+                                        skin: primary
+                                        tooltip: *inactiveNotUpdatable
+                            else:
+                              # NEW VERSION AVAILABE: section visible when the version is updatable
+                              - layout: conditional
+                                if: "{{ context.version.versionToUpdate }}"
+                                then:
+                                  - *currentVersion
+                                  - layout: message
+                                    direction: vertical
+                                    title: >-
+                                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.NEW_VERSION_AVAILABLE_BANNER.TITLE
+                                    paragraph:
+                                      text: >-
+                                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.NEW_VERSION_AVAILABLE_BANNER.PARAGRAPH
+                                      params:
+                                        version: "{{ context.version.versionToUpdate.version }}"
+                                        dateTime:
+                                          value: "{{ deployment.properties.version.endOfSupportDate }}"
+                                          formatDate:
+                                            format: DD MMMM YYYY
+                                    type: info
+                                  - layout: divider
+                                  - *updateManagement
+                                  - *apiManagement
+                                  - layout: divider
+                                  # - layout: paragraph
+                                  #   description: >-
+                                  #     PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.PARAGRAPH
+                                  #   params:
+                                  #     version: "{{ context.version.versionToUpdate.version }}"
+                                  - *configBackupInfo
+                                  - layout: conditional
+                                    if: "{{ deployment.state.name }}"
+                                    equalTo: "updating"
+                                    then:
+                                      - layout: button
+                                        buttons:
+                                          - label: >-
+                                              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.BUTTONS.UPDATE
+                                            action: *upgrade
+                                            skin: primary
+                                            tooltip: *inactiveUpgradeInProgress
+                                    else:
+                                      - layout: button
+                                        buttons:
+                                          - label: >-
+                                              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.BUTTONS.UPDATE
+                                            action: *upgrade
+                                            skin: primary
+                                            tooltip: *inactiveNotUpdatable
+                                # NO UPDATE AVAILABE: section visible when the vesion is up to date
+                                else:
+                                  - *currentVersion
+                                  # - layout: message
+                                  #   paragraph:
+                                  #     text: >-
+                                  #       PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.EXPIRATION_BANNER
+                                  #     params:
+                                  #       dateTime:
+                                  #         value: '{{ deployment.properties.version.endOfSupportDate }}'
+                                  #         formatDate:
+                                  #           format: DD MMMM YYYY
+                                  #   type: info
+                                  - layout: divider
+                                  - *updateManagement
+                                  - *apiManagement
+                                  - layout: divider
+                                  - *configBackupInfo
+                                  - layout: conditional
+                                    if: "{{ deployment.state.name }}"
+                                    equalTo: "active"
+                                    then:
+                                      - layout: button
+                                        buttons:
+                                          - label: >-
+                                              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.BUTTONS.UPDATE
+                                            disabled: true
+                                            skin: primary
+                                            tooltip:
+                                              showifDisabled: true
+                                              text: >-
+                                                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.TOOLTIPS.NO_UPDATE_AVAILABLE
+                                              placement: top
+                                              trigger: mouseenter
+                                    else:
+                                      - layout: conditional
+                                        if: "{{ deployment.state.name }}"
+                                        equalTo: "updating"
+                                        then:
+                                          - layout: button
+                                            buttons:
+                                              - label: >-
+                                                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.BUTTONS.UPDATE
+                                                action: *upgrade
+                                                skin: primary
+                                                tooltip: *inactiveUpgradeInProgress
+                                        else:
+                                          - layout: button
+                                            buttons:
+                                              - label: >-
+                                                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.BUTTONS.UPDATE
+                                                action: *upgrade
+                                                skin: primary
+                                                tooltip: *inactiveNotUpdatable
+          # TAB - VOLUMES
+          - tabKey: volumes
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.VOLUMES.TITLE
+            widget:
+              - layout: message
+                description: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VOLUMES.SECTION_BANNER.TITLE
+                #  parameters:
+                #    maxCreateCount: '{{ deployment.limitChildren.subnet }}'
+                type: info
+              #  direction: vertical
+              #                buttons:
+              #                  - text: >-
+              #                      PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.VOLUMES.MESSAGE.BUTTONS.INFO
+              #                    kind: ghost
+              #                    href: '{{KB_blockStorageVolume}}'
+              - layout: table
+                tableTemplateId: k8sVolume
+                deploymentId: "{{ deployment.deploymentId }}"
+                uri: "{{ deployment.uri }}"
+          # TAB - SNAPSHOT
+          - tabKey: kaasSnapshot
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.SNAPSHOT.TITLE
+            widget:
+              - layout: table
+                tableTemplateId: kaas_detail_snapshot
+                parentId: "{{ deployment.region.value }}"
+                deploymentId: "{{ deployment.deploymentId }}"
+                uri: "{{ deployment.uri }}"
+          # TAB - NETWORKING
+          - tabKey: networking
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.TITLE
+            widget:
+              - layout: column
+                width: 2
+                columns:
+                  - width: 1 #VPC NETWORK
+                    noPadding: true
+                    widgets:
+                      - layout: column
+                        hasBackground: true
+                        border: true
+                        columns:
+                          - widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.VPC_NETWORK.TITLE
+                                    dimension: xl
+                                    weight: bold
+                              - layout: column
+                                noPadding: true
+                                width: 2
+                                columns:
+                                  - noPadding: true
+                                    widgets:
+                                      - layout: text
+                                        labels:
+                                          - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.VPC_NETWORK.VPC_NAME
+                                            noPaddingBottom: true
+                                          - text: "{{ deployment.properties.vpc.name }}"
+                                            weight: bold
+                                  - noPadding: true
+                                    widgets:
+                                      - layout: button
+                                        toRight: true
+                                        buttons:
+                                          - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.VPC_NETWORK.BTN.MANAGE
+                                            kind: ghost
+                                            action:
+                                              skipOPA: true
+                                              type: detail
+                                              alias: showDetail
+                                              typologyId: vpc
+                                              deploymentId: "{{ deployment.properties.vpc.id}}"
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.VPC_NETWORK.PROJECT_NAME
+                                    noPaddingBottom: true
+                                  - text: "{{ deployment.project.name }}"
+                                    weight: bold
+                              - layout: divider
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.VPC_NETWORK.SUBNET.TITLE
+                                    dimension: md
+                                    weight: bold
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.VPC_NETWORK.SUBNET.NAME
+                                    noPaddingBottom: true
+                                  - text: "{{ deployment.properties.subnet.name }}"
+                                    weight: bold
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.VPC_NETWORK.SUBNET.NODE_CIDR
+                                    noPaddingBottom: true
+                                  - text: "{{ deployment.properties.nodeCidr.name }}"
+                                    weight: bold
+                              - layout: divider
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.VPC_NETWORK.SECURITY_GROUP.TITLE
+                                    dimension: md
+                                    weight: bold
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.VPC_NETWORK.SECURITY_GROUP.NAME
+                                    noPaddingBottom: true
+                                  - text: "{{ deployment.properties.securityGroup.name }}"
+                                    noPaddingBottom: true
+                                    weight: bold
+                  - width: 1 #ELASTICIP
+                    noPadding: true
+                    widgets:
+                      - layout: column
+                        hasBackground: true
+                        border: true
+                        columns:
+                          - widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.ELASTIC_IP.TITLE
+                                    dimension: xl
+                                    weight: bold
+                              - layout: widgetsOnColumns
+                                data: "{{ deployment.properties.ips }}"
+                                model:
+                                  widgetsOnLeft:
+                                    - layout: text
+                                      labels:
+                                        - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.ELASTIC_IP.NAME
+                                          noPaddingBottom: true
+                                        - text: "{{[[ ip ]]}}"
+                                          noPaddingBottom: true
+                                          dimension: md
+                                          weight: bold
+                                  # widgetsOnRight:
+                                  #   - layout: button
+                                  #     toRight: true
+                                  #     buttons:
+                                  #       - label: >-
+                                  #           PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.VERSION.CURRENT_SECTION.UPDATE_SECTION.FOOTER.BUTTONS.UNDO
+                                  #         kind: outline
+                              - layout: divider
+                              - layout: column
+                                width: 2
+                                columns:
+                                  - noPadding: true
+                                    widgets:
+                                      - layout: text
+                                        labels:
+                                          - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.ELASTIC_IP.NAME
+                                            noPaddingBottom: true
+                                          - text: "--"
+                                            weight: bold
+                                            noPaddingBottom: true
+                                  - noPadding: true
+                                    widgets:
+                                      - layout: button
+                                        toRight: true
+                                        buttons:
+                                          - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.ELASTIC_IP.BTN.BUY
+                                            kind: ghost
+                                            contentEnd:
+                                              symbol: arrow-right
+                                            action:
+                                              skipOPA: true
+                                              type: create
+                                              alias: createIp
+                                              typologyId: elasticIp
+                      - layout: column
+                        hasBackground: true
+                        border: true
+                        width: 1 #LOAD BALANCER
+                        columns:
+                          - widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.LOAD_BALANCER.TITLE
+                                    dimension: xl
+                                    weight: bold
+                              - layout: widgetsOnColumns
+                                data: "{{ deployment.properties.loadBalancers }}"
+                                model:
+                                  widgetsOnLeft:
+                                    - layout: text
+                                      labels:
+                                        - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.LOAD_BALANCER.NAME
+                                          noPaddingBottom: true
+                                        - text: "{{[[ name ]]}}"
+                                          weight: bold
+                                        - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.NETWORKING.LOAD_BALANCER.ADDRESS
+                                          noPaddingBottom: true
+                                        - text: "{{[[ ip ]]}}"
+                                          noPaddingBottom: true
+                                          weight: bold
+          # TAB - BACKUP
+          - tabKey: kaasBackup
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.BACKUPS.TITLE
+            widget:
+              # - layout: header
+              #   actions:
+              #     - label: >-
+              #         PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.TABS.BACKUPS.ACTIONS.CREATE
+              #       skin: primary
+              #       contentStart:
+              #         symbol: add
+              #       action:
+              #         type: createWithInitValues
+              #         alias: createBackup
+              #         manageParams:
+              #           typologyId: blockStorageBackup
+              #           typologyParent: blockStorage
+              #           deploymentParentId: "{{location.value}}"
+              #           deploymentName: PROVISIONING_FILE.PROVISIONING.LAYOUT.CARD.TITLE.BLOCK_STORAGE
+              - layout: header
+                actions:
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.TABS.BACKUPS.ACTIONS.CREATE
+                    skin: primary
+                    contentStart:
+                      symbol: add
+                    action:
+                      type: create
+                      alias: createBackup
+                      chooseService: true
+                      manageParams:
+                        typologyId: "{{[[typologyId]]}}"
+                        deploymentParentId: "{{deployment.deploymentId}}"
+                        initValues:
+                          - property: "kaas"
+                            value: "{{ deployment.uri }}"
+                            disabled: true
+                      modal:
+                        button:
+                          - label: PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.CHOOSE_SERVICE.MODAL.BUTTONS.NEXT
+                          - label: PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.CHOOSE_SERVICE.MODAL.BUTTONS.UNDO
+                            skin: primary
+                        title: PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.CHOOSE_SERVICE.MODAL.TITLE
+                        widget:
+                          - layout: conditional
+                            if: "{{ availableTypologiesBackup[id=kaasBackup].disableReason }}"
+                            then:
+                              - layout: message
+                                # title:
+                                # text: >-
+                                #   PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.HEADER.BANNERS.VERSION_EXPIRED.TITLE
+                                # params:
+                                #   dateTime:
+                                #     value: "{{ deployment.properties.version.endOfSupportDate }}"
+                                #     formatDate:
+                                #       format: DD/MM/YYYY
+                                paragraph:
+                                  text: "{{ availableTypologiesBackup[id=kaasBackup].disableReason }}"
+                                type: warning
+                                direction: vertical
+                                isClosable: false
+                          - layout: paragraph
+                            description: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.CHOOSE_SERVICE.MODAL.PARAGRAPH
+                          - layout: form
+                            elements:
+                              - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.CHOOSE_SERVICE.MODAL.FORM_FIELDS.SERVICES.LABEL
+                                input:
+                                  key: typologyId
+                                  type: select
+                                  required: true
+                                  placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.CHOOSE_SERVICE.MODAL.FORM_FIELDS.SERVICES.PLACEHOLDER
+                                  datasource:
+                                    "{{ availableTypologiesBackup }}"
+                                    # verb: get
+                                    # service: deployment
+                                    # url: /web/backupContainers/availableTypologies?typology=kaas
+                                  model:
+                                    value: "{{[[id]]}}"
+                                    label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.ACTIONS.CHOOSE_SERVICE.NAME.{{[[id]]}}
+                                    disabled: "{{[[disabled]]}}"
+              - layout: table
+                tableTemplateId: kaasBackup
+                parentId: "{{ deployment.region.value }}"
+                deploymentId: "{{ deployment.deploymentId }}"
+                deploymentName: "{{ deployment.name }}"
+                uri: "{{ deployment.uri }}"
+          # TAB - MONITORAGGIO
+          - tabKey: monitoring
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.MONITORING.TITLE
+            widget:
+              - layout: mfe
+                app: cmpMonitoring
+                module: Component
+                component: Monitoring
+                data:
+                  deploymentId: "{{ deployment.deploymentId }}"
+          # TAB - ACTIVITY
+          - tabKey: activity
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.TABS.ACTIVITY.TITLE
+            widget:
+              - layout: mfe
+                app: cmpAuditing
+                module: Component
+                component: Auditing
+                data:
+                  dataSection: "deployments"
+                  deploymentId: "{{ deployment.deploymentId }}"
+          # TAB - FOLDER
+          - tabKey: folders
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.FOLDER.EXTERNAL_TAB.TAB_TITLE
+            widget:
+              - layout: header
+                actions:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.FOLDER.EXTERNAL_TAB.CREATE_BTN
+                    kind: outline
+                    skin: primary
+                    action:
+                      type: customFolderModal
+                      alias: createFolder
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.FOLDER.EXTERNAL_TAB.CONNECT_BTN
+                    skin: primary
+                    action:
+                      type: customFolderModal
+                      alias: connectFolder
+              - layout: table
+                tableTemplateId: connectedFolders
+                deploymentId: "{{ deployment.deploymentId }}"
+                typologyId: "{{ deployment.typology.id }}"

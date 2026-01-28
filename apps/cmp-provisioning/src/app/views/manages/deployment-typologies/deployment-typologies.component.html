@@ -1,0 +1,7 @@
+@for (widget of templateTypologies.widgets; track widget; let i = $index) {
+  <div
+    aruWidgetHost
+    (widgetOutputByLayout)="handleWidgetEventLayout($event)"
+    [sectionIndex]="i"
+    [widgetParams]="widget"></div>
+}

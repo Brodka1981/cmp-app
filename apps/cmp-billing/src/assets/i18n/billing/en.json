@@ -1,0 +1,272 @@
+{
+  "BILLING_FILE": {
+    "LOADING": "Loading...",
+    "BILLING": {
+      "TITLE": "Usage",
+      "ALERT": "Details of usage will be available for a maximum of 18 months.\nBy default, the Transactions section shows activity for the last day.",
+      "ALERT_MFE": "Details of usage will be available for a maximum of 18 months.\nBy default, this section shows activity for the last day.",
+      "MORE_INFO": "More info",
+      "WALLET": {
+        "HEADER": "Details",
+        "TITLE": "Remaining in wallet",
+        "TEXT": "Refers to credit available for cloud services. Includes both remainder available on the current platform and any credit available in the Customer Area.",
+        "FIDO_TITLE": "Credit limit amount",
+        "PLAFOND_TITLE": "Credit limit amount",
+        "FIDO_TEXT": "The credit limit amount shows the total credit available in the Customer Area.",
+        "PLAFOND_TEXT": "The credit limit amount shows the total credit available in the Customer Area"
+      },
+      "SERVICE": {
+        "TITLE": "Resources",
+        "ACTIVE_SERVICES": "Active services",
+        "ALL_SERVICES": "All services",
+        "LIST_TABLE": {
+          "HEADER_COLUMN": {
+            "NAME": "Product name",
+            "CATEGORY": "Product category",
+            "TIPOLOGY": "Product type",
+            "FIRST_ACTIVATION": "Date created",
+            "BILLING_FREQUENCY": "Price plan",
+            "VALID_UNTIL": "Date deleted",
+            "STATE": "Status"
+          }
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+          "ACTIVE_SERVICES": {
+            "TITLE": {
+              "ROW_1": "No active services",
+              "ROW_2": "Activate a service in your Management Platform."
+            }
+          },
+          "ALL_SERVICES": {
+            "TITLE": {
+              "ROW_1": "No service",
+              "ROW_2": "Activate a service in your Management Platform."
+            }
+          }
+        }
+      },
+      "CHARGE": {
+        "TITLE": "Transactions",
+        "TITLE_2": "Transactions table",
+        "LIST_TABLE": {
+          "HEADER_COLUMN": {
+            "NAME": "Product name",
+            "CATEGORY": "Product category",
+            "TIPOLOGY": "Product type",
+            "DATA_CENTER": "Location",
+            "CHARGE_DATA": "Transaction date",
+            "QUANTITY": "Number of transactions",
+            "TOTAL_PRICE": "Total"
+          }
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+          "TITLE": {
+            "ROW_1": "No charges made",
+            "ROW_2": "As soon as services are added to the Platform, details of your transactions will be displayed here.",
+            "ROW_2_MFE": "As soon as services are added to the Project, details of your transactions will be displayed here."
+          }
+        },
+        "CHART": {
+          "TITLE": "Transactions chart",
+          "TOTAL_AMOUNT": "Total",
+          "LABEL": {
+            "DAY": "Time interval",
+            "WEEK": "Time interval",
+            "MONTH": "Time interval"
+          },
+          "FILTERS": {
+            "SELECT_INTERVAL": "Select interval",
+            "CHOSE_INTERVAL": "Choose interval",
+            "CONFIRM_INTERVAL": "Apply",
+            "SELECT_PRODUCT": "Select product",
+            "SELECT_PRODUCT_CATEGORY": "Select product category",
+            "SELECT_PRODUCT_TIPOLOGY": "Select product type",
+            "LAST_HOUR": "Last HOUR",
+            "LAST_DAY": "Last DAY",
+            "LAST_WEEK": "Last WEEK",
+            "LAST_MONTH": "Last MONTH",
+            "ALL": "All",
+            "ALL_CATEGORIES": "All",
+            "REMOVE_ALL_FILTERS": "Clear all filters",
+            "PRODUCT": "Product",
+            "INTERVAL": "Interval"
+          },
+          "ACTIONS": {
+            "HANDLE_CHARTS": "Manage charts",
+            "RESET": "Restore original view",
+            "APPLY": "Apply",
+            "UPDATE_DATA": "Update",
+            "DATA_UPDATED_TO": "Updated to",
+            "FULLSCREEN": "Full screen",
+            "SIZE": {
+              "SMALL": "Small",
+              "MEDIUM": "Medium",
+              "LARGE": "Large"
+            },
+            "EXPORT": "Export data",
+            "DOWNLOAD": "Download chart"
+          },
+          "MODAL": {
+            "INFO": {
+              "HEADER": "Details",
+              "TITLE": "Transactions chart",
+              "TEXT": "The chart shows transactions performed for active services for your username.",
+              "TEXT_MFE": "The chart shows payments made for services linked to the project."
+            },
+            "DOWNLOAD": {
+              "HEADER": "Download chart",
+              "TEXT": "Select format in which to download chart",
+              "JPG": ".JPG",
+              "PNG": ".PNG"
+            },
+            "EXPORT": {
+              "HEADER": "Export data",
+              "TEXT": "Select format in which to export data",
+              "XLS": ".XLS",
+              "CSV": ".CSV"
+            }
+          },
+          "FULLSCREEN": {
+            "INTERVAL": "Interval",
+            "CATEGORY": "Product category",
+            "TYPOLOGY": "Product type",
+            "PRODUCTS": "Product",
+            "PRODUCT": "Product"
+          }
+        }
+      },
+      "CHARGE_SUM_CARD": {
+        "HEADER": "Details",
+        "TITLE": "Transactions total",
+        "TEXT": "This is the sum of amounts shown in transactions table above. Results are subject to any filters or searches applied."
+      },
+      "CHARGE_DETAIL": {
+        "TITLE": "Transaction details",
+        "BACK": "Back to Usage",
+        "PROJECT": "Projects",
+        "LIST_TABLE": {
+          "HEADER_COLUMN": {
+            "ID": "Transaction ID",
+            "CHARGE_DATA": "Transaction date",
+            "CATEGORY": "Product category",
+            "TIPOLOGY": "Product type",
+            "POSITION": "Location",
+            "NAME": "Product name",
+            "UNIT_PRICE": "Unit cost",
+            "PROJECT": "Project",
+            "BILLING_TIMING": "Billing method",
+            "PAYMENT_METHOD": "Payment method",
+            "BILLING_PERIOD": "Price plan",
+            "PROMO": "Promo",
+            "HOUR": "Transaction time",
+            "DISCOUNTED_PRICE": "Discounted unit cost",
+            "PAYMENT_STATUS": "Status",
+            "DATE": "Transaction date"
+          },
+          "VALUES": {
+            "ORARIA": "Hourly",
+            "MENSILE": "Monthly",
+            "INATTIVO": "Not active",
+            "SOSPESO": "Suspended",
+            "NON_PAGATO": "Unpaid",
+            "PAGATO": "Paid",
+            "CARTA_DI_CREDITO": "Credit card",
+            "PORTAFOGLIO": "Wallet",
+            "BETA": "Beta",
+            "ANTICIPATA": "Advanced",
+            "POSTICIPATA": "Postponed",
+            "ATTIVO": "Active",
+            "NON_ATTIVO": "Not active",
+            "ELASTIC_IP": "Elastic IP",
+            "CLUSTER_KUBERNETES": "Aruba Managed Kubernetes",
+            "CLOUD_SERVER": "Cloud Server",
+            "KMS": "KMS",
+            "SNAPSHOT": "Snapshot",
+            "SSH": "SSH Key",
+            "BLOCK_STORAGE": "Block Storage",
+            "VOLUMES": "Volume",
+            "LOAD_BALANCER": "Load balancer",
+            "VPC": "VPC Network",
+            "SECURITY_GROUP": "Security Group",
+            "SUBNET": "Subnet",
+            "SECURITY": "Security",
+            "CONTAINER": "Container",
+            "COMPUTING": "Computing",
+            "STORAGE": "Storage",
+            "NETWORKING": "Networking"
+          }
+        },
+        "MODAL": {
+          "TITLE": "Details",
+          "INFO_TITLE": "Overview",
+          "INFO_TEXT": "The data shown in the overview represents a collection of the daily transactions for the product specified. The table below contains details of these transactions.",
+          "AMOUNT_TITLE": "Total transactions",
+          "AMOUNT_TITLE_MFE": "Transactions total",
+          "AMOUNT_TEXT": "This refers to the combined total amount of all single transactions."
+        },
+        "INFO": {
+          "TITLE": "Overview",
+          "NAME": "Product name",
+          "CATEGORY": "Product category",
+          "TIPOLOGY": "Product type",
+          "PROJECT_NAME": "Project name",
+          "QUANTITY": "Number of transactions",
+          "POSITION": "Location",
+          "DATE": "Transaction date"
+        },
+        "AMOUNT": {
+          "TITLE": "Total transactions",
+          "TITLE_MFE": "Transactions total"
+        }
+      }
+    },
+    "SHARED": {
+      "TABLE": {
+        "LENGTHMENU": "Items per page:",
+        "INFO": "{{startPage}} - {{endPage}} of {{maxPage}} items",
+        "PAGE_INFO": "Page {{curPage}} of {{maxPage}}",
+        "NO_DATA_TO_DISPLAY": "No data to display",
+        "FILTER_NO_DATA_TO_DISPLAY_TITLE": "No results found.",
+        "FILTER_NO_DATA_TO_DISPLAY_SUBTITLE": "Clear filters or try with a new search criteria.",
+        "CLEAR_FILTER": "Clear filters",
+        "SELECT_ALL": "Select all ({{length}})",
+        "SELECTED_ITEMS": "Items selected"
+      },
+      "MODAL": {
+        "BTN_LABEL": {
+          "CANCEL": "Cancel",
+          "EXPORT": "Export"
+        }
+      }
+    },
+    "FILTER_TABLE": {
+      "FILTERS": "Filters",
+      "SHOW_SELECT_ELEMENTS": "Show items by:",
+      "SELECT_FILTER": "Select filter",
+      "EXPORT_XLS": "Export XLS",
+      "REMOVE_ALL_FILTERS": "Clear all filters",
+      "MANAGE_COLUMNS": "Column view",
+      "SEARCH_PLACEHOLDER": "Search...",
+      "DATE_PLACEHOLDER": "dd/mm/year - dd/mm/year",
+      "EXPORT_DATA": {
+        "TITLE": "Export data",
+        "EXPORT": "Export",
+        "CLOSE": "Cancel",
+        "BODY_TITLE": "Which items do you want to export?",
+        "BODY_TITLE_ROW": "Rows",
+        "BODY_TITLE_COLUMNS": "Columns",
+        "RADIO_ALL_COLUMNS": "All columns",
+        "RADIO_SHOW_COLUMNS": "Displayed columns only",
+        "RADIO_RESOURCE_FILTERED": "Filtered resources only",
+        "RADIO_RESOURCE_SELECTED": "Selected resources only",
+        "RADIO_CHARGE_FILTERED": "Only filtered transactions",
+        "RADIO_CHARGE_SELECTED": "Only selected transactions",
+        "RADIO_ROW_ALL": "All resources",
+        "RADIO_ROW_ALL_AMOUNT": "All transactions"
+      },
+      "CONFIRM_FILTER": "Apply",
+      "KEYWORD": "Keyword",
+      "RESET_COLUMNS_FILTER": "Restore original view"
+    }
+  }
+}

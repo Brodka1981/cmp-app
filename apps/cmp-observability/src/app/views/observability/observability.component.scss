@@ -1,0 +1,27 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.link {
+  text-decoration: none;
+  cursor: pointer;
+  color: #1474bd;
+  &__icon {
+    color: #1474bd;
+  }
+}
+
+.section {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.container_custom {
+  padding-top: var(--tkn-layout-size-16);
+  padding-left: 0px;
+}
+
+.more-info {
+  margin-left: 20px;
+}

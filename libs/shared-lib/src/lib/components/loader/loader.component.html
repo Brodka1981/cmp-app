@@ -1,0 +1,18 @@
+<div
+  *transloco="let t"
+  class="shared_loader"
+  [ngClass]="message ? 'bg-hide' : ''">
+  <div
+    class="d-flex justify-content-center flex-column align-items-center gap-2">
+    <aru-spinner [color]="'accent'" [style]="'--aru-spinner-size: 7.5rem'" />
+    <div
+      class="d-flex flex-column justify-content-center align-items-center gap-1">
+      <aru-cmp-text
+        [text]="t(message !== '' ? message : loadingText)"
+        [size]="'xl'"></aru-cmp-text>
+      @if (description) {
+        <aru-cmp-text [text]="t(description)"></aru-cmp-text>
+      }
+    </div>
+  </div>
+</div>

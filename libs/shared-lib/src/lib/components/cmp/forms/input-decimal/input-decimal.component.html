@@ -1,0 +1,18 @@
+<aru-input-wrap
+  [header]="showLabel ? (localizeLabel ? (label | transloco) : label) : ''"
+  [errorMessage]="errors | translocoError">
+  <aru-input-field
+    [inputValue]="value"
+    [placeholder]="
+      placeHolder
+        ? localizePlaceHolder
+          ? (placeHolder | transloco)
+          : placeHolder
+        : ''
+    "
+    [state]="errors ? 'danger' : 'default'"
+    (inputValueChange)="setValue($event)"
+    [size]="size"
+    decimal>
+  </aru-input-field>
+</aru-input-wrap>

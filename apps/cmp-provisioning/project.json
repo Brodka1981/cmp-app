@@ -1,0 +1,192 @@
+{
+  "name": "cmp-provisioning",
+  "$schema": "..\\..\\node_modules\\nx\\schemas\\project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/cmp-provisioning/src",
+  "prefix": "aru",
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:webpack-browser",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/cmp-provisioning",
+        "index": "apps/cmp-provisioning/src/index.html",
+        "main": "apps/cmp-provisioning/src/main.ts",
+        "polyfills": "apps/cmp-provisioning/src/polyfills.ts",
+        "tsConfig": "apps/cmp-provisioning/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          "apps/cmp-provisioning/src/favicon.ico",
+          "apps/cmp-provisioning/src/assets"
+        ],
+        "styles": ["apps/cmp-provisioning/src/styles.scss"],
+        "scripts": ["node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"],
+        "customWebpackConfig": {
+          "path": "apps/cmp-provisioning/webpack.config.js"
+        },
+        "commonChunk": false,
+        "buildLibsFromSource": false
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "7mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "5kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-provisioning/webpack.prod.config.js"
+          }
+        },
+        "development": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        },
+        "stage": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "7mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "5kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-provisioning/webpack.prod.config.js"
+          }
+        },
+        "dev": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "7mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "5kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-provisioning/webpack.prod.config.js"
+          }
+        },
+        "local": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true,
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1mb",
+              "maximumError": "4mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "5kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-provisioning/webpack.prod.config.js"
+          }
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@nx/angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "cmp-provisioning:build:production"
+        },
+        "development": {
+          "buildTarget": "cmp-provisioning:build:development"
+        },
+        "stage": {
+          "buildTarget": "cmp-provisioning:build:stage"
+        },
+        "dev": {
+          "buildTarget": "cmp-provisioning:build:dev"
+        },
+        "local": {
+          "buildTarget": "cmp-provisioning:build:local"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4201,
+        "publicHost": "http://localhost:4201",
+        "host": "0.0.0.0",
+        "disableHostCheck": true,
+        "liveReload": true,
+        "hmr": false,
+        "forceEsbuild": false
+      }
+    },
+    "extract-i18n": {
+      "executor": "ngx-build-plus:extract-i18n",
+      "options": {
+        "buildTarget": "cmp-provisioning:build",
+        "extraWebpackConfig": "apps/cmp-provisioning/webpack.config.js"
+      }
+    },
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "apps/cmp-provisioning/**/*.ts",
+          "apps/cmp-provisioning/**/*.html"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/apps/cmp-provisioning"],
+      "options": {
+        "jestConfig": "apps/cmp-provisioning/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/angular:file-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "cmp-provisioning:build",
+        "port": 4201
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "cmp-provisioning:build:development"
+        },
+        "production": {
+          "buildTarget": "cmp-provisioning:build:production"
+        }
+      }
+    }
+  },
+  "tags": []
+}

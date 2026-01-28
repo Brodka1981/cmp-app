@@ -1,0 +1,80 @@
+<div class="dashboard" *transloco="let t; read: 'PROVISIONING_FILE'">
+  <div class="dashboard__content">
+    <span class="fw-bold pb-1">{{
+      t('PROJECT.DETAIL.DASHBOARD.BTN_LABEL.TITLE')
+    }}</span>
+    <div class="dashboard__btnList d-flex flex-column gap-1">
+      @if (checkActionExistOpa(prjActionEnum.Edit)) {
+        <aru-button-custom
+          [id]="'btn-dashboard-edit'"
+          [morningstar]="true"
+          [kind]="'outline'"
+          [disabled]="checkActionDisableOPA(prjActionEnum.Edit)"
+          [contentStart]="{symbol: 'edit'}"
+          [text]="t('PROJECT.DETAIL.DASHBOARD.BTN_LABEL.EDIT_PRJ')"
+          [hasMaxWidth]="false"
+          (handleClickSubmitEvent)="openModalEdit()"></aru-button-custom>
+      }
+      @if (checkActionExistOpa(prjActionEnum.Delete)) {
+        <aru-button-custom
+          #delete
+          [id]="'btn-dashboard-delete'"
+          [morningstar]="true"
+          [kind]="'outline'"
+          [disabled]="checkActionDisableOPA(prjActionEnum.Delete)"
+          [contentStart]="{
+            symbol: 'delete',
+            color: delete.disabled ? 'rgb(140, 140, 140)' : 'rgb(208, 2, 27)'
+          }"
+          [text]="t('PROJECT.DETAIL.DASHBOARD.BTN_LABEL.DELETE_PRJ')"
+          [hasMaxWidth]="false"
+          (handleClickSubmitEvent)="
+            openModalDelete(prjActionEnum.Delete)
+          "></aru-button-custom>
+      }
+    </div>
+  </div>
+</div>
+
+<ng-container *transloco="let t; read: 'PROVISIONING_FILE'">
+  <aru-custom-modal
+    #deleteModal
+    [title]="t('PROJECT.DETAIL.MODALS.DELETE.TITLE')"
+    [btnStylePosition]="'d-flex justify-content-start'"
+    [btnDismissSkin]="'danger'"
+    [btnDismissLabel]="t('PROJECT.DETAIL.MODALS.DELETE.BUTTON_DELETE')"
+    [btnDismissCallBack]="dismissCallBackDelete.bind(this)"
+    [btnCloseLabel]="t('SHARED.MODAL.BTN_LABEL.CANCEL')"
+    [deleteConfirmKeyword]="true">
+    <div class="pb-1">
+      {{ t('PROJECT.DETAIL.MODALS.DELETE.PARAGRAPH') }}
+      <ul class="mt-1 mb-0">
+        <li>
+          {{
+            t('PROJECT.DETAIL.MODALS.DELETE.PROJECT', {
+              projectName: projectDetail.name
+            })
+          }}
+        </li>
+      </ul>
+    </div>
+  </aru-custom-modal>
+</ng-container>
+
+<aru-custom-modal
+  *transloco="let t; read: 'PROVISIONING_FILE'"
+  #editModal
+  [title]="t('PROJECT.DETAIL.MODALS.EDIT.TITLE')"
+  [btnStylePosition]="'d-flex justify-content-start'"
+  [btnDismissLabel]="t('SHARED.MODAL.BTN_LABEL.EDIT_PROJECT')"
+  [btnDismissCallBack]="dismissCallbackEdit.bind(this)"
+  [btnDismissDisabled]="true"
+  [btnCloseCallBack]="closeCallbackEdit.bind(this)"
+  [btnCloseLabel]="t('SHARED.MODAL.BTN_LABEL.CANCEL')"
+  [childTemplate]="editInfo">
+  <ng-template #editInfo>
+    <aru-project-edit-info
+      [projectDetail]="projectDetail"
+      (editFormValue)="setFormDataValue($event)"></aru-project-edit-info>
+  </ng-template>
+</aru-custom-modal>

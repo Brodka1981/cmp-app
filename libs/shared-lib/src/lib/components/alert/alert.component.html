@@ -1,0 +1,19 @@
+<div [ngClass]="isOpen ? 'pb-2' : ''">
+  <aru-message
+    [title]="title"
+    [message]="description"
+    [isOpen]="isOpen"
+    [isClosable]="isClosable"
+    [ghostButton]="ghostButton"
+    [ghostButtonText]="ghostButtonText"
+    [outlinedButton]="outlinedButton"
+    [outlinedButtonText]="outlinedButtonText"
+    [skin]="type"
+    [buttons]="buttons"
+    [contentDirection]="direction"
+    (close)="close($event)"
+    (submit)="submit($event)">
+    <ng-content></ng-content>
+    <p class="mb-0" [innerHTML]="paragraph"></p>
+  </aru-message>
+</div>

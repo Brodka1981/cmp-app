@@ -1,0 +1,20 @@
+.padding-card {
+  padding: 16px 32px 0 32px;
+}
+
+.col-4 {
+  flex: 0 0 calc(33.333% - 1rem);
+  max-width: calc(33.333% - 1rem);
+}
+
+.col-6 {
+  flex: 0 0 calc(50% - .75rem);
+  max-width: calc(50% - .75rem);
+}
+
+.overlay__header__chips {
+  display: flex;
+  flex-flow: wrap;
+  gap: var(--tkn-layout-size-8);
+  margin-bottom: var(--tkn-layout-size-16);
+}

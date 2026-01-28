@@ -1,0 +1,10 @@
+.card-content {
+  display: flex;
+  flex-direction: var(--tkn-layout-grid-columns);
+  align-items: var(--tkn-layout-align-order-start);
+  color: #0397D6;
+}
+
+.textSpace {
+  margin: var(--tkn-layout-spacing-md);
+}

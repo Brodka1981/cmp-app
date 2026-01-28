@@ -1,0 +1,67 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.provisioning {
+  &__header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    @include media-breakpoint-down(md) {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+  &__container {
+    display: flex;
+    flex-direction: column;
+
+    .b-gray {
+      border: 1px solid rgb(var(--tkn-color-gray-200));
+    }
+
+    .section-icon {
+      width: 5rem;
+      margin: auto;
+    }
+    .main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  &__items {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+    @include media-breakpoint-down(md) {
+      flex-direction: column;
+    }
+
+    &--item {
+      width: 230px;
+      text-align: center;
+      align-items: center;
+      display: flex;
+      flex-direction: column;
+
+      .aru-icon {
+        width: 1.7em;
+        height: 1.7em;
+      }
+    }
+  }
+}
+
+.empty-custom-template {
+  &__icon {
+    width: 3rem;
+    margin: auto;
+  }
+  &__title {
+    margin: 0 20%;
+    text-align: center;
+  }
+}

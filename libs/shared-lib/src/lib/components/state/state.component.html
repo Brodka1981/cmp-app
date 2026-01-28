@@ -1,0 +1,9 @@
+<ng-container *transloco="let t">
+  <aru-tag
+    [skin]="skin"
+    [text]="
+      translate
+        ? ((crowdinBase ||'SHELL_FILE.SHARED.RESOURCE.STATE' ) + '.'+text.toUpperCase()| translocoTrimUppercase)
+        : text.toUpperCase()
+    "></aru-tag>
+</ng-container>

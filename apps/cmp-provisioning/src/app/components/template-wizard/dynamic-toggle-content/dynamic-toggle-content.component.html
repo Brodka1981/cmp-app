@@ -1,0 +1,75 @@
+<div [class.d-none]="!fieldset.visible">
+  <div
+    class="widget-toggle-content"
+    [attr.anchor]="this.fieldset.contentKey"
+    *transloco="let t">
+    <div class="pt-1">
+      @if (fieldset.title) {
+        <h4 class="fw-bolder mb-2">
+          {{ t(fieldset.title) }}
+        </h4>
+      }
+      @if (fieldset.description) {
+        <aru-tag
+          [skin]="this.editControl.getRawValue() ? 'dark' : 'default'"
+          [type]="'text'"
+          [text]="t(fieldset.description)" />
+      }
+      @if (fieldset.toggleBtn; as toggleBtn) {
+        <div class="py-2 ms-n2">
+          @if (toggleBtn.visible) {
+            <aru-button-custom
+              [morningstar]="true"
+              [id]="'showContent' + fieldset.contentKey"
+              [skin]="toggleBtn.skin"
+              [kind]="toggleBtn.kind"
+              [text]="t(toggleBtn.label)"
+              (handleClickSubmitEvent)="showContent()" />
+          }
+        </div>
+      }
+    </div>
+    <div [ngClass]="show ? '' : 'd-none'">
+      @for (widget of fieldset.widgets; track widget) {
+        <div>
+          <ng-container
+            aruWidgetHost
+            [sectionIndex]="index"
+            [nestedForm]="currentForm"
+            [widgetParams]="widget"
+            [context]="context" />
+        </div>
+      }
+      @if (showDashboard) {
+        <div class="toggle-content-dashboard__container">
+          @if (fieldset.editableContentBtns; as editBtns) {
+            <div class="toggle-content-dashboard d-flex pb-2 ms-n2">
+              @if (editBtns.confirm; as confirm) {
+                <aru-button-custom
+                  [morningstar]="true"
+                  [id]="'confirmEdit' + fieldset.contentKey"
+                  [skin]="confirm.skin"
+                  [kind]="confirm.kind"
+                  [text]="t(confirm.label)"
+                  [disabled]="confirmDisabled || !this.currentForm?.valid"
+                  (handleClickSubmitEvent)="
+                    confirmEditContent(confirm.callBack)
+                  " />
+              }
+              @if (editBtns.undo; as undo) {
+                <aru-button-custom
+                  [morningstar]="true"
+                  [id]="'undoEdit' + fieldset.contentKey"
+                  [skin]="undo.skin"
+                  [kind]="undo.kind"
+                  [text]="t(undo.label)"
+                  [disabled]="!newEdit"
+                  (handleClickSubmitEvent)="undoEditContent(undo.callBack)" />
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

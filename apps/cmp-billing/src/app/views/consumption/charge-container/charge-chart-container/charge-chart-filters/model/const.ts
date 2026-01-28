@@ -1,0 +1,8 @@
+import {ListItem} from 'shared-lib';
+
+export const timeframes = [
+  //new ListItem("H", "BILLING_FILE.BILLING.CHARGE.CHART.FILTERS.LAST_HOUR"),
+  new ListItem('D', 'BILLING_FILE.BILLING.CHARGE.CHART.FILTERS.LAST_DAY'),
+  new ListItem('W', 'BILLING_FILE.BILLING.CHARGE.CHART.FILTERS.LAST_WEEK'),
+  new ListItem('M', 'BILLING_FILE.BILLING.CHARGE.CHART.FILTERS.LAST_MONTH')
+];

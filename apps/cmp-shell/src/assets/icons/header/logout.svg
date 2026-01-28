@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <g id="logout" transform="translate(-148 -172)">
+    <rect id="Rettangolo_1711" data-name="Rettangolo 1711" width="24" height="24" transform="translate(148 172)" fill="#3d4d59" opacity="0"/>
+    <g id="ic_exit_to_app_24px" transform="translate(148 172)">
+      <path id="Tracciato_557" data-name="Tracciato 557" d="M10.09,15.59,11.5,17l5-5-5-5L10.09,8.41,12.67,11H3v2h9.67ZM19,3H5A2,2,0,0,0,3,5V9H5V5H19V19H5V15H3v4a2,2,0,0,0,2,2H19a2.006,2.006,0,0,0,2-2V5A2.006,2.006,0,0,0,19,3Z" fill="#3d4d59"/>
+    </g>
+  </g>
+</svg>

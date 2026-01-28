@@ -1,0 +1,57 @@
+<ng-container *transloco="let t; read: 'OBSERVABILITY_FILE'">
+  <aru-card-custom
+    class="col-sm-6 col-xs-12 pb-4"
+    [header]="entrie?.name"
+    [hasSymbol]="'web'"
+    [buttons]="buttons"
+    [childTemplate]="summary"
+    (handleSubmitButton)="navigateToMonitoring()">
+    <ng-template #summary>
+      <div class="info-list">
+        <ul class="info-list info-list-left">
+          <li>
+            <span class="info-list__name">
+              {{ t(fileName + '.CARD.VCPU') }}
+            </span>
+            <span class="info-list__value"> {{ entrie?.vCPU }} </span>
+          </li>
+          <hr />
+          <li>
+            <span class="info-list__name">
+              {{ t(fileName + '.CARD.DISK') }}
+            </span>
+            <span class="info-list__value">
+              {{ entrie?.storage }}
+              {{ t('VPC.CARD.UNIT_MEASURE_STORAGE') }}</span
+            >
+          </li>
+          <hr />
+          <li>
+            <span class="info-list__name">
+              {{ t(fileName + '.CARD.POSITION') }}
+            </span>
+            <span class="info-list__value"> {{ entrie?.region }}</span>
+          </li>
+        </ul>
+        <ul class="info-list info-list-right">
+          <li>
+            <span class="info-list__name">
+              {{ t(fileName + '.CARD.RAM') }}
+            </span>
+            <span class="info-list__value">
+              {{ entrie?.ram }} {{ t('VPC.CARD.UNIT_MEASURE_RAM') }}</span
+            >
+          </li>
+          <hr />
+          <li>
+            <span class="info-list__name">
+              {{ t(fileName + '.CARD.VM') }}
+            </span>
+            <span class="info-list__value"> {{ entrie?.vm }}</span>
+          </li>
+          <hr />
+        </ul>
+      </div>
+    </ng-template>
+  </aru-card-custom>
+</ng-container>

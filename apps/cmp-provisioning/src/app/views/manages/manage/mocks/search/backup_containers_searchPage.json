@@ -1,0 +1,75 @@
+{
+  "_id": {
+    "$oid": "68653bdb335bf47e04a95fb3"
+  },
+  "typologyId": "backupContainer",
+  "properties": [
+    {
+      "layout": "header",
+      "title": "PROVISIONING_FILE.PROVISIONING.LAYOUT.HEADER.TITLE.BACKUPAGENTLESS",
+      "actions": [
+        {
+          "action": {
+            "type": "chooseService",
+            "modal": {
+              "button": [
+                {
+                  "label": "PROVISIONING.MANAGE.BACKUPAGENTLESS.ACTIONS.CHOOSE_SERVICE.MODAL.BUTTONS.NEXT"
+                },
+                {
+                  "label": "PROVISIONING.MANAGE.BACKUPAGENTLESS.ACTIONS.CHOOSE_SERVICE.MODAL.BUTTONS.UNDO",
+                  "skin": "primary"
+                }
+              ],
+              "title": "PROVISIONING.MANAGE.BACKUPAGENTLESS.ACTIONS.CHOOSE_SERVICE.MODAL.TITLE",
+              "widget": [
+                {
+                  "layout": "paragraph",
+                  "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.BACKUPAGENTLESS.ACTIONS.CHOOSE_SERVICE.MODAL.PARAGRAPH"
+                },
+                {
+                  "layout": "form",
+                  "elements": [
+                    {
+                      "label": "PROVISIONING_FILE.PROVISIONING.MANAGE.BACKUPAGENTLESS.ACTIONS.CHOOSE_SERVICE.MODAL.FORM_FIELDS.SERVICES.LABEL",
+                      "input": {
+                        "key": "typologyId",
+                        "type": "select",
+                        "required": true,
+                        "placeholder": "PROVISIONING_FILE.PROVISIONING.MANAGE.BACKUPAGENTLESS.ACTIONS.CHOOSE_SERVICE.MODAL.FORM_FIELDS.SERVICES.PLACEHOLDER",
+                        "api": {
+                          "verb": "get",
+                          "service": "deployment",
+                          "url": "/web/backupContainers/availableTypologies"
+                        },
+                        "model": {
+                          "value": "{{ id }}",
+                          "label": "PROVISIONING_FILE.PROVISIONING.MANAGE.BACKUPAGENTLESS.ACTIONS.CHOOSE_SERVICE.NAME.{{ id }}"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ],
+              "callBack": {
+                "action": {
+                  "type": "create",
+                  "typologyId": "{{ typologyId }}"
+                }
+              }
+            }
+          },
+          "label": "PROVISIONING_FILE.PROVISIONING.MANAGE.BACKUPAGENTLESS.ACTIONS.BTN_LABEL.CREATE"
+        }
+      ]
+    },
+    {
+      "layout": "space",
+      "padding": "10px",
+      "margin": ""
+    },
+    {
+      "layout": "table"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+<aru-billing-charge-chart-filters
+  [filtersData]="filtersData"
+  [datasets]="datasets"
+  (toggleChart)="toggleChart($event)"
+  (submitFormData)="getFormData($event)">
+</aru-billing-charge-chart-filters>
+
+@if (loader) {
+  <div *transloco="let t">
+    <aru-card-custom [hasFooter]="false" [childTemplate]="childTemplate">
+      <ng-template #childTemplate>
+        <div class="wrapper-skeleton">
+          <div class="wrapper-skeleton__title">
+            {{ t(chartCard.title) }}
+          </div>
+          <div class="wrapper-skeleton__chart"></div>
+        </div>
+      </ng-template>
+    </aru-card-custom>
+  </div>
+}
+
+@if (!loader) {
+  <cmp-chart-card
+    [chartVisible]="chartVisible"
+    [chartConfig]="chartConfig"
+    [cardConfig]="chartCard"
+    (exportData)="exportData($event)"
+    [headerTemplate]="header">
+    <ng-template #header>
+      <div class="overlay__header__chips">
+        @for (item of chips; track item) {
+          <aru-chip [removable]="false" [disabled]="true" [text]="item.text">
+          </aru-chip>
+        }
+      </div>
+    </ng-template>
+  </cmp-chart-card>
+}

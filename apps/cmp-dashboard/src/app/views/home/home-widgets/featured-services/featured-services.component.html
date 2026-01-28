@@ -1,0 +1,39 @@
+<div class="featured-services" *transloco="let t">
+  <div class="featured-services__title">
+    {{ t('DASHBOARD_FILE.CAROUSEL.TITLE') }}
+  </div>
+  @if (show) {
+    <cmp-carousel
+      [slidesPerView]="3"
+      [spaceBetween]="2"
+      [paginationOutside]="true"
+      [childTemplate]="template">
+      <ng-template #template>
+        @for (card of data; track card) {
+          <div class="featured-services__card">
+            <div [ngStyle]="getStyleImg(card)">
+              <div [ngStyle]="getStyleContainer(card)">
+                <div [ngStyle]="getStyleTitle(card)">
+                  {{ t(card.title) }}
+                </div>
+                <div [ngStyle]="getStyleDes(card)">
+                  {{ t(card.description) }}
+                </div>
+                <div [ngStyle]="getStyleBtn(card)">
+                  <aru-button-custom
+                    (click)="handleBtnConfig(card)"
+                    [morningstar]="true"
+                    [id]="'featuredS-btn-' + card.id"
+                    [kind]="'solid'"
+                    [skin]="'light'"
+                    [text]="t(card.btn.title)">
+                  </aru-button-custom>
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </ng-template>
+    </cmp-carousel>
+  }
+</div>

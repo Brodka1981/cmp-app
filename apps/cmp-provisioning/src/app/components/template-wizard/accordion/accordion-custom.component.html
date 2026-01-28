@@ -1,0 +1,119 @@
+<div class="accordion pb-2" *transloco="let t">
+  <div class="accordion-item" [ngClass]="isOpen ? 'open' : ''">
+    <div
+      class="accordion-header d-flex justify-content-between align-items-center py-3"
+      [attr.id]="'heading' + index"
+      [ngClass]="!isOpen ? 'collapsed' : ''">
+      <span class="aru-fs-xl fw-bold accordion-heading__title">
+        <span> {{ this.setAccordionNumber() }}{{ t(stepData.title) }} </span>
+        @if (!isOpen) {
+          @if (stepValid && onceOpened && confirmed) {
+            <aru-symbol
+              [symbol]="'input-check'"
+              [size]="'lg'"
+              [color]="'#09800F'" />
+          }
+          <!-- second case is for "edit/duplicate" when widget has error on load -->
+          @if (
+            (stepValid === false && this.hasErrors) ||
+            (stepValid === false &&
+              confirmed &&
+              !warning &&
+              this.manageController.isFullLoaded)
+          ) {
+            <aru-symbol
+              [symbol]="'input-semantic-danger'"
+              [size]="'lg'"
+              [color]="'#D0021B'"
+              [kind]="'duotone'" />
+          }
+          @if (stepValid === false && warning && confirmed) {
+            <aru-symbol
+              [symbol]="'input-semantic-warning'"
+              [size]="'lg'"
+              [color]="'#f5a623'"
+              [kind]="'duotone'" />
+          }
+        }
+      </span>
+
+      <div class="d-flex align-items-center gap-2">
+        @if (!isOpen && onceOpened && accordionData && !warning) {
+          <aru-accordion-summary
+            [parsingMode]="this.mode"
+            [accordionData]="accordionData"
+            [widgets]="stepData.widget"
+            [index]="index" />
+        }
+        @if (!isOpen && onceOpened) {
+          <aru-button-custom
+            [id]="'btn-accordion-edit-' + index"
+            [morningstar]="true"
+            [kind]="'ghost'"
+            [text]="
+              this.contentEditable
+                ? t('PROVISIONING_FILE.SHARED.PROVISIONING.EDIT')
+                : t('PROVISIONING_FILE.SHARED.PROVISIONING.DETAIL')
+            "
+            (handleClickSubmitEvent)="updateCurrentStep(index)" />
+        }
+      </div>
+    </div>
+    <div
+      class="accordion-collapse"
+      [id]="'collapse-' + index"
+      [@toggleCollapse]="isOpen"
+      (@toggleCollapse.done)="scrollToAnchor($event)"
+      (@toggleCollapse.start)="cancelOthersNotConfirmedChange()">
+      <div class="accordion-body pt-1" #accordionBody>
+        <div class="widget">
+          @for (item of stepData.widget; track item; let i = $index) {
+            <div>
+              <ng-container
+                aruWidgetHost
+                [sectionIndex]="index"
+                [widgetParams]="item"></ng-container>
+            </div>
+          }
+        </div>
+        @if (
+          (index < stepLength - 1 && !externalButtonSubmit) ||
+          externalButtonSubmit
+        ) {
+          <div
+            class="accordion-body--footer"
+            [class.d-none]="
+              !this.contentEditable && this.mode != ManageMode.Create
+            ">
+            @if (this.mode == ManageMode.Create) {
+              <aru-button-custom
+                [id]="'btn-next-collapse-' + index"
+                [morningstar]="true"
+                [kind]="'outline'"
+                [disabled]="!stepValid"
+                [text]="t('PROVISIONING_FILE.PROVISIONING.BTN.NEXT')"
+                (handleClickSubmitEvent)="openNext(index)" />
+            }
+            @if (this.mode != ManageMode.Create && this.contentEditable) {
+              <aru-button-custom
+                [id]="'btn-confirm-' + index"
+                [morningstar]="true"
+                [kind]="'outline'"
+                [disabled]="!(stepValid && stepValueOnChange)"
+                [text]="t('PROVISIONING_FILE.PROVISIONING.BTN.CONFIRM')"
+                (handleClickSubmitEvent)="confirm()" />
+              <aru-button-custom
+                [id]="'btn-undo-' + index"
+                [morningstar]="true"
+                [kind]="'ghost'"
+                [disabled]="!stepDirty"
+                [text]="t('PROVISIONING_FILE.PROVISIONING.BTN.CANCEL')"
+                (handleClickSubmitEvent)="cancel()" />
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+  <ng-container #hostConfirmComponent />
+</div>

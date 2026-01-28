@@ -1,0 +1,17 @@
+<aru-input-wrap
+  [header]="header"
+  [errorMessage]="errorMessage"
+  class="w-100 mb-{{ marginBottom }}">
+  <ng-content></ng-content>
+  @if (footer && state !== 'danger') {
+    <aru-text
+      style="
+        margin-top: var(--tkn-layout-spacing-xs);
+        display: block;
+        --aru-text-color-default: var(--tkn-color-neutral-600);
+      "
+      [size]="'sm'">
+      {{ footer }}
+    </aru-text>
+  }
+</aru-input-wrap>

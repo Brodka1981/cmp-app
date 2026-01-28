@@ -1,0 +1,10 @@
+@for (widget of template.properties; track widget; let i = $index) {
+  <div>
+    <div
+      aruWidgetHost
+      [sectionIndex]="i"
+      [widgetParams]="widget"
+      [reload]="widget.reload"></div>
+  </div>
+}
+<aru-custom-folder-modal #customFolderModal> </aru-custom-folder-modal>

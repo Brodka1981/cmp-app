@@ -1,0 +1,19 @@
+<ng-container *transloco="let t; read: 'BILLING_FILE'">
+  <div>
+    @if (!data?.dataSection) {
+      <aru-title [text]="t('BILLING.CHARGE.TITLE')" [titleTag]="2"></aru-title>
+    }
+    @if (data?.dataSection) {
+      <aru-alert
+        class="charge-alert"
+        [description]="t('BILLING.ALERT_MFE')"
+        [type]="'info'">
+      </aru-alert>
+    }
+    <aru-billing-charge-chart-container
+      [data]="data"></aru-billing-charge-chart-container>
+    @if (!data?.dataSection) {
+      <aru-billing-charge-list [data]="data"></aru-billing-charge-list>
+    }
+  </div>
+</ng-container>

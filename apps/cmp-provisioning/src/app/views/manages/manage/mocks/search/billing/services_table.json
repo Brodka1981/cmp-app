@@ -1,0 +1,326 @@
+{
+  "_id": {
+    "$oid": "670d12ec8ed928f36f303520"
+  },
+  "entity": "services",
+  "api": {
+    "endpoint": "/services/search?projection=table&active=true&api-version=1.0",
+    "verb": "get",
+    "service": "billingservice",
+    "parameters": {
+      "page": 0,
+      "limit": 8,
+      "filters": [],
+      "orders": [],
+      "search": "",
+      "dataLimits": [
+        {
+          "name": "8",
+          "Value": 8
+        },
+        {
+          "name": "15",
+          "Value": 15
+        },
+        {
+          "name": "25",
+          "Value": 25
+        },
+        {
+          "name": "50",
+          "Value": 50
+        }
+      ]
+    }
+  },
+  "filters": {
+    "data": [
+      {
+        "key": "category",
+        "name": "BILLING.SERVICE.LIST_TABLE.HEADER_COLUMN.CATEGORY",
+        "path": "category",
+        "type": "objectId_single_value",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "billingservice",
+            "endpoint": "/services/select?field=category&active=true&api-version=1.0",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 1,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "tipology",
+        "name": "BILLING.SERVICE.LIST_TABLE.HEADER_COLUMN.TIPOLOGY",
+        "path": "tipology",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "billingservice",
+            "endpoint": "/services/select?field=typology&active=true&api-version=1.0",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "billingFrequency",
+        "name": "BILLING.SERVICE.LIST_TABLE.HEADER_COLUMN.BILLING_FREQUENCY",
+        "path": "billingFrequency",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "billingservice",
+            "endpoint": "/services/select?field=billingFrequency&active=true&api-version=1.0",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "firstActivation",
+        "name": "BILLING.SERVICE.LIST_TABLE.HEADER_COLUMN.FIRST_ACTIVATION",
+        "path": "firstActivation",
+        "type": "datetime",
+        "nameTranslate": true,
+        "filter_type": "calendar",
+        "filter_function": "between",
+        "filter_options": {
+          "items": {
+            "endPoint": null,
+            "data": [
+              {
+                "key": "1",
+                "name": "calendar",
+                "nameTranslate": false,
+                "disabled": true,
+                "manageType": null,
+                "type": "calendar",
+                "minDate": "",
+                "maxDate": ""
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.DATE_PLACEHOLDER",
+          "state": "default",
+          "singleDatePicker": false,
+          "isDisabled": false
+        },
+        "readFE": true
+      }
+    ],
+    "search": {
+      "keys": ["category"],
+      "name": "FILTER_TABLE.SEARCH_PLACEHOLDER"
+    },
+    "manageColumns": true,
+    "loadContext": true,
+    "selectionType": "none"
+  },
+  "multipleActions": [
+    {
+      "name": "BILLING.XLS",
+      "key": "export",
+      "endpoint": "/api/v1/user/deployments/typology/{typologyId}/export-deployments",
+      "service": "deployment",
+      "verb": "get",
+      "tame": null,
+      "disabled": false,
+      "opaPropertyName": null
+    }
+  ],
+  "excelOptions": {
+    "rows": []
+  },
+  "columns": [
+    {
+      "label": "BILLING.SERVICE.LIST_TABLE.HEADER_COLUMN.NAME",
+      "flexGrow": 2,
+      "width": 100,
+      "frozenLeft": true,
+      "frozenRight": false,
+      "key": "name",
+      "refactorValue": null,
+      "sort": true,
+      "type": "link",
+      "optionsType": {
+        "opaKey": "resourceDetail"
+      },
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": []
+    },
+    {
+      "label": "BILLING.SERVICE.LIST_TABLE.HEADER_COLUMN.CATEGORY",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "category",
+      "refactorValue": false,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "BILLING.SERVICE.LIST_TABLE.HEADER_COLUMN.TIPOLOGY",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "typology",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "BILLING.SERVICE.LIST_TABLE.HEADER_COLUMN.BILLING_FREQUENCY",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "billingFrequency",
+      "refactorValue": null,
+      "sort": true,
+      "type": "date",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "BILLING.SERVICE.LIST_TABLE.HEADER_COLUMN.FIRST_ACTIVATION",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "firstActivation",
+      "refactorValue": null,
+      "sort": true,
+      "type": "date",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    }
+  ],
+  "actions": [],
+  "emptyTemplate": {
+    "titles": [
+      {
+        "label": "BILLING.SERVICE.EMPTY_TEMPLATE_TABLE.ACTIVE_SERVICES.TITLE.ROW_1",
+        "classCustom": "fw-bold"
+      },
+      {
+        "label": "BILLING.SERVICE.EMPTY_TEMPLATE_TABLE.ACTIVE_SERVICES.TITLE.ROW_2",
+        "classCustom": ""
+      }
+    ],
+    "icon": "activity-log"
+  },
+  "modal": {}
+}

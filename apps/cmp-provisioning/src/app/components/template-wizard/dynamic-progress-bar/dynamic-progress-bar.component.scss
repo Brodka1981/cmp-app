@@ -1,0 +1,8 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+:host {
+  @include media-breakpoint-up(md) {
+    width: 18%;
+    display: block;
+  }
+}

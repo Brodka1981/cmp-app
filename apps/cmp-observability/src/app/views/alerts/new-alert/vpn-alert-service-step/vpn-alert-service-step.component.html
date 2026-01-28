@@ -1,0 +1,44 @@
+<ng-container *transloco="let t; read: 'OBSERVABILITY_FILE'">
+  <div class="row">
+    <div class="col-md-4">
+      <cmp-select-box
+        [label]="
+          t(
+            'ALERTS.ACCORDIONS.SERVICE.FORM.PARENT.' +
+              vpcTypologyId.toUpperCase()
+          )
+        "
+        [items]="vpcOptions"
+        [formControl]="resourceIdFormControl"
+        (ngModelChange)="onVpcSelect($event)"
+        [localizeItems]="false" />
+    </div>
+  </div>
+
+  @if (vpcIdSelected) {
+    <div class="row">
+      <div class="mb-2">
+        <aru-cmp-text
+          [text]="t('ALERTS.ACCORDIONS.SERVICE.FORM.SERVICE_NAME')"
+          [weight]="'bold'" />
+      </div>
+      <aru-alert
+        [type]="'info'"
+        [description]="
+          t('ALERTS.ACCORDIONS.SERVICE.FORM.PARENT.VPN_INFO_TEXT')
+        " />
+      <div class="col-md-4">
+        <cmp-input-lookup
+          [items]="vpnTunnelsOptions"
+          [isOpen]="true"
+          [isSearchable]="true"
+          [selectAllText]="vpnTunnelSelected.toString()"
+          [selectAll]="false"
+          [chosenChoiceType]="'checkbox'"
+          [multiple]="true"
+          [(ngModel)]="vpnTunnelSelected">
+        </cmp-input-lookup>
+      </div>
+    </div>
+  }
+</ng-container>

@@ -1,0 +1,171 @@
+@if (!loader) {
+  <div
+    class="widget__form--cards pb-3"
+    *transloco="let t"
+    [ngClass]="{'d-none': fieldset.hidden}">
+    @if (fieldControl) {
+      <div class="form-group l-col2" [formGroup]="formGroupRef">
+        @for (
+          inputField of fieldset.elements;
+          track inputField;
+          let f = $index
+        ) {
+          <cmp-input-card
+            #baseInputCard
+            [attr.w-readOnly]="inputField.input.disabled || false"
+            [formControlName]="inputField.input.key"
+            [cardInputValue]="inputField.input.value"
+            [checked]="
+              fieldChecked === inputField.input.value &&
+              fieldChecked === fieldControl.value
+            "
+            [isDisabled]="inputField.input.disabled"
+            [type]="'radio'"
+            (onCardSelected)="
+              onCardsSelected(
+                $event,
+                inputField.input.value,
+                inputField.input.disabled,
+                inputField.input.key
+              )
+            ">
+            <div
+              class="content-top"
+              (click)="
+                onCardsSelected(
+                  $event,
+                  inputField.input.value,
+                  inputField.input.disabled,
+                  inputField.input.key
+                )
+              ">
+              <!-- ICON -->
+              @if (inputField.icon) {
+                <img
+                  class="icon"
+                  [alt]="inputField.input.shortLabel"
+                  [src]="inputField.icon" />
+              }
+              <h4
+                class="aru-fs-md fw-bolder mb-0"
+                [class.text-primary]="baseInputCard?.checked">
+                {{
+                  inputField.label
+                    | translocoTrimUppercase: inputField.labelParams
+                }}
+              </h4>
+              <!-- BADGE -->
+              @if (inputField.input.recommended) {
+                <aru-badge-custom
+                  [bgColor]="'bg-blue-gradient text-uppercase mb-1'"
+                  [text]="t('PROVISIONING_FILE.PROVISIONING.BTN.RECCOMENDED')">
+                </aru-badge-custom>
+              }
+              @if (inputField.description || inputField.subLabel) {
+                <div class="d-flex flex-column">
+                  @if (inputField.description) {
+                    <span class="aru-fs-sm"
+                      >{{
+                        inputField.description
+                          | translocoTrimUppercase: inputField.descriptionParams
+                      }}
+                    </span>
+                  }
+                  @if (inputField.paragraph) {
+                    <span class="aru-fs-sm mb-1"
+                      >{{ inputField.paragraph | translocoTrimUppercase }}
+                    </span>
+                  }
+                  @if (inputField.subLabel; as subLabel) {
+                    <span class="text-primary aru-fs-sm fw-bolder">
+                      {{
+                        subLabel.type == 'currency'
+                          ? (subLabel?.params?.label
+                            | translocoTrimUppercase
+                              : {
+                                  value:
+                                    subLabel?.params?.value
+                                    | currencyFormat: subLabel?.params?.currency
+                                })
+                          : t(subLabel.value ?? subLabel)
+                      }}
+                    </span>
+                  }
+                </div>
+              }
+              <div
+                [ngClass]="
+                  inputField.reversePricePosition
+                    ? 'd-flex flex-column-reverse gap-1'
+                    : ''
+                ">
+                <!-- PRICE -->
+                @if (inputField.price; as price) {
+                  @if (price.badge; as badge) {
+                    <aru-badge-custom
+                      [bgColor]="'bg-green-gradient text-uppercase mb-1'"
+                      [text]="t(badge.label, badge)">
+                    </aru-badge-custom>
+                  }
+                  @if (price) {
+                    <div class="d-flex flex-column">
+                      @if (price.current; as current) {
+                        <span
+                          class="text-nowrap"
+                          [class.text-primary]="price.style === 'primary'"
+                          [ngClass]="price.bold ? 'aru-fs-sm fw-bolder' : ''">
+                          {{
+                            current.label
+                              | translocoTrimUppercase
+                                : {
+                                    value:
+                                      +current.value
+                                      | currencyFormat: current.currency
+                                  }
+                          }}
+                        </span>
+                      }
+                      @if (price.oldValue; as oldValue) {
+                        <ng-container class="aru-fs-xs text-muted text-nowrap">
+                          @if (oldValue.value) {
+                            <span>
+                              {{
+                                oldValue.label
+                                  | translocoTrimUppercase
+                                    : {
+                                        value:
+                                          +oldValue.value
+                                          | currencyFormat: oldValue.currency
+                                      }
+                              }}
+                            </span>
+                          }
+                        </ng-container>
+                      }
+                    </div>
+                  }
+                }
+                @if (inputField.list) {
+                  <div class="text-list pt-2">
+                    @for (info of inputField.list; track info) {
+                      <span>
+                        @if (info.label ?? info; as label) {
+                          {{ label | translocoTrimUppercase: info }}
+                        }
+                      </span>
+                    }
+                  </div>
+                }
+              </div>
+            </div>
+          </cmp-input-card>
+        }
+      </div>
+    }
+  </div>
+} @else {
+  <aru-spinner-custom
+    class="d-flex justify-content-center mb-3"
+    [width]="'1.3rem'"
+    [height]="'1.3rem'"></aru-spinner-custom>
+}

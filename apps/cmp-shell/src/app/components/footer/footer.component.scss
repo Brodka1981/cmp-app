@@ -1,0 +1,28 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.footer-label {
+  color: #666666;
+  font-weight: bold;
+  &__info {
+    font-weight: 400;
+  }
+  &__link {
+    font-weight: 400;
+  }
+  &__consip {
+    display: flex;
+    justify-content: center;
+    font-weight: bold;
+    color: #666666;
+    padding-bottom: 12px;
+  }
+}
+
+:host {
+  width: 100%;
+  display: grid;
+  justify-content: center;
+  align-items: center;
+  min-height: 80px;
+  border-top: 1px solid #dddddd;
+}

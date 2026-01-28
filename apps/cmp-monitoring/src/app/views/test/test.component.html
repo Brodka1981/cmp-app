@@ -1,0 +1,87 @@
+<div class="row">
+  <div class="col-6">
+    <cmp-input-buttons
+      label="MONITORING_FILE.MONITORING.FILTERS.TIME.TEXT"
+      [items]="items"
+      buttonSelectedKind="primary"
+      [(ngModel)]="template.singleValue"></cmp-input-buttons>
+
+    <cmp-input-buttons
+      label="MONITORING_FILE.MONITORING.FILTERS.TIME.TEXT"
+      [items]="items"
+      buttonColor="primary"
+      [(ngModel)]="template.multipleValue"
+      size="lg"></cmp-input-buttons>
+
+    <cmp-input-calendar-range
+      label="MONITORING_FILE.MONITORING.FILTERS.TIME.TEXT"
+      [(ngModel)]="template.dateValue">
+    </cmp-input-calendar-range>
+
+    <cmp-select-box
+      label="MONITORING_FILE.MONITORING.FILTERS.TIME.TEXT"
+      [(ngModel)]="template.selectValue"
+      [items]="selectItems"
+      [hasStateSymbol]="true"
+      size="lg">
+    </cmp-select-box>
+
+    <!--      <cmp-select-box-multi-->
+    <!--      label="MONITORING_FILE.MONITORING.FILTERS.TIME.TEXT"-->
+    <!--      [(ngModel)]="template.selectMultiValue"-->
+    <!--      [items]= "selectItems"-->
+    <!--      size="lg"-->
+    <!--      >-->
+    <!--      </cmp-select-box-multi>-->
+
+    <cmp-input-int [(ngModel)]="template.int" label="Int" size="lg">
+    </cmp-input-int>
+
+    <button (click)="changeMulti()">Change Multiple</button>
+
+    <button (click)="reset()" class="mt-5">Reset</button>
+    <p>{{ template | json }}</p>
+  </div>
+  <div class="col-6" [formGroup]="form">
+    <cmp-select-box
+      label="MONITORING_FILE.MONITORING.FILTERS.TIME.TEXT"
+      errorLabel="Label errore custom"
+      formControlName="selectValue"
+      [items]="selectItems"
+      [hasStateSymbol]="true"
+      size="lg">
+    </cmp-select-box>
+
+    <!--    <cmp-select-box-multi-->
+    <!--    label="MONITORING_FILE.MONITORING.FILTERS.TIME.TEXT"-->
+    <!--    formControlName="selectMultiValue"-->
+    <!--    [items]= "selectItems"-->
+    <!--    size="lg"-->
+    <!--    >-->
+    <!--    </cmp-select-box-multi>-->
+
+    <cmp-input-string formControlName="text" label="Singleline" size="lg">
+    </cmp-input-string>
+
+    <cmp-input-string
+      formControlName="textMultiline"
+      [multiline]="true"
+      label="Multiline"
+      size="lg">
+    </cmp-input-string>
+
+    <cmp-input-int formControlName="int" label="Intero" size="lg">
+    </cmp-input-int>
+
+    <cmp-input-decimal formControlName="decimal" label="Decimale" size="lg">
+    </cmp-input-decimal>
+
+    <button (click)="reset()" class="mt-5">Reset</button>
+    <p>{{ form.value | json }}</p>
+  </div>
+</div>
+<div class="row mt-5">
+  <div class="col-12">
+    <button (click)="openModal()" class="">ApriModale</button>
+  </div>
+</div>

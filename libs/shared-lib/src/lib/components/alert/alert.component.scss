@@ -1,0 +1,5 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+:host {
+  font-family: var(--tkn-typo-family-primary);
+}

@@ -1,0 +1,41 @@
+<ng-container *transloco="let t; read: 'BILLING_FILE'">
+  <aru-billing-charge-container [data]="data"></aru-billing-charge-container>
+  <div class="dataTables_wrapper mt-3 mb-4">
+    <div class="charge-title">
+      <aru-title
+        [text]="t('BILLING.CHARGE.TITLE_2')"
+        [titleTag]="3"></aru-title>
+    </div>
+    <aru-table-master
+      [id]="'table-master-billing-' + tableData.tableTemplateId"
+      [readTransloco]="readTransloco"
+      [parameters]="parameters"
+      [template]="configTable"
+      [tableData]="tableData"
+      (handleTableActions)="getChargeDetail($event)"
+      (handleRows)="handleRow($event)">
+    </aru-table-master>
+  </div>
+
+  <aru-card-custom
+    [buttons]="buttons"
+    [childTemplate]="chargeTemplate"
+    (handleSubmitButton)="toggleModal()">
+    <ng-template #chargeTemplate>
+      <div class="card-flex-container">
+        <aru-title
+          [titleTag]="4"
+          [text]="
+            t('BILLING.CHARGE_SUM_CARD.TITLE') + ' (' + numberOfCharges + ')'
+          ">
+        </aru-title>
+        <aru-title
+          class="card-content"
+          [titleTag]="4"
+          [text]="
+            totalPriceSum | currencyFormat: user?.currency || 'EUR' | whitespace
+          "></aru-title>
+      </div>
+    </ng-template>
+  </aru-card-custom>
+</ng-container>

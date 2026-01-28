@@ -1,0 +1,42 @@
+<ng-container *transloco="let t">
+  @for (error of errors | keyvalue; track error) {
+    <div class="mt-1">
+      @switch ($any(error.key).toString()) {
+        @case ('errorBe') {
+          @for (errorBe of $any(error.value); track errorBe) {
+            <span
+              [innerHTML]="
+                interpolateOnErrorBe(errorBe.errorLabel)
+                  | translocoTrimUppercase: errorBe.params
+              "></span>
+          }
+        }
+        @case ('minlength') {
+          {{
+            t(errorMessagesFE.minlength, {
+              minLength:
+                $any(error.value)?.['requiredLength'] || $any(error.value)
+            })
+          }}
+        }
+        @case ('pattern') {
+          <span
+            [innerHTML]="
+              t(errorMessagesFE?.pattern, {
+                character:
+                  $any(error.value).characterError ||
+                  $any(error.value).character
+              })
+            "></span>
+        }
+        @default {
+          <span
+            [innerHTML]="
+              t(errorMessagesFE?.[$any(error.key)], $any(error.value))
+            ">
+          </span>
+        }
+      }
+    </div>
+  }
+</ng-container>

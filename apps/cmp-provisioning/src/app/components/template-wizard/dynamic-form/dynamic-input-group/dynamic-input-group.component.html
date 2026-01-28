@@ -1,0 +1,64 @@
+<ng-container *transloco="let t">
+  <div
+    class="w-input-groups__container mb-3"
+    [class.d-none]="inputGroupAttributes?.hidden">
+    @if (inputGroupAttributes.label) {
+      <label class="form-label"
+        >{{ t(inputGroupAttributes.label) }}
+        @if (inputGroupAttributes.optionLabel) {
+          <span class="optional-label">
+            {{ t(inputGroupAttributes.optionLabel) }}
+          </span>
+        }
+      </label>
+    }
+    <div
+      class="d-flex w-input-groups"
+      [ngClass]="
+        inputGroupAttributes?.direction === 'vertical'
+          ? 'flex-column'
+          : 'flex-row gap-4'
+      ">
+      @for (
+        inputField of inputGroupAttributes.elements;
+        track inputField;
+        let elIndex = $index
+      ) {
+        <div [class.item-separator]="inputGroupAttributes.slashSeparator">
+          <aru-dynamic-input-wrapper
+            [inputAttributes]="inputField"
+            [index]="index"
+            [formRef]="inputGroupForm"
+            [context]="context"
+            (outputEvent)="handleFieldOutput($event)" />
+        </div>
+      }
+      @if (beValidationPending) {
+        <aru-spinner-custom
+          [class.vertical]="inputGroupAttributes?.direction === 'vertical'"
+          class="valid-spinner"
+          [width]="'1rem'"
+          [height]="'1rem'" />
+      }
+    </div>
+
+    @if (!this.errors && inputGroupAttributes.info) {
+      <aru-text
+        style="
+          margin-top: var(--tkn-layout-spacing-xs);
+          display: block;
+          --aru-text-color-default: var(--tkn-color-neutral-600);
+        "
+        [size]="'sm'"
+        [innerHTML]="
+          t(inputGroupAttributes.info, inputGroupAttributes.infoFillParams)
+        "></aru-text>
+    } @else {
+      <aru-dynamic-errors
+        class="invalid-feedback mt-0 d-block"
+        [errors]="errors"
+        [errorMessagesFE]="inputGroupAttributes.errors">
+      </aru-dynamic-errors>
+    }
+  </div>
+</ng-container>

@@ -1,0 +1,10 @@
+<ng-container *transloco="let t; read: readTransloco">
+  <div class="dataTables_wrapper mt-3 mb-4">
+    <aru-table-master
+      [id]="'table-master-billing-' + tableData.tableTemplateId"
+      [readTransloco]="readTransloco"
+      [tableData]="tableData"
+      [parameters]="parameters">
+    </aru-table-master>
+  </div>
+</ng-container>

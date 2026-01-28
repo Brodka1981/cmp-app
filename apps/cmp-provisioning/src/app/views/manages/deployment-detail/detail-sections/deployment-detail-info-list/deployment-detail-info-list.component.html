@@ -1,0 +1,160 @@
+<ng-container *transloco="let t">
+  @if (infoList) {
+    <ul
+      class="info-list"
+      aruEqualizerWH
+      [sizeRef]="'width'"
+      [classRef]="'info-list__name'"
+      [styleRef]="'flex-basis'">
+      @for (infoItem of infoList; track infoItem; let infoIndex = $index) {
+        @if (
+          infoItem.showElement !== false && infoItem.hiddenElement !== true
+        ) {
+          <li>
+            @if (infoItem.layout) {
+              <div
+                class="info-list__layout"
+                aruWidgetHost
+                [sectionIndex]="infoIndex"
+                [widgetParams]="infoItem"></div>
+            } @else {
+              <span class="info-list__name">{{ t(infoItem.label) }}</span>
+              <container-element>
+                @switch (infoItem.type) {
+                  <!-- state  -->
+                  @case ('state') {
+                    <div class="info-list__value">
+                      <aru-state
+                        [text]="infoItem.value"
+                        [skin]="infoItem.badge" />
+                    </div>
+                  }
+                  <!-- text  -->
+                  @case ('text') {
+                    <span class="info-list__value">{{
+                      infoItem?.translate
+                        ? t(infoItem.value | uppercase)
+                        : (infoItem.value | translocoTrimUppercase)
+                    }}</span>
+                  }
+                  <!-- id  -->
+                  @case ('id') {
+                    @if (infoItem.applyDash) {
+                      <span
+                        class="info-list__value"
+                        [aruIdDash]="infoItem.value"></span>
+                    } @else {
+                      <span class="info-list__value">{{ infoItem.value }}</span>
+                    }
+                  }
+                  <!-- location  -->
+                  @case ('location') {
+                    <div class="info-list__icon-value">
+                      <img class="icon" [src]="infoItem.attributes.icon" />
+                      <span>{{ infoItem.attributes.value }}</span>
+                    </div>
+                  }
+                  <!-- tag  -->
+                  @case ('tag') {
+                    @for (tag of infoItem.value; track tag; let i = $index) {
+                      <aru-badge-custom [bgColor]="'bg-black'" [text]="tag" />
+                    }
+                  }
+                  <!-- Count  -->
+                  @case ('count') {
+                    <span class="info-list__value">
+                      {{ infoItem.value.length }}
+                    </span>
+                  }
+                  <!-- onoff  -->
+                  @case ('onoff') {
+                    <span
+                      class="info-list__value"
+                      [ngClass]="
+                        infoItem.value ? 'text-success' : 'text-danger'
+                      "
+                      >{{
+                        t(
+                          'PROVISIONING_FILE.SHARED.STATE.' +
+                            (infoItem.value ? 'ACTIVE' : 'NOT_ACTIVE')
+                        )
+                      }}</span
+                    >
+                  }
+                  <!-- yesno  -->
+                  @case ('yesno') {
+                    <span
+                      class="info-list__value"
+                      [ngClass]="
+                        infoItem.value ? 'text-success' : 'text-danger'
+                      "
+                      >{{
+                        t(
+                          'PROVISIONING_FILE.SHARED.STATE.' +
+                            (infoItem.value ? 'TRUE' : 'FALSE')
+                        )
+                      }}</span
+                    >
+                  }
+                  <!-- Date  -->
+                  @case ('date') {
+                    <span class="info-list__value">
+                      {{ infoItem.value | localizedDate: 'dd/MM/yyyy' }}
+                    </span>
+                  }
+                  @default {}
+                }
+              </container-element>
+              @if (infoItem.extraWidgets; as widgets) {
+                @for (widget of widgets; track widget) {
+                  <container-element>
+                    @switch (widget.type) {
+                      <!-- symbol  -->
+                      @case ('symbol') {
+                        @if (widget.data; as symbol) {
+                          @if (symbol.showIf && symbol.showIf !== 'undefined') {
+                            <aru-symbol
+                              class="ps-1"
+                              [symbol]="symbol.icon"
+                              [size]="'md'"
+                              [color]="symbol.color">
+                            </aru-symbol>
+                          }
+                        }
+                      }
+                      <!-- link  -->
+                      @case ('link') {
+                        @if (widget.data; as link) {
+                          <a
+                            (click)="openTab(link.anchor, $event)"
+                            class="link ps-1 fw-light"
+                            href="#"
+                            [attr.id]="'info-link-' + infoIndex">
+                            {{ t(link.label) }}
+                          </a>
+                        }
+                      }
+                      <!-- progress-bar  -->
+                      @case ('progress-bar') {
+                        @if (widget.data; as progressConfig) {
+                          <div class="progess-container">
+                            <aru-progress-bar
+                              [condition]="progressConfig?.condition"
+                              [progress]="progressConfig.progress"
+                              [hasLabel]="
+                                progressConfig.hasLabel
+                              "></aru-progress-bar>
+                          </div>
+                        }
+                      }
+                    }
+                  </container-element>
+                }
+              }
+            }
+          </li>
+        }
+      }
+    </ul>
+  }
+</ng-container>

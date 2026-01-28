@@ -1,0 +1,108 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.header {
+  display: flex;
+  flex-wrap: nowrap;
+  margin-bottom: 10px;
+  align-items: center;
+  &__icon {
+    position: relative;
+    left: -12px;
+    display: inline-block;
+    border-radius: 3px 0 0 3px;
+    background-color: transparent;
+  }
+  &__label {
+    padding-left: 10px;
+  }
+  &__button {
+    color: $tkn-color-gray-800;
+    height: 50px;
+    cursor: pointer;
+    &:hover {
+      color: $tkn-color-primary-500;
+    }
+  }
+  &__date {
+    font-family: Lato;
+    padding-left: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.15;
+    color: rgb(var(--tkn-color-secondary-500));
+  }
+  .dropdown {
+    .dropdown-toggle {
+      font-family: Lato;
+      text-decoration: none;
+      padding-left: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.15;
+      color: rgb(var(--tkn-color-secondary-500));
+
+      &:after {
+        display: none;
+      }
+      &:hover {
+        color: rgb(var(--tkn-color-secondary-interactive-hover));
+      }
+    }
+    .show {
+      color: rgb(var(--tkn-color-secondary-interactive-hover));
+    }
+  }
+
+  .dropdown-menu {
+    color: $tkn-color-gray-900 !important;
+    transform: translate(-19px, 52px) !important;
+    box-shadow: 0px 2px 8px #00000026;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    margin-top: -10px !important;
+    min-width: 350px;
+    li {
+      a {
+        padding-left: 0;
+      }
+    }
+  }
+}
+
+.banner {
+  padding-top: 1rem;
+}
+
+.content-sortable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  .form-check-input {
+    margin-right: 10px;
+  }
+}
+
+.icon-sortable {
+  img {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.managed-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 20px 0 0;
+  .hr-divider {
+    width: 100%;
+    width: -webkit-fill-available;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .header {
+    justify-content: end;
+  }
+}

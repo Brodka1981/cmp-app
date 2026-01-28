@@ -1,0 +1,38 @@
+@if (!morningstar) {
+  <button
+    (click)="onClick()"
+    class="{{ class }}"
+    type="{{ type }}"
+    style="{{ style }}"
+    [disabled]="disabled">
+    @if (srcIcon) {
+      <span class="button__icon">
+        <img [src]="srcIcon" style="{{ styleIcon }}" />
+      </span>
+    }
+    {{ label }}
+  </button>
+}
+@if (morningstar) {
+  <aru-button
+    [id]="id"
+    [disabled]="disabled"
+    [isActive]="isActive"
+    [size]="size"
+    [skin]="skin"
+    [type]="type"
+    [contentStart]="contentStart"
+    [contentEnd]="contentEnd"
+    [kind]="kind"
+    [text]="text"
+    [subText]="subText"
+    [subTextColor]="subTextColor"
+    [isLink]="isLink"
+    [isLinkUnderline]="isLinkUnderline"
+    [href]="href"
+    [payload]="payload"
+    [tooltipText]="tooltipText"
+    [hasMaxWidth]="hasMaxWidth"
+    [style]="'--aru-button-width: 100%'">
+  </aru-button>
+}

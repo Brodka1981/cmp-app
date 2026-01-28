@@ -1,0 +1,45 @@
+<aru-tab-group
+  [style]="'--aru-tab-group-tab-width: auto;'"
+  [placement]="placement"
+  [variant]="variant"
+  [tabs]="tabs"
+  (aru-tab-change)="onChange($event)">
+  <ng-content></ng-content>
+</aru-tab-group>
+
+<!--  EXAMPLE 1:
+
+<cmp-tab-group [tabs]="tabs">
+  <div slot="body" id="body0">
+     CONTENT TAB 1
+  </div>
+
+   <div slot="body" id="body1">
+     CONTENT TAB 2
+  </div>
+</cmp-tab-group> 
+
+-->
+
+<!-- EXAMPLE 2:
+
+<cmp-tab-group [tabs]="tabs">
+  <div
+    class="p-1"
+    slot="body"
+    [attr.id]="'body' + tc"
+    [hidden]="tc > 0"
+    *ngFor="let tabContent of fieldset.tabData; let tc = index">
+    <div *ngFor="let widget of tabContent.widget; let tw = index">
+      <ng-container
+        aruWidgetHost
+        (widgetOutput)="handleWidgetEvent($event)"
+        [sectionIndex]="index"
+        [widgetParams]="widget"
+        [formArray]="formArray">
+      </ng-container>
+    </div>
+  </div>
+</cmp-tab-group> 
+
+-->

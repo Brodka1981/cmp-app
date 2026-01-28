@@ -1,0 +1,94 @@
+<div class="d-flex justify-content-between" *transloco="let t">
+  <div class="d-flex">
+    <div
+      class="widget__paragraph d-flex flex-column"
+      [ngClass]="
+        fieldset.paddingButton ? 'pb-' + fieldset.paddingButton : 'pb-3'
+      ">
+      @if (
+        (!fieldset?.titleHidden && fieldset?.title) ||
+        (fieldset?.titleHidden &&
+          fieldset?.titleHidden === false &&
+          fieldset?.title)
+      ) {
+        <div class="d-flex flex-row gap-1">
+          @if (fieldset.title.icon) {
+            <img class="icon" [src]="fieldset.title.icon" />
+          }
+          @if (fieldset.title.label) {
+            <span
+              class="aru-fs-sm fw-bold pb-1"
+              [innerHTML]="t(fieldset.title.label, fieldset.params)"></span>
+          }
+        </div>
+      }
+      @if (
+        (fieldset?.description && !fieldset?.descriptionHidden) ||
+        (fieldset?.description &&
+          fieldset?.descriptionHidden &&
+          fieldset?.descriptionHidden === false)
+      ) {
+        <p
+          class="aru-fs-sm mb-0 pb-1"
+          [innerHTML]="
+            t(fieldset.description, fieldset.params | dateFormat)
+          "></p>
+      }
+      @if (fieldset.list) {
+        <ul
+          class="widget__paragraph--list"
+          [ngClass]="
+            fieldset.listStyle && fieldset.listStyle === 'dots'
+              ? 'list-dots'
+              : 'tick-symbol'
+          ">
+          @for (pItem of fieldset.list; track pItem) {
+            <li [innerHTML]="t(pItem)"></li>
+          }
+        </ul>
+      }
+      @if (fieldset.info; as info) {
+        <p class="mb-0 d-flex">
+          <span class="me-1" [innerHTML]="t(info.text, fieldset.params)"></span>
+          <a
+            class="link"
+            target="_blank"
+            [href]="info.url"
+            [attr.id]="'info-link-' + index">
+            {{ t(info.linklabel) }}
+          </a>
+        </p>
+      }
+
+      @if (fieldset.toggleText; as toggleText){
+      <ng-container>
+        <p class="mb-0 d-flex flex-column">
+          <span class="me-1" [innerHTML]="t(toggleText.text, fieldset.params)"></span>
+          <a class="link" [attr.id]="'info-link-' + index" (click)="showhideText()">
+      {{ t(showText ? toggleText.showLessText : toggleText.showMoreText) }}
+      </a>
+    </p>
+    <p class="mb-0 d-flex" *ngIf="showText">
+      <span class="me-1" [innerHTML]="t(toggleText.expandedText, fieldset.params)"></span>
+    </p>
+  </ng-container>
+      }
+
+
+    </div>
+
+    @if (fieldset.badgeText) {
+      <aru-badge-custom
+        class="mx-2"
+        [bgColor]="'bg-blue-gradient text-uppercase mb-1'"
+        [text]="t(fieldset.badgeText)"></aru-badge-custom>
+    }
+  </div>
+
+  @if (fieldset.rightText) {
+    <span
+      class="aru-fs-sm fw-bold pb-1"
+      [ngClass]="fieldset?.coloredRightText ? 'colored-text' : null"
+      [innerHTML]="t(fieldset.rightText)"></span>
+  }
+</div>

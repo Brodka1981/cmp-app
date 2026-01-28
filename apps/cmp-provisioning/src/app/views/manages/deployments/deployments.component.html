@@ -1,0 +1,149 @@
+@if (loader) {
+  <ng-container>
+    <cmp-skeleton [width]="'10%'" />
+    <div class="pt-2">
+      <cmp-skeleton [width]="'20%'" />
+    </div>
+    <div class="pt-2">
+      <cmp-skeleton-group [type]="'table'" />
+    </div>
+  </ng-container>
+}
+
+@if (!loader) {
+  <ng-container *transloco="let t">
+    @for (widget of templateTypology; track widget; let i = $index) {
+      <div
+        aruWidgetHost
+        [sectionIndex]="i"
+        [widgetParams]="widget"
+        [reload]="reloadAruWidgetHost"
+        (widgetOutputByLayout)="handleWidgetEventLayout($event)">
+        @if (table && widget.layout === 'table') {
+          <section class="provisioning__container">
+            <div class="dataTables_wrapper mb-4">
+              @if (
+                filterData.filters.length !== 0 ||
+                filterData.search !== '' ||
+                page.totalElements > 0
+              ) {
+                <aru-filters-table-custom
+                  [templateId]="configTemplateTable.entity"
+                  [configTemplateTable]="configTemplateTable"
+                  [filters]="filtersComponent"
+                  [filterColumns]="columnsTemp"
+                  [resetFilter]="resetFilter"
+                  [modalExcelOptions]="excelDownloadOptions"
+                  [modalExcelColumnOptions]="excelDownloadColumnsOptions"
+                  [rows]="rows"
+                  [page]="page"
+                  [rowsCheckboxSelected]="rowsCheckboxSelected"
+                  [readTransloco]="readTransloco"
+                  [placeholderSearch]="filtersComponent.search.name"
+                  [downloadExcelMultipleActions]="downloadExcelMultipleActions"
+                  [dataMultipleAction]="dataMultipleAction"
+                  (handleFilterSelected)="handleFilterSelected($event)"
+                  (handleFilterColumns)="handleFilterColumns($event)"
+                  (handleFilterSearch)="handleFilterSearch($event)"
+                  (handleRefreshFilterSearch)="
+                    handleRefreshFilterSearch($event)
+                  "
+                  (handleDownloadExcel)="handleDownloadExcel($event)">
+                </aru-filters-table-custom>
+              }
+              <aru-table-custom
+                [id]="'table-deployment-' + typologyId"
+                [rows]="rows"
+                [columns]="columns"
+                [columnMode]="'force'"
+                [scrollbarH]="true"
+                [scrollbarV]="filterData.scrollbarV || false"
+                [footerHeight]="60"
+                [headerHeight]="60"
+                [page]="page"
+                [externalPaging]="filterData.externalPaging"
+                [pageLimitOptions]="filterData.pageLimitOptions"
+                [selected]="selected"
+                [selectionType]="filterData.selectionType"
+                [classCustom]="'table-projects-custom datatable-scroll-custom'"
+                [readTransloco]="readTransloco"
+                [sortType]="'single'"
+                [rowsCheckboxSelected]="rowsCheckboxSelected"
+                [optionsMultipleAction]="
+                  filterMultipleOptions(dataMultipleAction)
+                "
+                [emptyCustomTemplate]="emptyCustomTemplate"
+                [filterData]="filterData"
+                (handleColumnAction)="handleColumnAction($event)"
+                (handlePageSize)="handlePageSize($event)"
+                (handleSort)="handleSort($event)"
+                (handlePage)="handlePage($event)"
+                (handleSelected)="handleSelected($event)"
+                (handleSelectedAll)="handleSelectedAll()"
+                (handleActionMore)="handleActionMore($event)"
+                (handleChangeMultipleAction)="
+                  handleChangeMultipleAction($event)
+                "
+                (handleResetFilter)="handleResetFilter()">
+              </aru-table-custom>
+            </div>
+            <!--emptyCustomTemplate-->
+            <ng-template #emptyCustomTemplate>
+              @if (
+                filterData.filters.length === 0 &&
+                filterData.search === '' &&
+                page.totalElements === 0
+              ) {
+                <div>
+                  <div>
+                    <div class="empty-custom-template__icon mb-3">
+                      <aru-symbol-custom
+                        [symbol]="configTemplateTable?.emptyTemplate?.icon"
+                        [size]="'xl'">
+                      </aru-symbol-custom>
+                    </div>
+                    @for (
+                      title of configTemplateTable?.emptyTemplate.titles;
+                      track title
+                    ) {
+                      <div
+                        class="d-flex justify-content-center empty-custom-template__title">
+                        <p [ngClass]="title?.classCustom">
+                          {{ t(title.label) }}
+                        </p>
+                      </div>
+                    }
+                    <div class="main">
+                      @for (
+                        btn of configTemplateTable?.emptyTemplate.buttons;
+                        track btn
+                      ) {
+                        <div>
+                          @if (getOpaEmptyCustomTemplate(btn, 'key')) {
+                            <aru-button-custom
+                              (click)="getActionsBtnEmptyCustomTemplate(btn)"
+                              [morningstar]="true"
+                              [attr.id]="btn?.id"
+                              [contentEnd]="btn?.contentEnd"
+                              [contentStart]="btn?.contentStart"
+                              [text]="t(btn?.label)"
+                              [disabled]="
+                                getOpaEmptyCustomTemplate(btn, 'disabled')
+                              ">
+                            </aru-button-custom>
+                          }
+                        </div>
+                      }
+                    </div>
+                  </div>
+                </div>
+              }
+            </ng-template>
+          </section>
+        }
+      </div>
+    }
+  </ng-container>
+}
+
+<aru-dynamic-modal #dynamicModal> </aru-dynamic-modal>

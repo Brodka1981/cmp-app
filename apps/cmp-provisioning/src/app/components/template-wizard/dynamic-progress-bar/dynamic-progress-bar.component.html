@@ -1,0 +1,23 @@
+@if (fieldset) {
+  <div class="pb-2">
+    <ng-container *transloco="let t">
+      <aru-progress-bar
+        [skin]="fieldset?.skin"
+        [progress]="fieldset?.percentage"
+        [title]="fieldset?.title"
+        [hasLabel]="fieldset?.hasLabel"
+        [indeterminate]="fieldset?.indeterminate"
+        [hasFooter]="fieldset?.hasFooter"
+        [hasFooterPercentage]="fieldset?.hasFooterPercentage"
+        [headerAlignment]="fieldset?.headerAlignment"
+        [footerAlignment]="fieldset?.footerAlignment"
+        [footerPercentageAlignment]="fieldset?.footerPercentageAlignment" />
+      @if (fieldset?.info; as info) {
+        <span
+          class="text-muted aru-fs-xs"
+          [innerHTML]="t(info.label, info?.params)">
+        </span>
+      }
+    </ng-container>
+  </div>
+}

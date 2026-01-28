@@ -1,0 +1,847 @@
+{
+    "_id": {
+      "$oid": "64f070b5f23555f9012f0d35"
+    },
+    "entity": "subnet",
+    "api": {
+      "verb": "get",
+      "service": "deployment",
+      "endpoint": "/web/subnets/search?filter=vpc.id:eq({parentId})",
+      "parameters": {
+        "filters": [],
+        "limit": 8,
+        "orders": [
+          {
+            "dir": "desc",
+            "prop": "default"
+          },
+          {
+            "dir": "desc",
+            "prop": "creationdate"
+          }
+        ],
+        "page": 0,
+        "search": "",
+        "dataLimits": [
+          {
+            "name": "8",
+            "Value": 8
+          },
+          {
+            "name": "15",
+            "Value": 15
+          },
+          {
+            "name": "25",
+            "Value": 25
+          },
+          {
+            "name": "50",
+            "Value": 50
+          }
+        ]
+      }
+    },
+    "filters": {
+      "data": [
+        {
+          "key": "tag",
+          "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.TAG",
+          "path": "tag",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "in",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/subnets/select?field=tag&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": true,
+            "clearable": true,
+            "multiple": true,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "status",
+          "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.STATUS",
+          "path": "state.name",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/subnets/select?field=status&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true,
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+        },
+        {
+          "key": "configuration",
+          "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.CONFIGURATION",
+          "path": "properties.configuration",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/subnets/select?field=configuration&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true,
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.REFACTOR_VALUE.CONFIG"
+        },
+        {
+          "key": "address",
+          "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.RANGE_IP",
+          "path": "properties.range.rete",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/subnets/select?field=address&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": true,
+            "clearable": true,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "gateway",
+          "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.GATEWAY",
+          "path": "properties.range.gateway",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/subnets/select?field=gateway&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "dhcp",
+          "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.DHCP",
+          "path": "properties.dhcp.enabled",
+          "type": "boolean_single_value",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "data": [
+                {
+                  "key": true,
+                  "name": "TRUE",
+                  "disabled": false,
+                  "default": false
+                },
+                {
+                  "key": false,
+                  "name": "FALSE",
+                  "disabled": false,
+                  "default": false
+                }
+              ]
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true,
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.REFACTOR_VALUE.DHCP"
+        },
+        {
+          "key": "dhcpStart",
+          "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.RANGE_START_END",
+          "path": "properties.dhcp.ipStart",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/subnets/select?field=dhcpStart&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": "default",
+            "singleDatePicker": false,
+            "isDisabled": false
+          },
+          "readFE": true
+        },
+        {
+          "key": "dhcpRoutes",
+          "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.ROUTES",
+          "path": "properties.dhcp.routes",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/subnets/select?field=dhcpRoutes&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "dhcpDns",
+          "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.DNS",
+          "path": "properties.dhcp.dns",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/subnets/select?field=dhcpDns&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "project",
+          "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.PROJECT",
+          "path": "project._id",
+          "type": "objectId_single_value",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/subnets/select?field=project&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "creationDate",
+          "name": "PROJECT.LIST_TABLE.HEADER_COLUMN.CREATION_DATE",
+          "path": "creationDate",
+          "type": "datetime",
+          "nameTranslate": true,
+          "filter_type": "calendar",
+          "filter_function": "between",
+          "filter_options": {
+            "items": {
+              "endPoint": null,
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.CALENDAR_PLACEHOLDER",
+            "state": "default",
+            "singleDatePicker": false,
+            "isDisabled": false
+          },
+          "readFE": true
+        }
+      ],
+      "search": {
+        "keys": [
+          "name"
+        ],
+        "name": "FILTER_TABLE.SEARCH_PLACEHOLDER_SUBNET"
+      },
+      "buttons": [],
+      "manageColumns": true,
+      "selectionType": "none"
+    },
+    "multipleActions": [
+      {
+        "name": "PROJECT.DETAIL.RESOURCES.TABLE.MULTIPLE_ACTION.XLS",
+        "key": "export",
+        "endpoint": "/api/v1/user/deployments/typology/{typologyId}/export-deployments",
+        "service": "deployment",
+        "verb": "get",
+        "tame": null,
+        "disabled": false,
+        "opaPropertyName": null
+      }
+    ],
+    "excelOptions": {
+      "rows": [
+        {
+          "id": 1,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_SUBNET_FILTERED",
+          "nameTranslate": true,
+          "checked": false
+        },
+        {
+          "id": 2,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_SUBNET_SELECTED",
+          "nameTranslate": true,
+          "checked": false
+        },
+        {
+          "id": 3,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_SUBNET_ALL",
+          "nameTranslate": true,
+          "checked": true
+        }
+      ],
+      "colums": [
+        {
+          "id": 4,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_SHOW_COLUMNS",
+          "nameTranslate": true,
+          "checked": false
+        },
+        {
+          "id": 5,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_ALL_COLUMNS",
+          "nameTranslate": true,
+          "checked": true
+        }
+      ]
+    },
+    "actions": [
+      {
+        "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.MORE_ACTION.DETAIL",
+        "key": "detail",
+        "deploymentParentId": true
+      },
+      {
+        "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.MORE_ACTION.DELETE",
+        "key": "delete",
+        "endpoint": "{uri}",
+        "service": "resource",
+        "verb": "delete",
+        "toast": {
+          "button": "PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.ACTION_MESSAGES.DELETE.GHOST_BUTTON",
+          "message": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.ACTION_MESSAGES.DELETE.MESSAGE"
+        }
+      }
+    ],
+    "columns": [
+      {
+        "label": null,
+        "flexGrow": 1,
+        "width": 50,
+        "frozenLeft": true,
+        "frozenRight": false,
+        "key": "detailRow",
+        "sort": false,
+        "type": "detailRow",
+        "show": {
+          "value": true,
+          "disabled": true
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {
+          "detailRow": {
+            "layouts": [
+              {
+                "type": "message",
+                "description": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.DETAIL_ROW.MESSAGE.DESCRIPTION",
+                "info": "info",
+                "title": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.DETAIL_ROW.MESSAGE.TITLE",
+                "direction": "horizontal",
+                "condition": {
+                  "equalValue": true,
+                  "key": "correlatedWithKaas"
+                }
+              },
+              {
+                "type": "message",
+                "description": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.DETAIL_ROW.MESSAGE_VPNTUNNEL.DESCRIPTION",
+                "info": "info",
+                "title": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.DETAIL_ROW.MESSAGE_VPNTUNNEL.TITLE",
+                "direction": "horizontal",
+                "condition": {
+                  "equalValue": true,
+                  "key": "correlatedWithVpn"
+                }
+              }
+            ],
+            "heightRow": 100,
+            "openDefault": true
+          }
+        }
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.NAME",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": true,
+        "frozenRight": false,
+        "key": "name",
+        "sort": true,
+        "type": "link",
+        "show": {
+          "value": true,
+          "disabled": true
+        },
+        "tags": [
+          {
+            "name": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.DEFAULT",
+            "key": "properties.default",
+            "class": "bg-blue-gradient"
+          }
+        ],
+        "more": [],
+        "optionsType": {
+          "opaKey": "detail",
+          "deploymentParentId": true
+        },
+        "sortFieldKey": "name"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.TAG",
+        "flexGrow": 2,
+        "width": 200,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "tag",
+        "sort": true,
+        "type": "arrayToString",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "sortFieldKey": "tag"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.STATUS",
+        "flexGrow": 2,
+        "width": 200,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "state.name",
+        "sort": true,
+        "type": "state",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE",
+          "state": {
+            "skin": "state.badge",
+            "text": "state.name"
+          }
+        },
+        "sortFieldKey": "status"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.CONFIGURATION",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "properties.configuration",
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.REFACTOR_VALUE.CONFIG"
+        },
+        "sortFieldKey": "configuration"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.RANGE_IP",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "properties.network.rete",
+        "sort": false,
+        "type": "concatString",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {
+          "concatString": [
+            "properties.network.rete",
+            "properties.network.host"
+          ],
+          "concatStringSeparator": "/"
+        }
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.GATEWAY",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "properties.network.gateway",
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "sortFieldKey": "gateway"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.DHCP",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "properties.dhcp.enabled",
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.REFACTOR_VALUE.DHCP"
+        },
+        "sortFieldKey": "dhcp"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.RANGE_START_END",
+        "flexGrow": 2,
+        "width": 180,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "properties.dhcp.range.start",
+        "sort": true,
+        "type": "concatString",
+        "show": {
+          "value": false,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {
+          "concatString": [
+            "properties.dhcp.range.start",
+            "properties.dhcp.range.count"
+          ],
+          "concatStringSeparator": "/"
+        },
+        "sortFieldKey": "dhcpStart"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.ROUTES",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "properties.dhcp.routes",
+        "sort": false,
+        "type": "arrayToObj",
+        "show": {
+          "value": false,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {
+          "arrayToObj": {
+            "data": [
+              "rete",
+              "gateway"
+            ],
+            "type": "span",
+            "separator": "gw"
+          }
+        }
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.DNS",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "properties.dhcp.dns",
+        "sort": false,
+        "type": "arrayToString",
+        "show": {
+          "value": false,
+          "disabled": false
+        },
+        "tags": [],
+        "more": []
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.COLUMN.PROJECT",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "project.name",
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": false,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "sortFieldKey": "project.name"
+      },
+      {
+        "label": "PROVISIONING.DEPLOYMENT_TABLE.COLUMN.DATE",
+        "flexGrow": 2,
+        "width": 200,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "creationDate",
+        "refactorValue": null,
+        "sort": true,
+        "type": "date",
+        "show": {
+          "value": false,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null,
+        "sortFieldKey": "creationDate"
+      },
+      {
+        "label": null,
+        "flexGrow": 1,
+        "width": 100,
+        "frozenLeft": false,
+        "frozenRight": true,
+        "key": "",
+        "refactorValue": null,
+        "sort": false,
+        "type": "more",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null
+      }
+    ],
+    "emptyTemplate": {
+      "titles": [
+        {
+          "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.EMPTY_TEMPLATE_TABLE.TITLE.ROW_1",
+          "classCustom": "fw-bold"
+        }
+      ],
+      "icon": "web",
+      "buttons": [
+        {
+          "id": "create",
+          "label": "PROVISIONING.MANAGE.NETWORKING.VPC.SUBNET_TABLE.EMPTY_TEMPLATE_TABLE.BUTTONS.CREATE_SUBNET",
+          "opaKey": "createSubnetDisabled",
+          "typologyId": "subnet"
+        }
+      ]
+    },
+    "modal": {
+      "deleteAction": {
+        "button": [
+          {
+            "label": "PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.MODAL.DELETE.BUTTON_DELETE",
+            "skin": "danger"
+          },
+          {
+            "label": "PROVISIONING.DEPLOYMENT_MODAL.DELETE.BUTTON_CANCEL",
+            "skin": "primary"
+          }
+        ],
+        "title": "PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.MODAL.DELETE.TITLE",
+        "keyword": true,
+        "widget": [
+          {
+            "layout": "paragraph",
+            "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.MODAL.DELETE.PARAGRAPH",
+            "listStyle": "dots",
+            "list": "{{ rowSelected.name }}"
+          },
+          {
+            "layout": "conditional",
+            "if": "{{ rowSelected.nestedResources }}",
+            "then": [
+              {
+                "layout": "message",
+                "type": "warning",
+                "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.ACTION_MESSAGES.DELETE.MESSAGE",
+                "direction": "vertical"
+              },
+              {
+                "layout": "form",
+                "elements": [
+                  {
+                    "paragraph": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.RADIO_LABEL",
+                    "input": {
+                      "key": "deleteOption",
+                      "type": "radio",
+                      "required": true,
+                      "selected": true,
+                      "radioList": [
+                        {
+                          "label": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.OPTION_1",
+                          "value": true,
+                          "actionValue": {
+                            "captchaKey": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.MULTIPLE_DELETE.KEYWORD_OPTION_1"
+                          }
+                        },
+                        {
+                          "label": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.OPTION_2",
+                          "value": false,
+                          "actionValue": {
+                            "captchaKey": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.MULTIPLE_DELETE.KEYWORD_OPTION_2"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "widgetBottom": [
+          {
+            "layout": "conditional",
+            "if": "{{ rowSelected.properties.default }}",
+            "then": [
+              {
+                "layout": "form",
+                "elements": [
+                  {
+                    "paragraph": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.MODAL.DELETE.DEFAULT_CHANGE_DESCRIPTION",
+                    "input": {
+                      "key": "newDefaultSubnet",
+                      "type": "select",
+                      "required": true,
+                      "placeholder": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.MODAL.DELETE.DEFAULT_CHANGE_PLACEHOLDER",
+                      "datasource": "{{rowSelected.availableSubnets}}",
+                      "model": {
+                        "value": "{{[[uri]]}}",
+                        "label": "{{[[name]]}}"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }

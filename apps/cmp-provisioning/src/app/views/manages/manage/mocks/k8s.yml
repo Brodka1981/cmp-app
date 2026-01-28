@@ -1,0 +1,1511 @@
+kind: Template
+metadata:
+  version: v1
+#######################################################
+evoFase2:
+  kamajiFlag: &kamajiFlag "{{kamaji}}"
+  autoscaling: &autoscaling
+    - layout: form
+      elements:
+        # autoscaling
+        - # summaryType: optionLabel
+          # label: >-
+          #   PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.AUTOSCALING.LABEL
+          input:
+            key: autoscaling
+            type: toggle
+            value: false
+            #disabledOnEdit: true
+            #onCart: true
+            options:
+              - value: true
+                label: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.AUTOSCALING.OPTIONS.ACTIVE
+              - value: false
+                label: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.AUTOSCALING.OPTIONS.NOT_ACTIVE
+    - layout: paragraph
+      description: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.AUTOSCALING.PARAGRAPH
+    - layout: conditional
+      onInit: true
+      observe: autoscaling
+      observeScope: context
+      observeCallback:
+        if: true
+        then:
+          - enable
+        else:
+          - disable
+      then: # CRAZIONE IN autoscaling ATTIVO
+        - layout: form
+          elements:
+            - inputGroup:
+                inputGroupKey: replicasRange
+                elements:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS_RANGE.MIN.LABEL
+                    input:
+                      type: number
+                      style: quantifier
+                      key: min
+                      minValueAsDefault: false
+                      placeholder: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS_RANGE.MIN.PLACEHOLDER
+                      required: true
+                      datasource: "regions[location]"
+                      observe: location
+                      observeValuePath: value
+                      model:
+                        #min: "{{ configuration.extraInfo.minNode }}"
+                        min: "0"
+                        max: "{{ configuration.extraInfo.maxNode }}"
+                      infoLabel: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS_RANGE.MIN.FILL_INFO
+                      errors:
+                        required: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS_RANGE.MIN.ERRORS_MESSAGE.REQUIRED
+                        range: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS_RANGE.MIN.ERRORS_MESSAGE.RANGE
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS_RANGE.MAX.LABEL
+                    input:
+                      type: number
+                      style: quantifier
+                      key: max
+                      minValueAsDefault: false
+                      placeholder: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS_RANGE.MAX.PLACEHOLDER
+                      required: true
+                      datasource: "regions[location]"
+                      observe: location
+                      observeValuePath: value
+                      model:
+                        #min: "{{ configuration.extraInfo.minNode }}"
+                        max: "{{ configuration.extraInfo.maxNode }}"
+                        min: "0"
+                      infoLabel: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS_RANGE.MAX.FILL_INFO
+                      errors:
+                        required: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS_RANGE.MAX.ERRORS_MESSAGE.REQUIRED
+                        range: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS_RANGE.MAX.ERRORS_MESSAGE.RANGE
+                validationFE:
+                  - type: range
+                    message: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS_RANGE.ERRORS_MESSAGE.RANGE
+      else: # CRAZIONE IN autoscaling NON ATTIVO
+        - layout: form
+          elements:
+            #  Node numbers
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS.LABEL
+              input:
+                type: number
+                key: replicas
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS.PLACEHOLDER
+                required: true
+                datasource: "regions[location]"
+                observe: location
+                observeValuePath: value
+                model:
+                  max: "{{ configuration.extraInfo.maxNode }}"
+                  min: "{{ configuration.extraInfo.minNode }}"
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS.FILL_INFO
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS.ERRORS_MESSAGE.REQUIRED
+                  range: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS.ERRORS_MESSAGE.RANGE
+          paddingButton: "0"
+  whiteList: &whiteList
+    - layout: form
+      elements:
+        - summaryType: optionLabel
+          input:
+            key: private
+            type: checkbox
+            disabledOnEdit: true
+            value: false
+            label: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.PRIVATE.NAME
+            prefillRules:
+              duplicable: false
+    - layout: paragraph
+      description: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.DESCRIPTION
+      paddingButton: "0"
+    - layout: multipleWidgetGroup
+      groupKey: whiteList
+      canAddMoreElements: true
+      disabledOnEdit: true
+      prefillRules:
+        duplicable: false
+      extra:
+        maxElements: 5
+        divider: false
+      add:
+        btnLabel: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.ADD
+      remove:
+        align: right
+        btnLabel: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.REMOVE
+      groups:
+        - - layout: form
+            elements:
+              - inputGroup:
+                  inputGroupKey: ip
+                  disabledOnEdit: true
+                  label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.TITLE
+                  info: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.FILL_INFO
+                  slashSeparator: true
+                  elements:
+                    - input:
+                        key: rete
+                        type: text
+                        #required: true
+                        disabledOnEdit: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.RETE.PLACEHOLDER
+                        pattern: >-
+                          ^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+                        errors:
+                          pattern: >-
+                            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.RETE.ERRORS_MESSAGE.PATTERN
+                          required: >-
+                            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.RETE.ERRORS_MESSAGE.REQUIRED
+                        prefillRules:
+                          duplicable: false
+                    - input:
+                        key: host
+                        type: number
+                        #required: true
+                        minValueAsDefault: false
+                        min: 0
+                        max: 32
+                        placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.HOST.PLACEHOLDER
+                        disabled: false
+                        disabledOnEdit: true
+                        errors:
+                          min: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.HOST.ERRORS_MESSAGE.MIN
+                          max: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.HOST.ERRORS_MESSAGE.MAX
+                          range: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.HOST.ERRORS_MESSAGE.RANGE
+                          required: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.HOST.ERRORS_MESSAGE.REQUIRED
+                        prefillRules:
+                          duplicable: false
+                  validationFE:
+                    - type: unique
+                      message: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.RANGE_IP.ERRORS_MESSAGE.UNIQUE_PAIR
+                  validationBE:
+                    verb: post
+                    service: deployment
+                    url: /web/kaas/validate
+                    body: provisioning
+                    filterError:
+                      fieldName: WhiteList.Address
+                      checkIndex: true
+  podCidr: &podCidr
+    - layout: form
+      elements:
+        - inputGroup:
+            #align: inline
+            inputGroupKey: pod-cidr
+            disabledOnEdit: true
+            label: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.POD.LABEL
+            optionLabel: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.POD.OPTIONAL_LABEL
+            info: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.POD.FILL_INFO
+            slashSeparator: true
+            elements:
+              - input:
+                  key: rete
+                  type: text
+                  required: false
+                  disabledOnEdit: true
+                  maxLength: 50
+                  placeholder: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.POD.RETE.PLACEHOLDER
+                  pattern: >-
+                    ^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+                  errors:
+                    pattern: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.POD.RETE.ERRORS_MESSAGE.PATTERN
+                  prefillRules:
+                    duplicable: false
+              - input:
+                  key: host
+                  type: number
+                  required: false
+                  min: 1
+                  max: 25
+                  minValueAsDefault: false
+                  placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.POD.HOST.PLACEHOLDER
+                  disabled: false
+                  disabledOnEdit: true
+                  errors:
+                    min: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.POD.HOST.ERRORS_MESSAGE.MIN
+                    max: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.POD.HOST.ERRORS_MESSAGE.MAX
+                    range: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.POD.HOST.ERRORS_MESSAGE.RANGE
+                  prefillRules:
+                    duplicable: false
+            validationBE:
+              verb: post
+              service: deployment ## web
+              url: /web/kaas/validate
+              body: provisioning
+              filterErrorByKey: PodCidr.Address
+              errors:
+                pattern: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.POD.RETE.ERRORS_MESSAGE.PATTERN
+########################################################
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.TITLE
+  onDuplicate:
+    title: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.DUPLICATE.TITLE
+    concatLabel: PROVISIONING_FILE.SHARED.PROVISIONING.DUPLICATE.CONCAT_LABEL
+  banners:
+    - layout: message
+      type: warning
+      description: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.BANNERS.WARNING.NETWORKING
+      initializeOn:
+        - duplicate
+  steps:
+    # Info cluster
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.TITLE
+      widget:
+        - layout: text
+          initializeOn:
+            - create
+            - duplicate
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.DESCRIPTION
+        - layout: text
+          initializeOn:
+            - edit
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.DESCRIPTION_ON_EDIT
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.LABEL
+              input:
+                key: name
+                type: text
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.PLACEHOLDER
+                minLength: 4
+                maxLength: 50
+                pattern:
+                  - pattern: '^[a-z\d-]{0,50}$'
+                  - startEndWith: "^(?!-).*[^-]$"
+                  - lowerCaseLetter: "[a-z]"
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.FILL_INFO
+                markAsCopyOnDuplicate: true
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/kaas/validate
+                  body: provisioning
+                  onEdit:
+                    url: /web/kaas/validate?id={{ deploymentId }}
+                  filterErrorByKey: Name
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.PATTERN
+                  startEndWith: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.STARTENDWITH
+                  lowerCaseLetter: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.LOWERCASELETTER
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.MINLENGTH
+            - summaryType: lengthWithLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.TAG.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.TAG.OPTIONAL_LABEL
+              input:
+                key: tag
+                type: tag
+                required: false
+                maxItems: 5
+                minLength: 4
+                maxLength: 20
+                separatorKeysCode:
+                  - 32
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.TAG.PLACEHOLDER
+                secondaryPlaceholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.TAG.PLACEHOLDER_2
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.TAG.FILL_INFO
+                pattern: '^[A-Za-z\d-]+$'
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/kaas/validate
+                  body: provisioning
+                  filterErrorByKey: Tags
+                errors:
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.TAG.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.TAG.ERRORS_MESSAGE.MINLENGTH
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.PROJECT.LABEL
+              input:
+                key: project
+                type: select
+                required: true
+                disabledOnEdit: true
+                attribute: "label"
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.PROJECT.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.PROJECT.PLACEHOLDER
+                selected: default
+                fallBackOnFirstNoDefault: true
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.PROJECT.FILL_INFO
+                datasource: projects
+                model:
+                  value: "{{ id }}"
+                  label: "{{ name }}"
+                  default: "{{ defaultProject }}"
+    # Cluster position
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.CLUSTER_POSITION.TITLE
+      widget:
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.CLUSTER_POSITION.INFO_MESSAGE
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.CLUSTER_POSITION.DESCRIPTION
+        - layout: tiles
+          datasource: regions
+          model:
+            summaryType: customLabel
+            customLabel: "PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SUMMARY_LABEL"
+            shortLabel: "PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SHORT_LABEL"
+            label: "PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.LABEL"
+            input:
+              checked: false
+              value: "{{ value }}"
+              key: location
+              required: true
+              icon: "{{ flag }}"
+              disabled: "{{ unavailable }}"
+              disabledOnEdit: true
+    # k8s version
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.KUBERNETES_VERSION.TITLE
+      widget:
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.KUBERNETES_VERSION.DESCRIPTION
+        - layout: cards
+          datasource: context.version.versionsToSell
+          model:
+            summaryType: customLabelValue
+            customLabel: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.KUBERNETES_VERSION.VERSIONS
+            label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.KUBERNETES_VERSION.VERSIONS
+            labelParams:
+              version: "{{ version }}"
+            input:
+              value: "{{ version }}"
+              key: version
+              required: true
+              checked: "{{ recommended }}"
+              recommended: "{{ recommended }}"
+              disabled: "{{ disabled }}"
+          upgradable: true
+          upgradeData:
+            title: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.KUBERNETES_VERSION.UPGRADE.TITLE
+            widget:
+              - layout: paragraph
+                description: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.KUBERNETES_VERSION.UPGRADE.DESCRIPTION
+                info:
+                  text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.KUBERNETES_VERSION.UPGRADE.MORE_INFO.TEXT
+                params:
+                  newVersion: "{[ newValue ]}" # not change specific placeholder from widget upgradable selection
+              - layout: form
+                elements:
+                  - paragraph: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.KUBERNETES_VERSION.UPGRADE.WINDOWS_UPDATE.LABEL
+                    input:
+                      key: upgradeWindows
+                      type: radio
+                      required: true
+                      datasource: "windows"
+                      model:
+                        label: "{{ scheduledUpdateDate }}"
+                        value: "{{ scheduledUpdateDate }}"
+                      extraValues:
+                        label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.KUBERNETES_VERSION.UPGRADE.WINDOWS_UPDATE.EXTRA_VALUE.INSTANT_UPDATE
+                        value: now
+                      labelFormatter:
+                        type: date
+                        format: DD/MM/YYYY HH:mm
+                        splitTime: true
+                        customLabel: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.KUBERNETES_VERSION.UPGRADE.WINDOWS_UPDATE.DATE
+    # Node Pool configuration
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.TITLE
+      widget:
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.DESCRIPTION
+          # info:
+          #  linklabel: >-
+          #    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.MORE_INFO.LABEL
+          #  url: 'https://kb.dev.cloud.it/cmp/container/kubernetes/crerare-cluster-kubernetes.aspx'
+          #  url: '{{KB_create_k8s}}'
+        - layout: multipleWidgetGroup
+          groupKey: nodesPool
+          groupTitle: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.GROUPS_CONTAINER.TITLE
+          groupIndexOnTitle: true
+          # config custom summary labels/value for fields child
+          # summaryFieldsConfig:
+          #   - field: replicas
+          #     summaryType: sum
+          #     label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS.SUMMARY_LABEL
+          # --------- #
+          banner:
+            paragraph: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.INFO_MESSAGE
+          canAddMoreElements: true
+          add:
+            btnLabel: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.GROUPS_CONTAINER.BTN_ADD_LABEL
+          remove:
+            btnLabel: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.GROUPS_CONTAINER.BTN_REMOVE_LABEL
+            confirmModal:
+              title: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.GROUPS_CONTAINER.REMOVE_CONFIRM_MODAL.TITLE
+              paragraph: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.GROUPS_CONTAINER.REMOVE_CONFIRM_MODAL.PARAGRAPH
+              buttons:
+                confirm:
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.GROUPS_CONTAINER.REMOVE_CONFIRM_MODAL.BUTTONS_LABEL.CONFIRM
+                  kind: solid
+                  skin: danger
+                cancel:
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.GROUPS_CONTAINER.REMOVE_CONFIRM_MODAL.BUTTONS_LABEL.CANCEL
+          observe: location
+          observeValuePath: value
+          datasource: "regions[location]"
+          model:
+            maxElements: "{{ configuration.extraInfo.maxNodepool }}"
+            maxElementsErrorMsg: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.GROUPS_CONTAINER.MAX_ELEMENTS_ERROR
+          summaryLength: true
+          summaryLabel: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.GROUPS_CONTAINER.SUMMARY_LABEL
+          groups:
+            - - layout: form
+                elements:
+                  # Node Pool name
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.NODES_NAME.LABEL
+                    input:
+                      key: name
+                      type: text
+                      placeholder: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.NODES_NAME.PLACEHOLDER
+                      required: true
+                      disabledOnEdit: true
+                      unique: true
+                      minLength: 4
+                      maxLength: 30
+                      pattern:
+                        - pattern: '^[a-z\d-]{0,30}$'
+                        - startEndWith: "^(?!-).*[^-]$"
+                        - lowerCaseLetter: "[a-z]"
+                      patternInfo: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.NODES_NAME.FILL_INFO
+                      errors:
+                        required: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.NODES_NAME.ERRORS_MESSAGE.REQUIRED
+                        pattern: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.NODES_NAME.ERRORS_MESSAGE.PATTERN
+                        startEndWith: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.NODES_NAME.ERRORS_MESSAGE.STARTENDWITH
+                        lowerCaseLetter: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.NODES_NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                        minlength: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.NODES_NAME.ERRORS_MESSAGE.MINLENGTH
+                        maxLength: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.NODES_NAME.ERRORS_MESSAGE.MAXLENGTH
+                        unique: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.NODES_NAME.ERRORS_MESSAGE.UNIQUE
+              # condizione per gestire le 3 casistiche degli elasticIp collegabili - ON CREATE
+              - layout: conditional
+                initializeOn:
+                  - create
+                  - duplicate
+                if: true
+                then:
+                  # kaas kamaji
+                  *autoscaling
+              - layout: conditional
+                initializeOn:
+                  - edit
+                datasource: "context"
+                model:
+                  if: *kamajiFlag
+                then:
+                  # kaas kamaji
+                  *autoscaling
+                else:
+                  # kaas NON kamaji
+                  - layout: form
+                    elements:
+                      #  Node numbers
+                      - label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS.LABEL
+                        input:
+                          type: number
+                          key: replicas
+                          placeholder: >-
+                            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS.PLACEHOLDER
+                          required: true
+                          datasource: "regions[location]"
+                          observe: location
+                          observeValuePath: value
+                          model:
+                            max: "{{ configuration.extraInfo.maxNode }}"
+                            min: "{{ configuration.extraInfo.minNode }}"
+                          infoLabel: >-
+                            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS.FILL_INFO
+                          errors:
+                            required: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS.ERRORS_MESSAGE.REQUIRED
+                            range: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.REPLICAS.ERRORS_MESSAGE.RANGE
+                    paddingButton: "0"
+              - layout: paragraph
+                title:
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.CATEGORY.LABEL
+                paddingButton: "0"
+              # - layout: message
+              #   type: info
+              #   description: >-
+              #     PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.CATEGORY.INFO_MESSAGE
+              - layout: tabs
+                observe: location
+                api:
+                  verb: get
+                  service: deployment
+                  url: /web/kaas/ecommerce/addons?name=KaaSNode&resource={{ provisioning }}
+                  groupBy: attributes.category
+                  model:
+                    disabledOnEdit: true
+                    widget:
+                      #categories
+                      - layout: cards
+                        dataFromParent: true
+                        model:
+                          - label: "{{ name }}"
+                            description: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.CATEGORY.CARD.FROM_TO
+                            subLabel:
+                              type: currency
+                              params:
+                                value: "{{ price }}"
+                                currency: "{{ currency }}"
+                                label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.INSTANCE.PRICE.HOUR
+                            list:
+                              - label: >-
+                                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.INSTANCE.CPU
+                                value: "{{ attributes.cpu }}"
+                              - label: >-
+                                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.INSTANCE.RAM
+                                value: "{{ attributes.ram }}"
+                              - label: >-
+                                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.INSTANCE.HDD
+                                value: "{{ attributes.storage }}"
+                              # - label: >-
+                              #     PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.INSTANCE.TRAFFIC
+                              #   value: '{{ attributes.traffic }}'
+                            input:
+                              value: "{{ name }}"
+                              key: flavor
+                              required: true
+                              disabledOnEdit: true
+              - layout: form
+                elements:
+                  # Zone - Data center
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.DATA_CENTER.LABEL
+                    paragraph: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.DATA_CENTER.PARAGRAPH
+                    input:
+                      key: dataCenter
+                      type: radio
+                      required: true
+                      disabledOnEdit: true
+                      datasource: "regions[location].datacenters"
+                      observe: location
+                      observeValuePath: value
+                      randomsort: true
+                      model:
+                        label: "{{ name }}"
+                        value: "{{ name }}"
+
+        - layout: form
+          elements:
+            # Control plane - Master HA
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.CONTROL_PLANE.LABEL
+              badge:
+                label: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.CONTROL_PLANE.BADGE_LABEL
+              paragraph: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.CONTROL_PLANE.DESCRIPTION
+              info:
+                linklabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.CONTROL_PLANE.LINK_LABEL
+                url: "{{KB_zone}}"
+              message:
+                paragraph: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.CONTROL_PLANE.INFO_MESSAGE
+              input:
+                key: ha
+                type: toggle
+                value: false
+                disabledOnEdit: true
+                price:
+                  label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.CONTROL_PLANE.PRICE_LABEL
+                options:
+                  - value: "true"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.CONTROL_PLANE.OPTIONS.ACTIVE
+                  - value: "false"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NODE_POOL_CONFIG.FORM_FIELDS.CONTROL_PLANE.OPTIONS.NOT_ACTIVE
+                observe: location
+                api:
+                  verb: get
+                  service: deployment
+                  url: /web/kaas/ecommerce/addons?name=MasterHA&resource={{ provisioning }}
+                  model:
+                    price:
+                      value: "{{ price }}"
+                      currency: "{{ currency }}"
+    # Networking
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.TITLE
+      widget:
+        - layout: containerCard
+          classData: col-md-12 p-0
+          data:
+            - id: block_networking
+              title: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.BOX_INFO.TITLE
+              bodyCustom:
+                description: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.BOX_INFO.ROW_1
+                rowsDescription:
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.BOX_INFO.ROW_2
+                    class: text-gray
+              icon: web
+              hasInfo: link-external
+              hasFooter: false
+              infoClick:
+                external: false
+                type: typology
+                typologyId: vpc
+                openTarget: _blank
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.MESSAGE.INFO_MESSAGE
+          buttons:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.MESSAGE.BUTTONS.INFO
+              kind: ghost
+              href: "{{KB_VpcInfo}}"
+        - layout: conditional
+          observe:
+            - observeKey: location
+            - observeKey: project
+          datasource: "regions[value={{location}}].networking[project={{project}}]"
+          model:
+            if: "{{preset}}"
+          then: # PRIMA CREAZIONE VPC IN PRESET
+            - layout: form
+              elements:
+                - input:
+                    key: autoConfig
+                    disabledOnEdit: true
+                    disabled: true
+                    value: true
+                    type: toggle
+                    options:
+                      - value: "true"
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.LABEL
+                      - value: "false"
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.NOT_ACTIVE.LABEL
+                    prefillRules:
+                      duplicable: false
+                - summaryType: inputValue
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.VPC.LABEL
+                  input:
+                    key: vpc
+                    type: text
+                    datasource: "context.vpc[location]"
+                    observe: location
+                    observeValuePath: location
+                    model:
+                      value: "{{ name }}"
+                    required: true
+                    disabled: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.VPC.PLACEHOLDER
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.VPC.FILL_INFO
+                    prefillRules:
+                      #  datasource: context.customResources.vpc.name
+                      duplicable: false
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.SUBNET.LABEL
+                  input:
+                    key: subnet
+                    type: text
+                    datasource: "context.subnetPreset[location]"
+                    observe: location
+                    observeValuePath: location
+                    model:
+                      value: "{{ name }}"
+                    required: true
+                    disabled: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.SUBNET.PLACEHOLDER
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.SUBNET.FILL_INFO
+                    prefillRules:
+                      #  datasource: context.customResources.subnet.name
+                      duplicable: false
+            # NETWORKING ATTRIBUTES
+            - layout: divider
+            - layout: form
+              title: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.TITLE
+              description: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.DESCRIPTION
+              elements:
+                - inputGroup:
+                    inputGroupKey: node-cidr
+                    # align: inline
+                    disabled: true
+                    disabledOnEdit: true
+                    label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.LABEL
+                    info: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.FILL_INFO
+                    slashSeparator: true
+                    elements:
+                      - # summaryType: inputValue
+                        input:
+                          key: rete
+                          type: text
+                          required: true
+                          maxLength: 50
+                          placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.RETE.PLACEHOLDER
+                          disabled: true
+                          disabledOnEdit: true
+                          ##### IPV4 #####
+                          pattern: >-
+                            ^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+                          errors:
+                            required: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.RETE.ERRORS_MESSAGE.REQUIRED
+                            pattern: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.RETE.ERRORS_MESSAGE.PATTERN
+                          datasource: "context.nodeCidrPreset[location].cidrNotation"
+                          observe: location
+                          observeValuePath: location
+                          model:
+                            value: "{{ networkAddress }}"
+                          prefillRules:
+                            #  datasource: context.customResources.nodeCidr.rete
+                            duplicable: false
+                      - # summaryType: inputValue
+                        input:
+                          key: host
+                          type: number
+                          required: true
+                          min: 1
+                          max: 25
+                          minValueAsDefault: false
+                          placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.HOST.PLACEHOLDER
+                          disabled: true
+                          disabledOnEdit: true
+                          errors:
+                            required: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.HOST.ERRORS_MESSAGE.REQUIRED
+                            min: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.HOST.ERRORS_MESSAGE.MIN
+                            max: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.HOST.ERRORS_MESSAGE.MAX
+                            range: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.HOST.ERRORS_MESSAGE.RANGE
+                          datasource: "context.nodeCidrPreset[location].cidrNotation"
+                          observe: location
+                          observeValuePath: location
+                          model:
+                            value: "{{ cidr }}"
+                          prefillRules:
+                            #  datasource: context.customResources.nodeCidr.host
+                            duplicable: false
+                - # summaryType: inputValue
+                  # align: inline
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.LABEL
+                  input:
+                    key: node-cidr-name
+                    type: text
+                    required: true
+                    disabled: true
+                    disabledOnEdit: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.PLACEHOLDER
+                    minLength: 4
+                    maxLength: 50
+                    pattern:
+                      - pattern: '^[a-z\d-]{0,50}$'
+                      - startEndWith: "^(?!-).*[^-]$"
+                      - lowerCaseLetter: "[a-z]"
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.FILL_INFO_AUTO
+                    datasource: "context.nodeCidrPreset[location]"
+                    observe: location
+                    observeValuePath: location
+                    model:
+                      value: "{{ name }}"
+                    errors:
+                      required: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.ERRORS_MESSAGE.REQUIRED
+                      pattern: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.ERRORS_MESSAGE.PATTERN
+                      startEndWith: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.ERRORS_MESSAGE.STARTENDWITH
+                      lowerCaseLetter: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                      minlength: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.ERRORS_MESSAGE.MINLENGTH
+                      alreadyExist: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.ERRORS_MESSAGE.ALREADY_EXIST
+                    prefillRules:
+                      #  datasource: context.customResources.nodeCidr.name
+                      duplicable: false
+            - layout: conditional
+              initializeOn:
+                - create
+                - duplicate
+              if: true
+              then:
+                # kaas kamaji
+                *podCidr
+            - layout: conditional
+              initializeOn:
+                - edit
+              datasource: "context"
+              model:
+                if: *kamajiFlag
+                then:
+                  # kaas kamaji
+                  *podCidr
+                else:
+            - layout: form
+              title: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.TITLE
+              description: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.DESCRIPTION
+              elements:
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.FORM_FIELDS.NAME.LABEL
+                  input:
+                    key: sg
+                    type: text
+                    datasource: "context.securityGroup[location]"
+                    observe: location
+                    observeValuePath: location
+                    model:
+                      value: "{{ name }}"
+                    required: true
+                    disabled: true
+                    # prefillRules:
+                    #   datasource: context.customResources.securityGroup.name
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.FORM_FIELDS.NAME.PLACEHOLDER
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.FORM_FIELDS.NAME.FILL_INFO_AUTO
+          else: # NON PRESET
+            - layout: form
+              elements:
+                - input:
+                    key: autoConfig
+                    disabledOnEdit: true
+                    disabled: false
+                    value: true
+                    type: toggle
+                    options:
+                      - value: "true"
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.LABEL
+                      - value: "false"
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.NOT_ACTIVE.LABEL
+                    prefillRules:
+                      duplicable: false
+                    observe:
+                      - observeKey: location
+                      - observeKey: project
+                    datasource: "regions[value={{location}}].networking[project={{project}}].autoConfig"
+                    model:
+                      value: "{{ value }}"
+                      disabled: "{{ disabled }}"
+            - layout: conditional
+              onInit: true
+              observe: autoConfig
+              observeCallback:
+                if: true
+                then:
+                  - enable
+                else:
+                  - disable
+              then: # CRAZIONE VPC IN AUTOCONFIG ATTIVO
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.VPC.LABEL
+                      input:
+                        api:
+                          verb: get
+                          service: deployment # web
+                          url: /web/vpcs/select?field=name&JustActive=true&Location={{ location }}&ProjectId={{ project }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        fallBackOnFirstNoDefault: true
+                        observe:
+                          - observeKey: location
+                          - observeKey: project
+                          - observeKey: refresh_vpc
+                            observeCallback:
+                              if: true
+                              then:
+                                actions:
+                                  - show
+                              else:
+                                actions:
+                                  - hide
+                        onInit: true
+                        disabled: true
+                        disabledOnEdit: true
+                        key: vpc
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.VPC.PLACEHOLDER
+                        # patternInfo: >-
+                        #   PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.VPC.FILL_INFO
+                        prefillRules:
+                          #  datasource: context.customResources.vpc.name
+                          duplicable: false
+                    - label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.ACTIVE.SUBNET.LABEL
+                      input:
+                        onInit: false
+                        disabled: true
+                        disabledOnEdit: true
+                        key: subnet
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.SUBNET.PLACEHOLDER
+                        # infoLabel: >-
+                        #   PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.SUBNET.FILL_INFO
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/subnets/select?field=name&JustActive=true&ParentUri={{ vpc }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        #fallBackOnFirstNoDefault: true
+                        observe: vpc
+                        observeCallback:
+                          if: valued
+                          then:
+                            actions:
+                              - show
+                          else:
+                            actions:
+                              # - hide
+                              - clearSelection
+                        prefillRules:
+                          duplicable: false
+              else: # CREAZIONE IN AUTOCONFIG NON ATTIVO
+                - layout: form
+                  elements:
+                    - summaryType: optionLabel
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.VPC.LABEL
+                      input:
+                        api:
+                          verb: get
+                          service: deployment # web
+                          url: /web/vpcs/select?field=name&JustActive=true&Location={{ location }}&ProjectId={{ project }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        #fallBackOnFirstNoDefault: true
+                        observe:
+                          - observeKey: location
+                          - observeKey: project
+                          - observeKey: refresh_vpc
+                            observeCallback:
+                              if: true
+                              then:
+                                actions:
+                                  - show
+                              else:
+                                actions:
+                                  # - hide
+                                  - clearSelection
+                        onInit: true
+                        disabledOnEdit: true
+                        key: vpc
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.VPC.PLACEHOLDER
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.VPC.FILL_INFO
+                        prefillRules:
+                          duplicable: false
+                - layout: form
+                  elements:
+                    - # summaryType: optionLabel
+                      label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.SUBNET.LABEL
+                      input:
+                        onInit: false
+                        disabledOnEdit: true
+                        key: subnet
+                        type: select
+                        required: true
+                        placeholder: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.SUBNET.PLACEHOLDER
+                        infoLabel: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.PRESET.HIDDEN.SUBNET.FILL_INFO
+                        api:
+                          verb: get
+                          service: deployment
+                          url: /web/subnets/select?field=name&JustActive=true&ParentUri={{ vpc }}
+                        model:
+                          value: "{{ key }}"
+                          label: "{{ name }}"
+                          default: "{{ default }}"
+                        selected: default
+                        #fallBackOnFirstNoDefault: true
+                        observe: vpc
+                        observeCallback:
+                          if: valued
+                          then:
+                            actions:
+                              - show
+                          else:
+                            actions:
+                              #- hide
+                              - clearSelection
+                        prefillRules:
+                          duplicable: false
+            - layout: divider
+            - layout: form
+              title: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.TITLE
+              description: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.DESCRIPTION
+              elements:
+                - inputGroup:
+                    inputGroupKey: node-cidr
+                    # align: inline
+                    disabledOnEdit: true
+                    # summaryType: customLabelValueGroup
+                    # customLabel: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.SPEC.SECTION.CONFIGURATION.FORM_FIELDS.RANGE_IP.SUMMARY
+                    label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.LABEL
+                    info: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.FILL_INFO
+                    slashSeparator: true
+                    elements:
+                      - # summaryType: inputValue
+                        input:
+                          key: rete
+                          type: text
+                          required: true
+                          maxLength: 50
+                          placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.RETE.PLACEHOLDER
+                          disabledOnEdit: true
+                          ##### Test IPV4 #####
+                          pattern: >-
+                            ^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$
+                          errors:
+                            required: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.RETE.ERRORS_MESSAGE.REQUIRED
+                            pattern: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.RETE.ERRORS_MESSAGE.PATTERN
+                          observe: vpc
+                          observeCallback:
+                            if: valued
+                            then:
+                              - enable
+                            else:
+                              - disable
+                          prefillRules:
+                            duplicable: false
+                      - # summaryType: inputValue
+                        input:
+                          key: host
+                          type: number
+                          required: true
+                          min: 1
+                          max: 25
+                          minValueAsDefault: false
+                          placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.HOST.PLACEHOLDER
+                          disabled: true
+                          disabledOnEdit: true
+                          errors:
+                            required: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.HOST.ERRORS_MESSAGE.REQUIRED
+                            min: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.HOST.ERRORS_MESSAGE.MIN
+                            max: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.HOST.ERRORS_MESSAGE.MAX
+                            range: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NODE.HOST.ERRORS_MESSAGE.RANGE
+                          observe: vpc
+                          observeCallback:
+                            if: valued
+                            then:
+                              - enable
+                            else:
+                              - disable
+                          prefillRules:
+                            duplicable: false
+                    validationBE:
+                      verb: post
+                      service: deployment ## web
+                      url: /web/kaas/validate
+                      body: provisioning
+                      filterErrorByKey: NodeCidr.Address
+                      errors:
+                        pattern: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.SPEC.SECTION.CONFIGURATION.FORM_FIELDS.RANGE_IP.ERRORS_MESSAGE.PATTERN
+                - # summaryType: inputValue
+                  # align: inline
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.LABEL
+                  input:
+                    key: node-cidr-name
+                    type: text
+                    required: true
+                    disabledOnEdit: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.PLACEHOLDER
+                    minLength: 4
+                    maxLength: 50
+                    pattern:
+                      - pattern: '^[a-z\d-]{0,50}$'
+                      - startEndWith: "^(?!-).*[^-]$"
+                      - lowerCaseLetter: "[a-z]"
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.FILL_INFO
+                    validationBE:
+                      verb: post
+                      service: deployment ## web
+                      url: /web/kaas/validate
+                      body: provisioning
+                      filterErrorByKey: NodeCidr.Name
+                    errors:
+                      required: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.ERRORS_MESSAGE.REQUIRED
+                      pattern: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.ERRORS_MESSAGE.PATTERN
+                      startEndWith: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.ERRORS_MESSAGE.STARTENDWITH
+                      lowerCaseLetter: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                      minlength: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.CIDR.NAME.ERRORS_MESSAGE.MINLENGTH
+                    observe: vpc
+                    observeCallback:
+                      if: valued
+                      then:
+                        - enable
+                      else:
+                        - disable
+                    prefillRules:
+                      duplicable: false
+            - layout: conditional
+              initializeOn:
+                - create
+                - duplicate
+              if: true
+              then:
+                # kaas kamaji
+                *podCidr
+            - layout: conditional
+              initializeOn:
+                - edit
+              datasource: "context"
+              model:
+                if: *kamajiFlag
+                then:
+                  # kaas kamaji
+                  *podCidr
+                else:
+            - layout: form
+              title: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.TITLE
+              description: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.DESCRIPTION
+              elements:
+                - # summaryType: inputValue
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.FORM_FIELDS.NAME.LABEL
+                  input:
+                    key: sg
+                    type: text
+                    required: true
+                    disabledOnEdit: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.FORM_FIELDS.NAME.PLACEHOLDER
+                    minLength: 4
+                    maxLength: 50
+                    pattern:
+                      - pattern: '^[a-z\d-]{0,50}$'
+                      - startEndWith: "^(?!-).*[^-]$"
+                      - lowerCaseLetter: "[a-z]"
+                    patternInfo: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.NETWORKING.ATTRIBUTES.FORM_FIELDS.SG.FORM_FIELDS.NAME.FILL_INFO
+                    observe: vpc
+                    observeCallback:
+                      if: valued
+                      then:
+                        - enable
+                      else:
+                        - disable
+                    validationBE:
+                      verb: post
+                      service: deployment
+                      url: /web/kaas/validate
+                      body: provisioning
+                      filterErrorByKey: SecurityGroup.Name
+                    errors:
+                      required: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.REQUIRED
+                      pattern: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.PATTERN
+                      startEndWith: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.STARTENDWITH
+                      lowerCaseLetter: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.LOWERCASELETTER
+                      minlength: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.MINLENGTH
+                    prefillRules:
+                      duplicable: false
+        - layout: conditional
+          initializeOn:
+            - create
+            - duplicate
+          if: true
+          then:
+            # kaas kamaji
+            *whiteList
+        - layout: conditional
+          initializeOn:
+            - edit
+          datasource: "context"
+          model:
+            if: *kamajiFlag
+            then:
+              # kaas kamaji
+              *whiteList
+      duplicateWarning: true
+    # Storage
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.TITLE
+      widget:
+        - layout: containerCard
+          classData: col-md-12 p-0
+          data:
+            - id: block_storage
+              title: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.BOX_INFO.TITLE
+              bodyCustom:
+                description: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.BOX_INFO.ROW_1
+                rowsDescription:
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.BOX_INFO.ROW_2
+                    class: text-gray
+              icon: database
+              hasInfo: link-external
+              hasFooter: false
+              infoClick:
+                external: false
+                type: detail
+                typologyId: blockStorage
+                openTarget: _blank
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.MESSAGE.INFO_MESSAGE
+          direction: horizontal
+          buttons:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.MESSAGE.BUTTONS.INFO
+              kind: ghost
+              href: "{{KB_blockStorageK8s}}"
+        - layout: paragraph
+          datasource: "context.volumeprice"
+          title:
+            label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.BLOCK_STORAGE.TITLE
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.BLOCK_STORAGE.PARAGRAPH
+          model:
+            params:
+              hourlyPrice: "{{ hourlyPrice }}"
+              monthlyPrice: "{{ monthlyPrice }}"
+              currency: "{{ currency }}"
+        - layout: form
+          elements:
+            - summaryType: customLabel
+              customLabel: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.LIMIT_RANGE.SUMMARY_LABEL
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.LIMIT_RANGE.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.LIMIT_RANGE.OPTIONAL_LABEL
+              input:
+                type: number
+                key: sizevolume
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.LIMIT_RANGE.PLACEHOLDER
+                required: false
+                datasource: context.volumelimit[location].configuration.extraInfo
+                observe: location
+                observeValuePath: value
+                minValueAsDefault: false
+                model:
+                  min: "{{ minVolumeSize }}"
+                  max: "{{ maxTotalSizeUser }}"
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.LIMIT_RANGE.FILL_INFO
+                errors:
+                  range: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.LIMIT_RANGE.ERRORS_MESSAGE.RANGE
+        - layout: price
+          datasource: context.volumeprice
+          observe: sizevolume
+          observeValuePath: value
+          model:
+            - contentStart:
+                suffix: "PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.COST_PER_GB.TITLE"
+                size: "md"
+                color: "default"
+              contentEnd:
+                suffix: "PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.STORAGE.COST_PER_GB.PARAGRAPH"
+                params:
+                  multipleValue: true
+                  value: "{{ hourlyPrice }}"
+                  currency: "{{ currency }}"
+                size: "md"
+                color: "info"
+                isBold: true
+    # Pricing plan
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.PRICING_PLAN.TITLE
+      widget:
+        - layout: cards
+          observe: location
+          onInit: true
+          onCart: true
+          updateOnItemChange:
+            - nodesPool
+            - flavor
+            - replicas
+            - replicasRange
+            - ha
+          api:
+            verb: get
+            service: deployment #web
+            url: /web/kaas/ecommerce/plans?id={{ deploymentId }}&resource={{ provisioning }}
+            model:
+              summaryType: label
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.PRICING_PLAN.RATE.{{ name }}
+              price:
+                current:
+                  label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.PRICING_PLAN.PRICE.{{ name }}
+                  value: "{{ price }}"
+                  currency: "{{ currency }}"
+                oldValue:
+                  label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.PRICING_PLAN.RATE.MONTHLY_PROJECTION
+                  value: "{{ monthlyProjection }}"
+                  currency: "{{ currency }}"
+              input:
+                value: "{{ name }}"
+                key: price
+                required: true
+                checked: "{{ default }}"
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.MODALS_K8S.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.MODALS_K8S.CANCEL.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.MODALS_K8S.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.MODALS_K8S.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.MODALS_K8S.CANCEL_EDIT.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.MODALS_K8S.CANCEL_EDIT.PARAGRAPHS_1
+    duplicate:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.MODALS_K8S.CANCEL_DUPLICATION.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.MODALS_K8S.CANCEL_DUPLICATION.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.MODALS_K8S.CANCEL_DUPLICATION.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.ACTION_MESSAGES.PENDING.MESSAGE
+      duplicate: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.ACTION_MESSAGES.PENDING.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.ACTION_MESSAGES.EDIT.MESSAGE
+    buttons: >-
+      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.ACTION_MESSAGES.PENDING.GHOST_BUTTON

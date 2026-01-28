@@ -1,0 +1,32 @@
+@if (dataSource) {
+  <ng-container *transloco="let t; read: 'OBSERVABILITY_FILE'">
+    <div class="section__header d-flex">
+      <aru-section-header [title]="t(fileName + '.TITLE')"></aru-section-header>
+      @if (btnCreateAlert && btnCreateAlert['key']) {
+        <aru-button-custom
+          class="pb-2"
+          [id]="'btn-create-new-alert'"
+          [morningstar]="true"
+          [disabled]="btnCreateAlert && btnCreateAlert['disabled']"
+          [contentStart]="{symbol: 'add'}"
+          [text]="t(fileName + '.BTN.CREATE')"
+          (handleClickSubmitEvent)="createNewAlert()">
+        </aru-button-custom>
+      }
+    </div>
+    <aru-text [text]="t(fileName + '.INFO_TEXT')"></aru-text>
+    <div class="container_custom">
+      <aru-button
+        [kind]="'ghost'"
+        [isLink]="true"
+        [text]="t(fileName + '.INFO_MORE')"
+        [contentStart]="{
+          symbol: 'link-external'
+        }"
+        (click)="('')">
+      </aru-button>
+    </div>
+    <aru-observability-created-alerts-list></aru-observability-created-alerts-list>
+    <aru-observability-received-alerts-list></aru-observability-received-alerts-list>
+  </ng-container>
+}

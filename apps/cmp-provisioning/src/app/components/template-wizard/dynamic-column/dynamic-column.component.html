@@ -1,0 +1,26 @@
+<div
+  class="custom-grid"
+  [style.column-count]="fieldset.width ? fieldset.width : null">
+  @for (column of fieldset?.columns; track column; let i = $index) {
+    <div
+      class="custom-grid__element"
+      [ngClass]="
+        column.noPadding || fieldset.noPadding
+          ? 'p-0'
+          : fieldset.padding
+            ? 'p-' + fieldset.padding
+            : null
+      "
+      [class.bg-color]="fieldset.hasBackground"
+      [style.backgroundColor]="fieldset.backgroundColor"
+      [class.border]="fieldset.border"
+      [class.toRight]="column.toRight || fieldset.toRight">
+      @for (widget of column.widgets; track widget) {
+        <div
+          aruWidgetHost
+          [sectionIndex]="index ?? i"
+          [widgetParams]="widget"></div>
+      }
+    </div>
+  }
+</div>

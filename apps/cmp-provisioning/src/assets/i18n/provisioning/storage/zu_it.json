@@ -1,0 +1,821 @@
+{
+  "PROVISIONING_FILE": {
+    "FILTER_TABLE": {
+      "SEARCH_PLACEHOLDER_VOLUME": "crwdns1387882:0crwdne1387882:0"
+    },
+    "PROVISIONING": {
+      "DEPLOYMENT_TABLE": {
+        "REFACTOR_VALUE": {
+          "CLOUDSERVER": "crwdns1388834:0crwdne1388834:0",
+          "KAAS": "crwdns1388836:0crwdne1388836:0",
+          "CONTAINERREGISTRY": "crwdns1854327:0crwdne1854327:0"
+        }
+      },
+      "MANAGE": {
+        "STORAGE": {
+          "BLOCK_STORAGE": {
+            "DETAIL": {
+              "COSTS": "crwdns1238896:0crwdne1238896:0",
+              "COSTS_INFO": "crwdns1681796:0crwdne1681796:0",
+              "HEADER": {
+                "BANNERS": {
+                  "LIMIT_STORAGE": "crwdns1238894:0crwdne1238894:0"
+                }
+              },
+              "INFO_LIST_LABELS": {
+                "FREE_STORAGE": "crwdns1238904:0crwdne1238904:0",
+                "LIMIT": "crwdns1238900:0crwdne1238900:0",
+                "SNAPSHOTS": "crwdns1682778:0crwdne1682778:0",
+                "USED_STORAGE": "crwdns1238902:0crwdne1238902:0",
+                "VOLUMES": "crwdns1238906:0crwdne1238906:0"
+              },
+              "PRICING_LABEL": "crwdns1238908:0crwdne1238908:0",
+              "SNAPSHOT_TABLE": {
+                "COLUMN": {
+                  "DATE": "crwdns1682780:0crwdne1682780:0",
+                  "NAME": "crwdns1682782:0crwdne1682782:0",
+                  "POSITION": "crwdns1682784:0crwdne1682784:0",
+                  "PROJECT": "crwdns1682786:0crwdne1682786:0",
+                  "SIZE": "crwdns1682788:0crwdne1682788:0",
+                  "STATUS": "crwdns1682790:0crwdne1682790:0",
+                  "TAG": "crwdns1682792:0crwdne1682792:0",
+                  "VOLUME": "crwdns1682794:0crwdne1682794:0",
+                  "ZONE": "crwdns1682796:0crwdne1682796:0",
+                  "BOOTABLE": "crwdns1762365:0crwdne1762365:0"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "TITLE": {
+                    "ROW_1": "crwdns1682798:0crwdne1682798:0"
+                  }
+                },
+                "MORE_ACTION": {
+                  "CREATE": "crwdns1682800:0crwdne1682800:0",
+                  "DELETE": "crwdns1682802:0crwdne1682802:0",
+                  "DETAIL": "crwdns1682804:0crwdne1682804:0"
+                },
+                "MULTIPLE_ACTION": {
+                  "DELETE": "crwdns1724894:0{{length}}crwdne1724894:0"
+                }
+              },
+              "TABS": {
+                "ACTIVITY_LOG": {
+                  "SOON": {
+                    "BADGE": "crwdns1284708:0crwdne1284708:0",
+                    "BODY": {
+                      "DESCRIPTION": "crwdns1284712:0crwdne1284712:0",
+                      "TITLE": "crwdns1284710:0crwdne1284710:0"
+                    },
+                    "DESCRIPTION": "crwdns1284706:0crwdne1284706:0",
+                    "TITLE": "crwdns1284704:0crwdne1284704:0"
+                  },
+                  "TITLE": "crwdns1284702:0crwdne1284702:0"
+                },
+                "MONITORING": {
+                  "SOON": {
+                    "BADGE": "crwdns1284700:0crwdne1284700:0"
+                  }
+                },
+                "SNAPSHOT": {
+                  "HEADER": {
+                    "ACTIONS": {
+                      "CREATE": "crwdns1682818:0crwdne1682818:0"
+                    }
+                  },
+                  "TITLE": "crwdns1682820:0crwdne1682820:0"
+                },
+                "VOLUMES": {
+                  "HEADER": {
+                    "ACTIONS": {
+                      "CREATE": "crwdns1346508:0crwdne1346508:0"
+                    }
+                  },
+                  "MESSAGE": {
+                    "BUTTONS": {
+                      "INFO": "crwdns1238916:0crwdne1238916:0"
+                    },
+                    "DESCRIPTION": "crwdns1344470:0crwdne1344470:0"
+                  },
+                  "TITLE": "crwdns1238912:0crwdne1238912:0"
+                },
+                "BACKUP": {
+                  "ACTIONS": {
+                    "CREATE": "crwdns1854329:0crwdne1854329:0"
+                  },
+                  "TITLE": "crwdns1854331:0crwdne1854331:0"
+                }
+              },
+              "TITLE": "crwdns1238910:0crwdne1238910:0",
+              "VOLUMES_TABLE": {
+                "COLUMN": {
+                  "DATE": "crwdns1238924:0crwdne1238924:0",
+                  "DEPLOYMENT_NAME": "crwdns1238922:0crwdne1238922:0",
+                  "DIMENSION": "crwdns1238934:0crwdne1238934:0",
+                  "ID": "crwdns1284714:0crwdne1284714:0",
+                  "NAME_RESOURCE": "crwdns1238930:0crwdne1238930:0",
+                  "POSITION": "crwdns1284720:0crwdne1284720:0",
+                  "PROJECT": "crwdns1284718:0crwdne1284718:0",
+                  "SOURCE": "crwdns1238932:0crwdne1238932:0",
+                  "STATUS": "crwdns1238926:0crwdne1238926:0",
+                  "TAG": "crwdns1284716:0crwdne1284716:0",
+                  "TYPOLOGY_RESOURCE": "crwdns1238928:0crwdne1238928:0",
+                  "VOLUME_TYPOLOGY": "crwdns1682822:0crwdne1682822:0",
+                  "ZONE": "crwdns1284722:0crwdne1284722:0",
+                  "BOOTABLE": "crwdns1762367:0crwdne1762367:0",
+                  "IMAGE": "crwdns1762369:0crwdne1762369:0"
+                },
+                "DETAIL_ROW": {
+                  "MESSAGE": {
+                    "DESCRIPTION": "crwdns1338944:0crwdne1338944:0",
+                    "TITLE": "crwdns1338946:0crwdne1338946:0"
+                  }
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "TITLE": {
+                    "ROW_1": "crwdns1284732:0crwdne1284732:0",
+                    "ROW_2": "crwdns1284734:0crwdne1284734:0"
+                  }
+                },
+                "MORE_ACTION": {
+                  "DELETE": "crwdns1284726:0crwdne1284726:0",
+                  "DETAIL": "crwdns1284724:0crwdne1284724:0",
+                  "REMOVE": "crwdns1284728:0crwdne1284728:0",
+                  "SNAPSHOT": "crwdns1682824:0crwdne1682824:0",
+                  "BACKUP": "crwdns1854333:0crwdne1854333:0"
+                },
+                "MULTIPLE_ACTION": {
+                  "REMOVE": "crwdns1284730:0crwdne1284730:0"
+                }
+              }
+            },
+            "METADATA": {
+              "TITLE": "crwdns1238892:0crwdne1238892:0"
+            },
+            "MODAL": {
+              "DELETE": {
+                "BUTTON_CANCEL": "crwdns1236056:0crwdne1236056:0",
+                "BUTTON_DELETE": "crwdns1284742:0crwdne1284742:0",
+                "CONFIRM_ELIMINATION": "crwdns1236048:0crwdne1236048:0",
+                "ELEMENT": "crwdns1236044:0{{elementName}}crwdne1236044:0",
+                "KEYWORD": "crwdns1236050:0crwdne1236050:0",
+                "PARAGRAPH": "crwdns1284738:0crwdne1284738:0",
+                "PLACEHOLDER_CONFIRM_ELIMINATION": "crwdns1284740:0crwdne1284740:0",
+                "TITLE": "crwdns1284736:0crwdne1284736:0"
+              },
+              "MULTIPLE_REMOVE": {
+                "BUTTON_CANCEL": "crwdns1275704:0crwdne1275704:0",
+                "BUTTON_DELETE": "crwdns1275702:0crwdne1275702:0",
+                "ELEMENT": "crwdns1275700:0{{elementName}}crwdne1275700:0",
+                "PARAGRAPH": "crwdns1284750:0crwdne1284750:0",
+                "TITLE": "crwdns1284748:0crwdne1284748:0"
+              },
+              "REMOVE": {
+                "BUTTON_CANCEL": "crwdns1275694:0crwdne1275694:0",
+                "BUTTON_DELETE": "crwdns1275692:0crwdne1275692:0",
+                "ELEMENT": "crwdns1275690:0{{elementName}}crwdne1275690:0",
+                "PARAGRAPH": "crwdns1284746:0crwdne1284746:0",
+                "TITLE": "crwdns1284744:0crwdne1284744:0"
+              },
+              "SNAPSHOT": {
+                "DELETE": {
+                  "BUTTON_CANCEL": "crwdns1682826:0crwdne1682826:0",
+                  "BUTTON_DELETE": "crwdns1682828:0crwdne1682828:0",
+                  "CONFIRM_ELIMINATION": "crwdns1682830:0crwdne1682830:0",
+                  "ELEMENT": "crwdns1682832:0{{elementName}}crwdne1682832:0",
+                  "KEYWORD": "crwdns1682834:0crwdne1682834:0",
+                  "PARAGRAPH": "crwdns1682836:0crwdne1682836:0",
+                  "PLACEHOLDER_CONFIRM_ELIMINATION": "crwdns1682838:0crwdne1682838:0",
+                  "TITLE": "crwdns1682840:0crwdne1682840:0"
+                },
+                "MULTIPLE_DELETE": {
+                  "GHOST_BUTTON": "crwdns1682842:0crwdne1682842:0",
+                  "MESSAGE": "crwdns1682844:0crwdne1682844:0",
+                  "PARAGRAPH": "crwdns1682846:0crwdne1682846:0",
+                  "TITLE": "crwdns1682848:0crwdne1682848:0"
+                }
+              }
+            }
+          },
+          "SNAPSHOT": {
+            "ACTION_MESSAGES": {
+              "ASSOCIATE": {
+                "MESSAGE": "crwdns1682850:0{{name}}crwdne1682850:0"
+              },
+              "CREATE": {
+                "MESSAGE": "crwdns1682852:0{{name}}crwdne1682852:0"
+              },
+              "DELETE": {
+                "ERROR": "crwdns1682854:0{{name}}crwdne1682854:0",
+                "MESSAGE": "crwdns1682856:0{{name}}crwdne1682856:0"
+              },
+              "PENDING": {
+                "ERROR": "crwdns1682862:0{{name}}crwdne1682862:0",
+                "MESSAGE": "crwdns1682864:0{{name}}crwdne1682864:0"
+              }
+            },
+            "MODALS": {
+              "CANCEL": {
+                "BUTTONS": {
+                  "CONFIRM": "crwdns1682866:0crwdne1682866:0"
+                },
+                "PARAGRAPHS_1": "crwdns1682868:0crwdne1682868:0",
+                "TITLE": "crwdns1682870:0crwdne1682870:0"
+              }
+            },
+            "SPEC": {
+              "SECTION": {
+                "CONFIGURATION": {
+                  "DESCRIPTION": "crwdns1682878:0crwdne1682878:0",
+                  "LIMIT_RANGE": {
+                    "ERRORS_MESSAGE": {
+                      "NO_SPACE_AVAILABLE": "crwdns1682880:0crwdne1682880:0"
+                    },
+                    "LABEL": "crwdns1682882:0crwdne1682882:0",
+                    "SUMMARY_LABEL": "crwdns1682884:0{{value}}crwdne1682884:0"
+                  },
+                  "SUBTITLE": "crwdns1682886:0crwdne1682886:0",
+                  "TITLE": "crwdns1682888:0crwdne1682888:0"
+                },
+                "POSITION": {
+                  "FORM_FIELDS": {
+                    "DATA_CENTER": {
+                      "LABEL": "crwdns1682890:0crwdne1682890:0",
+                      "PARAGRAPH": "crwdns1682892:0crwdne1682892:0"
+                    }
+                  },
+                  "INFO_MESSAGE": "crwdns1682894:0crwdne1682894:0",
+                  "TITLE": "crwdns1682896:0crwdne1682896:0"
+                },
+                "SNAPSHOT_INFORMATION": {
+                  "DESCRIPTION": "crwdns1682898:0crwdne1682898:0",
+                  "FORM_FIELDS": {
+                    "PROJECT": {
+                      "FILL_INFO": "crwdns1682900:0crwdne1682900:0",
+                      "LABEL": "crwdns1682902:0crwdne1682902:0",
+                      "PLACEHOLDER": "crwdns1682904:0crwdne1682904:0"
+                    },
+                    "SNAPSHOT_NAME": {
+                      "ERRORS_MESSAGE": {
+                        "ALREADY_EXIST": "crwdns1682906:0crwdne1682906:0",
+                        "LOWERCASELETTER": "crwdns1682908:0crwdne1682908:0",
+                        "MAXLENGTH": "crwdns1682910:0{{maxLength}}crwdne1682910:0",
+                        "MINLENGTH": "crwdns1682912:0{{minLength}}crwdne1682912:0",
+                        "PATTERN": "crwdns1682914:0{{character}}crwdnd1682914:0{{characters}}crwdne1682914:0",
+                        "REQUIRED": "crwdns1682916:0crwdne1682916:0",
+                        "STARTENDWITH": "crwdns1682918:0{{character}}crwdne1682918:0"
+                      },
+                      "LABEL": "crwdns1682922:0crwdne1682922:0",
+                      "PLACEHOLDER": "crwdns1682924:0crwdne1682924:0",
+                      "FILL_INFO": "crwdns1724886:0crwdne1724886:0"
+                    },
+                    "TAG": {
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "crwdns1727804:0{{character}}crwdnd1727804:0{{characters}}crwdne1727804:0",
+                        "MINLENGTH": "crwdns1727806:0{{minLength}}crwdne1727806:0"
+                      },
+                      "LABEL": "crwdns1682932:0crwdne1682932:0",
+                      "OPTIONAL_LABEL": "crwdns1682934:0crwdne1682934:0",
+                      "PLACEHOLDER": "crwdns1682936:0crwdne1682936:0",
+                      "PLACEHOLDER_2": "crwdns1682938:0crwdne1682938:0",
+                      "FILL_INFO": "crwdns1724888:0crwdne1724888:0"
+                    }
+                  },
+                  "TITLE": "crwdns1682940:0crwdne1682940:0"
+                },
+                "VOLUME_CHOICE": {
+                  "DESCRIPTION": "crwdns1682942:0crwdne1682942:0",
+                  "FORM_FIELDS": {
+                    "VOLUME": {
+                      "FILL_INFO": "crwdns1682944:0crwdne1682944:0",
+                      "LABEL": "crwdns1682946:0crwdne1682946:0",
+                      "PLACEHOLDER": "crwdns1682948:0crwdne1682948:0"
+                    }
+                  },
+                  "TITLE": "crwdns1682950:0crwdne1682950:0"
+                }
+              },
+              "TITLE": "crwdns1682952:0crwdne1682952:0"
+            }
+          },
+          "VOLUMES": {
+            "ACTION_MESSAGES": {
+              "ASSOCIATE": {
+                "MESSAGE": "crwdns1682956:0{{name}}crwdne1682956:0"
+              },
+              "CREATE": {
+                "MESSAGE": "crwdns1366262:0{{name}}crwdne1366262:0"
+              },
+              "DELETE": {
+                "ERROR": "crwdns1366526:0{{name}}crwdne1366526:0",
+                "MESSAGE": "crwdns1343716:0{{name}}crwdne1343716:0"
+              },
+              "EDIT": {
+                "ERROR": "crwdns1366528:0{{name}}crwdne1366528:0",
+                "MESSAGE": "crwdns1343712:0{{name}}crwdne1343712:0"
+              },
+              "PENDING": {
+                "ERROR": "crwdns1366524:0{{name}}crwdne1366524:0",
+                "MESSAGE": "crwdns1366260:0{{name}}crwdne1366260:0"
+              }
+            },
+            "DETAIL": {
+              "ACTIONS": {
+                "BUTTONS": {
+                  "DELETE": "crwdns1343710:0crwdne1343710:0",
+                  "EDIT": "crwdns1343708:0crwdne1343708:0",
+                  "SNAPSHOT": "crwdns1854335:0crwdne1854335:0",
+                  "BACKUP": "crwdns1854337:0crwdne1854337:0"
+                },
+                "MESSAGES": {
+                  "DELETE": {
+                    "ERROR": "crwdns1343718:0{{name}}crwdne1343718:0"
+                  },
+                  "EDIT": {
+                    "ERROR": "crwdns1343714:0{{name}}crwdne1343714:0"
+                  }
+                },
+                "TITLE": "crwdns1343706:0crwdne1343706:0"
+              },
+              "COSTS": "crwdns1681794:0crwdne1681794:0",
+              "INFO_LIST_LABELS": {
+                "CREATION_DATE": "crwdns1344490:0crwdne1344490:0",
+                "ID": "crwdns1344476:0crwdne1344476:0",
+                "POSITION": "crwdns1344482:0crwdne1344482:0",
+                "BOOTABLE": "crwdns1762379:0crwdne1762379:0",
+                "IMAGE": "crwdns1762381:0crwdne1762381:0",
+                "RELATED_RESOURCE_NAME": "crwdns1344488:0crwdne1344488:0",
+                "RELATED_TYPOLOGY": "crwdns1344486:0crwdne1344486:0",
+                "SIZE": "crwdns1344480:0crwdne1344480:0",
+                "STATE": "crwdns1344474:0crwdne1344474:0",
+                "TAGS": "crwdns1344478:0crwdne1344478:0",
+                "VOLUME_TYPOLOGY": "crwdns1682958:0crwdne1682958:0",
+                "ZONE": "crwdns1344484:0crwdne1344484:0"
+              },
+              "MODALS": {
+                "DELETE": {
+                  "BUTTONS": {
+                    "CANCEL": "crwdns1343726:0crwdne1343726:0",
+                    "CONFIRM": "crwdns1343724:0crwdne1343724:0"
+                  },
+                  "PARAGRAPH": "crwdns1343722:0crwdne1343722:0",
+                  "TITLE": "crwdns1343720:0crwdne1343720:0"
+                }
+              },
+              "TABS": {
+                "ACTIVITY_LOG": {
+                  "SOON": {
+                    "BADGE": "crwdns1343734:0crwdne1343734:0",
+                    "BODY": {
+                      "DESCRIPTION": "crwdns1343738:0crwdne1343738:0",
+                      "TITLE": "crwdns1343736:0crwdne1343736:0"
+                    },
+                    "DESCRIPTION": "crwdns1343732:0crwdne1343732:0",
+                    "TITLE": "crwdns1343730:0crwdne1343730:0"
+                  },
+                  "TITLE": "crwdns1343728:0crwdne1343728:0"
+                },
+                "MONITORING": {
+                  "BANNERS": {
+                    "MAX_DAYS": "crwdns1854339:0crwdne1854339:0",
+                    "MORE_INFO": "crwdns1854341:0crwdne1854341:0"
+                  },
+                  "TITLE": "crwdns1854343:0crwdne1854343:0"
+                },
+                "BACKUP": {
+                  "ACTIONS": {
+                    "CREATE": "crwdns1854345:0crwdne1854345:0"
+                  },
+                  "TITLE": "crwdns1854347:0crwdne1854347:0"
+                }
+              }
+            },
+            "METADATA": {
+              "TITLE": "crwdns1344472:0crwdne1344472:0"
+            },
+            "MODALS_VOLUME": {
+              "CANCEL": {
+                "BTN_LABEL": {
+                  "CONFIRM": "crwdns1343676:0crwdne1343676:0"
+                },
+                "PARAGRAPHS_1": "crwdns1476546:0crwdne1476546:0",
+                "PARAGRAPHS_2": "crwdns1682966:0crwdne1682966:0",
+                "TITLE": "crwdns1343672:0crwdne1343672:0"
+              },
+              "CANCEL_EDIT": {
+                "BTN_LABEL": {
+                  "CONFIRM": "crwdns1343682:0crwdne1343682:0"
+                },
+                "PARAGRAPHS_1": "crwdns1476548:0crwdne1476548:0",
+                "TITLE": "crwdns1343678:0crwdne1343678:0"
+              }
+            },
+            "SPEC": {
+              "SECTION": {
+                "CONFIGURATION": {
+                  "BLOCK_STORAGE": {
+                    "DESCRIPTION": "crwdns1343660:0crwdne1343660:0",
+                    "TITLE": "crwdns1343658:0crwdne1343658:0"
+                  },
+                  "LIMIT_RANGE": {
+                    "ERRORS_MESSAGE": {
+                      "NO_SPACE_AVAILABLE": "crwdns1366644:0crwdne1366644:0",
+                      "RANGE": "crwdns1343668:0crwdne1343668:0",
+                      "REQUIRED": "crwdns1366642:0crwdne1366642:0"
+                    },
+                    "FILL_INFO": "crwdns1343664:0{{min}}crwdne1343664:0",
+                    "LABEL": "crwdns1562570:0crwdne1562570:0",
+                    "PLACEHOLDER": "crwdns1343666:0crwdne1343666:0",
+                    "SUMMARY_LABEL": "crwdns1343670:0{{value}}crwdne1343670:0"
+                  },
+                  "MESSAGE": {
+                    "BUTTONS": {
+                      "INFO": "crwdns1343656:0crwdne1343656:0"
+                    },
+                    "DESCRIPTION": "crwdns1343654:0crwdne1343654:0"
+                  },
+                  "TITLE": "crwdns1343652:0crwdne1343652:0",
+                  "TYPOLOGIES": {
+                    "PERFORMANCE": {
+                      "LABEL": "crwdns1682970:0crwdne1682970:0",
+                      "PARAGRAPH": "crwdns1682972:0crwdne1682972:0"
+                    },
+                    "PRICE": {
+                      "FROM_TO": "crwdns1682974:0crwdne1682974:0",
+                      "LABEL": "crwdns1682976:0{{value}}crwdne1682976:0"
+                    },
+                    "STANDARD": {
+                      "LABEL": "crwdns1682978:0crwdne1682978:0",
+                      "PARAGRAPH": "crwdns1682980:0crwdne1682980:0"
+                    }
+                  }
+                },
+                "POSITION": {
+                  "DESCRIPTION_1": "crwdns1343644:0crwdne1343644:0",
+                  "DESCRIPTION_2": "crwdns1682982:0crwdne1682982:0",
+                  "FORM_FIELDS": {
+                    "DATA_CENTER": {
+                      "LABEL": "crwdns1343648:0crwdne1343648:0",
+                      "PARAGRAPH": "crwdns1712632:0crwdne1712632:0"
+                    },
+                    "ENTIRE_REGION": {
+                      "LABEL": "crwdns1682984:0crwdne1682984:0"
+                    }
+                  },
+                  "INFO_MESSAGE": "crwdns1343642:0crwdne1343642:0",
+                  "TITLE": "crwdns1343640:0crwdne1343640:0"
+                },
+                "VOLUMES_INFORMATION": {
+                  "DESCRIPTION": "crwdns1343600:0crwdne1343600:0",
+                  "FORM_FIELDS": {
+                    "OTHER_ERROR_MESSAGES": {
+                      "DATA_CENTER_CANNOT": "crwdns1346532:0crwdne1346532:0",
+                      "EXISTING_DEPENDENCIES": "crwdns1346536:0crwdne1346536:0",
+                      "INVALID_DATA_CENTER": "crwdns1346530:0crwdne1346530:0",
+                      "INVALID_PROJECT_ID": "crwdns1346528:0crwdne1346528:0",
+                      "INVALID_STATE": "crwdns1346538:0crwdne1346538:0",
+                      "LINKED_RESOURCE_LOCATION_NOT_VALID": "crwdns1346522:0crwdne1346522:0",
+                      "LINKED_RESOURCE_NOT_VALID": "crwdns1346520:0crwdne1346520:0",
+                      "LINKED_RESOURCE_REQUIRED": "crwdns1346518:0crwdne1346518:0",
+                      "MAX_SIZE_EXCEEDED": "crwdns1346516:0crwdne1346516:0",
+                      "MIN_SIZE_NOT_RESPECTED": "crwdns1346526:0crwdne1346526:0",
+                      "MISSING_USER_ID": "crwdns1346514:0crwdne1346514:0",
+                      "NO_STORAGE_DEFINED": "crwdns1346524:0crwdne1346524:0",
+                      "NOT_FOUND": "crwdns1346540:0crwdne1346540:0",
+                      "ORDER_REQUIRED": "crwdns1346534:0crwdne1346534:0"
+                    },
+                    "PROJECT": {
+                      "FILL_INFO": "crwdns1343638:0crwdne1343638:0",
+                      "LABEL": "crwdns1343634:0crwdne1343634:0",
+                      "PLACEHOLDER": "crwdns1343636:0crwdne1343636:0"
+                    },
+                    "TAG": {
+                      "ERRORS_MESSAGE": {
+                        "DUPLICATE": "crwdns1346512:0crwdne1346512:0",
+                        "MAXLENGTH": "crwdns1346510:0{{maxLength}}crwdne1346510:0",
+                        "MINLENGTH": "crwdns1343632:0{{minLength}}crwdne1343632:0",
+                        "MISSING_REQUIRED_CHARS_FOR_TAGS": "crwdns1366640:0crwdne1366640:0",
+                        "PATTERN": "crwdns1343630:0{{character}}crwdnd1343630:0{{characters}}crwdne1343630:0"
+                      },
+                      "FILL_INFO": "crwdns1622050:0crwdne1622050:0",
+                      "LABEL": "crwdns1343620:0crwdne1343620:0",
+                      "OPTIONAL_LABEL": "crwdns1343622:0crwdne1343622:0",
+                      "PLACEHOLDER": "crwdns1343624:0crwdne1343624:0",
+                      "PLACEHOLDER_2": "crwdns1343626:0crwdne1343626:0"
+                    },
+                    "VOLUMES_NAME": {
+                      "ERRORS_MESSAGE": {
+                        "ALREADY_EXIST": "crwdns1664350:0crwdne1664350:0",
+                        "LOWERCASELETTER": "crwdns1343614:0crwdne1343614:0",
+                        "MAXLENGTH": "crwdns1366598:0{{maxLength}}crwdne1366598:0",
+                        "MINLENGTH": "crwdns1343616:0{{minLength}}crwdne1343616:0",
+                        "PATTERN": "crwdns1621846:0{{character}}crwdnd1621846:0{{characters}}crwdne1621846:0",
+                        "REQUIRED": "crwdns1343608:0crwdne1343608:0",
+                        "STARTENDWITH": "crwdns1343612:0{{character}}crwdne1343612:0"
+                      },
+                      "FILL_INFO": "crwdns1621844:0crwdne1621844:0",
+                      "LABEL": "crwdns1343602:0crwdne1343602:0",
+                      "PLACEHOLDER": "crwdns1343604:0crwdne1343604:0"
+                    }
+                  },
+                  "TITLE": "crwdns1343598:0crwdne1343598:0"
+                }
+              },
+              "TITLE": "crwdns1343594:0crwdne1343594:0",
+              "TITLE_ON_EDIT": "crwdns1343596:0crwdne1343596:0",
+              "BANNERS": {
+                "BACKUP": "crwdns1854349:0crwdne1854349:0",
+                "BUTTONS": {
+                  "INFO": "crwdns1854351:0crwdne1854351:0"
+                }
+              }
+            }
+          }
+        },
+        "BLOCKSTORAGEBACKUP": {
+          "SPEC": {
+            "TITLE": "crwdns1875097:0crwdne1875097:0",
+            "TITLE_ON_EDIT": "crwdns1875099:0crwdne1875099:0",
+            "SECTION": {
+              "VOLUMES": {
+                "TITLE": "crwdns1875101:0crwdne1875101:0",
+                "DESCRIPTION": "crwdns1875103:0crwdne1875103:0",
+                "INFO_MESSAGE": "crwdns1875105:0crwdne1875105:0",
+                "LABEL": "crwdns1875107:0crwdne1875107:0",
+                "PLACEHOLDER": "crwdns1875109:0crwdne1875109:0"
+              },
+              "INFORMATION": {
+                "TITLE": "crwdns1875111:0crwdne1875111:0",
+                "DESCRIPTION": "crwdns1875113:0crwdne1875113:0",
+                "FORM_FIELDS": {
+                  "NAME": {
+                    "LABEL": "crwdns1875115:0crwdne1875115:0",
+                    "PLACEHOLDER": "crwdns1875117:0crwdne1875117:0",
+                    "FILL_INFO": "crwdns1875119:0crwdne1875119:0",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "crwdns1875121:0crwdne1875121:0",
+                      "PATTERN": "crwdns1875123:0{{character}}crwdnd1875123:0{{characters}}crwdne1875123:0",
+                      "STARTENDWITH": "crwdns1875125:0{{character}}crwdne1875125:0",
+                      "LOWERCASELETTER": "crwdns1875127:0crwdne1875127:0",
+                      "MINLENGTH": "crwdns1875129:0{{minLength}}crwdne1875129:0"
+                    }
+                  },
+                  "TAG": {
+                    "LABEL": "crwdns1875131:0crwdne1875131:0",
+                    "PLACEHOLDER": "crwdns1875133:0crwdne1875133:0",
+                    "OPTIONAL": "crwdns1875135:0crwdne1875135:0",
+                    "FILL_INFO": "crwdns1875137:0crwdne1875137:0",
+                    "ERRORS_MESSAGE": {
+                      "PATTERN": "crwdns1875139:0{{character}}crwdnd1875139:0{{characters}}crwdne1875139:0",
+                      "MINLENGTH": "crwdns1875141:0{{minLength}}crwdne1875141:0"
+                    }
+                  }
+                }
+              },
+              "STORAGE_TYPOLOGY": {
+                "TITLE": "crwdns1875143:0crwdne1875143:0",
+                "DESCRIPTION": "crwdns1875145:0crwdne1875145:0",
+                "BLOCKSTORAGE": {
+                  "LABEL": "crwdns1875147:0crwdne1875147:0",
+                  "SUMMARY_LABEL": "crwdns1875149:0crwdne1875149:0"
+                },
+                "SMARTSTORAGE": {
+                  "LABEL": "crwdns1875151:0crwdne1875151:0",
+                  "SUMMARY_LABEL": "crwdns1875153:0crwdne1875153:0"
+                }
+              },
+              "CONFIGURATION": {
+                "TITLE": "crwdns1875155:0crwdne1875155:0",
+                "INFO_MESSAGE": "crwdns1875157:0crwdne1875157:0",
+                "RETENTION": {
+                  "LABEL": "crwdns1875159:0crwdne1875159:0",
+                  "PERIOD": {
+                    "LABEL": "crwdns1875161:0crwdne1875161:0",
+                    "FILL_INFO": "crwdns1875163:0crwdne1875163:0",
+                    "ERRORS_MESSAGE": {
+                      "RANGE": "crwdns1875165:0crwdne1875165:0",
+                      "REQUIRED": "crwdns1875167:0crwdne1875167:0"
+                    }
+                  }
+                }
+              },
+              "PRICING_PLAN": {
+                "TITLE": "crwdns1875169:0crwdne1875169:0",
+                "PRICE": {
+                  "HOUR": "crwdns1875171:0{{value}}crwdne1875171:0",
+                  "MONTH": "crwdns1875173:0{{value}}crwdne1875173:0"
+                },
+                "RATE": {
+                  "HOUR": "crwdns1875175:0crwdne1875175:0",
+                  "MONTH": "crwdns1875177:0crwdne1875177:0",
+                  "MONTHLY_PROJECTION": "crwdns1875179:0{{value}}crwdne1875179:0"
+                }
+              }
+            },
+            "MODALS": {
+              "CANCEL": {
+                "TITLE": "crwdns1875181:0crwdne1875181:0",
+                "PARAGRAPHS_1": "crwdns1875183:0crwdne1875183:0",
+                "BTN_LABEL": {
+                  "CONFIRM": "crwdns1875185:0crwdne1875185:0"
+                }
+              },
+              "CANCEL_EDIT": {
+                "TITLE": "crwdns1875187:0crwdne1875187:0",
+                "PARAGRAPHS_1": "crwdns1875189:0crwdne1875189:0",
+                "BTN_LABEL": {
+                  "CONFIRM": "crwdns1875191:0crwdne1875191:0"
+                }
+              }
+            }
+          },
+          "DETAIL": {
+            "INFO_LIST_LABELS": {
+              "NAME": "crwdns1875193:0crwdne1875193:0",
+              "SIZE": "crwdns1875195:0crwdne1875195:0",
+              "POSITION": "crwdns1875197:0crwdne1875197:0",
+              "PROJECT": "crwdns1875199:0crwdne1875199:0",
+              "ASSOCIATED_RESOURCE": "crwdns1875201:0crwdne1875201:0",
+              "RESOURCE_NAME": "crwdns1875203:0crwdne1875203:0",
+              "TYPOLOGY": "crwdns1875205:0crwdne1875205:0",
+              "RETENTION": "crwdns1875207:0crwdne1875207:0",
+              "STATE": "crwdns1875209:0crwdne1875209:0",
+              "ID": "crwdns1875211:0crwdne1875211:0",
+              "TAGS": "crwdns1875213:0crwdne1875213:0",
+              "CREATION_DATE": "crwdns1875215:0crwdne1875215:0"
+            },
+            "REFACTOR_VALUE": {
+              "RETENTION": {
+                "TRUE": "crwdns1875217:0crwdne1875217:0",
+                "FALSE": "crwdns1875219:0crwdne1875219:0"
+              },
+              "BACKUP_TYPOLOGY": {
+                "FULL": "crwdns1875221:0crwdne1875221:0"
+              }
+            },
+            "COSTS": "crwdns1875223:0crwdne1875223:0",
+            "COSTS_INFO": "crwdns1875225:0crwdne1875225:0",
+            "ACTIONS": {
+              "BUTTONS": {
+                "DELETE": "crwdns1875227:0crwdne1875227:0",
+                "EDIT": "crwdns1875229:0crwdne1875229:0",
+                "DETAIL": "crwdns1875231:0crwdne1875231:0",
+                "RESTORE": "crwdns1875233:0crwdne1875233:0"
+              },
+              "TITLE": "crwdns1875235:0crwdne1875235:0"
+            },
+            "MODAL": {
+              "DELETE": {
+                "BUTTON_CANCEL": "crwdns1875237:0crwdne1875237:0",
+                "BUTTON_DELETE": "crwdns1875239:0crwdne1875239:0",
+                "PARAGRAPH": "crwdns1875241:0crwdne1875241:0",
+                "TITLE": "crwdns1875243:0crwdne1875243:0"
+              }
+            }
+          },
+          "ACTIVITY_LOG": {
+            "TITLE": "crwdns1875245:0crwdne1875245:0"
+          },
+          "EMPTY_LIST": {
+            "TITLE": {
+              "ROW_1": "crwdns1875247:0crwdne1875247:0",
+              "BUTTONS": {
+                "ONDEMAND": "crwdns1875249:0crwdne1875249:0"
+              }
+            }
+          },
+          "FILTER_TABLE": {
+            "SEARCH_PLACEHOLDER": "crwdns1875251:0crwdne1875251:0"
+          },
+          "RESTORE": {
+            "MODAL": {
+              "TITLE": "crwdns1875253:0crwdne1875253:0",
+              "INFO_MESSAGE": "crwdns1875255:0crwdne1875255:0",
+              "RADIO": {
+                "LABEL": "crwdns1875257:0crwdne1875257:0",
+                "EXISTING": "crwdns1875259:0{{name}}crwdne1875259:0",
+                "NEW": "crwdns1875261:0crwdne1875261:0"
+              },
+              "CHOOSE_VOLUME": "crwdns1875263:0crwdne1875263:0",
+              "BTN_CONFIRM": "crwdns1875265:0crwdne1875265:0",
+              "BTN_CANCEL": "crwdns1875267:0crwdne1875267:0",
+              "CANCEL_CREATE": {
+                "TITLE": "crwdns1875269:0crwdne1875269:0",
+                "BTN_CONFIRM": "crwdns1875271:0crwdne1875271:0",
+                "PARAGRAPHS_1": "crwdns1875273:0crwdne1875273:0"
+              },
+              "ACTION_MESSAGES": {
+                "PENDING": {
+                  "MESSAGE": "crwdns1875275:0crwdne1875275:0"
+                },
+                "CREATE": {
+                  "SUCCESS": "crwdns1875277:0crwdne1875277:0",
+                  "DANGER": {
+                    "KO": "crwdns1875279:0crwdne1875279:0"
+                  }
+                }
+              }
+            }
+          },
+          "ACTION_MESSAGES": {
+            "PENDING": {
+              "MESSAGE": "crwdns1875281:0{{name}}crwdne1875281:0",
+              "ERROR_MESSAGE": "crwdns1875283:0{{name}}crwdne1875283:0",
+              "GHOST_BUTTON": "crwdns1875285:0crwdne1875285:0"
+            },
+            "DELETE": {
+              "MESSAGE": "crwdns1875287:0{{name}}crwdne1875287:0",
+              "ERROR": "crwdns1875289:0{{name}}crwdne1875289:0"
+            },
+            "EDIT": {
+              "MESSAGE": "crwdns1875291:0{{name}}crwdne1875291:0",
+              "ERROR": "crwdns1875293:0{{name}}crwdne1875293:0"
+            }
+          }
+        },
+        "BLOCKSTORAGERESTORE": {
+          "ACTION_MESSAGES": {
+            "PENDING": {
+              "MESSAGE": "crwdns1875295:0{{backupName}}crwdnd1875295:0{{volumeName}}crwdne1875295:0",
+              "ERROR_MESSAGE": "crwdns1875297:0{{backupName}}crwdnd1875297:0{{volumeName}}crwdne1875297:0"
+            }
+          }
+        }
+      }
+    },
+    "LAYOUT": {
+      "CARD": {
+        "TITLE": {
+          "BLOCK_STORAGE_BACKUP": "crwdns1854545:0crwdne1854545:0"
+        },
+        "DESCRIPTION": {
+          "BLOCK_STORAGE_BACKUP": "crwdns1854547:0crwdne1854547:0"
+        }
+      }
+    },
+    "SHARED": {
+      "BACKEND_ERROR_MESSAGES": {
+        "STORAGE": {
+          "SNAPSHOTS": {
+            "SNAPSHOT_NAME": {
+              "LOWERCASELETTER": "crwdns1682988:0crwdne1682988:0",
+              "MAXLENGTH": "crwdns1682990:0{{maxLength}}crwdne1682990:0",
+              "MINLENGTH": "crwdns1682992:0{{minLength}}crwdne1682992:0",
+              "PATTERN": "crwdns1682994:0crwdne1682994:0",
+              "REQUIRED": "crwdns1682996:0crwdne1682996:0",
+              "DUPLICATE": "crwdns1724892:0crwdne1724892:0"
+            },
+            "STORAGE_LIMIT": {
+              "PATTERN": "crwdns1682998:0crwdne1682998:0"
+            },
+            "TAGS": {
+              "DUPLICATE": "crwdns1683000:0crwdne1683000:0",
+              "MAX_SIZE_EXCEEDED": "crwdns1683002:0crwdne1683002:0",
+              "MAXLENGTH": "crwdns1683004:0{{maxLength}}crwdne1683004:0",
+              "MINLENGTH": "crwdns1683006:0{{minLength}}crwdne1683006:0",
+              "PATTERN": "crwdns1683010:0crwdne1683010:0",
+              "MISSING_REQUIRED_CHAR": "crwdns1724890:0crwdne1724890:0"
+            }
+          },
+          "VOLUMES": {
+            "STORAGE_LIMIT": {
+              "PATTERN": "crwdns1366626:0crwdne1366626:0"
+            },
+            "TAGS": {
+              "DUPLICATE": "crwdns1366618:0crwdne1366618:0",
+              "MAX_SIZE_EXCEEDED": "crwdns1366622:0crwdne1366622:0",
+              "MAXLENGTH": "crwdns1366852:0{{maxLength}}crwdne1366852:0",
+              "MINLENGTH": "crwdns1366616:0{{minLength}}crwdne1366616:0",
+              "MISSING_REQUIRED_CHAR": "crwdns1388860:0crwdne1388860:0",
+              "PATTERN": "crwdns1366620:0crwdne1366620:0"
+            },
+            "VOLUME_NAME": {
+              "DUPLICATE": "crwdns1664352:0crwdne1664352:0",
+              "LOWERCASELETTER": "crwdns1366608:0crwdne1366608:0",
+              "MAXLENGTH": "crwdns1366602:0{{maxLength}}crwdne1366602:0",
+              "MINLENGTH": "crwdns1366604:0{{minLength}}crwdne1366604:0",
+              "PATTERN": "crwdns1366606:0crwdne1366606:0",
+              "REQUIRED": "crwdns1366610:0crwdne1366610:0"
+            }
+          }
+        },
+        "BLOCKSTORAGEBACKUP": {
+          "NAME": {
+            "MISSING_REQUIRED_CHARS": "crwdns1875299:0crwdne1875299:0",
+            "MAXLENGTH": "crwdns1875301:0{{maxLength}}crwdne1875301:0",
+            "MINLENGTH": "crwdns1875303:0{{minLength}}crwdne1875303:0",
+            "PATTERN": "crwdns1875305:0crwdne1875305:0",
+            "REQUIRED": "crwdns1875307:0crwdne1875307:0",
+            "ALREADY_EXIST": "crwdns1875309:0crwdne1875309:0"
+          },
+          "TAGS": {
+            "TOO_MANY_TAGS": "crwdns1875311:0crwdne1875311:0",
+            "MAXLENGTH": "crwdns1875313:0{{maxLength}}crwdne1875313:0",
+            "MINLENGTH": "crwdns1875315:0{{minLength}}crwdne1875315:0",
+            "MISSING_REQUIRED_CHAR": "crwdns1875317:0crwdne1875317:0",
+            "PATTERN": "crwdns1875319:0crwdne1875319:0",
+            "DUPLICATES": "crwdns1875321:0crwdne1875321:0"
+          }
+        }
+      }
+    }
+  }
+}

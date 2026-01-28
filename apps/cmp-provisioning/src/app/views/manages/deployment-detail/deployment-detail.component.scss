@@ -1,0 +1,114 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.b-gray {
+  border: 1px solid rgb(var(--tkn-color-gray-200));
+}
+
+.deployment-detail-container {
+  .info-container {
+    display: flex;
+    flex-direction: row;
+
+    @include media-breakpoint-down(md) {
+      flex-direction: column;
+    }
+
+    &__left {
+      display: flex;
+      flex-direction: column;
+      flex: 2;
+      padding: 2rem;
+
+      @include media-breakpoint-down(md) {
+        padding: 2rem 2rem;
+        border-right: unset;
+      }
+    }
+
+    &__right {
+      border-left: 1px solid rgb(var(--tkn-color-gray-200));
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 1.3rem;
+      padding: 2rem;
+
+      &:not(:has(*)) {
+        display: none;
+      }
+
+      @include media-breakpoint-down(md) {
+        padding: 2rem;
+        border-top: 1px solid rgb(var(--tkn-color-gray-200));
+      }
+    }
+
+    &__title {
+      .server-icon {
+        width: 1.5rem;
+        padding-bottom: 0.2rem;
+      }
+    }
+  }
+
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+    align-items: self-start;
+
+    &__content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__btnList {
+      display: inline-flex;
+      flex-flow: wrap;
+      gap: 0rem 1rem;
+    }
+
+    &__label {
+      font-weight: normal;
+      color: rgb(var(--tkn-color-gray-500));
+    }
+  }
+
+  .action,
+  .dashboard {
+    .btn {
+      display: flex;
+      flex-direction: row;
+      justify-content: left;
+      gap: 1rem;
+
+      img {
+        width: 1rem;
+        display: unset;
+      }
+
+      &.disabled {
+        img {
+          filter: grayscale(100%);
+          opacity: 0.3;
+        }
+      }
+    }
+    button {
+      min-width: 13rem;
+      margin-bottom: 0.5rem;
+      padding: 0.5rem 1rem;
+    }
+  }
+}
+
+.font-weight-custom {
+  font-weight: 100;
+  cursor: pointer;
+}
+
+.detail-name-align {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}

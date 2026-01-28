@@ -1,0 +1,22 @@
+.soon_custom{
+  &__card{
+    &__body{
+      padding: 16px;
+      .title{
+        font-weight: 700;
+        font-size: 18px;
+        line-height: 20px;
+        padding-bottom: 36px;
+      }
+      .description{
+        background: #F9F9F9;
+        border-radius: 4px;
+        padding: 16px;
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 20px;
+        color: #717171;
+      }
+    }
+  }
+}

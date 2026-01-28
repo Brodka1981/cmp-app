@@ -1,0 +1,452 @@
+{
+  "PROVISIONING_FILE": {
+    "FILTER_TABLE": {
+      "SEARCH_PLACEHOLDER_FOLDER": "Cerca..."
+    },
+    "PROVISIONING": {
+      "LAYOUT": {
+        "HEADER": {
+          "TITLE": {
+            "FOLDER": "Folder"
+          },
+          "BTN": "Crea folder"
+        }
+      },
+      "DEPLOYMENT_TABLE": {
+        "REFACTOR_VALUE": {
+          "CLOUDSERVER": "Cloud Server",
+          "KAAS": "Container"
+        }
+      },
+      "FOLDER": {
+        "MODAL": {
+          "ADD_FOLDER": {
+            "COLUMN": {
+              "NAME": "Nome servizio",
+              "TYPOLOGY": "Tipologia",
+              "STATUS": "Stato",
+              "AUTORENEW": "Autorinnovo/autoricarica"
+            }
+          },
+          "AUTOMATIC_RENEW": {
+            "TRUE": "Sì",
+            "FALSE": "No"
+          }
+        },
+        "LIST": {
+          "CARDS": {
+            "TITLE": "Ti potrebbero interessare"
+          }
+        },
+        "TEMPLATE_TABLE": {
+          "SEARCH_PLACEHOLDER": "Cerca..."
+        },
+        "TABLE": {
+          "COLUMN": {
+            "CREATION_DATE": "Data di creazione",
+            "NAME": "Nome folder",
+            "SERVICES_NUMBER": "Numero di servizi",
+            "AUTOMATIC_RENEW": "Rinnovo automatico",
+            "REFACTOR_VALUE": {
+              "AUTOMATIC_RENEW": {
+                "TRUE": "Sì",
+                "FALSE": "No"
+              }
+            }
+          },
+          "EMPTY_TEMPLATE_TABLE": {
+            "ROW_1": "Crea nuova folder",
+            "ROW_2": "Le folder sono raggruppamenti di servizi che ti aiutano ad organizzare meglio il tuo lavoro. Puoi creare folder in linea con le tue applicazioni, i tuoi ambienti e i tuoi clienti.",
+            "CREATE_BTN": "Crea folder"
+          },
+          "MORE_ACTION": {
+            "MANAGE": "Gestisci folder"
+          },
+          "MULTIPLE_ACTION": {
+            "DELETE": "Elimina folder"
+          }
+        },
+        "DETAIL": {
+          "TITLE": "FOLDER",
+          "INFO_LIST_LABELS": {
+            "CREATION_DATE": "Data di creazione",
+            "SERVICES_NUMBER": "Numero di servizi"
+          },
+          "MANAGE_PAYMENT": "Gestisci pagamento",
+          "TOGGLE": {
+            "TRUE": "Rinnovo automatico attivo",
+            "FALSE": "Rinnovo automatico non attivo",
+            "DESCRIPTION": "Per avere il rinnovo automatico dell'intera folder, assicurati che tutti i servizi abbiano rinnovo automatico e autoricarica attivi"
+          },
+          "COSTS_HOURLY": "Totale costo orario",
+          "COSTS_MONTLY": "Totale costo mensile",
+          "COSTS": "Costo mensile",
+          "EXPIRATION_DATE": "Scadenza",
+          "PRICING_LABEL": "Tariffazione",
+          "PRICING_MONTH": "Mensile",
+          "PRICING_HOUR": " Oraria",
+          "PRICING_LINK_LABEL": "Modifica tariffazione",
+          "ACTIONS": {
+            "TITLE": "Azioni",
+            "BTN_LABEL": {
+              "RENEW_NOW": "Rinnova ora",
+              "EDIT_NAME": "Modifica nome",
+              "DELETE": "Elimina folder"
+            }
+          },
+          "MODAL": {
+            "CREATE": {
+              "TITLE": "Crea folder",
+              "PARAGRAPH": "Seleziona i servizi che vuoi aggiungere alla tua folder:",
+              "INPUT": {
+                "TITLE": "Nome folder",
+                "PLACEHOLDER": "Nome Folder",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "Il campo è obbligatorio.",
+                  "PATTERN": "È stato inserito un carattere non valido. </br> I caratteri speciali ammissibili sono: .,;:?!@#$%^&*\\_~'()-/+",
+                  "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                  "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                  "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                  "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                }
+              },
+              "LOOKUP": {
+                "NO_RESULT": "Nessun risultato",
+                "SEARCH": "Cerca",
+                "SELECT_ALL": "Seleziona tutti",
+                "STATUS": "Stato",
+                "AUTO_RENEW": "Autorinnovo",
+                "AUTO_RECHARGE": "**Autoricarica"
+              },
+              "BTN_CONFIRM": "Crea folder",
+              "BTN_CANCEL": "Annulla",
+              "ACTION_MESSAGES": {
+                "CREATE": {
+                  "MESSAGE": "La creazione della folder {{name}} è avvenuta correttamente.",
+                  "ERROR": "La creazione della folder {{name}} non è avvenuta correttamente.",
+                  "GHOST_BUTTON": ""
+                }
+              }
+            },
+            "CONNECT": {
+              "ACTION_MESSAGES": {
+                "CREATE": {
+                  "MESSAGE": "I servizi sono stati aggiunti correttamente.",
+                  "ERROR": "L'aggiunta dei servizi non è andata a buon fine"
+                }
+              }
+            },
+            "CHANGE_NAME": {
+              "TITLE_ON_EDIT": "Modifica nome folder",
+              "PARAGRAPH": "Modifica il nome della tua folder",
+              "PATTERN_INFO": "Inserisci un nome che comprenda meno di 50 caratteri.",
+              "INPUT": {
+                "TITLE": "Nome folder",
+                "PLACEHOLDER": "Nome folder",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "Il campo è obbligatorio.",
+                  "PATTERN": "È stato inserito un carattere non valido. </br> I caratteri speciali ammissibili sono: .,;:?!@#$%^&*\\_~'()-/+",
+                  "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                  "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                  "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                  "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                }
+              },
+              "BTN_CONFIRM_ON_EDIT": "Modifica nome folder",
+              "BTN_CANCEL": "Annulla",
+              "CANCEL_EDIT": {
+                "TITLE": "Annulla la modifica del nome",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "BTN_CONFIRM": "Annulla modifica"
+              }
+            },
+            "RENEW": {
+              "TITLE": "Attiva rinnovo automatico",
+              "PARAGRAPH": "Scegli la frequenza di rinnovo e il metodo di pagamento da utilizzare.",
+              "CONFIRM_BTN": "Rinnova",
+              "CANCEL_BTN": "Annulla",
+              "RENEWAL_DURATION_DESCRIPTION": "Frequenza di rinnovo",
+              "PAYMENT_METHOD_DESCRIPTION": "Metodo di pagamento",
+              "SELECT_PLACEHOLDER": "Seleziona",
+              "SUCCESS_MESSAGE": "Rinnovo automatico attivato con successo",
+              "BANNER": {
+                "NO_AUTOMATIC_RENEW": {
+                  "TITLE": "Imposta autoricarica",
+                  "DESCRIPTION": "Per attivare il rinnovo automatico della folder occorre prima impostare un'autoricarica sul tuo account Cloud"
+                },
+                "TITLE": "Stai attivando il rinnovo automatico per tutti i servizi della folder.",
+                "DESCRIPTION": "Potrai modificare le tue scelte su frequenza e metodo di pagamento in qualsiasi momento attraverso le schede di gestione di ogni singolo servizio."
+              }
+            },
+            "INFO_RENEW": {
+              "TITLE": "Rinnovo automatico",
+              "PARAGRAPH_1": "Il rinnovo automatico dei servizi viene gestito nell'area clienti.",
+              "PARAGRAPH_2": "Accedi alla tua area clienti per attivare o disattivare il rinnovo automatico dei tuoi servizi.",
+              "CANCEL_BTN": "Chiudi"
+            },
+            "DISABLE_RENEW": {
+              "TITLE_DISABLE": "Disattiva rinnovo automatico",
+              "PARAGRAPH_DISABLE_1": "Stai disattivando il rinnovo automatico della folder. <b>Per disattivarlo anche sui servizi, devi agire puntualmente su ognuno di essi.</b>",
+              "PARAGRAPH_DISABLE_2": "Vuoi davvero disattivare il rinnovo automatico?",
+              "VALUE_DISABLE_SAFE_FOLDER": "Disattivare l'autorinnovo anche sulle folder in cui è contenuto il servizio",
+              "VALUE_REMOVE_FROM_FOLDER": "Eliminare il servizio dalle folder con autorinnovo",
+              "TITLE": "Disattiva rinnovo automatico",
+              "AUTORECHARGE": {
+                "PARAGRAPH_1": "Vuoi disattivare il rinnovo automatico?",
+                "PARAGRAPH_2": "<b> Questo servizio è presente almeno in una folder con rinnovo automatico.</b>",
+                "PARAGRAPH_3": "Alla scadenza del {{date}} NON verrà effettuato il rinnovo automatico del servizio.",
+                "PARAGRAPH_CHECKBOX": "Scegli come procedere alla disattivazione del rinnovo automatico:"
+              },
+              "TITLE_BANNER": "Stai disattivando il rinnovo automatico.",
+              "PARAGRAPH_3": "<b>Vuoi davvero disattivare il rinnovo automatico? </b>",
+              "PARAGRAPH_4": "Stai disattivando il rinnovo automatico dalla folder: <b>Per disattivarlo anche sui servizi, devi agire puntualmente su ognuno di essi</b>.",
+              "CONFIRM_BUTTON": "Disattiva rinnovo",
+              "CANCEL_BUTTON": "Annulla",
+              "SUCCESS_MESSAGE": "Rinnovo automatico disattivato con successo",
+              "PARAGRAPH_2": "Con il rinnovo automatico viene addebitato direttamente sul metodo di pagamento selezionato il costo di rinnovo del tuo servizio. Ti ricordiamo inoltre, che i dati della tua carta di credito o del tuo account PayPal <b> non vengono </b> memorizzati da Aruba, ma dal fornitore del servizio di pagamento scelto: <b> Banca Sella </b> (nel caso di pagamento con carta di credito) o <b> PayPal. </b>",
+              "INFO_BANNER": "Il fornitore del servizio di pagamento restituisce ad Aruba dei token contenenti i dati di pagamento in forma criptata, consentendo di gestire le transazioni con carta di credito e PayPal in totale sicurezza, in quanto i token sarebbero inutilizzabili da terze parti. \n Tutte le comunicazioni tra Aruba e i fornitori dei servizi di pagamento avvengono su canale cifrato HTTPS.",
+              "PARAGRAPH_1": "Il rinnovo automatico è attivo su questa folder ed è associato a questo metodo di pagamento: <b> {{value}} </b>"
+            },
+            "DELETE": {
+              "TITLE": "Elimina folder",
+              "PARAGRAPH": "Tieni presente che procedendo con l'eliminazione il servizio verrà solamente rimosso dalla folder, ma continuerà ad esistere in modo autonomo e potrai continuare a gestirlo.",
+              "CONFIRM_BTN": "Elimina folder",
+              "CANCEL_BTN": "Annulla",
+              "SUCCESS_MESSAGE": "L'eliminazione della folder {{name}} è avvenuta correttamente.",
+              "ERROR_MESSAGE": "L'eliminazione della folder {{name}} non è avvenuta correttamente."
+            }
+          },
+          "TABS": {
+            "MONITORING": {
+              "TITLE": "Registro attività"
+            },
+            "SERVICES": {
+              "TITLE": "Servizi",
+              "ADD_SERVICES": "Aggiungi servizi"
+            },
+            "SERVICES_MODAL": {
+              "TITLE": "Aggiungi servizi alla folder",
+              "PLACEHOLDER": "Seleziona i servizi",
+              "NO_ITEMS": "Nessun risultato",
+              "SELECT_ALL": "Seleziona tutto",
+              "PARAGRAPH": "Seleziona i servizi che vuoi aggiungere alla tua folder:",
+              "BANNER": {
+                "TITLE": "Imposta autoricarica",
+                "PARAGRAPH": "Per inserire i servizi Public Cloud nella folder occorre prima impostare un'autoricarica sul tuo account",
+                "BTN": "Imposta autoricarica"
+              },
+              "RADIO_SECTION": {
+                "PARAGRAPH_1": "Questa folder ha il rinnovo automatico attivo.",
+                "PARAGRAPH_2": "Scegli se:",
+                "OPTION_1": "Applicare il rinnovo automatico su tutti i servizi Data Center selezionati con autorinnovo \"Non attivo\" (scelta preselezionata)",
+                "OPTION_2": "Disattivare il rinnovo automatico dalla folder",
+                "PARAGRAPH_1_CONNECT_SERVICES": "Sulla folder selezionata è attivo l'autorinnovo",
+                "OPTION_1_CONNECT_SERVICES": "Attivare l'autorinnovo anche sul servizio",
+                "OPTION_2_CONNECT_SERVICES": "Disattivare l'autorinnovo sulla folder selezionata"
+              },
+              "BTN_CONFIRM": "Aggiungi servizi",
+              "BTN_CANCEL": "Annulla"
+            },
+            "SERVICES_TABLE": {
+              "COLUMN": {
+                "NAME": "Nome servizio",
+                "TYPOLOGY": "Tipologia servizio",
+                "STATUS": "Stato",
+                "INSERTION_DATE": "Data inserimento in folder",
+                "RENEW_TYPE": "Rinnovo",
+                "AUTORENEW": "Autorinnovo/Autoricarica"
+              },
+              "AUTORENEW": {
+                "TRUE": "Sì",
+                "FALSE": "No",
+                "HOUR": "Orario",
+                "DAY": "Giornaliero",
+                "WEEK": "Settimanale",
+                "MONTH": "Mensile",
+                "YEAR": "Annuale"
+              },
+              "EMPTY_TABLE": {
+                "TITLE": "Aggiungi servizi",
+                "PARAGRAPH": "Aggiungi servizi alla tua folder.",
+                "BUTTON": "Aggiungi servizi"
+              },
+              "RENEW_TYPE": {
+                "HOUR": "Oraria",
+                "DAY": "Giornaliera",
+                "WEEK": "Settimanale",
+                "MONTH": "Mensile",
+                "YEAR": "Annuale"
+              },
+              "SEARCH_PLACEHOLDER": "Cerca per nome servizio",
+              "MORE_ACTION": {
+                "MANAGE": "Gestisci",
+                "REMOVE": "Rimuovi servizio da folder"
+              },
+              "MODALS": {
+                "DELETE": {
+                  "TITLE": "Rimuovi servizio da folder",
+                  "PARAGRAPH_1": "Tieni presente che procedendo con l'eliminazione il servizio verrà solamente rimosso dalla folder, ma continuerà ad esistere in modo autonomo e potrai continuare a gestirlo.",
+                  "PARAGRAPH_2": "**Tieni presente che il servizio verrà solamente rimosso dalla folder {{folder}}, continuerà ad essere attivo e potrai continuare a gestirlo.",
+                  "BANNER": "Se il servizio ha il rinnovo automatico attivo, questo verrà mantenuto sul servizio.",
+                  "REMOVE": "RIMUOVI",
+                  "BUTTON": {
+                    "DELETE": "Rimuovi servizio",
+                    "CANCEL": "Annulla"
+                  },
+                  "TOAST_MESSAGE": {
+                    "MESSAGE": "L'eliminazione del servizio {{name}} dalla folder è avvenuta correttamente.",
+                    "ERROR": "L'eliminazione del servizio {{name}} dalla folder non è avvenuta correttamente."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "EXTERNAL_TAB": {
+          "TAB_TITLE": "Folder",
+          "CREATE_BTN": "Crea folder",
+          "CONNECT_BTN": "Aggiungi ad una folder esistente",
+          "PARAGRAPH": "**Questa risorsa fa parte delle seguenti folder",
+          "SEARCH_PLACEHOLDER": "Cerca per nome",
+          "TEMPLATE_TABLE": {
+            "COLUMN": {
+              "NAME": "Nome folder",
+              "DELETE": "Elimina folder"
+            },
+            "MORE_ACTION": {
+              "MANAGE": "Gestisci",
+              "DELETE": "Rimuovi servizio da folder"
+            },
+            "ACTION_MESSAGES": {
+              "DELETE": {
+                "MESSAGE": "L'eliminazione della folder {{name}} è avvenuta correttamente.",
+                "ERROR": "L'eliminazione della folder {{name}} non è avvenuta correttamente.",
+                "GHOST_BUTTON": ""
+              }
+            }
+          },
+          "EMPTY_TEMPLATE_TABLE": {
+            "ROW_1": "**Questa risorsa non fa parte di una folder",
+            "ROW_2": "Le folder sono raggruppamenti di servizi che ti aiutano ad organizzare meglio il tuo lavoro. Puoi creare folder in linea con le tue applicazioni, i tuoi ambienti e i tuoi clienti."
+          },
+          "MODAL": {
+            "CONNECT": {
+              "TITLE": "Aggiungi a folder",
+              "LABEL": "Scegli folder",
+              "PARAGRAPH": "Scegli la folder alla quale vuoi aggiungere questo servizio:",
+              "INPUT": {
+                "TITLE": "Scegli folder",
+                "PLACEHOLDER": "Scegli...",
+                "EMPTY_LABEL": "Nessuna folder esistente",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "Il campo è obbligatorio."
+                }
+              },
+              "BTN_CONFIRM": "Aggiungi",
+              "BTN_CANCEL": "Annulla",
+              "ACTION_MESSAGES": {
+                "CREATE": {
+                  "MESSAGE": "Il servizio {{name}} è stato aggiunto correttamente alla folder selezionata.",
+                  "ERROR": "Il servizio {{name}} non è stato aggiunto alla folder selezionata.",
+                  "GHOST_BUTTON": ""
+                },
+                "DELETE": {
+                  "MESSAGE": "L'eliminazione della folder {{name}} è avvenuta correttamente.",
+                  "ERROR": "L'eliminazione della folder {{name}} non è avvenuta correttamente.",
+                  "GHOST_BUTTON": ""
+                }
+              },
+              "RESET_SECTION": {
+                "PARAGRAPH_1": "Non sono presenti folder.",
+                "PARAGRAPH_2": "Per aggiungere il servizio in una folder, è necessario crearne una nuova.",
+                "BTN_RESET": "Passa alla modalità Crea folder",
+                "RESET_BTN": "**Crea folder"
+              }
+            },
+            "DELETE": {
+              "TITLE": "Rimuovi servizio da folder",
+              "PARAGRAPH": "Tieni presente che il servizio verrà solamente rimosso dalla folder.\n{{name}}, continuerà ad essere attivo e potrai continuare a gestirlo.",
+              "BUTTON": {
+                "DELETE": "Rimuovi",
+                "CANCEL": "Annulla"
+              },
+              "KEYWORD": "ELIMINA"
+            }
+          }
+        },
+        "VALIDATION_ERROR_MESSAGES": {
+          "RESOURCES": {
+            "NOTFOUND": "**Risorsa non trovata"
+          },
+          "PAYMENT_METHOD": {
+            "REQUIRED": "**Metodo di pagamento non fornito"
+          },
+          "RESELLERCUSTOMER": "Operazione non consentita per cliente di reseller"
+        },
+        "ASYNC_BE_ERROR_MESSAGES": {
+          "SDD_NOT_ALLOWED": "<b>Puoi attivare il rinnovo automatico </b>con addebito diretto su conto corrente SDD <b>solo entro i 15 giorni precedenti</b> alla scadenza del servizio."
+        },
+        "ACTION_MESSAGES": {
+          "PENDING": {
+            "MESSAGE": "La modifica della folder {{name}} è stata presa in carico correttamente.",
+            "ERROR": "La modifica della folder {{name}} non è stata presa in carico correttamente."
+          },
+          "EDIT": {
+            "MESSAGE": "La modifica della folder {{name}} è avvenuta correttamente.",
+            "ERROR": "La modifica della folder {{name}} è fallita."
+          },
+          "DELETE": {
+            "MESSAGE": "L'eliminazione della folder {{name}} è stata presa in carico correttamente.",
+            "ERROR": "L'eliminazione della folder {{name}} non è stata presa in carico correttamente."
+          }
+        }
+      }
+    },
+    "TYPOLOGIES": {
+      "OUTBOUNDRULE": "Out Bound Rule",
+      "VPC": "VPC",
+      "LOADBALANCER": "Load Balancer",
+      "SUBNET": "Subnet",
+      "SECURITYGROUP": "Security Group",
+      "INBOUNDRULE": "Inbound Rule",
+      "ELASTICIP": "Elastic Ip",
+      "KAAS": "KaaS",
+      "BLOCKSTORAGE": "Block Storage",
+      "VOLUME": "Volume",
+      "DBAAS": "DBAAS",
+      "SECURITYRULE": "Security Rule",
+      "VPS": "VPS",
+      "VIRTUALPRIVATECLOUD": "Virtual Private Cloud",
+      "APPLICATIONPLATFORM": "Application Platform",
+      "OBJECTSTORAGE": "Object Storage",
+      "UNIFIEDSTORAGE": "Unified Storage",
+      "OTHERSERVICESCOMPUTE": "Other Services Compute",
+      "BACKUPCLOUD": "Backup Cloud",
+      "HYBRIDLINK": "Hybrid Link",
+      "BACKUP365": "Backup 365",
+      "SNAPSHOT": "Snapshot",
+      "SERVER": "Server",
+      "VPCPEERING": "VPC Peering",
+      "VPCPEERINGROUTE": "VPC Peering Route",
+      "SWITCH": "Switch",
+      "CLOUDSERVER": "Cloud Server",
+      "KEYPAIR": "Keypair",
+      "KMS": "KMS",
+      "SWAAS": "SwaaS",
+      "FIREWALL": "Firewall",
+      "VPNROUTE": "VPN Route",
+      "SMARTSTORAGE": "Smart Storage",
+      "DBAASBACKUP": "DBaaS Backup",
+      "VPNTUNNEL": "VPN Tunnel",
+      "DBAAS-LEGACY": "DBaaS Legacy",
+      "MCI": "MCI",
+      "VPNGATEWAY": "VPN Gateway",
+      "OPENSTACKCLOUDSERVER": "OpenStack Cloud Server",
+      "VMWARECLOUDSERVER": "VMware Cloud Server",
+      "BACKUPCLOUDCOMMVAULT": "Backup Cloud Commvault",
+      "BACKUPAGENTLESS": "Backup Agentless",
+      "CONTAINERREGISTRY": "Container Registry",
+      "BACKUPCONTAINER": "Backup Container"
+    }
+  }
+}

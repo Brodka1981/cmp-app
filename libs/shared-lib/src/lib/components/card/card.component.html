@@ -1,0 +1,23 @@
+<aru-card
+  [style]="style"
+  [hasSymbol]="hasSymbol"
+  [body]="body"
+  [header]="header"
+  [hasInfo]="hasInfo"
+  [hasFooter]="hasFooter"
+  [hasSeparator]="hasSeparator"
+  [transparent]="transparent"
+  [buttons]="btnTemp">
+  @if (!childTemplate && bodyDescription) {
+    <ng-container style="line-height: 1.5">
+      <div class="d-flex flex-column">
+        <p>
+          {{ bodyDescription }}
+        </p>
+      </div>
+    </ng-container>
+  }
+  @if (childTemplate) {
+    <ng-container [ngTemplateOutlet]="childTemplate"></ng-container>
+  }
+</aru-card>

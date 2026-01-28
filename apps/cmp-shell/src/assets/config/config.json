@@ -1,0 +1,7 @@
+{
+  "production": false,
+  "stage": false,
+  "dev": false,
+  "local": true,
+  "host": "http://localhost:8080"
+}

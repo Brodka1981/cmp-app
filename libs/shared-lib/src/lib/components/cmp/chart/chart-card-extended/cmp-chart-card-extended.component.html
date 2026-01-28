@@ -1,0 +1,76 @@
+<aru-card
+  [body]="true"
+  [buttons]="cardConfig.buttons"
+  [hasFooter]="true"
+  (submit)="toggleInfoModal($event)"
+  class="chart-card col-order-{{ index }}">
+  <div class="chart-card__header">
+    <aru-title [titleTag]="3" [text]="cardTitle"> </aru-title>
+    <aru-menu
+      #actionsChartMenuEl
+      direction="y"
+      buttonKind="ghost"
+      [inputData]="actionsChartMenu">
+      <div slot="test-slot">
+        <aru-panel>
+          <div slot="body" class="panel-body">
+            <aru-button
+              [kind]="'ghost'"
+              [skin]="'secondary'"
+              [text]="
+                'SHELL_FILE.COMPONENTS.CHART.ACTIONS.FULLSCREEN' | transloco
+              "
+              (click)="handleFullScreen()">
+            </aru-button>
+            <aru-input-choice-group
+              [type]="'radio'"
+              [behaviour]="'radio'"
+              [inputChoiceSpace]="'xs'"
+              [inputs]="sizeRadioOptions | translocoObject: 'text'"
+              (aru-selected)="sizeChange($event)">
+            </aru-input-choice-group>
+            <aru-button
+              [kind]="'ghost'"
+              [skin]="'secondary'"
+              [text]="'SHELL_FILE.COMPONENTS.CHART.ACTIONS.EXPORT' | transloco"
+              (submit)="toggleModal($event, 'export')">
+            </aru-button>
+            <aru-button
+              [kind]="'ghost'"
+              [skin]="'secondary'"
+              [text]="
+                'SHELL_FILE.COMPONENTS.CHART.ACTIONS.DOWNLOAD' | transloco
+              "
+              (submit)="toggleModal($event, 'download')">
+              >
+            </aru-button>
+          </div>
+        </aru-panel>
+      </div>
+    </aru-menu>
+  </div>
+  @if (metricOptions) {
+    <div class="mb-3 col-md-6 col-sm-6 col-xs-12">
+      <!-- <aru-input-select [id]="'metric'" [sections]="cardConfig.selectOptionsList" (change)="">
+    </aru-input-select> -->
+      <cmp-select-box
+        label="OBSERVABILITY_FILE.OBSERVABILITY.FILTERS.SELECT_METRIC"
+        [items]="cardConfig.selectOptionsList | translocoObject: 'label'"
+        [(ngModel)]="selectedOption"
+        (ngModelChange)="selectMetric($event)"
+        [localizeItems]="true" />
+    </div>
+  }
+  <div>
+    @if (chartVisible) {
+      <div>
+        <cmp-chart
+          #chart
+          class="w-100 h-100"
+          [chartId]="chartId"
+          [config]="chartConfig"
+          [headerTemplate]="headerTemplate"></cmp-chart>
+      </div>
+    }
+  </div>
+</aru-card>

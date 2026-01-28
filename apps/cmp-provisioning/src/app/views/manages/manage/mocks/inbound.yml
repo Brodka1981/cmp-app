@@ -1,0 +1,352 @@
+kind: Template
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.ENTRY_RULES.TITLE
+  widget:
+    - layout: form
+      description: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.ENTRY_RULES.DESCRIPTION
+      elements:
+        - summaryType: inputValue
+          label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.ROLE_NAME.LABEL
+          input:
+            key: name
+            type: text
+            required: true
+            placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.ROLE_NAME.PLACEHOLDER
+            minLength: 4
+            maxLength: 50
+            pattern:
+              - pattern: '^[a-z\d-]{0,50}$'
+              - startEndWith: "^(?!-).*[^-]$"
+              - lowerCaseLetter: "[a-z]"
+            patternInfo: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.ROLE_NAME.FILL_INFO
+            # markAsCopyOnDuplicate: true
+            # validationBE:
+            #   verb: get
+            #   service: deployment
+            #   url: /api/v1/user/deployments/validate-resource-name?parentId={{ parentId }}&typologyId={{ typologyId }}
+            #   queryParams:
+            #     - name
+            #   paramsToAddOnEdit:
+            #     - id
+
+            #REFACTOR TO-BE:
+            validationBE:
+              verb: post
+              service: deployment ## web
+              url: /web/inboundRules/validate?parentId={{ parentId }}
+              body: provisioning
+              filterErrorByKey: Name
+
+            errors:
+              required: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.ROLE_NAME.ERRORS_MESSAGE.REQUIRED
+              pattern: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.ROLE_NAME.ERRORS_MESSAGE.PATTERN
+              startEndWith: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.ROLE_NAME.ERRORS_MESSAGE.STARTENDWITH
+              lowerCaseLetter: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.ROLE_NAME.ERRORS_MESSAGE.LOWERCASELETTER
+              minlength: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.ROLE_NAME.ERRORS_MESSAGE.MINLENGTH
+              alreadyExist: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.ROLE_NAME.ERRORS_MESSAGE.ALREADY_EXIST
+        - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.PROTOCOL.LABEL
+          input:
+            key: protocol
+            type: select
+            placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.PROTOCOL.PLACEHOLDER
+            required: true
+            datasource: context.protocols
+            model:
+              value: "{{ value }}"
+              label: "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.PROTOCOL.OPTIONS.{{ value }}"
+        - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.PORT.LABEL
+          input:
+            key: port
+            type: select
+            placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.PORT.PLACEHOLDER
+            required: true
+            datasource: context.protocols[protocol].ports
+            model:
+              value: "{{ value }}"
+              label: "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.PORT.OPTIONS.{{ value }}"
+            observe: protocol
+            observeValuePath: value
+            callBackOnEmptyData:
+              then:
+                actions:
+                  - disable
+                  - notRequired
+                  - setPlaceholder
+                  - clearSelection
+                extraConfig:
+                  placeholder: "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.PORT.OPTIONS.NONE"
+              else:
+                actions:
+                  - enable
+                  - required
+                  - setPlaceholder
+                  - clearSelection
+        - inputGroup:
+            label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.LABEL
+            info: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.FILL_INFO
+            inputGroupKey: portCustom
+            hidden: true
+            direction: vertical
+            # observe: port
+            # observeCallback:
+            #   if: Custom
+            #   then:
+            #     - show
+            #   else:
+            #     - hide
+            observe:
+              - observeKey: protocol
+                observeCallback:
+                  if: valued
+                  then:
+                    actions:
+                      - updateFillInfo
+                    extraConfig:
+                      datasource: context.protocols[protocol].customPortRange
+                      observeValuePath: value
+                      model:
+                        infoFillParams:
+                          min: "{{ customPortMinValue }}"
+                          max: "{{ customPortMaxValue }}"
+              - observeKey: port
+                observeCallback:
+                  if: Custom
+                  then:
+                    - show
+                  else:
+                    - hide
+            elements:
+              - input:
+                  key: min
+                  type: number
+                  placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.MIN.PLACEHOLDER
+                  hidden: true
+                  minValueAsDefault: false
+                  # min: 0
+                  # max: 65535
+                  maxLength: 5
+                  observe:
+                    - observeKey: protocol
+                      observeCallback:
+                        if: valued
+                        then:
+                          actions:
+                            - getDataSource
+                          extraConfig:
+                            datasource: context.protocols[protocol].customPortRange
+                            observeValuePath: value
+                            model:
+                              min: 0 #lascio 0 perchè è un opzione sempre valida
+                              max: "{{ customPortMaxValue }}"
+                        # else:
+                        #   actions:
+                        #   - notRequired
+                        #   - reset
+                        #   - hide
+                    - observeKey: port
+                      observeCallback:
+                        if: Custom
+                        then:
+                          - reset
+                          - required
+                          - show
+                        else:
+                          - notRequired
+                          - reset
+                          - hide
+                  errors:
+                    required: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.ERRORS_MESSAGE.REQUIRED
+                    pattern: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.ERRORS_MESSAGE.PATTERN
+                    min: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.ERRORS_MESSAGE.MIN
+                    max: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.ERRORS_MESSAGE.MAX
+                    range: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.ERRORS_MESSAGE.RANGE
+              - input:
+                  key: max
+                  type: number
+                  placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.MAX.PLACEHOLDER
+                  hidden: true
+                  minValueAsDefault: false
+                  # min: 0
+                  # max: 65535
+                  maxLength: 5
+                  observe:
+                    - observeKey: protocol
+                      observeCallback:
+                        if: valued
+                        then:
+                          actions:
+                            - getDataSource
+                          extraConfig:
+                            datasource: context.protocols[protocol].customPortRange
+                            observeValuePath: value
+                            model:
+                              min: 0 #lascio 0 perchè è un opzione sempre valida
+                              max: "{{ customPortMaxValue }}"
+                        # else:
+                        #   actions:
+                        #   - notRequired
+                        #   - reset
+                        #   - hide
+                    - observeKey: port
+                      observeCallback:
+                        if: Custom
+                        then:
+                          - reset
+                          - required
+                          - show
+                        else:
+                          - notRequired
+                          - reset
+                          - hide
+                  errors:
+                    required: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.ERRORS_MESSAGE.REQUIRED
+                    pattern: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.ERRORS_MESSAGE.PATTERN
+                    min: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.ERRORS_MESSAGE.MIN
+                    max: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.ERRORS_MESSAGE.MAX
+                    range: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_PORT.ERRORS_MESSAGE.RANGE
+            # validationBE:
+            #   verb: get
+            #   service: securitygroups
+            #   url: /api/v1/user/securitygroups/validate-port
+            #   requirePartialValues: true
+
+            #REFACTOR TO-BE:
+            validationBE:
+              verb: post
+              service: deployment ## web
+              url: /web/inboundRules/validate?parentId={{ parentId }}
+              body: provisioning
+              filterErrorByKey: Port.Range
+
+        - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.ENTRY_RULES.FORM_FIELDS.SOURCE_TYPE.LABEL
+          input:
+            key: sourceType
+            type: select
+            placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.ENTRY_RULES.FORM_FIELDS.SOURCE_TYPE.PLACEHOLDER
+            required: true
+            options:
+              - value: "ip"
+                label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.ENTRY_RULES.FORM_FIELDS.SOURCE_TYPE.OPTIONS.IP
+              - value: "security_groups"
+                label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.ENTRY_RULES.FORM_FIELDS.SOURCE_TYPE.OPTIONS.GROUP
+        - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.ENTRY_RULES.FORM_FIELDS.SOURCE.LABEL
+          input:
+            key: source
+            type: select
+            placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.ENTRY_RULES.FORM_FIELDS.SOURCE.PLACEHOLDER
+            hidden: true
+            observe: sourceType
+            observeCallback:
+              if: security_groups
+              then:
+                actions:
+                  - getDataSource
+                  - show
+                  - required
+                  - clearSelection
+                extraConfig:
+                  datasource: context.securityGroups
+                  model:
+                    value: "{{ key }}"
+                    label: "{{ name }}"
+              elseIf:
+                observeCallback:
+                  if: ip
+                  then:
+                    actions:
+                      - getStaticData
+                      - show
+                      - required
+                      - clearSelection
+                    extraConfig:
+                      options:
+                        - value: custom
+                          label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.ENTRY_RULES.FORM_FIELDS.SOURCE.OPTIONS.CUSTOM
+                        - value: public
+                          label: 0.0.0.0/0
+                        # - value: myip
+                        #   label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.ENTRY_RULES.FORM_FIELDS.SOURCE.OPTIONS.MYIP
+                  else:
+                    actions:
+                      - hide
+                      - notRequired
+        - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_IP.LABEL
+          input:
+            key: customIp
+            type: text
+            placeholder: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_IP.PLACEHOLDER
+            hidden: true
+            maxLength: 50
+            pattern: >-
+              ^(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)/([1-9]|1[0-9]|2[0-9]|3[0-2])$
+            errors:
+              required: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_IP.ERRORS_MESSAGE.REQUIRED
+              pattern: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.COMMONS.FORM_FIELDS.CUSTOM_IP.ERRORS_MESSAGE.PATTERN
+            observe: source
+            observeCallback:
+              if: custom
+              then:
+                - required
+                - show
+              else:
+                - notRequired
+                - reset
+                - hide
+  button:
+    - label: PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.BUTTONS.SAVE
+      skin: "primary"
+    - label: PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.BUTTONS.UNDO
+      skin: "primary"
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.MODALS_ENTRY_RULES.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.MODALS_ENTRY_RULES.CANCEL.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.MODALS_ENTRY_RULES.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.MODALS_ENTRY_RULES.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.MODALS_ENTRY_RULES.CANCEL_EDIT.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.MODALS_ENTRY_RULES.CANCEL_EDIT.PARAGRAPHS_1
+    duplicate:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.MODALS_ENTRY_RULES.CANCEL_DUPLICATION.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.MODALS_ENTRY_RULES.CANCEL_DUPLICATION.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.SPEC.MODALS_ENTRY_RULES.CANCEL_DUPLICATION.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.ENTRY.ACTION_MESSAGES.PENDING.MESSAGE
+      duplicate: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.ENTRY.ACTION_MESSAGES.DUPLICATE.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.ENTRY.ACTION_MESSAGES.EDIT.MESSAGE
+    buttons: >-
+      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.ENTRY.ACTION_MESSAGES.PENDING.GHOST_BUTTON

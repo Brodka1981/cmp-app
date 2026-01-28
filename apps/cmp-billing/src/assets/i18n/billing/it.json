@@ -1,0 +1,284 @@
+{
+  "BILLING_FILE": {
+    "LOADING": "Caricamento...",
+    "BILLING": {
+      "TITLE": "Consumi",
+      "BACKLINK": "Torna indietro",
+      "ALERT": "I dettagli dei consumi saranno consultabili per un massimo di 18 mesi.\nCiò che è mostrato nella sezione Addebiti fa riferimento, per default, all'ultimo giorno.",
+      "ALERT_MFE": "I dettagli dei consumi saranno consultabili per un massimo di 18 mesi.\nCiò che è mostrato nella sezione fa riferimento, per default, all'ultimo giorno.",
+      "MORE_INFO": "Maggiori informazioni",
+      "WALLET": {
+        "HEADER": "Informazioni",
+        "TITLE": "Residuo del portafoglio",
+        "RECHARGE": "Ricarica account",
+        "TEXT": "Si riferisce al credito disponibile per l'utilizzo dei servizi cloud. Comprende sia il residuo presente sulla piattaforma corrente, sia quello eventualmente disponibile nell'Area Clienti.",
+        "FIDO_TITLE": "Quota del fido",
+        "PLAFOND_TITLE": "Quota del plafond",
+        "FIDO_TEXT": "La quota del fido riporta l'ammontare del credito disponibile nell'Area Clienti.",
+        "PLAFOND_TEXT": "La quota del plafond riporta l'ammontare del credito disponibile nell'Area Clienti"
+      },
+      "SERVICE": {
+        "TITLE": "Risorse",
+        "ACTIVE_SERVICES": "Servizi attivi",
+        "ALL_SERVICES": "Tutti i servizi",
+        "LIST_TABLE": {
+          "HEADER_COLUMN": {
+            "NAME": "Nome prodotto",
+            "CATEGORY": "Categoria prodotto",
+            "TIPOLOGY": "Tipologia prodotto",
+            "FIRST_ACTIVATION": "Data di creazione",
+            "BILLING_FREQUENCY": "Frequenza di tariffazione",
+            "VALID_UNTIL": "Data di eliminazione",
+            "STATE": "Stato"
+          }
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+          "ACTIVE_SERVICES": {
+            "TITLE": {
+              "ROW_1": "Nessun servizio attivo",
+              "ROW_2": "Attiva un servizio nella tua Piattaforma di gestione."
+            }
+          },
+          "ALL_SERVICES": {
+            "TITLE": {
+              "ROW_1": "Nessun servizio",
+              "ROW_2": "Attiva un servizio nella tua Piattaforma di gestione."
+            }
+          }
+        }
+      },
+      "CHARGE": {
+        "TITLE": "Addebiti",
+        "TITLE_2": "Tabella degli addebiti",
+        "LIST_TABLE": {
+          "HEADER_COLUMN": {
+            "NAME": "Nome prodotto",
+            "CATEGORY": "Categoria prodotto",
+            "TIPOLOGY": "Tipologia prodotto",
+            "DATA_CENTER": "Posizione",
+            "CHARGE_DATA": "Data addebito",
+            "QUANTITY": "Quantità addebiti",
+            "TOTAL_PRICE": "Importo totale"
+          }
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+          "TITLE": {
+            "ROW_1": "Nessun costo addebitato",
+            "ROW_2": "Dopo che alla Piattaforma saranno aggiunti servizi, potrai trovare qui le informazioni sui tuoi addebiti.",
+            "ROW_2_MFE": "Dopo che al Progetto saranno aggiunti servizi, potrai trovare qui le informazioni sui tuoi addebiti."
+          }
+        },
+        "CHART": {
+          "TITLE": "Grafico degli addebiti",
+          "TOTAL_AMOUNT": "Importo totale",
+          "LABEL": {
+            "DAY": "Intervallo temporale",
+            "WEEK": "Intervallo temporale",
+            "MONTH": "Intervallo temporale"
+          },
+          "FILTERS": {
+            "SELECT_INTERVAL": "Seleziona intervallo",
+            "CHOSE_INTERVAL": "Inserisci intervallo",
+            "CONFIRM_INTERVAL": "Applica",
+            "SELECT_PRODUCT": "Seleziona prodotto",
+            "SELECT_PRODUCT_CATEGORY": "Seleziona categoria prodotto",
+            "SELECT_PRODUCT_TIPOLOGY": "Seleziona tipologia prodotto",
+            "LAST_HOUR": "Ultima ORA",
+            "LAST_DAY": "Ultimo GIORNO",
+            "LAST_WEEK": "Ultima SETTIMANA",
+            "LAST_MONTH": "Ultimo MESE",
+            "ALL": "Tutti",
+            "ALL_CATEGORIES": "Tutte",
+            "REMOVE_ALL_FILTERS": "Cancella tutti i filtri",
+            "PRODUCT": "Prodotto",
+            "INTERVAL": "Intervallo"
+          },
+          "ACTIONS": {
+            "HANDLE_CHARTS": "Gestisci grafici",
+            "RESET": "Ripristina vista originale",
+            "APPLY": "Applica",
+            "UPDATE_DATA": "Aggiorna dati",
+            "DATA_UPDATED_TO": "Dati aggiornati al",
+            "FULLSCREEN": "Schermo intero",
+            "SIZE": {
+              "SMALL": "Dimensione piccola",
+              "MEDIUM": "Dimensione media",
+              "LARGE": "Dimensione grande"
+            },
+            "EXPORT": "Esporta dati",
+            "DOWNLOAD": "Scarica grafico"
+          },
+          "MODAL": {
+            "INFO": {
+              "HEADER": "Informazioni",
+              "TITLE": "Grafico degli addebiti",
+              "TEXT": "Il grafico mostra l'andamento degli addebiti dei servizi attivi sulla tua utenza.",
+              "TEXT_MFE": "Il grafico mostra l'andamento degli addebiti dei servizi associati al progetto."
+            },
+            "DOWNLOAD": {
+              "HEADER": "Scarica grafico",
+              "TEXT": "Seleziona il formato in cui scaricare il grafico",
+              "JPG": ".JPG",
+              "PNG": ".PNG"
+            },
+            "EXPORT": {
+              "HEADER": "Esporta dati",
+              "TEXT": "Seleziona il formato in cui esportare i dati",
+              "XLS": ".XLS",
+              "CSV": ".CSV"
+            }
+          },
+          "FULLSCREEN": {
+            "INTERVAL": "Intervallo",
+            "CATEGORY": "Categoria prodotto",
+            "TYPOLOGY": "Tipologia prodotto",
+            "PRODUCTS": "Prodotto",
+            "PRODUCT": "Prodotto"
+          }
+        }
+      },
+      "CHARGE_SUM_CARD": {
+        "HEADER": "Informazioni",
+        "TITLE": "Importo totale addebiti",
+        "TEXT": "È la sommatoria degli importi presenti nella tabella addebiti soprastante, restituisce i risultati di eventuali filtri o ricerche ad essa applicati."
+      },
+      "CHARGE_DETAIL": {
+        "TITLE": "Dettaglio addebiti",
+        "BACK": "Torna a Consumi",
+        "PROJECT": "Progetti",
+        "LIST_TABLE": {
+          "HEADER_COLUMN": {
+            "ID": "ID Addebito",
+            "CHARGE_DATA": "Data addebito",
+            "CATEGORY": "Categoria prodotto",
+            "TIPOLOGY": "Tipologia prodotto",
+            "POSITION": "Posizione",
+            "NAME": "Nome prodotto",
+            "UNIT_PRICE": "Importo unitario",
+            "PROJECT": "Progetto",
+            "BILLING_TIMING": "Modalità di pagamento",
+            "PAYMENT_METHOD": "Metodo di pagamento",
+            "BILLING_PERIOD": "Frequenza di tariffazione",
+            "PROMO": "Promo",
+            "HOUR": "Ora addebito",
+            "DISCOUNTED_PRICE": "Importo unitario scontato",
+            "PAYMENT_STATUS": "Stato",
+            "DATE": "Data addebito"
+          },
+          "VALUES": {
+            "ORARIA": "Oraria",
+            "MENSILE": "Mensile",
+            "INATTIVO": "Inattivo",
+            "SOSPESO": "Sospeso",
+            "NON_PAGATO": "Non pagato",
+            "PAGATO": "Pagato",
+            "CARTA_DI_CREDITO": "Carta di credito",
+            "PORTAFOGLIO": "Portafoglio",
+            "BETA": "Beta",
+            "ANTICIPATA": "Anticipata",
+            "POSTICIPATA": "Posticipata",
+            "ATTIVO": "Attivo",
+            "NON_ATTIVO": "Non attivo",
+            "ELASTIC_IP": "Elastic IP",
+            "CLOUD_SERVER": "Cloud Server",
+            "KMS": "KMS",
+            "SNAPSHOT": "Snapshot",
+            "SSH": "Chiave SSH",
+            "BLOCK_STORAGE": "Block Storage",
+            "VOLUMES": "Volume",
+            "VOLUMES_SNAPSHOTS": "Snapshot",
+            "LOAD_BALANCER": "Load balancer",
+            "VPC": "VPC Network",
+            "SECURITY_GROUP": "Security Group",
+            "SUBNET": "Subnet",
+            "SECURITY": "Security",
+            "CONTAINER": "Container",
+            "STORAGE": "Storage",
+            "COMPUTING": "Compute",
+            "NETWORKING": "Network",
+            "VOLUME_SNAPSHOTS": "Snapshot",
+            "VPC_PEERING_ROUTE": "Peering Route",
+            "CLUSTER_KUBERNETES": "{{prefixProduct}} Managed Kubernetes",
+            "DBAAS": "Dbaas",
+            "DBAAS_BACKUP": "Dbaas Backup",
+            "VPNTUNNEL": "VPN Tunnel",
+            "SNAPSHOTS": "Snapshots",
+            "PEERING_ROUTE": "Peering Route",
+            "CONTAINER_REGISTRY": "Container Registry",
+            "BLOCK_STORAGE_BACKUP": "Backup Agentless"
+          }
+        },
+        "MODAL": {
+          "TITLE": "Informazioni",
+          "INFO_TITLE": "Riepilogo informazioni",
+          "INFO_TEXT": "Le informazioni raccolte nel riepilogo sono un'aggregazione giornaliera degli addebiti sul prodotto indicato.\nLe righe della tabella sottostante contengono il dettaglio degli addebiti.",
+          "AMOUNT_TITLE": "Totale addebiti",
+          "AMOUNT_TITLE_MFE": "Importo totale addebiti",
+          "AMOUNT_TEXT": "Si riferisce alla somma di tutti gli importi unitari addebitati."
+        },
+        "INFO": {
+          "TITLE": "Riepilogo informazioni",
+          "NAME": "Nome prodotto",
+          "CATEGORY": "Categoria prodotto",
+          "TIPOLOGY": "Tipologia prodotto",
+          "PROJECT_NAME": "Nome progetto",
+          "QUANTITY": "Quantità addebiti",
+          "POSITION": "Posizione",
+          "DATE": "Data addebito"
+        },
+        "AMOUNT": {
+          "TITLE": "Totale addebiti",
+          "TITLE_MFE": "Importo totale addebiti"
+        }
+      }
+    },
+    "SHARED": {
+      "TABLE": {
+        "LENGTHMENU": "Elementi per pagina:",
+        "INFO": "{{startPage}} - {{endPage}} di {{maxPage}} elementi",
+        "PAGE_INFO": "Pagina {{curPage}} di {{maxPage}}",
+        "NO_DATA_TO_DISPLAY": "Nessun dato da mostrare",
+        "FILTER_NO_DATA_TO_DISPLAY_TITLE": "La tua ricerca non ha prodotto risultati.",
+        "FILTER_NO_DATA_TO_DISPLAY_SUBTITLE": "Rimuovi i filtri inseriti o prova di nuovo con una diversa impostazione.",
+        "CLEAR_FILTER": "Rimuovi filtri",
+        "SELECT_ALL": "Seleziona tutti ({{length}})",
+        "SELECTED_ITEMS": "Elementi selezionati"
+      },
+      "MODAL": {
+        "BTN_LABEL": {
+          "CANCEL": "Annulla",
+          "EXPORT": "Esporta"
+        }
+      }
+    },
+    "FILTER_TABLE": {
+      "FILTERS": "Filtri",
+      "SHOW_SELECT_ELEMENTS": "Mostra elementi con:",
+      "SELECT_FILTER": "Seleziona filtro",
+      "EXPORT_XLS": "Esporta XLS",
+      "REMOVE_ALL_FILTERS": "Cancella tutti i filtri",
+      "MANAGE_COLUMNS": "Vista colonne",
+      "SEARCH_PLACEHOLDER": "Cerca...",
+      "DATE_PLACEHOLDER": "gg/mm/anno - gg/mm/anno",
+      "EXPORT_DATA": {
+        "TITLE": "Esporta dati",
+        "EXPORT": "Esporta",
+        "CLOSE": "Annulla",
+        "BODY_TITLE": "Quale selezione di dati vuoi esportare?",
+        "BODY_TITLE_ROW": "Righe",
+        "BODY_TITLE_COLUMNS": "Colonne",
+        "RADIO_ALL_COLUMNS": "Tutte le colonne",
+        "RADIO_SHOW_COLUMNS": "Solo le colonne visibili",
+        "RADIO_RESOURCE_FILTERED": "Solo le risorse filtrate",
+        "RADIO_RESOURCE_SELECTED": "Solo le risorse selezionate",
+        "RADIO_CHARGE_FILTERED": "Solo gli addebiti filtrati",
+        "RADIO_CHARGE_SELECTED": "Solo gli addebiti selezionati",
+        "RADIO_ROW_ALL": "Tutte le risorse",
+        "RADIO_ROW_ALL_AMOUNT": "Tutti gli addebiti"
+      },
+      "CONFIRM_FILTER": "Applica",
+      "KEYWORD": "Parola chiave",
+      "RESET_COLUMNS_FILTER": "Ripristina vista originale"
+    }
+  }
+}

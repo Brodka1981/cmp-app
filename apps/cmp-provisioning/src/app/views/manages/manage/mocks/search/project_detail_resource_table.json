@@ -1,0 +1,423 @@
+{
+  "_id": {
+    "$oid": "63ef8effb0ab9ed48e6834f6"
+  },
+  "entity": "project_detail_resources",
+  "api": {
+    "verb": "get",
+    "service": "deployment",
+    "endpoint": "/web/projects/{projectId}/resources/search",
+    "parameters": {
+      "page": 0,
+      "limit": 8,
+      "filters": [],
+      "orders": [
+        {
+          "prop": "creationdate",
+          "dir": "desc"
+        }
+      ],
+      "search": "",
+      "dataLimits": [
+        {
+          "name": "8",
+          "Value": 8
+        },
+        {
+          "name": "15",
+          "Value": 15
+        },
+        {
+          "name": "25",
+          "Value": 25
+        },
+        {
+          "name": "50",
+          "Value": 50
+        }
+      ]
+    }
+  },
+  "filters": {
+    "data": [
+      {
+        "key": "tag",
+        "name": "PROJECT.DETAIL.RESOURCES.TABLE.HEADER_LABEL.TAG",
+        "path": "tag",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "in",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/projects/{projectId}/resources/select?field=tag",
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": true,
+          "clearable": true,
+          "multiple": true,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "status",
+        "name": "PROJECT.DETAIL.RESOURCES.TABLE.HEADER_LABEL.STATE",
+        "path": "status",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/projects/{projectId}/resources/select?field=status",
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": true,
+          "clearable": true,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "crowdinBase": "PROVISIONING_FILE.PROJECT.DETAIL.RESOURCES.TABLE.REFACTOR_VALUE"
+      },
+      {
+        "key": "typology",
+        "name": "PROJECT.DETAIL.RESOURCES.TABLE.HEADER_LABEL.TIPOLOGY",
+        "path": "typology",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/projects/{projectId}/resources/select?field=typology",
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": true,
+          "clearable": true,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "creationDate",
+        "name": "PROJECT.DETAIL.RESOURCES.TABLE.HEADER_LABEL.CREATION_DATE",
+        "path": "creationDate",
+        "type": "datetime",
+        "nameTranslate": true,
+        "filter_type": "calendar",
+        "filter_function": "between",
+        "filter_options": {
+          "items": {
+            "endPoint": null,
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.CALENDAR_PLACEHOLDER",
+          "state": "default",
+          "singleDatePicker": false,
+          "isDisabled": false
+        },
+        "readFE": true
+      },
+      {
+        "key": "billingPeriod",
+        "name": "PROJECT.DETAIL.RESOURCES.TABLE.HEADER_LABEL.RENEWAL",
+        "path": "billingPeriod",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "clearable": false,
+          "isDisabled": null,
+          "items": {
+            "endpoint": "/web/projects/{projectId}/resources/select?field=billingPeriod",
+            "service": "deployment",
+            "verb": "get"
+          },
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "searchable": true,
+          "singleDatePicker": null,
+          "state": null,
+          "valueSelected": null
+        },
+        "readFE": true,
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+      }
+    ],
+    "search": {
+      "keys": [
+        "name",
+        "tag"
+      ]
+    },
+    "buttons": [],
+    "manageColumns": true
+  },
+  "multipleActions": [
+    {
+      "name": "PROJECT.DETAIL.RESOURCES.TABLE.MULTIPLE_ACTION.XLS",
+      "key": "export",
+      "endpoint": "/api/v1/user/projects/export-resources-to-excel",
+      "service": "project",
+      "verb": "get",
+      "tame": null,
+      "disabled": false,
+      "opaPropertyName": null
+    },
+    {
+      "name": "PROJECT.DETAIL.RESOURCES.TABLE.MULTIPLE_ACTION.MOVE_RESOURCE",
+      "key": "moveresource",
+      "endpoint": "/api/v1/user/projects/move-resources",
+      "service": "project",
+      "verb": "get",
+      "tame": null,
+      "disabled": false,
+      "opaPropertyName": null
+    }
+  ],
+  "excelOptions": {
+    "rows": [
+      {
+        "id": 1,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_RESOURCES_FILTERED",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 2,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_RESOURCES_SELECTED",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 3,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_RESOURCES_ALL",
+        "nameTranslate": true,
+        "checked": true
+      }
+    ],
+    "colums": [
+      {
+        "id": 4,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_SHOW_COLUMNS",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 5,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_ALL_COLUMNS",
+        "nameTranslate": true,
+        "checked": true
+      }
+    ]
+  },
+  "columns": [
+    {
+      "label": "PROJECT.DETAIL.RESOURCES.TABLE.HEADER_LABEL.RESOURCE_NAME",
+      "flexGrow": 2,
+      "width": 100,
+      "frozenLeft": true,
+      "frozenRight": false,
+      "key": "name",
+      "refactorValue": null,
+      "sort": true,
+      "type": "link",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": "{id}",
+      "optionsType": {
+        "opaKey": "detail"
+      },
+      "sortFieldKey": "name"
+    },
+    {
+      "label": "PROJECT.DETAIL.RESOURCES.TABLE.HEADER_LABEL.TIPOLOGY",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "typology.name",
+      "refactorValue": false,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "sortFieldKey": "typology"
+    },
+    {
+      "label": "PROJECT.DETAIL.RESOURCES.TABLE.HEADER_LABEL.STATE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "state.name",
+      "refactorValue": null,
+      "sort": true,
+      "type": "state",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "optionsType": {
+        "crowdinBase": "PROVISIONING_FILE.PROJECT.DETAIL.RESOURCES.TABLE.REFACTOR_VALUE",
+        "tooltip": {
+          "text": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.COLUMN.TOOLTIP.STATUS",
+          "condition": {
+            "key": "state.disableReasons",
+            "differentValue": []
+          },
+          "concatKeys": [
+            "state.name",
+            "state.disableReasons.0.reason"
+          ]
+        },
+        "state": {
+          "skin": "state.badge",
+          "text": "state.name"
+        }
+      },
+      "sortFieldKey": "status"
+    },
+    {
+      "label": "PROJECT.DETAIL.RESOURCES.TABLE.HEADER_LABEL.TAG",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "tag",
+      "refactorValue": null,
+      "sort": true,
+      "type": "arrayToString",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "sortFieldKey": "tag"
+    },
+    {
+      "label": "PROJECT.DETAIL.RESOURCES.TABLE.HEADER_LABEL.INSERT_DATE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "status.date",
+      "refactorValue": null,
+      "sort": true,
+      "type": "date",
+      "show": {
+        "value": false,
+        "disabled": true
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "PROJECT.DETAIL.RESOURCES.TABLE.HEADER_LABEL.CREATION_DATE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "creationDate",
+      "refactorValue": null,
+      "sort": true,
+      "type": "date",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "sortFieldKey": "creationDate"
+    },
+    {
+      "label": "PROJECT.DETAIL.RESOURCES.TABLE.HEADER_LABEL.RENEWAL",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "billingPeriod",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "optionsType": {
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+      },
+      "sortFieldKey": "billingPeriod"
+    },
+    {
+      "label": null,
+      "flexGrow": 1,
+      "width": 100,
+      "frozenLeft": false,
+      "frozenRight": true,
+      "key": "",
+      "refactorValue": null,
+      "sort": false,
+      "type": "more",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    }
+  ],
+  "actions": [
+    {
+      "name": "PROJECT.DETAIL.RESOURCES.TABLE.MORE_ACTION.SHOW_DETAIL",
+      "key": "detail",
+      "opaPropertyName": null
+    }
+  ]
+}

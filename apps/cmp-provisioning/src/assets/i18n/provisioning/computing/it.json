@@ -1,0 +1,1297 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "MANAGE": {
+        "COMPUTING": {
+          "SPEC": {
+            "TITLE": "Crea Cloud Server",
+            "SECTION": {
+              "CLOUD_SERVER_PRICING_PLAN": {
+                "TITLE": "Frequenza di tariffazione",
+                "PRICE": {
+                  "HOUR": "{{value}}/ora",
+                  "MONTH": "{{value}}/mese"
+                },
+                "RATE": {
+                  "HOUR": "Tariffazione oraria",
+                  "MONTH": "Tariffazione mensile",
+                  "MONTHLY_PROJECTION": "( {{value}} {{currency}}/mese )"
+                }
+              },
+              "CLOUD_SERVER_INFORMATION": {
+                "TITLE": "Informazioni",
+                "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per il tuo Cloud Server.",
+                "FORM_FIELDS": {
+                  "CLOUD_SERVER_NAME": {
+                    "LABEL": "Nome Cloud Server",
+                    "PLACEHOLDER": "Nome Cloud Server",
+                    "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "Il campo è obbligatorio.",
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                      "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                      "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                      "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                    }
+                  },
+                  "TAG": {
+                    "LABEL": "Tag",
+                    "OPTIONAL_LABEL": "(opzionale)",
+                    "PLACEHOLDER": "Tag",
+                    "PLACEHOLDER_2": "Tag",
+                    "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                    "ERRORS_MESSAGE": {
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                    }
+                  },
+                  "PROJECT": {
+                    "LABEL": "Progetto di destinazione",
+                    "FILL_INFO": "Seleziona il progetto a cui assegnare questo Cloud Server. Se non effettuerai una scelta, il Cloud Server verrà assegnato al progetto di default.",
+                    "FILL_INFO_ON_EDIT": "Non è possibile modificare il progetto di destinazione di un Cloud Server esistente."
+                  },
+                  "CLOUD_SERVER_SSH": {
+                    "PASSWORD": {
+                      "PLACEHOLDER": "Inserisci codice",
+                      "FILL_INFO": "Puoi inserire da 8 a 20 digitazioni, utilizza almeno un numero, una lettera maiuscola, una minuscola e un carattere speciale. Lo spazio non è consentito. Il dato è obbligatorio",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "MINLENGTH": "Puoi inserire da 8 a 20 digitazioni, utilizza almeno un numero, una lettera maiuscola, una minuscola e un carattere speciale. Lo spazio non è consentito.",
+                        "PATTERN": "Puoi inserire da 8 a 20 digitazioni, utilizza almeno un numero, una lettera maiuscola, una minuscola e un carattere speciale. Lo spazio non è consentito."
+                      }
+                    },
+                    "REPEATPASSWORD": {
+                      "PLACEHOLDER": "Ripeti codice",
+                      "ERRORS_MESSAGE": {
+                        "PASSWORDMISMATCH": "Controlla che le password corrispondano.",
+                        "REQUIRED": "Controlla che le password corrispondano."
+                      }
+                    }
+                  },
+                  "CLOUD_SERVER_ADMIN": {
+                    "LABEL": "Username",
+                    "PLACEHOLDER": "Ripeti codice",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "Il campo è obbligatorio."
+                    }
+                  },
+                  "REINIT": {
+                    "LINUX": {
+                      "LABEL": "Seleziona chiave SSH"
+                    },
+                    "PASSWORD": {
+                      "PLACEHOLDER": "Inserisci codice di primo accesso"
+                    },
+                    "REPEATPASSWORD": {
+                      "PLACEHOLDER": "Ripeti codice di primo accesso"
+                    }
+                  }
+                },
+                "DESCRIPTION_ON_EDIT": "Puoi modificare nome e tag per il tuo Cloud Server."
+              },
+              "CLOUD_SERVER_STORAGE": {
+                "TITLE": "Storage",
+                "BANNER": "Hai la possibilità di aggiungere un solo volume.",
+                "DESCRIPTION": "Crea un nuovo volume, oppure seleziona un volume esistente fra quelli creati sulla stessa zona scelta per il Cloud Server.",
+                "TITLE_SELECT": "Seleziona volume",
+                "PLACEHOLDER_SELECT": "Seleziona volume",
+                "CREATE_STORAGE_BTN": "Crea nuovo volume",
+                "REFRESH_STORAGE_BTN": "Refresh",
+                "CREATE_STORAGE_TEXT": "La creazione di un nuovo volume avverrà in una nuova scheda. Una volta conclusa l'operazione, ritorna in questa sezione e vai su Refresh per far comparire il volume appena creato nel campo di selezione.",
+                "INFOBANNER": "In questa sezione puoi configurare il volume da associare al Cloud Server",
+                "TITLEINPUT": "Dimensione in GB",
+                "PLACEHOLDERINPUT": "Scegli la quantità di storage desiderata",
+                "ERRORNOTALLOWED": "Il valore inserito non è ammesso",
+                "INFO1": {
+                  "TITLE": "** Block Storage",
+                  "DESCRIPTION": "** Seleziona la tipologia e la dimensione che vuoi assegnare a questo volume."
+                },
+                "STORAGEDESCRIPTION": "** Qui potrai configurare il volume da associare al tuo Cloud Server",
+                "VOLUMESELECTED": {
+                  "BANNER1": "** Potrai aggiungere altri volumi anche dopo la creazione del Cloud Server."
+                }
+              },
+              "CLOUD_SERVER_NETWORKING": {
+                "TITLE": "Networking",
+                "MESSAGE": {
+                  "INFO_MESSAGE": "Nella creazione del tuo <b>primo VPC Network</b> puoi scegliere se attivare o meno la <b>configurazione automatica</b>. Con la configurazione automatica attiva, siamo noi a creare per te <b>Subnet e Security Group</b>.<br /><br />Con la configurazione non automatica puoi creare in autonomia, dalla pagina di dettaglio del VPC Network, Subnet e Security Group.",
+                  "TITLE_MESSAGE": "VPC Network",
+                  "BUTTONS": {
+                    "INFO": "Maggiori informazioni"
+                  },
+                  "CREATION_MESSAGE": "La creazione di un nuovo VPC Network, e dei relativi Subnet e Security Group, avverrà in una nuova scheda. Una volta conclusa l'operazione, ritorna in questa sezione e vai su Refresh per far comparire gli elementi appena creati nel campo di selezione."
+                },
+                "PRESET": {
+                  "TITLE_VPC": "Virtual Private Cloud",
+                  "TITLE_SUBNET": "Subnet",
+                  "SHOW_DETAILS": "Mostra dettagli",
+                  "BUTTONS": {
+                    "CREATE": "Crea nuovo VPC Network",
+                    "REFRESH": "Refresh"
+                  },
+                  "ACTIVE": {
+                    "LABEL": "Configurazione automatica attiva",
+                    "VPC": {
+                      "PLACEHOLDER": "Nome VPC",
+                      "FILL_INFO": "Nome automatico, potrai modificarlo in seguito alla creazione.",
+                      "LABEL": "VPC Automatica"
+                    },
+                    "SUBNET": {
+                      "LABEL": "Nome subnet",
+                      "PLACEHOLDER": "Nome subnet",
+                      "FILL_INFO": "Nome automatico, potrai modificarlo in seguito alla creazione.",
+                      "MODAL": {
+                        "TITLE": "Dettagli subnet"
+                      }
+                    },
+                    "SG": {
+                      "LABEL": "Nome Security Group",
+                      "PLACEHOLDER": "Nome Security Group",
+                      "FILL_INFO": "Nome automatico, potrai modificarlo in seguito alla creazione.",
+                      "MODAL": {
+                        "TITLE": "Dettagli Security Group"
+                      }
+                    },
+                    "REFACTOR_VALUE": {
+                      "DHCP": {
+                        "TRUE": "Attivo",
+                        "FALSE": "Non attivo"
+                      }
+                    }
+                  },
+                  "NOT_ACTIVE": {
+                    "LABEL": "Configurazione automatica non attiva"
+                  },
+                  "HIDDEN": {
+                    "VPC": {
+                      "LABEL": "Seleziona VPC Network",
+                      "PLACEHOLDER": "Nome VPC Network",
+                      "FILL_INFO": "Nome generato automaticamente. Puoi modificarlo in seguito alla creazione."
+                    },
+                    "SUBNET": {
+                      "LABEL": "Seleziona Subnet",
+                      "PLACEHOLDER": "Seleziona Subnet",
+                      "FILL_INFO": "Nome generato automaticamente. Puoi modificarlo in seguito alla creazione."
+                    },
+                    "SG": {
+                      "LABEL": "Seleziona Security Group",
+                      "PLACEHOLDER": "Seleziona Security Group",
+                      "FILL_INFO": "Nome generato automaticamente. Puoi modificarlo in seguito alla creazione."
+                    }
+                  },
+                  "VPC": {
+                    "FILL_INFO": "Puoi selezionare qui uno dei VPC Network creati in precedenza."
+                  },
+                  "SUBNET": {
+                    "FILL_INFO": "Puoi selezionare qui una delle Subnet con DHCP attivo create in precedenza"
+                  },
+                  "SG": {
+                    "FILL_INFO": "Puoi selezionare qui uno dei Security Group creati in precedenza"
+                  }
+                },
+                "ATTRIBUTES": {
+                  "FORM_FIELDS": {
+                    "CIDR": {
+                      "NODE": {
+                        "RETE": {
+                          "ERRORS_MESSAGE": {
+                            "REQUIRED": "Il campo è obbligatorio."
+                          }
+                        },
+                        "HOST": {
+                          "ERRORS_MESSAGE": {
+                            "REQUIRED": "Il campo è obbligatorio."
+                          }
+                        }
+                      },
+                      "NAME": {
+                        "ERRORS_MESSAGE": {
+                          "REQUIRED": "Il campo è obbligatorio.",
+                          "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                          "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                          "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                          "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                        }
+                      }
+                    },
+                    "VPC": {
+                      "TITLE": "VPC Network"
+                    },
+                    "SUBNET": {
+                      "TITLE": "Subnet"
+                    },
+                    "SG": {
+                      "TITLE": "Security Group",
+                      "FORM_FIELDS": {
+                        "NAME": {
+                          "PLACEHOLDER": "Nome Security Group",
+                          "FILL_INFO": "Puoi selezionare qui uno dei Security Group creati in precedenza"
+                        }
+                      }
+                    },
+                    "ELASTIC_IP": {
+                      "TITLE": "Aggiungi IP pubblico al Cloud Server",
+                      "OPTIONS": {
+                        "ACTIVE": {
+                          "TITLE": "Attivo",
+                          "CHOICES": {
+                            "BUY_IP": {
+                              "TITLE": "Acquista nuovo indirizzo IP"
+                            },
+                            "SELECT_IP": {
+                              "TITLE": "Seleziona indirizzo IP",
+                              "PLACEHOLDER": "Seleziona IP",
+                              "FILL_INFO": "Puoi selezionare qui uno degli IP creati in precedenza."
+                            }
+                          }
+                        },
+                        "NOT_ACTIVE": {
+                          "TITLE": "Non attivo"
+                        }
+                      }
+                    },
+                    "VPCPRESET": {
+                      "OPTIONS": {
+                        "ACTIVE": {
+                          "TITLE": "Configurazione automatica attiva"
+                        },
+                        "NOT_ACTIVE": {
+                          "TITLE": "Configurazione automatica non attiva"
+                        }
+                      },
+                      "TITLE": "VPC Preset"
+                    }
+                  }
+                },
+                "FORM_FIELDS": {
+                  "SG": {
+                    "FILL_INFO": "Puoi selezionare qui uno dei Security Group creati in precedenza"
+                  }
+                }
+              },
+              "CLOUD_SERVER_ACCOUNT_MANAGEMENT": {
+                "TITLE": "Account di gestione Server",
+                "DESCRIPTION": "Puoi scegliere se aggiungere una chiave SSH adesso (scelta consigliata), oppure proseguire senza aggiungerla. Potrai impostarla in un secondo momento accedendo al Cloud Server.",
+                "PRESET": {
+                  "HIDDEN": {
+                    "VPC": {
+                      "LABEL": "Seleziona una Chiave SSH esistente"
+                    }
+                  }
+                },
+                "DESCRIPTION2": "Chiave SSH",
+                "DESCRIPTION3": "Puoi selezionare una Chiave SSH esistente, oppure crearne una nuova.",
+                "DESCRIPTION4": "La creazione di una nuova chiave avverrà in una nuova scheda. Una volta conclusa l'operazione, ritorna in questa sezione e vai su Refresh per far comparire la chiave appena creata nel campo di selezione."
+              },
+              "SNAPSHOT_CLOUD_SERVER": {
+                "TITLE": "Crea Snapshot",
+                "DESCRIPTION": "Scegli da quale Cloud Server effettuare lo Snapshot",
+                "FORM_FIELDS": {
+                  "PROJECT": {
+                    "LABEL": "Nome Cloud Server",
+                    "PLACEHOLDER": "Cloud Server"
+                  }
+                },
+                "TITLE_ON_EDIT": "Modifica Snapshot",
+                "CLOUD_SERVER": {
+                  "TITLE": "Scelta Cloud Server"
+                }
+              },
+              "SNAPSHOT_INFORMATION": {
+                "TITLE": "Informazioni snapshot",
+                "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per il tuo Snapshot.",
+                "FORM_FIELDS": {
+                  "CLOUD_SERVER_NAME": {
+                    "LABEL": "Nome snapshot",
+                    "PLACEHOLDER": "Nome Snapshot",
+                    "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                    "ERRORS_MESSAGE": {
+                      "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente.",
+                      "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                      "REQUIRED": "Il campo è obbligatorio.",
+                      "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome."
+                    }
+                  },
+                  "TAG": {
+                    "LABEL": "Tag",
+                    "OPTIONAL_LABEL ": "(opzionale)",
+                    "OPTIONAL_LABEL": "(opzionale)",
+                    "PLACEHOLDER_2": "Tag",
+                    "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                    "ERRORS_MESSAGE": {
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]"
+                    },
+                    "PLACEHOLDER": "Tag"
+                  },
+                  "PROJECT": {
+                    "LABEL": "Progetto di destinazione",
+                    "PLACEHOLDER": "Progetto di default",
+                    "FILL_INFO": "Seleziona il progetto a cui assegnare questo snapshot. Se non effettuerai una scelta, lo snapshot verrà assegnato al progetto di default."
+                  }
+                },
+                "DESCRIPTION_ON_EDIT": "Puoi modificare nome e tag per il tuo Snapshot."
+              },
+              "SSH": {
+                "TITLE": "Informazioni",
+                "FORM_FIELDS": {
+                  "CLOUD_SERVER_SSH_NAME": {
+                    "LABEL": "Nome chiave SSH",
+                    "PLACEHOLDER": "Nome chiave SSH",
+                    "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                    "ERRORS_MESSAGE": {
+                      "MINLENGTH": "Inserisci un nome composto da almeno 4 caratteri.",
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                      "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente.",
+                      "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                      "REQUIRED": "Il campo è obbligatorio.",
+                      "STARTENDWITH": "Il simbolo \"-\" non può essere utilizzato all’inizio e/o alla fine del nome."
+                    }
+                  },
+                  "TAG": {
+                    "LABEL": "Tag",
+                    "OPTIONAL_LABEL": "(opzionale)",
+                    "PLACEHOLDER_2": "Tag",
+                    "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                    "ERRORS_MESSAGE": {
+                      "MINLENGTH": "Inserisci un nome composto da almeno 4 caratteri.",
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]"
+                    },
+                    "PLACEHOLDER": "Tag"
+                  },
+                  "PROJECT": {
+                    "LABEL": "Progetto di destinazione",
+                    "PLACEHOLDER": "Progetto di default",
+                    "FILL_INFO": "Seleziona il progetto a cui assegnare questa Chiave SSH. Se non effettuerai una scelta, la chiave verrà assegnata al progetto di default."
+                  },
+                  "CLOUD_SERVER_SSH": {
+                    "INSERTKEY": {
+                      "LABEL": "Chiave SSH",
+                      "PLACEHOLDER": "Inserisci Chiave SSH",
+                      "FILL_INFO": "{{counter}} caratteri rimanenti",
+                      "ERRORS_MESSAGE": {
+                        "MINLENGTH": "Chiave SSH non corretta",
+                        "PATTERN": "Chiave non corretta",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente.",
+                        "LOWERCASELETTER": "Sono ammessi solamente caratteri minuscoli.",
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "STARTENDWITH": "Il simbolo \"-\" non può essere utilizzato all’inizio e/o alla fine del nome."
+                      }
+                    }
+                  }
+                },
+                "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per la tua Chiave SSH."
+              },
+              "CLOUD_SERVER_SSH_POSITION": {
+                "TITLE": "Posizione",
+                "DESCRIPTION": "Seleziona la region su cui attivare la tua chiave SSH.",
+                "INFO_MESSAGE": "Una volta scelta, la posizione della Chiave SSH non potrà essere modificata"
+              },
+              "CLOUD_SERVER_SSH_NETWORKING": {
+                "TITLE": "Networking",
+                "PRESET": {
+                  "HIDDEN": {
+                    "VPC": {
+                      "FILL_INFO": "Nome automatico, potrai modificarlo in seguito alla creazione"
+                    }
+                  }
+                }
+              },
+              "CLOUD_SERVER_SSH": {
+                "INSERTKEY": {
+                  "TITLE": "Inserisci Chiave SSH",
+                  "DESCRIPTION": "Inserisci qui la chiave SSH.<br />È possibile salvare chiavi crittografate delle seguenti tipologie:\nAlgoritmo RSA (Dimensioni 1024, 2048, 3072 e 4096)\nAlgoritmo DSA  (Dimensione 1024)\nAlgoritmo ECDSA (Dimensioni 256, 384 e 521)."
+                },
+                "PRESET": {
+                  "BUTTONS": {
+                    "CREATE": "Crea nuova Chiave SSH",
+                    "REFRESH": "Refresh"
+                  },
+                  "HIDDEN": {
+                    "VPC": {
+                      "PLACEHOLDER": "Seleziona chiave SSH"
+                    }
+                  }
+                },
+                "MESSAGE": {
+                  "PASSWORD": "Imposta password",
+                  "PASSWORDDESCRIPTION": "Una volta creato il Cloud Server potrai impostare la password dalla sezione di dettaglio.",
+                  "REPEATPASSWORD": "Ripeti codice di primo accesso",
+                  "PASSWORD_WINDOWS": "Imposta password"
+                }
+              },
+              "NETWORKING": {
+                "BANNER": "Se non hai alcun VPC Network creato in precedenza saremo noi a generarlo per te in automatico, comprensivo di Subnet e Security Group. Se invece hai già a disposizione dei VPC Network, con la configurazione automatica attiva sarà utilizzato quello di default, mentre con la configurazione automatica non attiva potrai selezionarne uno a tua scelta.",
+                "BOX_INFO": {
+                  "TITLE": "Virtual Private Cloud Network",
+                  "ROW_2": "Il servizio VPC Network non ha costo.",
+                  "ROW_1": "VPC Network ti permette di connettere  il tuo Cloud Server ad altre macchine virtuali o ad altri servizi gestiti tramite una rete privata, configurabile con Subnet e Security Group."
+                }
+              },
+              "REINIT": {
+                "MESSAGE": {
+                  "PASSWORD": "Inserisci codice di primo accesso",
+                  "REPEATPASSWORD": "Ripeti codice di primo accesso"
+                }
+              },
+              "CLOUD_SERVER_CREDENTHIALS": {
+                "DESCRIPTION": "In questa sezione è possibile visualizzare lo Username e scegliere il codice di primo accesso da collegare al Cloud Server.",
+                "DESCRIPTION_WINDOWS": "Una volta creato il Cloud Server potrai impostare la password dalla sezione di dettaglio."
+              },
+              "CLOUD_SERVER_FLAVOR": {
+                "DESCRIPTION_ON_EDIT": "Scegli una taglia per modificare le risorse del tuo Cloud Server.",
+                "FORM_FIELDS": {
+                  "FLAVOR": {
+                    "CARD": {
+                      "FROM_TO": "a partire da"
+                    }
+                  },
+                  "INSTANCE": {
+                    "CPU": "{{value}} CPU Virtuale",
+                    "RAM": "{{value}} GB di RAM",
+                    "HDD": "{{value}} GB di Storage",
+                    "TRAFFIC": "Traffico illimitato"
+                  }
+                },
+                "DESCRIPTION": "Scegli la taglia più adatta alle tue esigenze fra le tipologie General Purpose e Ram Oriented",
+                "BANNER": "Per ciascuna taglia hai già a disposizione un Volume HD0. Una volta creato il Cloud Server potrai aggiungere nuovi Volumi dalla tab \"Storage\" presente nella pagina di dettaglio.",
+                "BANNERTRIAL": "L'account gratuito che stai utilizzando ti consente di acquistare solo alcune taglie del servizio, fai una ricarica per accedere all'offerta completa.",
+                "TRIAL": {
+                  "BUTTONS": {
+                    "RECHARGE": "Ricarica ora"
+                  }
+                }
+              },
+              "CLOUD_SERVER_TEMPLATE": {
+                "DESCRIPTION": "Scegli il template o l'applicativo da installare sul tuo Cloud Server."
+              }
+            },
+            "TITLE_ON_EDIT": "Modifica Cloud Server"
+          },
+          "CLOUD_SERVER_POSITION": {
+            "TITLE": "Posizione",
+            "DESCRIPTION": "Seleziona la region su cui attivare il tuo Cloud Server.",
+            "FORM_FIELDS": {
+              "DATA_CENTER": {
+                "LABEL": "Zone",
+                "PARAGRAPH": "Seleziona la zona di attivazione del tuo Cloud Server all'interno della region."
+              }
+            },
+            "INFO_MESSAGE": "Una volta scelta, la posizione del Cloud Server non potrà essere modificata"
+          },
+          "CLOUD_SERVER_FLAVOR": {
+            "TITLE": "Taglia"
+          },
+          "CLOUD_SERVER_TEMPLATE": {
+            "TITLE": "Sorgente",
+            "DESCRIPTION": "Scegli il template o l'applicativo da installare sul tuo Cloud Server."
+          },
+          "SSH": {
+            "SPEC": {
+              "TITLE": "Crea Chiave SSH"
+            }
+          },
+          "CLOUD_SERVER_SNAPSHOT": {
+            "TITLE": "Informazioni snapshot",
+            "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per il tuo Snapshot",
+            "FORM_FIELDS": {
+              "CLOUD_SERVER_SNAPSHOT_NAME": {
+                "LABEL": "Nome snapshot",
+                "PLACEHOLDER": "Nome Snapshot",
+                "FILL_INFO": "Puoi inserire un massimo di 50 digitazioni.",
+                "ERRORS_MESSAGE": {
+                  "MINLENGTH": "Inserisci un nome composto da almeno 4 caratteri.",
+                  "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]"
+                }
+              },
+              "TAG": {
+                "LABEL": "Tag",
+                "OPTIONAL_LABEL": "(opzionale)",
+                "PLACEHOLDER_2": "Tag",
+                "FILL_INFO": "Puoi inserire un massimo di 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, l’unico simbolo ammesso è il \"-\", lo spazio non è consentito. Premi invio per separare fra loro i tag.",
+                "ERRORS_MESSAGE": {
+                  "MINLENGTH": "Inserisci un nome composto da almeno 4 caratteri."
+                }
+              },
+              "PROJECT": {
+                "LABEL": "Progetto di destinazione",
+                "PLACEHOLDER": "Progetto di default",
+                "FILL_INFO": "Seleziona il progetto a cui assegnare questa chiave SSH. Se non effettuerai una scelta, la chiave verrà assegnata al progetto di default."
+              }
+            }
+          },
+          "INFORMATION_CLOUD_SERVER": {
+            "FORM_FIELDS": {
+              "NAME_CLOUD_SERVER": {
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "Il campo è obbligatorio.",
+                  "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                  "STARTENDWITH": "Il simbolo \"-\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                  "LOWERCASELETTER": "Sono ammessi solamente caratteri minuscoli.",
+                  "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                }
+              }
+            }
+          },
+          "DETAIL": {
+            "INFO_LIST_LABELS": {
+              "STATE": "Stato",
+              "ID": "ID",
+              "TAG": "Tag",
+              "CLUSTER_POSITION": "Posizione",
+              "PROJECT": "Progetto",
+              "ZONE": "Zona",
+              "CREATION_DATE": "Data di creazione",
+              "TEMPLATE": "Sorgente",
+              "FLAVOR": "Taglia",
+              "PRIVATEIP": "IP privato"
+            },
+            "ACTIONS": {
+              "TITLE": "Azioni Cloud Server",
+              "BTN_LABEL": {
+                "DELETE": "Elimina",
+                "EDIT": "Modifica",
+                "CONSOLE_ACCESS": "Accedi alla console",
+                "REINITIALIZE": "Reinizializza",
+                "SNAPSHOT": "Crea snapshot",
+                "RESET": "Reboot",
+                "START": "Accendi",
+                "SHUTDOWN": "Spegni",
+                "REINIT": "Reinizializza",
+                "DISASSOCIATE": "Scollega",
+                "CHANGEPASSWORD": "Imposta password"
+              }
+            },
+            "TABS": {
+              "FLAVOR": {
+                "TITLE": "Taglia"
+              },
+              "STORAGE": {
+                "TITLE": "Storage"
+              },
+              "NETWORKING": {
+                "TITLE": "Networking"
+              },
+              "SNAPSHOT": {
+                "TITLE": "Snapshot",
+                "ADD_BUTTON": "Crea nuovo snapshot"
+              },
+              "SSHKEY": {
+                "TITLE": "Chiave SSH"
+              },
+              "MONITORING": {
+                "TITLE": "Monitoraggio"
+              },
+              "ACTIVITYLOG": {
+                "TITLE": "Registro attività"
+              }
+            },
+            "FLAVOR": {
+              "SECTION_TITLE": "Taglia",
+              "CPU": "CPU",
+              "RAM": "RAM",
+              "HARDDISK": "Storage",
+              "BUTTON": {
+                "EDIT": "Modifica taglia"
+              },
+              "PRICE": "Costo"
+            },
+            "NETWORKING": {
+              "VPC_SECTION": {
+                "TITLE": "VPC Network",
+                "LABEL": "Nome VPC",
+                "PROJECT": "Nome progetto",
+                "BUTTONS": {
+                  "DETAIL": "Gestisci"
+                }
+              },
+              "SUBNET_SECTION": {
+                "TITLE": "Subnet",
+                "LABEL": "Subnet",
+                "BUTTONS": {
+                  "DISCONNECT": "Scollega",
+                  "SELECT": "Collega Subnet"
+                },
+                "SELECT_MODAL": {
+                  "TITLE": "Collega Subnet",
+                  "LABEL": "Subnet",
+                  "BUTTON_DELETE": "Collega",
+                  "BUTTON_CANCEL": "Annulla",
+                  "MESSAGE_SUCCESS": "Subnet collegata",
+                  "SUB_TITLE": "Seleziona la subnet da collegare a questo Cloud Server."
+                },
+                "DISCONNECT_MODAL": {
+                  "TITLE": "Scollega Subnet",
+                  "PARAGRAPH": "La subnet sarà scollegata.",
+                  "BUTTON_DELETE": "Scollega",
+                  "BUTTON_CANCEL": "Annulla",
+                  "MESSAGE_SUCCESS": "Subnet scollegata",
+                  "DISCLAIMER": "Per confermare inserisci la parola chiave: SCOLLEGA",
+                  "CAPTCHAKEY": "SCOLLEGA SUBNET"
+                }
+              },
+              "SG_SECTION": {
+                "TITLE": "Security Group",
+                "LABEL": "Security Group",
+                "BUTTONS": {
+                  "DISCONNECT": "Scollega",
+                  "SELECT": "Collega Security Group"
+                },
+                "SELECT_MODAL": {
+                  "TITLE": "Collega Security Group",
+                  "LABEL": "Security Group",
+                  "BUTTON_DELETE": "Collega",
+                  "BUTTON_CANCEL": "Annulla",
+                  "MESSAGE_SUCCESS": "Security Group collegato",
+                  "SUB_TITLE": "Seleziona il Security Group da collegare a questo Cloud Server."
+                },
+                "DISCONNECT_MODAL": {
+                  "TITLE": "Scollega Security Group",
+                  "PARAGRAPH": "Il Security Group sarà scollegato.",
+                  "BUTTON_DELETE": "Scollega",
+                  "BUTTON_CANCEL": "Annulla",
+                  "MESSAGE_SUCCESS": "Security Group collegato",
+                  "DISCLAIMER": "Per confermare inserisci la parola chiave: SCOLLEGA",
+                  "CAPTCHAKEY": "SCOLLEGA SECURITY GROUP"
+                }
+              },
+              "ELASTIC_IP_SECTION": {
+                "TITLE": "Elastic IP",
+                "LABEL": "Indirizzo IP",
+                "BUTTONS": {
+                  "DETAIL": "Gestisci",
+                  "DISCONNECT": "Scollega",
+                  "SELECT_IP": "Collega IP",
+                  "BUY_IP": "Acquista IP"
+                },
+                "SELECT_MODAL": {
+                  "TITLE": "Collega IP",
+                  "LABEL": "Indirizzo IP",
+                  "BUTTON_DELETE": "Collega",
+                  "BUTTON_CANCEL": "Annulla",
+                  "MESSAGE_SUCCESS": "IP collegato",
+                  "SUB_TITLE": "Seleziona l'indirizzo IP da collegare a questo Cloud Server."
+                },
+                "DISCONNECT_MODAL": {
+                  "TITLE": "Scollega indirizzo IP",
+                  "PARAGRAPH": "L'indirizzo IP sarà scollegato.",
+                  "BUTTON_DELETE": "Scollega",
+                  "BUTTON_CANCEL": "Annulla",
+                  "MESSAGE_SUCCESS": "IP scollegato",
+                  "DISCLAIMER": "Per confermare inserisci la parola chiave: SCOLLEGA",
+                  "CAPTCHAKEY": "SCOLLEGA ELASTIC IP"
+                }
+              }
+            },
+            "SSH": {
+              "SECTION_TITLE": "Chiave SSH",
+              "SECTION_DESCRIPTION": "Di seguito il nome della Chiave SSH associata al Cloud Server in fase di creazione.",
+              "NAME": "Nome chiave SSH"
+            },
+            "COSTS": "Costo Cloud Server",
+            "PRICING_LABEL": "Tariffazione",
+            "STORAGE": {
+              "EMPTY_TEMPLATE_TABLE": {
+                "ROW_1": "Non hai alcun volume collegato a questo Cloud Server.",
+                "ROW_2": "Un volume è un'unità logica di archiviazione dati, la cui tariffazione è 1 GB/h."
+              },
+              "HEADER_ACTION_BUTTONS": {
+                "BTN_CREATE": "Crea nuovo volume",
+                "BTN_DISASSOCIATE": "Scollega volume",
+                "BTN_ASSOCIATE": "Collega volume esistente"
+              },
+              "MODAL": {
+                "ASSOCIATE": {
+                  "TITLE": "Collega volume esistente",
+                  "ROW1": "Scegli il volume da collegare al Cloud Server",
+                  "HEADER_SELECT": "Volume",
+                  "PLACEHOLDER_SELECT": "Nome volume",
+                  "BTN_CONFIRM": "Collega volume",
+                  "BTN_CANCEL": "Annulla"
+                },
+                "DISASSOCIATE": {
+                  "TITLE": "Scollega volume",
+                  "ROW1": "Confermi di voler scollegare questo volume dal Cloud Server?",
+                  "ROW2": "Inserisci la parola chiave: ",
+                  "KEYWORD": "SCOLLEGA",
+                  "HEADER_INPUT": "Parola chiave",
+                  "PLACEHOLDER_INPUT": "SCOLLEGA",
+                  "BTN_CONFIRM": "Scollega volume",
+                  "BTN_CANCEL": "Annulla"
+                }
+              },
+              "BANNER": "Hai già a disposizione {{hd}} GB per il tuo volume HD0, puoi creare nuovi volumi o collegare volumi già esistenti."
+            }
+          },
+          "MODALS_CLOUD_SERVER": {
+            "CANCEL": {
+              "TITLE": "Annulla creazione Cloud Server",
+              "PARAGRAPHS_1": "Procedi per annullare la creazione del Cloud Server, le informazioni inserite verranno eliminate definitivamente.",
+              "BTN_LABEL": {
+                "CONFIRM": "Annulla creazione"
+              }
+            },
+            "CANCEL_EDIT": {
+              "TITLE": "Annulla modifica Cloud Server",
+              "PARAGRAPHS_1": "Procedi per annullare la modifica del Cloud Server, le informazioni inserite verranno eliminate definitivamente.",
+              "BTN_LABEL": {
+                "CONFIRM": "Annulla modifica"
+              }
+            },
+            "DELETE": {
+              "PARAGRAPH": "Il seguente Cloud Server e gli snapshot ad esso collegato saranno eliminati definitivamente.",
+              "CAPTCHAKEY": "ELIMINA"
+            }
+          },
+          "MODALS_CLOUD_SERVER_SSH": {
+            "CANCEL": {
+              "TITLE": "Annulla creazione Chiave SSH",
+              "PARAGRAPHS_1": "Procedi per annullare la creazione della chiave SSH, le informazioni inserite verranno eliminate definitivamente.",
+              "BTN_LABEL": {
+                "CONFIRM": "Annulla creazione"
+              }
+            }
+          },
+          "MODALS_CLOUD_SERVER_SNAPSHOT": {
+            "DELETE": {
+              "TITLE": "Elimina snapshot",
+              "BTN_LABEL": {
+                "CONFIRM": "Elimina snapshot"
+              },
+              "PARAGRAPHS_1": "I seguenti snapshot saranno eliminati, l'operazione non sarà reversibile.",
+              "CAPTCHAKEY": "ELIMINA"
+            },
+            "CANCEL": {
+              "TITLE": "Annulla creazione",
+              "BTN_LABEL": {
+                "CONFIRM": "Annulla creazione"
+              },
+              "PARAGRAPHS_1": "Procedi per annullare la creazione dello snapshot, le informazioni inserite verranno eliminate definitivamente."
+            },
+            "CANCEL_EDIT": {
+              "PARAGRAPHS_1": "Procedi per annullare la modifica dello snapshot, le informazioni inserite verranno eliminate definitivamente.",
+              "TITLE": "Annulla modifica snapshot",
+              "BTN_LABEL": {
+                "CONFIRM": "Annulla modifica"
+              }
+            },
+            "RESTORE": {
+              "TITLE": "Ripristina snapshot",
+              "BTN_LABEL": {
+                "CONFIRM": "Ripristina Cloud Server"
+              },
+              "CAPTCHAKEY": "RIPRISTINA"
+            }
+          },
+          "SNAPSHOT_CLOUD_SERVER": {
+            "TITLE": "Crea snapshot"
+          },
+          "CLOUD_SERVER_TABLE": {
+            "COLUMN": {
+              "NAME": "Nome Server",
+              "DATE": "Data di creazione",
+              "PROJECT": "Progetto",
+              "STATUS": "Stato",
+              "TAG": "Tag",
+              "LOCATION": "Posizione",
+              "ZONE": "Zona",
+              "VPC": "VPC Network",
+              "TEMPLATENAME": "Sorgente",
+              "OS": "OS",
+              "FLAVOR": "Nome Taglia",
+              "BILLINGPERIOD": "Frequenza di tariffazione"
+            },
+            "MORE_ACTION": {
+              "MANAGE": "Gestisci",
+              "EDIT": "Modifica ",
+              "DELETE": "Elimina",
+              "CONSOLE_ACCESS": "Accedi alla console"
+            }
+          },
+          "CLOUD_SERVER_SSH_TABLE": {
+            "COLUMN": {
+              "NAME": "Nome Chiave SSH",
+              "KEY": "Chiave",
+              "STATUS": "Stato",
+              "LOCATION": "Posizione",
+              "TAG": "Tag",
+              "PROJECT": "Progetto",
+              "DATE": "Data di creazione"
+            },
+            "MORE_ACTION": {
+              "DELETE": "Elimina"
+            }
+          },
+          "CLOUD_SERVER_SNAPSHOT_TABLE": {
+            "COLUMN": {
+              "NAME": "Nome Snapshot",
+              "CLOUD_SERVER": "Cloud Server",
+              "TAG": "Tag",
+              "PROJECT": "Progetto",
+              "VPC": "Dimensione",
+              "DATE": "Data di creazione",
+              "BOOTABLE": "Bootable",
+              "SIZE": "Dimensione"
+            },
+            "MORE_ACTION": {
+              "RESTORE": "Ripristina",
+              "EDIT": "Modifica",
+              "DELETE": "Elimina"
+            }
+          },
+          "CLOUDSERVER": {
+            "ACTION_MESSAGES": {
+              "DELETE": {
+                "MESSAGE": "L'eliminazione del Cloud Server {{name}} è stata presa in carico correttamente."
+              },
+              "PENDING": {
+                "MESSAGE": "La creazione del Cloud Server {{name}} è stata presa in carico correttamente."
+              },
+              "CREATEERROR": {
+                "MESSAGE": "La creazione del Cloud Server {{name}} non è stata presa in carico correttamente.",
+                "WALLETCREDIT": "l tuo account non ha credito sufficiente. Fai una ricarica per completare la creazione del servizio."
+              },
+              "DELETEERROR": {
+                "MESSAGE": "L'eliminazione del Cloud Server {{name}} non è stata presa in carico correttamente."
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica al Cloud Server {{name}} è stata presa in carico correttamente."
+              },
+              "EDITERROR": {
+                "MESSAGE": "La modifica al Cloud Server {{name}} non è stata presa in carico correttamente."
+              },
+              "START": {
+                "MESSAGE": "L'accensione del Cloud Server {{name}} è stata presa in carico."
+              },
+              "STARTERROR": {
+                "MESSAGE": "L'accensione del Cloud Server {{name}} non è stata presa in carico."
+              },
+              "SHUTDOWN": {
+                "MESSAGE": "Lo spegnimento del Cloud Server {{name}} è stato preso in carico."
+              },
+              "SHUTDOWNERROR": {
+                "MESSAGE": "Lo spegnimento del Cloud Server {{name}} non è stato preso in carico."
+              },
+              "REBOOT": {
+                "MESSAGE": "Il reboot del Cloud Server {{name}} è stato preso in carico."
+              },
+              "REBOOTERROR": {
+                "MESSAGE": "Il reboot del Cloud Server {{name}} non è stato preso in carico."
+              },
+              "REINIT": {
+                "MESSAGE": "La reinizializzazione del Cloud Server {{name}} è stata presa in carico."
+              },
+              "REINITERROR": {
+                "MESSAGE": "La reinizializzazione del Cloud Server {{name}} non è stata presa in carico."
+              },
+              "RESET": {
+                "MESSAGE": "Il reboot del Cloud Server {{name}} è stato preso in carico correttamente."
+              },
+              "DELETE_NESTED": {
+                "MESSAGE": "L'eliminazione del Cloud Server {{name}} e degli snapshot ad esso collegati è stata presa in carico correttamente."
+              }
+            }
+          },
+          "KEYPAIR": {
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione della chiave SSH {{name}} è stata presa in carico correttamente."
+              },
+              "CREATEERROR": {
+                "MESSAGE": "La creazione della chiave SSH {{name}} non è stata presa in carico correttamente."
+              },
+              "LINK": {
+                "MESSAGE": "Il collegamento della chiave SSH {{name}} al Cloud Server [nome CS] è stato preso in carico correttamente."
+              },
+              "LINKERROR": {
+                "MESSAGE": "Il collegamento della chiave SSH {{name}} al Cloud Server [nome CS] non è stato preso in carico correttamente."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione della chiave SSH {{name}} è stata presa in carico correttamente."
+              },
+              "DELETEERROR": {
+                "MESSAGE": "L'eliminazione della chiave SSH {{name}} non è stata presa in carico correttamente."
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica della chiave SSH {{name}} è stata presa in carico correttamente."
+              },
+              "EDITERROR": {
+                "MESSAGE": "La modifica della chiave SSH {{name}} non è stata presa in carico correttamente."
+              }
+            },
+            "DELETE": {
+              "TITLE": "Elimina Chiave SSH",
+              "CAPTCHAKEY": "ELIMINA",
+              "BTN_LABEL": {
+                "CONFIRM": "Elimina chiave SSH"
+              }
+            }
+          },
+          "CLOUDSERVERSNAPSHOT": {
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione dello snapshot {{properties.cloudserver.name}} è stata presa in carico correttamente."
+              },
+              "CREATEERROR": {
+                "MESSAGE": "La creazione dello snapshot {{properties.cloudserver.name}} non è stata presa in carico correttamente."
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica dello snapshot {{properties.cloudserver.name}} è stata presa in carico correttamente."
+              },
+              "EDITERROR": {
+                "MESSAGE": "La modifica dello snapshot {{properties.cloudserver.name}} non è stata presa in carico correttamente."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione dello snapshot {{properties.cloudserver.name}} è stata presa in carico correttamente."
+              },
+              "DELETEERROR": {
+                "MESSAGE": "L'eliminazione dello snapshot {{properties.cloudserver.name}} non è stata presa in carico correttamente."
+              },
+              "RECOVERY": {
+                "MESSAGE": "Il ripristino del Cloud Server {{properties.cloudserver.name}} dallo snapshot {{name}} è stato preso in carico correttamente."
+              },
+              "RECOVERYERROR": {
+                "MESSAGE": "Il ripristino del Cloud Server {{properties.cloudserver.name}} dallo snapshot {{name}} non è stato preso in carico correttamente."
+              }
+            }
+          },
+          "CONSOLE": {
+            "BUTTON": {
+              "SETPASSWORD": "Imposta password",
+              "CTRLALTDEL": "Send Ctrl-Alt-Delete",
+              "GOBACK": "Torna indietro"
+            }
+          },
+          "SETPASSWORD": {
+            "TOASTOK": "La richiesta di impostazione della password del Cloud Server {{name}} è stata presa in carico correttamente.",
+            "TOASTERROR": "La richiesta di impostazione della password del Cloud Server {{name}} non è stata presa in carico."
+          },
+          "SHARED": {
+            "ERRORS": {
+              "VALIDATION": {
+                "TAG": {
+                  "MINLENGTH": "Devi utilizzare almeno 4 caratteri.",
+                  "MAXLENGTH": "Puoi utilizzare un massimo di 20 caratteri.",
+                  "PATTERN": "Il tag deve contenere almeno una lettera."
+                }
+              }
+            }
+          },
+          "NETWORKING": {
+            "SUBNET": {
+              "ACTION_MESSAGES": {
+                "DEASSOCIATE": {
+                  "MESSAGE": "La modifica al Cloud Server {{name}} è stata presa in carico correttamente."
+                }
+              }
+            },
+            "SECURITY_GROUP": {
+              "ACTION_MESSAGES": {
+                "DELETE": {
+                  "MESSAGE": "La modifica al Cloud Server {{name}} è stata presa in carico correttamente."
+                }
+              }
+            },
+            "ELASTIC_IP": {
+              "ACTION_MESSAGES": {
+                "DEASSOCIATE": {
+                  "MESSAGE": "La modifica al Cloud Server {{name}} è stata presa in carico correttamente."
+                }
+              }
+            },
+            "VPC": {
+              "SUBNET_TABLE": {
+                "COLUMN": {
+                  "NAME": "Nome subnet",
+                  "TAG": "Tag",
+                  "RANGE_IP": "Range IP"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "TITLE": {
+                    "ROW_1": "Nessuna subnet presente nel VPC Network"
+                  }
+                }
+              },
+              "SECURITY_GROUP_TABLE": {
+                "COLUMN": {
+                  "NAME": "Nome Security Group",
+                  "TAG": "Tag"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "TITLE": {
+                    "ROW_1": "Nessun Security Group presente nel VPC Network"
+                  }
+                }
+              }
+            },
+            "ELASTIC": {
+              "ELASTIC_TABLE": {
+                "COLUMN": {
+                  "IP_NAME": "Nome IP",
+                  "IP_ADDRESS": "Indirizzo IP",
+                  "TAG": "Tag"
+                }
+              }
+            }
+          }
+        }
+      },
+      "LAYOUT": {
+        "HEADER": {
+          "TITLE": {
+            "CLOUD_SERVER": "Cloud Server",
+            "CLOUD_SERVER_SSH": "Chiavi SSH",
+            "CLOUD_SERVER_SNAPSHOT": "Snapshot"
+          },
+          "BUTTON": {
+            "CLOUD_SERVER": "Crea Cloud Server",
+            "CLOUD_SERVER_SSH": "Crea Chiave SSH",
+            "CLOUD_SERVER_SNAPSHOT": "Crea snapshot"
+          }
+        },
+        "CARD": {
+          "TITLE": {
+            "CLOUD_SERVER": "Cloud Server",
+            "CLOUD_SERVER_SNAPSHOT": "Snapshot",
+            "CLOUD_SERVER_SSH": "Chiavi SSH",
+            "OPENSTACK_CLOUD_SERVER": "OpenStack Cloud Server",
+            "VMWARE_CLOUD_SERVER": "VMware Cloud Server"
+          },
+          "DESCRIPTION": {
+            "CLOUD_SERVER": "Crea il tuo Cloud Server scegliendo la taglia più adatta alle tue esigenze e configuralo personalizzando i servizi disponibili, come VPC Network, Security Group, Block Storage, Indirizzo IP, etc.",
+            "CLOUD_SERVER_SNAPSHOT": "Lo snapshot è una copia dei contenuti del Cloud Server in un determinato momento: viene creata un'immagine di tutto il Cloud Server sia per la struttura dei dati sia per le configurazioni di sistema.",
+            "CLOUD_SERVER_SSH": "Il protocollo di rete SSH è un metodo sicuro di connessione ai tuoi Cloud Server. Garantisce il trasferimento sicuro dei dati grazie all'autenticazione tramite crittografia con doppia chiave.",
+            "OPENSTACK_CLOUD_SERVER": "Configura il tuo OpenStack Cloud Server con risorse garantite, CPU AMD, storage NVMe e traffico illimitato in un ambiente scalabile e affidabile.",
+            "VMWARE_CLOUD_SERVER": "Configura il tuo VMware Cloud Server con storage SSD ridondato, rete avanzata, traffico illimitato e risorse scalabili."
+          },
+          "BUTTONS": {
+            "FIRST": {
+              "CLOUDSERVER": "Vai ai Cloud Server",
+              "CLOUDSERVERSNAPSHOT": "Vai agli Snapshot",
+              "KEYPAIR": "Vai alle Chiavi SSH",
+              "OPENSTACKCLOUDSERVER": "Vai al Pannello di Controllo",
+              "VMWARECLOUDSERVER": "Vai al Pannello di Controllo"
+            }
+          }
+        },
+        "MESSAGE": {
+          "BUTTONS": {
+            "CLOUD_SERVER": {
+              "MORE_INFO": "Maggiori informazioni"
+            },
+            "CLOUD_SERVER_SSH": {
+              "MORE_INFO": "Maggiori informazioni"
+            }
+          }
+        }
+      },
+      "EMPTY_TEMPLATE_TABLE": {
+        "BUTTON": {
+          "CLOUD_SERVER": "Crea Cloud Server",
+          "CLOUD_SERVER_SSH": "Crea Chiave SSH",
+          "CLOUD_SERVER_SNAPSHOT": "Crea Snapshot"
+        },
+        "TITLE": {
+          "CLOUD_SERVER_SNAPSHOT": {
+            "ROW_1": "Crea Snapshot",
+            "ROW_2": "Lo snapshot è una copia dei contenuti del Cloud Server in un determinato momento: viene creata un'immagine di tutto il Cloud Server sia per la struttura dei dati sia per le configurazioni di sistema.\nCreazione e mantenimento dello snapshot non comportano costi aggiuntivi. Ripristinando uno snapshot è possibile riportare il Cloud Server all'esatto stato in cui si trovava al momento della creazione dello snapshot."
+          },
+          "CLOUD_SERVER": {
+            "ROW_1": "Crea nuovo Cloud Server",
+            "ROW_2": "Crea il tuo primo Cloud Server e personalizzalo con i servizi disponibili."
+          },
+          "CLOUD_SERVER_SSH": {
+            "ROW_1": "Crea Chiave SSH",
+            "ROW_2": "Il protocollo di rete SSH è un metodo sicuro di connessione ai tuoi Cloud Server. Garantisce il trasferimento sicuro dei dati grazie all'autenticazione tramite crittografia con doppia chiave."
+          },
+          "CLOUD_SERVER_SNAPSHOT_TAB": {
+            "ROW_2": "Non hai alcuno Snapshot collegato a questo Cloud Server."
+          }
+        }
+      },
+      "DEPLOYMENT_MODAL": {
+        "CLOUD_SERVER_SNAPSHOT": {
+          "DELETE": {
+            "PARAGRAPH": "I seguenti snapshot saranno eliminati, l'operazione non sarà reversibile."
+          },
+          "RESTORE": {
+            "PARAGRAPH1": "Procedi con questa azione per ripristinare questo Snapshot. Durante questa operazione il Cloud Server verrà spento.",
+            "PARAGRAPH2": "Questa azione prevede la creazione di un nuovo volume",
+            "PARAGRAPH3": "Scegli se mantenere il volume:",
+            "KEEPVOLUME": "Mantieni il volume per poterlo utilizzare successivamente"
+          }
+        },
+        "REINIT": {
+          "TITLE": "Reinizializza Cloud Server",
+          "LINUX": {
+            "BANNER": {
+              "MESSAGE1": "Con questa azione, il Cloud Server verrà riportato allo stato iniziale, con la \nconseguente cancellazione di eventuali snapshot associati e il ripristino delle impostazioni predefinite. \n\nCompila i campi di seguito per continuare."
+            },
+            "SELECTSSH": "Seleziona chiave SSH"
+          },
+          "BUTTON_REINIT": "Reinizializza",
+          "BUTTON_CANCEL": "Annulla",
+          "WINDOWS": {
+            "BANNER": {
+              "MESSAGE1": "Con questa azione, il Cloud Server verrà riportato allo stato iniziale, con la \nconseguente cancellazione di eventuali snapshot associati e il ripristino delle impostazioni predefinite. \n\nCompila i campi di seguito per continuare."
+            }
+          }
+        },
+        "RESTORE": {
+          "BUTTON_CANCEL": "Annulla"
+        },
+        "KEYPAIR": {
+          "DELETE": {
+            "PARAGRAPH1": "La seguente chiave SSH  sarà eliminata, l'operazione non sarà reversibile.",
+            "BUTTON_CANCEL": "Annulla"
+          }
+        },
+        "REBOOT": {
+          "WINDOWS": {
+            "BANNER": {
+              "MESSAGE1": "Procedi con questa azione per avviare il reboot del Cloud Server."
+            }
+          },
+          "BUTTON_REINIT": "Reboot Cloud Server",
+          "BUTTON_CANCEL": "Annulla",
+          "TITLE": "Reboot Cloud Server"
+        },
+        "SHUTDOWN": {
+          "TITLE": "Spegni Cloud Server",
+          "WINDOWS": {
+            "BANNER": {
+              "MESSAGE1": "Procedi con questa azione per spegnere il Cloud Server."
+            }
+          },
+          "BUTTON_REINIT": "Spegni Cloud Server",
+          "BUTTON_CANCEL": "Annulla"
+        },
+        "RESET": {
+          "BANNER": {
+            "MESSAGE": "Procedi con questa azione per avviare il reboot del Cloud Server."
+          },
+          "BUTTON_RESET": "Reboot Cloud Server",
+          "BUTTON_CANCEL": "Annulla"
+        },
+        "START": {
+          "WINDOWS": {
+            "BANNER": {
+              "MESSAGE1": "Procedi con questa azione per accendere il Cloud Server."
+            }
+          },
+          "BUTTON_CANCEL": "Annulla"
+        },
+        "CHANGEPASSWORD": {
+          "TITLE": "Imposta password",
+          "WINDOWS": {
+            "BANNER": {
+              "MESSAGE1": "Imposta una password per accedere al tuo Cloud Server."
+            },
+            "MESSAGE": {
+              "PASSWORD": "Inserisci password",
+              "REPEATPASSWORD": "Ripeti password",
+              "PASSWORDPLACEHOLDER": "Inserisci password",
+              "REPEATPASSWORDPLACEHOLDER": "Ripeti password"
+            }
+          },
+          "BUTTON_OK": "Conferma",
+          "BUTTON_CANCEL": "Annulla"
+        }
+      },
+      "CLOUD_SERVER_SNAPSHOT_TABLE": {
+        "COLUMN": {
+          "CLOUD_SERVER": "Cloud Server",
+          "SIZE": "Dimensione"
+        }
+      },
+      "CLOUDSERVER": {
+        "DEPLOYMENT_MODAL": {
+          "DELETE": {
+            "PARAGRAPH": "Il seguente Cloud Server sarà eliminato definitivamente.",
+            "RESOURCES": "Le seguenti risorse saranno invece scollegate e torneranno disponibili per altri utilizzi.",
+            "DISCLAIMER": "Per confermare inserisci la parola chiave: ELIMINA",
+            "TITLE": "Elimina Cloud Server",
+            "HD0": {
+              "TITLE": "Scegli se mantenere HD0:",
+              "CHECK": "Mantieni HD0 per poterlo utilizzare successivamente"
+            }
+          }
+        }
+      },
+      "CART": {
+        "TYPOLOGY": {
+          "KEYPAIR": "Chiave SSH"
+        }
+      },
+      "DEPLOYMENT_TABLE": {
+        "COLUMN": {
+          "TOOLTIP": {
+            "STATUS": {
+              "DISABLING": {
+                "NOCREDIT": "Credito insufficiente",
+                "SPAMMING": "Sospetto spam"
+              },
+              "DELETING": {
+                "NOCREDIT": "Credito insufficiente",
+                "SPAMMING": "Sospetto spam"
+              },
+              "DISABLED": {
+                "PHISHING": "Phishing",
+                "OTHERATTACKTYPES": "Altro tipo di attacco",
+                "COPYRIGHTVIOLATION": "Violazione di copyright",
+                "VIRUS": "Virus",
+                "UNAUTHORIZEDSTOLENCREDENTIALSACCESS": "Accesso non autorizzato",
+                "SQLINJECTION": "SQL injection"
+              }
+            }
+          }
+        }
+      }
+    },
+    "DEPLOYMENT_TABLE": {
+      "REFACTOR_VALUE": {
+        "SHUTDOWN": "Spento"
+      }
+    },
+    "CART": {
+      "TYPOLOGY": {
+        "CLOUD_SERVER": "Cloud Server"
+      }
+    },
+    "PROVISIONING_FILE": {
+      "PROVISIONING": {
+        "CLOUDSERVER": {
+          "DEPLOYMENT_MODAL": {
+            "RESET": {
+              "TITLE": "Reboot Cloud Server"
+            }
+          }
+        },
+        "DEPLOYMENT_MODAL": {
+          "DELETE": {
+            "BUTTON_DELETE": "Elimina Cloud Server",
+            "BUTTON_CANCEL": "Annulla"
+          }
+        }
+      }
+    }
+  },
+  "SHARED": {
+    "BACKEND_ERROR_MESSAGES": {
+      "CLOUD_SERVER_SSH": {
+        "NAME": {
+          "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+        }
+      }
+    },
+    "DEPLOYMENT": {
+      "TAKEN_IN": {
+        "CLOUD_SERVER": "La creazione del cloud server {{name}} non è stata presa in carico correttamente.",
+        "CLOUD_SERVER_SSH": "La creazione della chiave SSH {{name}} non è stata presa in carico correttamente."
+      }
+    }
+  }
+}

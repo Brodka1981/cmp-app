@@ -1,0 +1,437 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "SCHEDULE": {
+        "TILES": {
+          "TITLE": "Schedulazione",
+          "ACCORDIONS": {
+            "SERVICE": {
+              "TITLE": "Servizio",
+              "DESCRIPTION": "Seleziona il servizio per il quale schedulare l'operazione",
+              "FORM_FIELDS": {
+                "SERVICE": {
+                  "LABEL": "Tipologia",
+                  "PLACEHOLDER": "Tipologia"
+                },
+                "TYPE": {
+                  "LABEL": "Servizio",
+                  "PLACEHOLDER": "Nome Servizio"
+                }
+              }
+            }
+          }
+        },
+        "SEARCHPAGE": {
+          "TITLE": "Schedulazione",
+          "CREATEBUTTON": {
+            "TITLE": "Nuova schedulazione"
+          },
+          "WARNING": "** Non è possibile creare un piano di schedulazione perché non hai risorse attive."
+        },
+        "TABLE": {
+          "JOB": {
+            "COLUMN": {
+              "NAME": "Nome schedulazione",
+              "TYPE": "Tipologia",
+              "SERVICE": "Servizio",
+              "STATUS": "Stato",
+              "STARTDATE": "Data inizio",
+              "RECURRENCE": "Ricorrenza",
+              "ENDDATE": "Data fine",
+              "TAG": "Tag",
+              "PROJECT": "Progetto",
+              "LOCATION": "Posizione",
+              "CREATIONDATE": "Data di creazione"
+            },
+            "REFACTOR_VALUE": {
+              "TYPE": {
+                "CLOUDSERVER": "Cloud Server"
+              },
+              "RECURRENCE": {
+                "CUSTOM": "Custom",
+                "HOURLY": "Oraria",
+                "DAILY": "Giornaliera",
+                "WEEKLY": "Settimanale",
+                "MONTHLY": "Mensile"
+              },
+              "STATUS": {
+                "DISABLED": "Non attivo",
+                "ACTIVE": "Attivo",
+                "COMPLETED": "Completato",
+                "INACTIVE": "** Inattivo",
+                "NOTACTIVE": "** Non attivo"
+              }
+            },
+            "EMPTY": {
+              "ROW1": "Configura nuova schedulazione",
+              "ROW2": "Inizia a pianificare le operazioni sulle tue risorse CMP.",
+              "BUTTON": {
+                "CREATE": {
+                  "LABEL": "Nuova schedulazione"
+                }
+              }
+            },
+            "ACTION": {
+              "DETAIL": "Gestisci",
+              "ACTIVATE": "Attiva",
+              "DISABLE": "Disattiva",
+              "MODIFY": "Modifica",
+              "DELETE": "Elimina"
+            },
+            "MODAL": {
+              "DELETE": {
+                "BUTTON1": {
+                  "TITLE": "** Elimina piano"
+                },
+                "TITLE": "** Elimina piano",
+                "CAPTCHAKEY": "ELIMINA",
+                "WIDGET": {
+                  "DESCRIPTION0": "La seguente schedulazione verrà eliminata:",
+                  "DESCRIPTION1": "Digita la parola chiave per confermare: ELIMINA."
+                }
+              }
+            },
+            "TOOLTIP": {
+              "STATE": {
+                "DISABLEDBYRESOURCEDELETION": "Risorsa eliminata"
+              }
+            }
+          },
+          "JOBCONFIGURATION": {
+            "COLUMN": {
+              "RECURRENCE": "Ricorrenza",
+              "OPERATION": "Operazione",
+              "STARTDATE": "Data inizio",
+              "NEXTEXECUTION": "Prossima esecuzione",
+              "ENDDATE": "Data fine"
+            }
+          },
+          "JOBDESCRIPTION": {
+            "COLUMN": {
+              "DESCRIPTION": "Descrizione"
+            }
+          },
+          "JOBEXECUTION": {
+            "COLUMN": {
+              "IDEXECUTION": "ID esecuzione",
+              "EXECUTIONDATE": "Data e ora di esecuzione",
+              "RESULT": "Esito"
+            },
+            "REFACTOR_VALUE": {
+              "SUCCESS": {
+                "TRUE": "** Successo",
+                "FALSE": "** Fallimento"
+              }
+            },
+            "EMPTY": {
+              "ROW1": "** Nessuna esecuzione"
+            }
+          }
+        },
+        "CREATE": {
+          "TITLE": "Schedulazione",
+          "TITLE_ON_EDIT": "Modifica schedulazione",
+          "ACCORDION": {
+            "SERVICE": {
+              "TITLE": "Servizio",
+              "TYPOLOGY": {
+                "TITLE": "Tipologia",
+                "PLACEHOLDER": "** Tipologia"
+              },
+              "SERVICE": {
+                "TITLE": "Servizio",
+                "PLACEHOLDER": "** Nome Servizio",
+                "TOPDESCRIPTION": "Seleziona il servizio per il quale schedulare l'operazione"
+              }
+            },
+            "INFORMATION": {
+              "TITLE": "Informazioni",
+              "PLANNAME": {
+                "TITLE": "Nome schedulazione",
+                "PLACEHOLDER": "** Nome",
+                "BOTTOMDESCRIPTION": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                "ERRORS": {
+                  "PATTERN": "ERRORE",
+                  "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                  "REQUIRED": "Il nome schedulazione è obbligatorio.",
+                  "MINLENGTH": "Il nome non rispetta il numero minimo di caratteri.",
+                  "STARTENDWITH": "** Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome."
+                }
+              },
+              "TAG": {
+                "TITLE": "Tag",
+                "TITLETOOLTIP": "(opzionale)",
+                "PLACEHOLDER": "Tag",
+                "BOTTOMDESCRIPTION": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                "ERRORS": {
+                  "MINLENGTH": "Inserisci un nome composto da almeno 4 caratteri.",
+                  "PATTERN": "** [[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]"
+                }
+              },
+              "PROJECT": {
+                "TITLE": "Progetto di destinazione",
+                "BOTTOMDESCRIPTION": "La schedulazione verrà assegnata al progetto della risorsa selezionata."
+              },
+              "CRON": {
+                "ERRORS": {
+                  "MINLENGTH": "** Lunghezza minima non rispettata."
+                }
+              }
+            },
+            "CONFIGURATION": {
+              "TITLE": "Configurazione",
+              "BANNERTEXT": "Di default il piano è attivo, ma potrai gestirne lo stato in seguito.",
+              "BANNERLINK": "** [TBD] Maggiori informazioni",
+              "OPERATION": {
+                "TITLE": "Operazione da schedulare"
+              },
+              "ENABLEDISABLE": {
+                "TITLETRUE": "Piano attivo",
+                "TITLEFALSE": "Piano non attivo"
+              },
+              "DATEFROM": {
+                "TITLE": "Data inizio",
+                "PLACEHOLDER": "** gg/mm/aaaa"
+              },
+              "HOURFROM": {
+                "PLACEHOLDER": "** hh:mm",
+                "TITLE": "Orario inizio"
+              },
+              "RECURRENCE": {
+                "TITLE": "Ricorrenza",
+                "PLACEHOLDER": "** Seleziona",
+                "MONTHLY": {
+                  "DESCRIPTION": "Ti consigliamo di scegliere un giorno presente in tutti i mesi (no 29, 30 e 31). ",
+                  "TITLE": "Giorni del mese"
+                },
+                "WEEKLY": {
+                  "DESCRIPTION": "** Seleziona i giorni della settimana",
+                  "TITLE": "Giorni della settimana"
+                },
+                "CUSTOMCRON": {
+                  "TITLE": "Cron personalizzata",
+                  "PLACEHOLDER": "Inserisci qui la stringa cron custom",
+                  "BOTTOMDESCRIPTION": "** Una cron personalizzata definisce un'espressione temporale per programmare l'esecuzione automatica di attività ricorrenti in momenti specifici. Inserire una stringa nel formato * * * * *, che, nell'ordine, gli * corrispondono a minuto (0-59), ora (0-23), giorno del mese (1-31), mese (1-12), giorno della settimana (0-6)"
+                }
+              },
+              "DATETO": {
+                "TITLE": "Data fine",
+                "PLACEHOLDER": "** gg/mm/aaaa"
+              },
+              "HOURTO": {
+                "PLACEHOLDER": "** hh:mm",
+                "TITLE": "Orario fine"
+              },
+              "DAYS": {
+                "DAY1": "1",
+                "DAY2": "2",
+                "DAY3": "3",
+                "DAY4": "4",
+                "DAY5": "5",
+                "DAY6": "6",
+                "DAY7": "7",
+                "DAY8": "8",
+                "DAY9": "9",
+                "DAY10": "10",
+                "DAY11": "11",
+                "DAY12": "12",
+                "DAY13": "13",
+                "DAY14": "14",
+                "DAY15": "15",
+                "DAY16": "16",
+                "DAY17": "17",
+                "DAY18": "18",
+                "DAY19": "19",
+                "DAY20": "20",
+                "DAY21": "21",
+                "DAY22": "22",
+                "DAY23": "23",
+                "DAY24": "24",
+                "DAY25": "25",
+                "DAY26": "26",
+                "DAY27": "27",
+                "DAY28": "28",
+                "DAY29": "** 29",
+                "DAY30": "** 30",
+                "DAY31": "** 31",
+                "DAYLAST": "** Ultimo giorno del mese"
+              },
+              "WEEKDAYS": {
+                "MONDAY": "** Lunedì",
+                "TUESDAY": "** Martedì",
+                "WEDNESDAY": "** Mercoledì",
+                "THURSDAY": "** Giovedì",
+                "FRIDAY": "** Venerdì",
+                "SATURDAY": "** Sabato",
+                "SUNDAY": "** Domenica"
+              },
+              "CRON": {
+                "ERRORS": {
+                  "REQUIRED": "** Cron obbligatorio"
+                }
+              }
+            }
+          },
+          "DISMISSGUARD": {
+            "TITLE": "** Annulla creazione Job schedulato",
+            "CONFIRM": "** Annulla creazione",
+            "PARAGRAPHS_1": "** Procedi per annullare la creazione del Job, le informazioni inserite verranno eliminate definitivamente.",
+            "TITLE_ON_EDIT": "** Annulla modifica Job schedulato",
+            "CONFIRM_ON_EDIT": "** Annulla modifica",
+            "PARAGRAPHS_1_ON_EDIT": "Procedi per annullare la modifica della schedulazione, le informazioni inserite verranno eliminate definitivamente."
+          }
+        },
+        "REFACTOR_VALUE": {
+          "TYPOLOGY": {
+            "CLOUDSERVER": "Cloud Server"
+          },
+          "CLOUDSERVER": {
+            "ACTION": {
+              "POWERON": "Accensione",
+              "POWEROFF": "Spegnimento"
+            },
+            "RECURRENCY": {
+              "HOURLY": "Oraria",
+              "DAILY": "** Giornaliera",
+              "WEEKLY": "** Settimanale",
+              "MONTHLY": "** Mensile",
+              "CUSTOM": "** Custom",
+              "ONESHOT": "** Oneshot"
+            }
+          }
+        },
+        "DETAIL": {
+          "LABEL": {
+            "STATUS": "Stato",
+            "TAG": "Tag",
+            "ID": "ID",
+            "PROJECT": "Progetto",
+            "TYPOLOGY": "Tipologia",
+            "SERVICE": "Servizio",
+            "CREATIONDATE": "Data di creazione",
+            "COSTS": "Costo mensile",
+            "CONFIGURATION": "** Configurazione",
+            "EXECUTION_LOG": "** Log di esecuzione"
+          },
+          "ACTION": {
+            "TITLE": "Azioni",
+            "ACTIONS": {
+              "DELETE": "Elimina",
+              "EDIT": "Modifica",
+              "ENABLE": "Attiva",
+              "DISABLE": "Disattiva"
+            }
+          },
+          "DISABLE_MODAL": {
+            "TITLE": "** Conferma disattivazione piano",
+            "PARAGRAPH1": "Vuoi veramente disattivare il piano di schedulazione?",
+            "PARAGRAPH2": "** Digita la parola chiave per confermare: DISATTIVA",
+            "KEYWORD": "** Parola chiave",
+            "CAPTCHAKEY": "DISATTIVA",
+            "CONFIRM": "** Disattiva piano",
+            "CANCEL": "** Annulla"
+          },
+          "ENABLE_MODAL": {
+            "TITLE": "** Conferma attivazione piano",
+            "PARAGRAPH1": "** Vuoi veramente attivare il piano di schedulazione?",
+            "PARAGRAPH2": "** Digita la parola chiave per confermare: ATTIVA",
+            "KEYWORD": "** Parola chiave",
+            "CAPTCHAKEY": "** ATTIVA",
+            "CONFIRM": "** Attiva piano",
+            "CANCEL": "** Annulla"
+          },
+          "DELETE_MODAL": {
+            "TITLE": "** Elimina piano",
+            "PARAGRAPH1": "** Il seguente piano verrà eliminato:",
+            "PARAGRAPH2": "** Digita la parola chiave per confermare: ELIMINA",
+            "KEYWORD": "** Parola chiave",
+            "CAPTCHAKEY": "** ELIMINA",
+            "CONFIRM": "** Elimina piano",
+            "CANCEL": "** Annulla"
+          },
+          "TABS": {
+            "CONFIG": {
+              "TITLE1": "Configurazione schedulazione",
+              "TITLE2": "Cron description",
+              "BOTTOMDESCRIPTION": "** Descrizione esplicita della ricorrenza espressa in configurazione"
+            },
+            "EXECUTIONLOG": {
+              "TITLE": "** Log esecuzioni"
+            }
+          }
+        }
+      },
+      "MANAGE": {
+        "SCHEDULE": {
+          "JOB": {
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione della schedulazione {{name}} è stata presa in carico correttamente."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione della schedulazione {{name}} è stata presa in carico correttamente."
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica della schedulazione {{name}} è stata presa in carico correttamente."
+              },
+              "ENABLE": {
+                "MESSAGE": "** L'abilitazione del Piano {{name}} è stata presa in carico correttamente."
+              },
+              "DISABLE": {
+                "MESSAGE": "** La disabilitazione del Piano {{name}} è stata presa in carico correttamente."
+              }
+            }
+          }
+        }
+      }
+    },
+    "SHARED": {
+      "BACKEND_ERROR_MESSAGES": {
+        "SCHEDULE": {
+          "TAG": {
+            "MISSING_REQUIRED_CHARS": "** Inserire almeno una lettera nel nome del tag.",
+            "PATTERN": "** Caratteri non validi",
+            "MAXLENGTH": "** Nome troppo lungo",
+            "MINLENGTH": "** Lunghezza minima non rispettata",
+            "TOOMANY": "** Troppi elementi specificati",
+            "DUPLICATE": "** Tag duplicati."
+          },
+          "PROJECT": {
+            "MANDATORY": "** Il progetto è obbligatorio."
+          },
+          "JOBTYPE": {
+            "CANNOTCHANGE": "** Non è possibile cambiare il Job Type.",
+            "REQUIRED": "** ScheduleJobType deve essere definito."
+          },
+          "CRON": {
+            "REQUIREDFORRECURRING": "** La Cron expression deve essere definita per le schedulazioni Recurring.",
+            "NOT_VALID_FORMAT": "** La Cron expression non è in un formato valido. Controlla https://en.wikipedia.org/wiki/Cron per maggiori informazioni.",
+            "NOT_VALID_MINUTES_WILDCARD": "** La Cron expression non deve iniziare col carattere '*' per la definizione dei minuti. I valori accettati sono da 0 a 59.",
+            "NOT_VALID_MINUTES_RANGE": "** I valori accettati dalla Cron expression per i minuti sono da 0 a 59.",
+            "IS_NULL": "** La Cron expression è nulla."
+          },
+          "PROPERTIES": {
+            "REQUIRED": "** Le proprietà devono essere definite."
+          },
+          "SCHEDULEAT": {
+            "GREATER_THAN_NOW": "** La data di partenza deve essere successiva alla attuale.",
+            "LESS_THAN_EXECUTEUNTIL": "** La data di partenza deve essere precedente a quella di fine.",
+            "ONESHOT_REQUIRED": "** La pianificazione di tipo 'OneShot' deve avere l'orario di esecuzione ('scheduleAt') impostato. In questo caso, il parametro 'executeUntil' non deve essere assegnato."
+          },
+          "EXECUTEUNTIL": {
+            "GREATER_THAN_SCHEDULEAT": "** La data di fine deve essere successiva a quella di partenza.",
+            "RECURRING_REQUIRED": "** Il tipo di pianificazione 'Recurring' deve avere la data di fine esecuzione ('executeUntil') impostata.",
+            "LOWER_THAN_NOW": "** La data fine deve essere maggiore di quella attuale."
+          },
+          "JOBID": {
+            "ONESHOT_REQUIRED": "** Per il tipo di pianificazione 'OneShot', è necessario definire un 'JobId'."
+          },
+          "ACTION": {
+            "ENABLE_RESOURCE_DELETED": "** La pianificazione non può essere abilitata perché la risorsa definita nel passaggio è stata eliminata.",
+            "DISABLE_RESOURCE_NOT_ACTIVE": "** La pianificazione non può essere disabilitata perché la risorsa definita nel passaggio non è attiva."
+          }
+        }
+      }
+    }
+  }
+}

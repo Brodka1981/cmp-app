@@ -1,0 +1,101 @@
+<ng-container *transloco="let t; read: 'SHELL_FILE'">
+  <aru-section-header [title]="t('NOTIFICATIONS.TITLE')" [actions]="infoBtns">
+  </aru-section-header>
+
+  <div class="col-lg-12 mx-md-auto">
+    <div class="dataTables_wrapper mb-4">
+      @if (
+        filterData.filters.length !== 0 ||
+        filterData.search !== '' ||
+        page.totalElements > 0
+      ) {
+        <aru-filters-table-custom
+          [templateId]="configTemplateTable.entity"
+          [configTemplateTable]="configTemplateTable"
+          [filters]="filtersComponent"
+          [filterColumns]="columnsTemp"
+          [resetFilter]="resetFilter"
+          [modalExcelOptions]="excelDownloadOptions"
+          [modalExcelColumnOptions]="excelDownloadColumnsOptions"
+          [rows]="rows"
+          [page]="page"
+          [rowsCheckboxSelected]="rowsCheckboxSelected"
+          [readTransloco]="readTransloco"
+          [placeholderSearch]="'FILTER_TABLE.SEARCH_PLACEHOLDER_NOTIFICATIONS'"
+          [downloadExcelMultipleActions]="downloadExcelMultipleActions"
+          [dataMultipleAction]="dataMultipleAction"
+          (handleFilterSelected)="handleFilterSelected($event)"
+          (handleFilterColumns)="handleFilterColumns($event)"
+          (handleFilterSearch)="handleFilterSearch($event)"
+          (handleFilterButtons)="handleFilterButtons($event)"
+          (handleRefreshFilterSearch)="handleRefreshFilterSearch($event)"
+          (handleDownloadExcel)="handleDownloadExcel($event)">
+        </aru-filters-table-custom>
+      }
+
+      <aru-table-custom
+        [id]="'table-notifications'"
+        [rows]="rows"
+        [columns]="columns"
+        [columnMode]="'force'"
+        [scrollbarH]="false"
+        [footerHeight]="60"
+        [headerHeight]="60"
+        [page]="page"
+        [externalPaging]="true"
+        [paginationMorningstar]="true"
+        [pageLimitOptions]="filterData.pageLimitOptions"
+        [selected]="selected"
+        [selectionType]="SelectionType.checkbox"
+        [classCustom]="'table-projects-custom'"
+        [readTransloco]="readTransloco"
+        [sortType]="'single'"
+        [rowsCheckboxSelected]="rowsCheckboxSelected"
+        [optionsMultipleAction]="filterMultipleOptions(dataMultipleAction)"
+        [emptyCustomTemplate]="emptyCustomTemplate"
+        [filterData]="filterData"
+        (handleColumnAction)="handleColumnAction($event)"
+        (handleCellAction)="handleCellAction($event)"
+        (handlePageSize)="handlePageSize($event)"
+        (handleSort)="handleSort($event)"
+        (handlePage)="handlePage($event)"
+        (handleSelected)="handleSelected($event)"
+        (handleSelectedAll)="handleSelectedAll()"
+        (handleActionMore)="handleActionMore($event)"
+        (handleChangeMultipleAction)="handleChangeMultipleAction($event)"
+        (handleResetFilter)="handleResetFilter()"
+        (handleRowsCheckboxSelected)="handleRowsCheckboxSelected($event)">
+      </aru-table-custom>
+    </div>
+
+    <ng-template #emptyCustomTemplate>
+      @if (
+        filterData.filters.length === 0 &&
+        filterData.search === '' &&
+        page.totalElements === 0
+      ) {
+        <div>
+          <div>
+            @if (configTemplateTable?.emptyTemplate?.icon) {
+              <div class="empty-custom-template__icon mb-3">
+                <aru-symbol-custom
+                  [symbol]="configTemplateTable?.emptyTemplate?.icon"
+                  [size]="'xl'">
+                </aru-symbol-custom>
+              </div>
+            }
+            @for (
+              title of configTemplateTable?.emptyTemplate.titles;
+              track title
+            ) {
+              <div
+                class="d-flex justify-content-center empty-custom-template__title">
+                <p [ngClass]="title?.classCustom">{{ t(title.label) }}</p>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </ng-template>
+  </div>
+</ng-container>

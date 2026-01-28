@@ -1,0 +1,21 @@
+<ng-container *transloco="let t">
+  <aru-input-date
+    [placeholder]="placeholder"
+    [placeholderStart]="placeholderStart"
+    [placeholderEnd]="placeholderEnd"
+    [isDisabled]="isDisabled"
+    [state]="state"
+    [singleDatePicker]="singleDatePicker"
+    [format]="format"
+    [startDate]="startDate"
+    [endDate]="endDate"
+    [minDate]="minDate"
+    [maxDate]="maxDate || today"
+    (input)="input($event)"
+    (keydown)="keydown($event)"
+    (keyup)="keyup($event)"
+    (blur)="blur($event)"
+    (clickDate)="clickDate($event)"
+    (inputValueChange)="inputValueChange($event)">
+  </aru-input-date>
+</ng-container>

@@ -1,0 +1,18 @@
+<aru-shell-header></aru-shell-header>
+<div *transloco="let t">
+  <aru-custom-modal
+    #whiteListModal
+    [btnStylePosition]="'d-flex justify-content-start'"
+    [btnDismissSkin]="'danger'"
+    [btnDismissLabel]="t('SHELL_FILE.WHITE_LIST.CLOSED')"
+    [btnDismissCallBack]="dismissCallBackWhitelist.bind(this)"
+    [showBtnClose]="false"
+    [hasHeader]="false">
+    <div class="blacklist__title">
+      {{ t('SHELL_FILE.WHITE_LIST.TITLE') }}
+    </div>
+    <div class="pb-1">
+      {{ t('SHELL_FILE.WHITE_LIST.DESCRIPTION') }}
+    </div>
+  </aru-custom-modal>
+</div>

@@ -1,0 +1,28 @@
+.stickybar-custom {
+  background-color: white;
+  box-shadow: 0px -5px 10px -2px #00000026;
+  //max-height: 45%;
+  position: fixed;
+  width: inherit;
+  max-width: inherit;
+  bottom: 0;
+  z-index: 10;
+  margin-left: calc(var(--bs-gutter-x) * -0.5);
+}
+
+@media (max-width: 991px) {
+  .stickybar-custom {
+    width: 100%;
+  }
+}
+
+@media (min-width: 992px) {
+  .stickybar-custom {
+    width: calc(100% - 255px);
+  }
+}
+
+.sticky-wrapper {
+  position: relative;
+  width: 100%;
+}

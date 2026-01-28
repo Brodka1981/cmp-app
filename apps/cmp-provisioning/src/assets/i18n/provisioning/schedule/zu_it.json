@@ -1,0 +1,428 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "SCHEDULE": {
+        "TILES": {
+          "TITLE": "crwdns1839823:0crwdne1839823:0",
+          "ACCORDIONS": {
+            "SERVICE": {
+              "TITLE": "crwdns1839825:0crwdne1839825:0",
+              "DESCRIPTION": "crwdns1839827:0crwdne1839827:0",
+              "FORM_FIELDS": {
+                "SERVICE": {
+                  "LABEL": "crwdns1839829:0crwdne1839829:0",
+                  "PLACEHOLDER": "crwdns1839831:0crwdne1839831:0"
+                },
+                "TYPE": {
+                  "LABEL": "crwdns1839833:0crwdne1839833:0",
+                  "PLACEHOLDER": "crwdns1839835:0crwdne1839835:0"
+                }
+              }
+            }
+          }
+        },
+        "SEARCHPAGE": {
+          "TITLE": "crwdns1839837:0crwdne1839837:0",
+          "CREATEBUTTON": {
+            "TITLE": "crwdns1839839:0crwdne1839839:0"
+          },
+          "WARNING": "crwdns1855017:0crwdne1855017:0"
+        },
+        "TABLE": {
+          "JOB": {
+            "COLUMN": {
+              "NAME": "crwdns1839841:0crwdne1839841:0",
+              "TYPE": "crwdns1839843:0crwdne1839843:0",
+              "SERVICE": "crwdns1839845:0crwdne1839845:0",
+              "STATUS": "crwdns1839847:0crwdne1839847:0",
+              "STARTDATE": "crwdns1839849:0crwdne1839849:0",
+              "RECURRENCE": "crwdns1839851:0crwdne1839851:0",
+              "ENDDATE": "crwdns1839853:0crwdne1839853:0",
+              "TAG": "crwdns1839855:0crwdne1839855:0",
+              "PROJECT": "crwdns1839857:0crwdne1839857:0",
+              "LOCATION": "crwdns1839859:0crwdne1839859:0",
+              "CREATIONDATE": "crwdns1839861:0crwdne1839861:0"
+            },
+            "REFACTOR_VALUE": {
+              "TYPE": {
+                "CLOUDSERVER": "crwdns1839863:0crwdne1839863:0"
+              },
+              "RECURRENCE": {
+                "CUSTOM": "crwdns1839865:0crwdne1839865:0",
+                "HOURLY": "crwdns1839867:0crwdne1839867:0",
+                "DAILY": "crwdns1839869:0crwdne1839869:0",
+                "WEEKLY": "crwdns1839871:0crwdne1839871:0",
+                "MONTHLY": "crwdns1839873:0crwdne1839873:0"
+              },
+              "STATUS": {
+                "DISABLED": "crwdns1853771:0crwdne1853771:0",
+                "ACTIVE": "crwdns1854151:0crwdne1854151:0",
+                "COMPLETED": "crwdns1853775:0crwdne1853775:0"
+              }
+            },
+            "EMPTY": {
+              "ROW1": "crwdns1839875:0crwdne1839875:0",
+              "ROW2": "crwdns1839877:0crwdne1839877:0",
+              "BUTTON": {
+                "CREATE": {
+                  "LABEL": "crwdns1839879:0crwdne1839879:0"
+                }
+              }
+            },
+            "ACTION": {
+              "DETAIL": "crwdns1839881:0crwdne1839881:0",
+              "ACTIVATE": "crwdns1839883:0crwdne1839883:0",
+              "DISABLE": "crwdns1839885:0crwdne1839885:0",
+              "MODIFY": "crwdns1839887:0crwdne1839887:0",
+              "DELETE": "crwdns1839889:0crwdne1839889:0"
+            },
+            "MODAL": {
+              "DELETE": {
+                "BUTTON1": {
+                  "TITLE": "crwdns1853777:0crwdne1853777:0"
+                },
+                "TITLE": "crwdns1853779:0crwdne1853779:0",
+                "CAPTCHAKEY": "crwdns1853781:0crwdne1853781:0",
+                "WIDGET": {
+                  "DESCRIPTION0": "crwdns1853783:0crwdne1853783:0",
+                  "DESCRIPTION1": "crwdns1853785:0crwdne1853785:0"
+                }
+              }
+            },
+            "TOOLTIP": {
+              "STATE": {
+                "DISABLEDBYRESOURCEDELETION": "crwdns1853787:0crwdne1853787:0"
+              }
+            }
+          },
+          "JOBCONFIGURATION": {
+            "COLUMN": {
+              "RECURRENCE": "crwdns1853789:0crwdne1853789:0",
+              "OPERATION": "crwdns1853791:0crwdne1853791:0",
+              "STARTDATE": "crwdns1853793:0crwdne1853793:0",
+              "NEXTEXECUTION": "crwdns1853795:0crwdne1853795:0",
+              "ENDDATE": "crwdns1853797:0crwdne1853797:0"
+            }
+          },
+          "JOBDESCRIPTION": {
+            "COLUMN": {
+              "DESCRIPTION": "crwdns1853799:0crwdne1853799:0"
+            }
+          },
+          "JOBEXECUTION": {
+            "COLUMN": {
+              "IDEXECUTION": "crwdns1853801:0crwdne1853801:0",
+              "EXECUTIONDATE": "crwdns1853803:0crwdne1853803:0",
+              "RESULT": "crwdns1853805:0crwdne1853805:0"
+            },
+            "REFACTOR_VALUE": {
+              "SUCCESS": {
+                "TRUE": "crwdns1853807:0crwdne1853807:0",
+                "FALSE": "crwdns1853809:0crwdne1853809:0"
+              }
+            },
+            "EMPTY": {
+              "ROW1": "crwdns1856081:0crwdne1856081:0"
+            }
+          }
+        },
+        "CREATE": {
+          "TITLE": "crwdns1853811:0crwdne1853811:0",
+          "TITLE_ON_EDIT": "crwdns1853813:0crwdne1853813:0",
+          "ACCORDION": {
+            "SERVICE": {
+              "TITLE": "crwdns1853815:0crwdne1853815:0",
+              "TYPOLOGY": {
+                "TITLE": "crwdns1853817:0crwdne1853817:0",
+                "PLACEHOLDER": "crwdns1853819:0crwdne1853819:0"
+              },
+              "SERVICE": {
+                "TITLE": "crwdns1853821:0crwdne1853821:0",
+                "PLACEHOLDER": "crwdns1853823:0crwdne1853823:0",
+                "TOPDESCRIPTION": "crwdns1853825:0crwdne1853825:0"
+              }
+            },
+            "INFORMATION": {
+              "TITLE": "crwdns1853827:0crwdne1853827:0",
+              "PLANNAME": {
+                "TITLE": "crwdns1853829:0crwdne1853829:0",
+                "PLACEHOLDER": "crwdns1853831:0crwdne1853831:0",
+                "BOTTOMDESCRIPTION": "crwdns1853833:0crwdne1853833:0",
+                "ERRORS": {
+                  "PATTERN": "crwdns1853835:0crwdne1853835:0",
+                  "LOWERCASELETTER": "crwdns1853837:0crwdne1853837:0"
+                }
+              },
+              "TAG": {
+                "TITLE": "crwdns1853839:0crwdne1853839:0",
+                "TITLETOOLTIP": "crwdns1853841:0crwdne1853841:0",
+                "PLACEHOLDER": "crwdns1853843:0crwdne1853843:0",
+                "BOTTOMDESCRIPTION": "crwdns1853845:0crwdne1853845:0",
+                "ERRORS": {
+                  "MINLENGTH": "crwdns1853847:0crwdne1853847:0"
+                }
+              },
+              "PROJECT": {
+                "TITLE": "crwdns1853849:0crwdne1853849:0",
+                "BOTTOMDESCRIPTION": "crwdns1853851:0crwdne1853851:0"
+              },
+              "CRON": {
+                "ERRORS": {
+                  "MINLENGTH": "crwdns1853853:0crwdne1853853:0"
+                }
+              }
+            },
+            "CONFIGURATION": {
+              "TITLE": "crwdns1853855:0crwdne1853855:0",
+              "BANNERTEXT": "crwdns1853857:0crwdne1853857:0",
+              "BANNERLINK": "crwdns1853859:0crwdne1853859:0",
+              "OPERATION": {
+                "TITLE": "crwdns1853861:0crwdne1853861:0"
+              },
+              "ENABLEDISABLE": {
+                "TITLETRUE": "crwdns1853863:0crwdne1853863:0",
+                "TITLEFALSE": "crwdns1853865:0crwdne1853865:0"
+              },
+              "DATEFROM": {
+                "TITLE": "crwdns1853867:0crwdne1853867:0",
+                "PLACEHOLDER": "crwdns1853869:0crwdne1853869:0"
+              },
+              "HOURFROM": {
+                "PLACEHOLDER": "crwdns1853871:0crwdne1853871:0",
+                "TITLE": "crwdns1853873:0crwdne1853873:0"
+              },
+              "RECURRENCE": {
+                "TITLE": "crwdns1853875:0crwdne1853875:0",
+                "PLACEHOLDER": "crwdns1853877:0crwdne1853877:0",
+                "MONTHLY": {
+                  "DESCRIPTION": "crwdns1853879:0crwdne1853879:0",
+                  "TITLE": "crwdns1853881:0crwdne1853881:0"
+                },
+                "WEEKLY": {
+                  "DESCRIPTION": "crwdns1853883:0crwdne1853883:0",
+                  "TITLE": "crwdns1853885:0crwdne1853885:0"
+                },
+                "CUSTOMCRON": {
+                  "TITLE": "crwdns1853887:0crwdne1853887:0",
+                  "PLACEHOLDER": "crwdns1853889:0crwdne1853889:0"
+                }
+              },
+              "DATETO": {
+                "TITLE": "crwdns1853891:0crwdne1853891:0",
+                "PLACEHOLDER": "crwdns1853893:0crwdne1853893:0"
+              },
+              "HOURTO": {
+                "PLACEHOLDER": "crwdns1853895:0crwdne1853895:0",
+                "TITLE": "crwdns1853897:0crwdne1853897:0"
+              },
+              "DAYS": {
+                "DAY1": "crwdns1853899:0crwdne1853899:0",
+                "DAY2": "crwdns1853901:0crwdne1853901:0",
+                "DAY3": "crwdns1853903:0crwdne1853903:0",
+                "DAY4": "crwdns1853905:0crwdne1853905:0",
+                "DAY5": "crwdns1853907:0crwdne1853907:0",
+                "DAY6": "crwdns1853909:0crwdne1853909:0",
+                "DAY7": "crwdns1853911:0crwdne1853911:0",
+                "DAY8": "crwdns1853913:0crwdne1853913:0",
+                "DAY9": "crwdns1853915:0crwdne1853915:0",
+                "DAY10": "crwdns1853917:0crwdne1853917:0",
+                "DAY11": "crwdns1853919:0crwdne1853919:0",
+                "DAY12": "crwdns1853921:0crwdne1853921:0",
+                "DAY13": "crwdns1853923:0crwdne1853923:0",
+                "DAY14": "crwdns1853925:0crwdne1853925:0",
+                "DAY15": "crwdns1853927:0crwdne1853927:0",
+                "DAY16": "crwdns1853929:0crwdne1853929:0",
+                "DAY17": "crwdns1853931:0crwdne1853931:0",
+                "DAY18": "crwdns1853933:0crwdne1853933:0",
+                "DAY19": "crwdns1853935:0crwdne1853935:0",
+                "DAY20": "crwdns1853937:0crwdne1853937:0",
+                "DAY21": "crwdns1853939:0crwdne1853939:0",
+                "DAY22": "crwdns1853941:0crwdne1853941:0",
+                "DAY23": "crwdns1853943:0crwdne1853943:0",
+                "DAY24": "crwdns1853945:0crwdne1853945:0",
+                "DAY25": "crwdns1853947:0crwdne1853947:0",
+                "DAY26": "crwdns1853949:0crwdne1853949:0",
+                "DAY27": "crwdns1853951:0crwdne1853951:0",
+                "DAY28": "crwdns1853953:0crwdne1853953:0",
+                "DAY29": "crwdns1853955:0crwdne1853955:0",
+                "DAY30": "crwdns1853957:0crwdne1853957:0",
+                "DAY31": "crwdns1853959:0crwdne1853959:0",
+                "DAYLAST": "crwdns1853961:0crwdne1853961:0"
+              },
+              "WEEKDAYS": {
+                "MONDAY": "crwdns1853963:0crwdne1853963:0",
+                "TUESDAY": "crwdns1853965:0crwdne1853965:0",
+                "WEDNESDAY": "crwdns1853967:0crwdne1853967:0",
+                "THURSDAY": "crwdns1853969:0crwdne1853969:0",
+                "FRIDAY": "crwdns1853971:0crwdne1853971:0",
+                "SATURDAY": "crwdns1853973:0crwdne1853973:0",
+                "SUNDAY": "crwdns1853975:0crwdne1853975:0"
+              },
+              "CRON": {
+                "ERRORS": {
+                  "REQUIRED": "crwdns1854981:0crwdne1854981:0"
+                }
+              }
+            }
+          },
+          "DISMISSGUARD": {
+            "TITLE": "crwdns1853977:0crwdne1853977:0",
+            "CONFIRM": "crwdns1853979:0crwdne1853979:0",
+            "PARAGRAPHS_1": "crwdns1853981:0crwdne1853981:0",
+            "TITLE_ON_EDIT": "crwdns1853983:0crwdne1853983:0",
+            "CONFIRM_ON_EDIT": "crwdns1853985:0crwdne1853985:0",
+            "PARAGRAPHS_1_ON_EDIT": "crwdns1853987:0crwdne1853987:0"
+          }
+        },
+        "REFACTOR_VALUE": {
+          "TYPOLOGY": {
+            "CLOUDSERVER": "crwdns1853989:0crwdne1853989:0"
+          },
+          "CLOUDSERVER": {
+            "ACTION": {
+              "POWERON": "crwdns1853991:0crwdne1853991:0",
+              "POWEROFF": "crwdns1853993:0crwdne1853993:0"
+            },
+            "RECURRENCY": {
+              "HOURLY": "crwdns1853995:0crwdne1853995:0",
+              "DAILY": "crwdns1853997:0crwdne1853997:0",
+              "WEEKLY": "crwdns1853999:0crwdne1853999:0",
+              "MONTHLY": "crwdns1854001:0crwdne1854001:0",
+              "CUSTOM": "crwdns1854003:0crwdne1854003:0"
+            }
+          }
+        },
+        "DETAIL": {
+          "LABEL": {
+            "STATUS": "crwdns1854005:0crwdne1854005:0",
+            "TAG": "crwdns1854007:0crwdne1854007:0",
+            "ID": "crwdns1854009:0crwdne1854009:0",
+            "PROJECT": "crwdns1854011:0crwdne1854011:0",
+            "TYPOLOGY": "crwdns1854013:0crwdne1854013:0",
+            "SERVICE": "crwdns1854015:0crwdne1854015:0",
+            "CREATIONDATE": "crwdns1854017:0crwdne1854017:0",
+            "COSTS": "crwdns1854019:0crwdne1854019:0",
+            "CONFIGURATION": "crwdns1854021:0crwdne1854021:0",
+            "EXECUTION_LOG": "crwdns1854023:0crwdne1854023:0"
+          },
+          "ACTION": {
+            "TITLE": "crwdns1854025:0crwdne1854025:0",
+            "ACTIONS": {
+              "DELETE": "crwdns1854027:0crwdne1854027:0",
+              "EDIT": "crwdns1854029:0crwdne1854029:0",
+              "ENABLE": "crwdns1854031:0crwdne1854031:0",
+              "DISABLE": "crwdns1854033:0crwdne1854033:0"
+            }
+          },
+          "DISABLE_MODAL": {
+            "TITLE": "crwdns1854035:0crwdne1854035:0",
+            "PARAGRAPH1": "crwdns1854037:0crwdne1854037:0",
+            "PARAGRAPH2": "crwdns1854039:0crwdne1854039:0",
+            "KEYWORD": "crwdns1854041:0crwdne1854041:0",
+            "CAPTCHAKEY": "crwdns1854043:0crwdne1854043:0",
+            "CONFIRM": "crwdns1854045:0crwdne1854045:0",
+            "CANCEL": "crwdns1854047:0crwdne1854047:0"
+          },
+          "ENABLE_MODAL": {
+            "TITLE": "crwdns1854049:0crwdne1854049:0",
+            "PARAGRAPH1": "crwdns1854051:0crwdne1854051:0",
+            "PARAGRAPH2": "crwdns1854053:0crwdne1854053:0",
+            "KEYWORD": "crwdns1854055:0crwdne1854055:0",
+            "CAPTCHAKEY": "crwdns1854057:0crwdne1854057:0",
+            "CONFIRM": "crwdns1854059:0crwdne1854059:0",
+            "CANCEL": "crwdns1854061:0crwdne1854061:0"
+          },
+          "DELETE_MODAL": {
+            "TITLE": "crwdns1854063:0crwdne1854063:0",
+            "PARAGRAPH1": "crwdns1854065:0crwdne1854065:0",
+            "PARAGRAPH2": "crwdns1854067:0crwdne1854067:0",
+            "KEYWORD": "crwdns1854069:0crwdne1854069:0",
+            "CAPTCHAKEY": "crwdns1854071:0crwdne1854071:0",
+            "CONFIRM": "crwdns1854073:0crwdne1854073:0",
+            "CANCEL": "crwdns1854075:0crwdne1854075:0"
+          },
+          "TABS": {
+            "CONFIG": {
+              "TITLE1": "crwdns1854077:0crwdne1854077:0",
+              "TITLE2": "crwdns1854079:0crwdne1854079:0"
+            },
+            "EXECUTIONLOG": {
+              "TITLE": "crwdns1854081:0crwdne1854081:0"
+            }
+          }
+        }
+      },
+      "MANAGE": {
+        "SCHEDULE": {
+          "JOB": {
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "crwdns1854083:0{{name}}crwdne1854083:0"
+              },
+              "DELETE": {
+                "MESSAGE": "crwdns1854085:0{{name}}crwdne1854085:0"
+              },
+              "EDIT": {
+                "MESSAGE": "crwdns1854087:0{{name}}crwdne1854087:0"
+              },
+              "ENABLE": {
+                "MESSAGE": "crwdns1854089:0{{name}}crwdne1854089:0"
+              },
+              "DISABLE": {
+                "MESSAGE": "crwdns1854091:0{{name}}crwdne1854091:0"
+              }
+            }
+          }
+        }
+      }
+    },
+    "SHARED": {
+      "BACKEND_ERROR_MESSAGES": {
+        "SCHEDULE": {
+          "TAG": {
+            "MISSING_REQUIRED_CHARS": "crwdns1854093:0crwdne1854093:0",
+            "PATTERN": "crwdns1854095:0crwdne1854095:0",
+            "MAXLENGTH": "crwdns1854097:0crwdne1854097:0",
+            "MINLENGTH": "crwdns1854099:0crwdne1854099:0",
+            "TOOMANY": "crwdns1854101:0crwdne1854101:0",
+            "DUPLICATE": "crwdns1854103:0crwdne1854103:0"
+          },
+          "PROJECT": {
+            "MANDATORY": "crwdns1854105:0crwdne1854105:0"
+          },
+          "JOBTYPE": {
+            "CANNOTCHANGE": "crwdns1854983:0crwdne1854983:0",
+            "REQUIRED": "crwdns1854985:0crwdne1854985:0"
+          },
+          "CRON": {
+            "REQUIREDFORRECURRING": "crwdns1854987:0crwdne1854987:0",
+            "NOT_VALID_FORMAT": "crwdns1854989:0crwdne1854989:0",
+            "NOT_VALID_MINUTES_WILDCARD": "crwdns1854991:0crwdne1854991:0",
+            "NOT_VALID_MINUTES_RANGE": "crwdns1854993:0crwdne1854993:0",
+            "IS_NULL": "crwdns1854995:0crwdne1854995:0"
+          },
+          "PROPERTIES": {
+            "REQUIRED": "crwdns1854997:0crwdne1854997:0"
+          },
+          "SCHEDULEAT": {
+            "GREATER_THAN_NOW": "crwdns1854999:0crwdne1854999:0",
+            "LESS_THAN_EXECUTEUNTIL": "crwdns1855001:0crwdne1855001:0",
+            "ONESHOT_REQUIRED": "crwdns1855003:0crwdne1855003:0"
+          },
+          "EXECUTEUNTIL": {
+            "GREATER_THAN_SCHEDULEAT": "crwdns1855005:0crwdne1855005:0",
+            "RECURRING_REQUIRED": "crwdns1855007:0crwdne1855007:0",
+            "LOWER_THAN_NOW": "crwdns1855009:0crwdne1855009:0"
+          },
+          "JOBID": {
+            "ONESHOT_REQUIRED": "crwdns1855011:0crwdne1855011:0"
+          },
+          "ACTION": {
+            "ENABLE_RESOURCE_DELETED": "crwdns1855013:0crwdne1855013:0",
+            "DISABLE_RESOURCE_NOT_ACTIVE": "crwdns1855015:0crwdne1855015:0"
+          }
+        }
+      }
+    }
+  }
+}

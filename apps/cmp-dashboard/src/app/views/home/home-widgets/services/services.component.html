@@ -1,0 +1,201 @@
+<ng-container *transloco="let t">
+  <aru-card-custom
+    [hasSymbol]="card.icon"
+    [header]="t(card.title)"
+    [bodyDescription]="t(card.description)"
+    [hasFooter]="false"
+    [buttons]="card.buttons | translocoObject: 'text'"
+    [childTemplate]="childTemplate"
+    (handleSubmitButton)="handleSubmitButton($event)">
+    <ng-template #childTemplate>
+      @if (loader) {
+        <cmp-skeleton />
+        <div class="row">
+          @for (n of [1, 2, 3]; track n) {
+            <div class="services__card col-lg-4 col-sm-6">
+              <cmp-skeleton-group [type]="'text'" [items]="1" />
+            </div>
+          }
+        </div>
+      } @else {
+        @if (!error) {
+          <cmp-tab-group
+            [activeTab]="this.activeTab"
+            [tabs]="tabs | translocoObject: 'text'"
+            (onTabChange)="updateSelectedTab($event)">
+            @for (tabContent of tabData; track tabContent; let tc = $index) {
+              <div
+                slot="body"
+                [attr.id]="tabContent.tabKey || tabContent.tabTitle"
+                [attr.anchor-tab]="tabContent.tabKey"
+                [hidden]="tc > 0">
+                <ng-container>
+                  @if (tabContent.data.length) {
+                    <div class="row">
+                      @for (card of tabContent.data; track card) {
+                        <div class="services__card col-lg-4 col-sm-6">
+                          <div class="services__card__wrapper">
+                            <aru-symbol-custom [symbol]="card?.icon">
+                            </aru-symbol-custom>
+                            <div class="services__card__right">
+                              <div class="services__card__right__title">
+                                {{
+                                  t(
+                                    'DASHBOARD_FILE.SERVICES.CARD.TABS.ELEMENTS.TITLE.' +
+                                      card?.title?.toUpperCase()
+                                  )
+                                }}
+                              </div>
+                              @if (card?.resources) {
+                                <div class="services__card__right__row1">
+                                  {{
+                                    t(
+                                      'DASHBOARD_FILE.SERVICES.CARD.TABS.ELEMENTS.RESOURCES',
+                                      {resources: card?.resources}
+                                    )
+                                  }}
+                                </div>
+                              }
+                              @if (
+                                card?.dataCenter?.length &&
+                                tabContent.tabKey === 'ALL'
+                              ) {
+                                <div class="services__card__right__row2">
+                                  @if (card?.dataCenter?.length > 1) {
+                                    {{
+                                      card?.dataCenter?.length > 2
+                                        ? t(
+                                            'DASHBOARD_FILE.SERVICES.CARD.TABS.ELEMENTS.DATACENTER.ALL',
+                                            {
+                                              first:
+                                                card?.dataCenter[0].dataCenter,
+                                              num: card?.dataCenter?.length - 1
+                                            }
+                                          )
+                                        : card?.dataCenter[1].dataCenter
+                                          ? t(
+                                              'DASHBOARD_FILE.SERVICES.CARD.TABS.ELEMENTS.DATACENTER.SECOND',
+                                              {
+                                                first:
+                                                  card?.dataCenter[0]
+                                                    .dataCenter,
+                                                second:
+                                                  card?.dataCenter[1].dataCenter
+                                              }
+                                            )
+                                          : t(
+                                              'DASHBOARD_FILE.SERVICES.CARD.TABS.ELEMENTS.DATACENTER.FIRST',
+                                              {
+                                                first:
+                                                  card?.dataCenter[0].dataCenter
+                                              }
+                                            )
+                                    }}
+                                  } @else {
+                                    {{
+                                      card?.dataCenter[0].dataCenter
+                                        ? t(
+                                            'DASHBOARD_FILE.SERVICES.CARD.TABS.ELEMENTS.DATACENTER.FIRST',
+                                            {
+                                              first:
+                                                card?.dataCenter[0].dataCenter
+                                            }
+                                          )
+                                        : ''
+                                    }}
+                                  }
+                                </div>
+                              }
+                              <div class="services__card__right__btn">
+                                <aru-button-custom
+                                  (click)="handleBtnManageCard(card)"
+                                  [morningstar]="true"
+                                  [attr.id]="'services-btn-' + card.id"
+                                  [kind]="'ghost'"
+                                  [text]="
+                                    t(
+                                      'DASHBOARD_FILE.SERVICES.CARD.TABS.ELEMENTS.BTN'
+                                    )
+                                  ">
+                                </aru-button-custom>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      }
+                    </div>
+                  } @else {
+                    <div class="pt-2">
+                      @for (
+                        title of tabContent?.emptyTemplate?.titles;
+                        track title
+                      ) {
+                        <div class="d-flex flex-wrap justify-content-center">
+                          <p [ngClass]="title?.classCustom">
+                            {{ t(title.label) }}
+                          </p>
+                        </div>
+                      }
+                      @for (
+                        btn of tabContent?.emptyTemplate.buttons;
+                        track btn
+                      ) {
+                        <div
+                          class="d-flex flex-wrap justify-content-center p-2">
+                          <aru-button-custom
+                            (click)="handleBtnEmpty(btn)"
+                            [morningstar]="true"
+                            [attr.id]="btn?.id"
+                            [text]="t(btn?.label)">
+                          </aru-button-custom>
+                        </div>
+                      }
+                    </div>
+                  }
+                </ng-container>
+              </div>
+            }
+          </cmp-tab-group>
+        } @else {
+          <div class="services__error">
+            {{ t('DASHBOARD_FILE.SERVICES.CARD.TABS.ELEMENTS.ERROR') }}
+          </div>
+        }
+      }
+    </ng-template>
+  </aru-card-custom>
+  <aru-custom-modal
+    #serviceModal
+    [title]="t('DASHBOARD_FILE.SERVICES.CARD.MODAL.TITLE')"
+    [btnDismissLabel]="
+      t('DASHBOARD_FILE.SERVICES.CARD.MODAL.BTN_LABEL.CONFIRM')
+    "
+    [btnDismissCallBack]="openService.bind(this)"
+    [btnCloseLabel]="t('DASHBOARD_FILE.SERVICES.CARD.MODAL.BTN_LABEL.CANCEL')">
+    <ng-container>
+      <div class="pb-2">
+        {{ t('DASHBOARD_FILE.SERVICES.CARD.MODAL.DESCRIPTION') }}
+      </div>
+      @for (radio of modalRadioList; track radio; let f = $index) {
+        <div>
+          <cmp-input-radio
+            [id]="'service-radio-' + radio.dataCenter"
+            [type]="'radio'"
+            [checked]="radio.checked"
+            [value]="radio.dataCenter"
+            [slotName]="'label'"
+            (onCheckChange)="handleModalRadioSelected($event, radio)">
+            <div class="services__radio">
+              <div>
+                <aru-symbol-custom
+                  [symbol]="getImageModalRadio(radio)"
+                  [sprite]="'symbols-flag'"></aru-symbol-custom>
+              </div>
+              <div class="services__radio__title">{{ radio.dataCenter }}</div>
+            </div>
+          </cmp-input-radio>
+        </div>
+      }
+    </ng-container>
+  </aru-custom-modal>
+</ng-container>

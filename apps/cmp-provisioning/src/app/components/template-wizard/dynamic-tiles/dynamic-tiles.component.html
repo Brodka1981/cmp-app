@@ -1,0 +1,101 @@
+@if (!loader) {
+  <div
+    class="widget__form--tiles pb-3"
+    [formGroupName]="index"
+    *transloco="let t">
+    @if (fieldControl) {
+      <div
+        class="form-group l-col2 d-flex flex-wrap"
+        [formGroup]="formGroupRef">
+        @for (
+          inputField of fieldset.elements;
+          track inputField;
+          let f = $index
+        ) {
+          <cmp-input-card
+            [attr.w-readOnly]="inputField.input.disabled || false"
+            [formControlName]="inputField.input.key"
+            [cardInputValue]="inputField.input.value"
+            [checked]="
+              fieldChecked === inputField.input.value &&
+              fieldChecked === fieldControl.value
+            "
+            [isDisabled]="inputField.input.disabled"
+            [type]="'radio'"
+            (onCardSelected)="
+              onTileSelected(
+                $event,
+                inputField.input.disabled,
+                !!inputField.select,
+                inputField.input.key,
+                inputField.input.icon,
+                inputField.select?.key,
+                inputField.input.value
+              )
+            ">
+            <div
+              class="content-top"
+              (click)="
+                onTileSelected(
+                  $event,
+                  inputField.input.disabled,
+                  !!inputField.select,
+                  inputField.input.key,
+                  inputField.input.icon,
+                  inputField.select?.key,
+                  inputField.input.value
+                )
+              ">
+              <!-- ICON -->
+              @if (inputField.input.icon) {
+                <img
+                  class="icon"
+                  [alt]="inputField.input.shortLabel"
+                  [src]="inputField.input.icon"
+                  [style]="inputField?.style ? inputField.style : {}"
+                />
+              }
+              @if (inputField.shortLabel) {
+                <span
+                  [innerHTML]="inputField.shortLabel | translocoTrimUppercase"
+                  [ngClass]="inputField?.coloredText ? 'colored-text' : null"
+                  class="aru-fs-sm text-center fw-bolder">
+                </span>
+              }
+              <span
+                [innerHTML]="inputField.label | translocoTrimUppercase"
+                class="aru-fs-sm text-center">
+              </span>
+              @if (inputField.bottomLabel) {
+                <span
+                  [innerHTML]="inputField.bottomLabel | translocoTrimUppercase"
+                  class="aru-fs-sm text-center fw-bolder"
+                  [ngClass]="inputField?.coloredText ? 'colored-text' : null">
+                </span>
+              }
+              @if (inputField?.price?.current; as current) {
+                <span
+                  class="aru-fs-sm text-center fw-bolder"
+                  [ngClass]="inputField?.coloredText ? 'colored-text' : null">
+                  {{
+                    current.label
+                      | translocoTrimUppercase
+                        : {
+                            value:
+                              current.value | currencyFormat: current.currency
+                          }
+                  }}
+                </span>
+              }
+            </div>
+          </cmp-input-card>
+        }
+      </div>
+    }
+  </div>
+} @else {
+  <aru-spinner-custom
+    class="d-flex justify-content-center mb-3"
+    [width]="'1.3rem'"
+    [height]="'1.3rem'"></aru-spinner-custom>
+}

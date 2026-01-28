@@ -1,0 +1,31 @@
+<div class="dropdown aru-dropdown" *transloco="let t">
+  <button
+    [disabled]="data.disabled"
+    class="btn btn-outline-primary mb-1 dropdown-toggle"
+    type="button"
+    id="aru-dropdownMenu"
+    data-bs-toggle="dropdown"
+    aria-expanded="false">
+    {{ t(data.sectionTitle) }}
+  </button>
+  <ul class="dropdown-menu" aria-labelledby="aru-dropdownMenu" #content>
+    @for (btn of data.btn; track btn) {
+      <li>
+        @if (!btn.hidden) {
+          <button
+            class="dropdown-item py-1 px-3"
+            id="dropdown_btn_{{ btn.idIdentifier }}"
+            type="button"
+            [disabled]="btn.disabled"
+            [class.disabled]="btn.disabled"
+            (click)="emitAction(btn.action)">
+            <img class="item-icon me-1" [src]="btn.icon" /><span
+              class="aru-fs-sm fw-bold"
+              >{{ t(btn.label) }}</span
+            >
+          </button>
+        }
+      </li>
+    }
+  </ul>
+</div>

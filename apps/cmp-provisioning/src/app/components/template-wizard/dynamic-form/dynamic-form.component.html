@@ -1,0 +1,48 @@
+<div
+  class="widget__form dynamic-form"
+  *transloco="let t"
+  [ngClass]="fieldset.align">
+  <div class="widget__row">
+    @if (fieldset.title) {
+      <h5 class="fw-bolder mb-3">
+        {{ t(fieldset.title) }}
+      </h5>
+    }
+    @if (fieldset.description) {
+      <div class="mb-2">
+        <aru-text [innerHtml]="t(fieldset.description)"></aru-text>
+      </div>
+    }
+  </div>
+  <div class="widget__form--fields">
+    <fieldset class="form-group">
+      @for (inputField of fieldset.elements; track inputField; let i = $index) {
+        <div [ngClass]="inputField.align ?? inputField?.inputGroup?.align">
+          @if (inputField.inputGroup; as inputGroup) {
+            <aru-dynamic-input-group
+              [inputGroupAttributes]="inputGroup"
+              [index]="index"
+              [formRef]="currentForm"
+              [context]="context"
+              (fieldOutput)="handleFieldOutput($event)" />
+          } @else {
+            <aru-dynamic-input-wrapper
+              class="w-single-input"
+              [inputAttributes]="inputField"
+              [index]="index"
+              [formRef]="currentForm"
+              [context]="context"
+              (fieldOutput)="handleFieldOutput($event)" />
+          }
+        </div>
+      }
+    </fieldset>
+    <aru-dynamic-errors
+      *ngIf="this.currentForm?.errors"
+      class="invalid-feedback mt-0 d-block"
+      [class.pos-ab-bottom]="this.context && fieldset.align"
+      [errors]="this.currentForm.errors"
+      [errorMessagesFE]="fieldset.errors">
+    </aru-dynamic-errors>
+  </div>
+</div>

@@ -1,0 +1,266 @@
+<ng-container
+  *transloco="let t; read: 'OBSERVABILITY_FILE'"
+  class="monitoring-container">
+  @if (showAlert) {
+    <aru-alert
+      [description]="alertDescription"
+      [type]="'info'"
+      [buttons]="buttons">
+    </aru-alert>
+  }
+
+  <div class="intervall-container">
+    <div class="button-calendar-container">
+      <cmp-input-buttons
+        [label]="t('OBSERVABILITY.FILTERS.TIME.TEXT')"
+        [items]="timeframes"
+        [value]="queryParams[0].value"
+        (onValueChanged)="changeTimeFrame($event)">
+      </cmp-input-buttons>
+      <aru-button-custom
+        [id]="'button-arrow-back'"
+        [morningstar]="true"
+        [kind]="'outline'"
+        [size]="'md'"
+        [contentStart]="{symbol: 'arrow-left'}"
+        [disabled]="disableLeftArrow"
+        (handleClickSubmitEvent)="changeIntervalSlider('left')">
+      </aru-button-custom>
+      <aru-button-custom
+        [id]="'button-arrow-forward'"
+        [morningstar]="true"
+        [kind]="'outline'"
+        [size]="'md'"
+        [disabled]="disableRightArrow"
+        [contentStart]="{symbol: 'arrow-right'}"
+        (handleClickSubmitEvent)="changeIntervalSlider('right')">
+      </aru-button-custom>
+      <cmp-input-calendar-range
+        [label]="t('OBSERVABILITY.FILTERS.INTERVAL.TEXT')"
+        [minDate]="minSelect"
+        [maxDate]="maxSelect"
+        [startDate]="startDateCalendar"
+        [endDate]="endDateCalendar"
+        (onPeriodChange)="changePeriod($event)">
+      </cmp-input-calendar-range>
+    </div>
+  </div>
+
+  @if (showSelect) {
+    <div class="d-flex select-container-block">
+      <div class="select-container">
+        <cmp-input-lookup
+          [label]="t(fileName + '.FILTERS.SELECT_PROJECT')"
+          [items]="firstSelectList"
+          [selectAllText]="t(fileName + '.FILTERS.PROJECTS.SELECT_ALL_VALUE')"
+          [selectAll]="firstSelectList.length > 1"
+          [inputSearchPlaceholder]="
+            allSelectedProjects.length > 35
+              ? (allSelectedProjects | slice: 0 : 35) + '...'
+              : allSelectedProjects
+          "
+          [inputSearchIsDisabled]="disableProjects"
+          [noResultText]="t(fileName + '.FILTERS.PROJECT_NO_RESULT')"
+          [ngModel]="firstSelectSelected"
+          (ngModelChange)="firstSelectSelectionChange($event)"
+          [chosenChoiceType]="'checkbox'"
+          [multiple]="true"
+          [id]="'firstSelect'">
+        </cmp-input-lookup>
+      </div>
+      <div class="select-container">
+        <cmp-input-lookup
+          [label]="t(fileName + '.FILTERS.SELECT_PRODUCT')"
+          [items]="secondSelectList"
+          [selectAllText]="t(fileName + '.FILTERS.PRODUCTS.SELECT_ALL_VALUE')"
+          [selectAll]="secondSelectList.length > 1"
+          [inputSearchPlaceholder]="
+            allSelectedProducts.length > 35
+              ? (allSelectedProducts | slice: 0 : 35) + '...'
+              : allSelectedProducts
+          "
+          [inputSearchIsDisabled]="disableProducts"
+          [noResultText]="t(fileName + '.FILTERS.PRODUCT_NO_RESULT')"
+          [ngModel]="secondSelectSelected"
+          (ngModelChange)="secondSelectSelectionChange($event)"
+          [chosenChoiceType]="'checkbox'"
+          [multiple]="true"
+          [id]="'secondSelect'">
+        </cmp-input-lookup>
+      </div>
+    </div>
+  }
+
+  <div class="chips-container-box d-flex">
+    @if (
+      firstSelectSelectedName.length > 0 &&
+      firstSelectSelectedName.length != firstSelectList.length
+    ) {
+      <div class="chips-container d-flex">
+        @for (item of firstSelectSelectedName; track item; let i = $index) {
+          <aru-chips-custom
+            [kind]="'solid'"
+            [value]="t(fileName + '.CHIPS.FIRST_TITLE') + item"
+            (remove)="[removeChipFlowProject(item), setMetricsFlow()]" />
+        }
+      </div>
+    }
+    @if (
+      secondSelectSelectedName.length > 0 &&
+      secondSelectSelectedName.length != secondSelectList.length
+    ) {
+      <div class="chips-container d-flex">
+        @for (item of secondSelectSelectedName; track item; let i = $index) {
+          <aru-chips-custom
+            [kind]="'solid'"
+            [value]="t(fileName + '.CHIPS.SECOND_TITLE') + item"
+            (remove)="[removeChipFlowProduct(item), setMetricsFlow()]" />
+        }
+      </div>
+    }
+    @if (dateChips) {
+      <div class="chips-container">
+        <aru-chips-custom
+          [kind]="'solid'"
+          [value]="
+            t('CHIPS_INTERVAL_TITLE') +
+            startDateStringChips +
+            '-' +
+            endDateStringChips
+          "
+          (remove)="[removeChipFlowDate(), setMetricsFlow()]" />
+      </div>
+    }
+    @if (
+      dateChips ||
+      (secondSelectSelectedName.length > 0 &&
+        secondSelectSelectedName.length != secondSelectList.length) ||
+      (firstSelectSelectedName.length > 0 &&
+        firstSelectSelectedName.length != firstSelectList.length)
+    ) {
+      <div class="chips-container">
+        <aru-button-custom
+          [id]="'button-filter-remove'"
+          [morningstar]="true"
+          [size]="'md'"
+          [isLink]="true"
+          [isLinkUnderline]="true"
+          [text]="t('REMOVE_ALL_FILTERS')"
+          (handleClickSubmitEvent)="resetFilters()">
+        </aru-button-custom>
+      </div>
+    }
+  </div>
+
+  <div class="d-flex align-items-center">
+    <div class="dropdown">
+      <button
+        #manageCharts
+        class="btn btn-link buttonTxt-observability"
+        role="button"
+        id="dropdownMenuLink"
+        data-bs-toggle="dropdown"
+        data-bs-auto-close="outside"
+        aria-expanded="false"
+        (click)="setBtnDropdown()">
+        <div class="header__icon">
+          <svg-icon src="/assets/icons/more.svg" />
+        </div>
+        {{ t('OBSERVABILITY.CHARTS.MANAGE') }}
+      </button>
+      <ul
+        class="dropdown-menu p-2"
+        [class.show]="showDropdown"
+        aria-labelledby="dropdownMenuLink">
+        <bs-sortable
+          [(ngModel)]="chartsfilterDefault"
+          [itemTemplate]="itemTemplateSortable"
+          fieldName="id"
+          itemClass="sortable-item"
+          itemActiveClass="sortable-item-active"
+          placeholderItem="Drag here"
+          placeholderClass="placeholderStyle text-center"
+          wrapperClass="sortable-wrapper">
+        </bs-sortable>
+        <ng-template #itemTemplateSortable let-item="item" let-index="index">
+          <div class="content-sortable">
+            <div>
+              <input
+                class="form-check-input"
+                type="checkbox"
+                value="{{ item.initData.value }}"
+                [checked]="isOptionSelected(item.initData.value)"
+                (click)="toggleSelection($event, item.initData.value)" />
+              <label class="form-check-label">
+                {{ t(item.initData.name) }}
+              </label>
+            </div>
+            <div>
+              <span class="icon-sortable">
+                <img src="/assets/icons/drag.svg" />
+              </span>
+            </div>
+          </div>
+        </ng-template>
+        <div class="d-flex flex-column align-items-center">
+          <aru-button
+            [kind]="'ghost'"
+            [text]="t('OBSERVABILITY.CHARTS.RESTORE_BUTTON')"
+            (click)="applyChartFiltersReset(manageCharts)">
+          </aru-button>
+          <aru-separator spacing="sm"> </aru-separator>
+          <aru-button
+            [kind]="'outline'"
+            [text]="t('OBSERVABILITY.CHARTS.APPLY_BUTTON')"
+            (click)="applyChartFiltersChanges(manageCharts)">
+          </aru-button>
+        </div>
+      </ul>
+    </div>
+    @if (!intoTab) {
+      <div>
+        <aru-button
+          [kind]="downloadButton.kind"
+          [text]="t(downloadButton.text)"
+          [skin]="downloadButton.skin"
+          [contentStart]="downloadButton.contentStart"
+          (click)="downloadAllChart()">
+        </aru-button>
+      </div>
+    }
+    <div>
+      <aru-button-custom
+        [class]="
+          'btn btn-link button__remove__decoration button__hover__primary'
+        "
+        [type]="'button'"
+        [label]="t('OBSERVABILITY.CHARTS.REFRESH')"
+        [srcIcon]="'/assets/icons/update.svg'"
+        [style]="'font-weight: normal; color: #444444;'"
+        (click)="setMetricsFlow(true)">
+      </aru-button-custom>
+    </div>
+    @if (updateDateString) {
+      <div class="header__date">
+        {{ t('OBSERVABILITY.CHARTS.DATA_UPDATED_TO') }} {{ updateDateString }}
+      </div>
+    }
+  </div>
+  @if (showCardGenerator) {
+    <card-generator
+      [timeFrameOrPeriodFormatter]="timeFrameOrPeriodFormatter"
+      [filteredChartsDataWrapper]="filteredChartsDataWrapper"
+      [queryParams]="queryParams"
+      [metricOpsionSelected]="metricOptionSelected"
+      [chartConfig]="chartConfig"
+      [callBack]="true"
+      [metricOptions]="showMetricOptions"
+      [sliderInterval]="sliderInterval"
+      [dataSource]="dataSource"
+      [chipsData]="allSelection"
+      [intoTab]="intoTab"
+      (queryParamsChange)="exportChart($event)"
+      (metricChange)="submitMetric($event)">
+    </card-generator>
+  }
+</ng-container>

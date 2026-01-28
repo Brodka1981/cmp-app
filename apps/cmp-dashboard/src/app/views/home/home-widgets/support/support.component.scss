@@ -1,0 +1,19 @@
+.support{
+  &__title{
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 28px;
+  }
+  &__description{
+    padding-top: 24px;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  &__btn{
+    padding-top: 18px;
+  }
+  &__skeleton{
+    padding-top: 18px;
+  }
+}

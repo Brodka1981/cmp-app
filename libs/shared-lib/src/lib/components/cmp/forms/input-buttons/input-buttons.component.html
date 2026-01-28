@@ -1,0 +1,18 @@
+<aru-input-wrap
+  [header]="showLabel ? (localizeLabel ? (label | transloco) : label) : ''"
+  [errorMessage]="errors | translocoError">
+  <aru-button-group>
+    @for (item of items; track item; let i = $index) {
+      <aru-button
+        [text]="localizeItems ? (item.label | transloco) : item.label"
+        [skin]="isSelected(item.value) ? 'primary' : buttonColor"
+        [buttonSkin]="state"
+        [size]="size"
+        [class.isActive]="isSelected(item.value)"
+        [borderRadius]="borderRadius"
+        [kind]="buttonKind"
+        (click)="selectItem(i)">
+      </aru-button>
+    }
+  </aru-button-group>
+</aru-input-wrap>

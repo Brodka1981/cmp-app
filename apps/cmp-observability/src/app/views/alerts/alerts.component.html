@@ -1,0 +1,49 @@
+@if (dataSource) {
+  <ng-container *transloco="let t; read: 'OBSERVABILITY_FILE'">
+    @if (!tabSelected) {
+      <div class="section__header d-flex">
+        <div>
+          <aru-section-header
+            [title]="t(fileName + '.TITLE')"></aru-section-header>
+        </div>
+        <div>
+          <aru-button
+            [kind]="'ghost'"
+            [isLink]="true"
+            [text]="t('ALERTS.INFO_MORE')"
+            (click)="navigateToKB()">
+          </aru-button>
+          @if (btnCreateAlert && btnCreateAlert['key']) {
+            <aru-button-custom
+              class="pb-2 more-info"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [disabled]="btnCreateAlert && btnCreateAlert['disabled']"
+              [contentStart]="{symbol: 'add'}"
+              [text]="t(fileName + '.BTN.CREATE')"
+              (handleClickSubmitEvent)="navigateToNewAlert()">
+            </aru-button-custom>
+          }
+        </div>
+      </div>
+    }
+    <aru-text
+      [text]="
+        tabSelected
+          ? t(fileName + '.ALERTS.TAB_INFO_TEXT', {
+              serviceTypology: tmpResourceTypology
+            })
+          : t(fileName + '.INFO_TEXT')
+      "></aru-text>
+    <div class="container_custom">
+      <aru-observability-created-alerts-list
+        [tmpResourceTypology]="
+          tmpResourceTypology
+        "></aru-observability-created-alerts-list>
+      <aru-observability-received-alerts-list
+        [tmpResourceTypology]="
+          tmpResourceTypology
+        "></aru-observability-received-alerts-list>
+    </div>
+  </ng-container>
+}

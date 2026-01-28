@@ -1,0 +1,10 @@
+<ng-container *transloco="let t; read: 'OBSERVABILITY_FILE'">
+ <aru-section-header
+    [title]="t('REPORTS.TITLE')"></aru-section-header>
+        <aru-table-master
+      [id]="tableData.tableTemplateId"
+      [readTransloco]="'OBSERVABILITY_FILE'"
+      [tableData]="tableData"
+      (handleTableActions)="handleActionMore($event)">
+    </aru-table-master>
+</ng-container>

@@ -1,0 +1,553 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "SERVER": {
+        "LIST": {
+          "EMPTY_TEMPLATE_TABLE": {
+            "ROW_1": "crwdns1727082:0crwdne1727082:0",
+            "ROW_2": "crwdns1727084:0crwdne1727084:0",
+            "BTN": "crwdns1733747:0crwdne1733747:0"
+          },
+          "TEMPLATE_TABLE": {
+            "COLUMN": {
+              "NAME": "crwdns1727088:0crwdne1727088:0",
+              "MODEL": "crwdns1727090:0crwdne1727090:0",
+              "SERVER": "crwdns1734214:0crwdne1734214:0",
+              "PROCESSOR": "crwdns1727092:0crwdne1727092:0",
+              "STATUS": "crwdns1727094:0crwdne1727094:0",
+              "LOCATION": "crwdns1727096:0crwdne1727096:0",
+              "OPERATING_SYSTEM": "crwdns1727098:0crwdne1727098:0",
+              "DUE_DATE": "crwdns1727102:0crwdne1727102:0"
+            },
+            "MORE_ACTION": {
+              "DELETE": "crwdns1727104:0crwdne1727104:0",
+              "MANAGE": "crwdns1727106:0crwdne1727106:0",
+              "MODIFY_NAME": "crwdns1727108:0crwdne1727108:0"
+            }
+          },
+          "CARDS": {
+            "TITLE": "crwdns1727110:0crwdne1727110:0"
+          }
+        },
+        "DETAIL": {
+          "COSTS": "crwdns1727112:0crwdne1727112:0",
+          "EXPIRATION_DATE": "crwdns1727114:0crwdne1727114:0",
+          "INFO_LIST_LABELS": {
+            "ADMIN": "crwdns1727116:0crwdne1727116:0",
+            "STATE": "crwdns1727118:0crwdne1727118:0",
+            "MODEL": "crwdns1727120:0crwdne1727120:0",
+            "SERVER": "crwdns1734216:0crwdne1734216:0",
+            "PROCESSOR": "crwdns1727122:0crwdne1727122:0",
+            "GPU": "crwdns1727124:0crwdne1727124:0",
+            "RAM": "crwdns1727126:0crwdne1727126:0",
+            "DISK": "crwdns1727128:0crwdne1727128:0",
+            "POSITION": "crwdns1727132:0crwdne1727132:0",
+            "OPERATING_SYSTEM": "crwdns1727134:0crwdne1727134:0",
+            "MAIN_IP": "crwdns1727136:0crwdne1727136:0",
+            "CREATION_DATE": "crwdns1727138:0crwdne1727138:0",
+            "PRESENT_IN": "crwdns1860095:0crwdne1860095:0"
+          },
+          "ACTIONS": {
+            "TITLE": "crwdns1732549:0crwdne1732549:0",
+            "EDIT_NAME": "crwdns1727144:0crwdne1727144:0",
+            "RENEW_NOW": "crwdns1727146:0crwdne1727146:0",
+            "UPGRADE": "crwdns1727148:0crwdne1727148:0",
+            "UPGRADE_RENEW": "crwdns1727150:0crwdne1727150:0",
+            "RESTART": "crwdns1727152:0crwdne1727152:0"
+          },
+          "MODAL": {
+            "RENEW": {
+              "TITLE": "crwdns1727154:0crwdne1727154:0",
+              "PARAGRAPH": "crwdns1727156:0crwdne1727156:0",
+              "CONFIRM_BTN": "crwdns1727158:0crwdne1727158:0",
+              "CANCEL_BTN": "crwdns1727160:0crwdne1727160:0",
+              "RENEWAL_DURATION_DESCRIPTION": "crwdns1730473:0crwdne1730473:0",
+              "PAYMENT_METHOD_DESCRIPTION": "crwdns1727164:0crwdne1727164:0",
+              "NO_PAYMENT_METHOD": "crwdns1732551:0{{text1}}crwdne1732551:0",
+              "BANNER": {
+                "TITLE": "crwdns1727226:0crwdne1727226:0",
+                "DESCRIPTION": "crwdns1727228:0crwdne1727228:0"
+              },
+              "SUCCESS_MESSAGE": "crwdns1727230:0crwdne1727230:0",
+              "SELECT_PLACEHOLDER": "crwdns1727232:0crwdne1727232:0"
+            },
+            "CHANGE_NAME": {
+              "TITLE_ON_EDIT": "crwdns1727234:0crwdne1727234:0",
+              "PARAGRAPH": "crwdns1727236:0crwdne1727236:0",
+              "PATTERN_INFO": "crwdns1727238:0crwdne1727238:0",
+              "INPUT": {
+                "TITLE": "crwdns1727240:0crwdne1727240:0",
+                "PLACEHOLDER": "crwdns1727242:0crwdne1727242:0",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "crwdns1727244:0crwdne1727244:0",
+                  "PATTERN": "crwdns1731509:0crwdne1731509:0",
+                  "STARTENDWITH": "crwdns1727248:0{{character}}crwdne1727248:0",
+                  "LOWERCASELETTER": "crwdns1727250:0crwdne1727250:0",
+                  "MINLENGTH": "crwdns1727252:0{{minLength}}crwdne1727252:0",
+                  "MAXLENGTH": "crwdns1734218:0{{maxLength}}crwdne1734218:0",
+                  "ALREADY_EXIST": "crwdns1727254:0crwdne1727254:0"
+                }
+              },
+              "BTN_CONFIRM_ON_EDIT": "crwdns1727256:0crwdne1727256:0",
+              "BTN_CANCEL": "crwdns1727258:0crwdne1727258:0",
+              "CANCEL_EDIT": {
+                "TITLE": "crwdns1727260:0crwdne1727260:0",
+                "PARAGRAPHS_1": "crwdns1727262:0crwdne1727262:0",
+                "BTN_CONFIRM": "crwdns1727264:0crwdne1727264:0"
+              }
+            },
+            "RESTART": {
+              "TITLE": "crwdns1727266:0crwdne1727266:0",
+              "PARAGRAPH": "crwdns1727268:0crwdne1727268:0",
+              "CONFIRM_BTN": "crwdns1727270:0crwdne1727270:0",
+              "CANCEL_BTN": "crwdns1727272:0crwdne1727272:0"
+            },
+            "INFO_RENEW": {
+              "TITLE": "crwdns1727274:0crwdne1727274:0",
+              "CONFIRM_BTN": "crwdns1727280:0crwdne1727280:0",
+              "CANCEL_BTN": "crwdns1727282:0crwdne1727282:0"
+            },
+            "DISABLE_RENEW": {
+              "TITLE_DISABLE": "crwdns1727284:0crwdne1727284:0",
+              "PARAGRAPH_DISABLE_1": "crwdns1727286:0crwdne1727286:0",
+              "PARAGRAPH_DISABLE_2": "crwdns1727288:0{{date}}crwdne1727288:0",
+              "TITLE": "crwdns1727290:0crwdne1727290:0",
+              "PARAGRAPH_1": "crwdns1727292:0{{value}}crwdne1727292:0",
+              "TITLE_BANNER": "crwdns1727296:0crwdne1727296:0",
+              "INFO_BANNER": "crwdns1727298:0crwdne1727298:0",
+              "PARAGRAPH_3": "crwdns1727300:0crwdne1727300:0",
+              "PARAGRAPH_4": "crwdns1727302:0{{date}}crwdne1727302:0",
+              "CONFIRM_BUTTON": "crwdns1727304:0crwdne1727304:0",
+              "CANCEL_BUTTON": "crwdns1727306:0crwdne1727306:0",
+              "SUCCESS_MESSAGE": "crwdns1727308:0crwdne1727308:0",
+              "PARAGRAPH_2": "crwdns1750942:0crwdne1750942:0"
+            }
+          },
+          "MANAGE_PAYMENT": "crwdns1727310:0crwdne1727310:0",
+          "TOGGLE": {
+            "TRUE": "crwdns1727312:0crwdne1727312:0",
+            "FALSE": "crwdns1727314:0crwdne1727314:0",
+            "DESCRIPTION": "crwdns1727316:0crwdne1727316:0"
+          },
+          "TABS": {
+            "CONFIGURATION": {
+              "TAB_TITLE": "crwdns1727318:0crwdne1727318:0",
+              "QUANTITY": "crwdns1727320:0{{value}}crwdne1727320:0"
+            },
+            "PLESK": {
+              "TAB_TITLE": "crwdns1727322:0crwdne1727322:0",
+              "LICENSE_CODE": "crwdns1727324:0crwdne1727324:0",
+              "DESCRIPTION": "crwdns1727326:0crwdne1727326:0",
+              "ACTIVATION_DATE": "crwdns1727328:0crwdne1727328:0",
+              "IP_SERVER": "crwdns1727330:0crwdne1727330:0",
+              "ACTIVATION_CODE": "crwdns1727332:0crwdne1727332:0",
+              "BTN_DONE": "crwdns1727334:0crwdne1727334:0",
+              "NO_PLESK": "crwdns1727336:0crwdne1727336:0",
+              "END_MODAL": {
+                "TITLE": "crwdns1727338:0crwdne1727338:0",
+                "BTN_CONFIRM": "crwdns1727340:0crwdne1727340:0",
+                "BTN_CANCEL": "crwdns1727342:0crwdne1727342:0",
+                "KEYWORD": "crwdns1727344:0crwdne1727344:0",
+                "DISCLAIMER": "crwdns1727346:0crwdne1727346:0",
+                "TEXT_CONFIRM": "crwdns1727348:0{{value}}crwdne1727348:0"
+              },
+              "ADDONS": {
+                "TEXT": "crwdns1835531:0crwdne1835531:0",
+                "DESCRIPTION": "crwdns1835533:0{{name}}crwdnd1835533:0{{date}}crwdne1835533:0"
+              }
+            },
+            "IP_ADDRESS": {
+              "TAB_TITLE": "crwdns1727350:0crwdne1727350:0",
+              "BTN_CREATE": "crwdns1727352:0crwdne1727352:0",
+              "TABLE": {
+                "COLUMN": {
+                  "IP": "crwdns1727354:0crwdne1727354:0",
+                  "TYPE": "crwdns1727356:0crwdne1727356:0",
+                  "DESCRIPTION": "crwdns1727358:0crwdne1727358:0",
+                  "DNS": "crwdns1727360:0crwdne1727360:0",
+                  "DOMAIN": "crwdns1727362:0crwdne1727362:0"
+                },
+                "TYPOLOGY_VALUE": {
+                  "PRIMARY": "crwdns1727364:0crwdne1727364:0",
+                  "MANAGEMENT": "crwdns1727366:0crwdne1727366:0",
+                  "ADDITIONAL": "crwdns1727368:0crwdne1727368:0"
+                },
+                "STATUS": {
+                  "INCREATION": "crwdns1727370:0crwdne1727370:0",
+                  "FAILED": "crwdns1727372:0crwdne1727372:0",
+                  "ACTIVE": "crwdns1727374:0crwdne1727374:0",
+                  "DELETING": "crwdns1727376:0crwdne1727376:0",
+                  "DELETED": "crwdns1727378:0crwdne1727378:0",
+                  "UPDATING": "crwdns1727380:0crwdne1727380:0",
+                  "INACTIVE": "crwdns1855841:0crwdne1855841:0"
+                },
+                "MORE_ACTION": {
+                  "MANAGE": "crwdns1727382:0crwdne1727382:0"
+                }
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "ROW_1": "crwdns1727384:0crwdne1727384:0"
+              },
+              "SEARCH_PLACEHOLDER": "crwdns1727386:0crwdne1727386:0",
+              "MULTIPLE_ACTION": {
+                "MOVE_RESOURCE": "crwdns1727388:0{{length}}crwdne1727388:0",
+                "XLS": "crwdns1727390:0{{length}}crwdne1727390:0"
+              },
+              "MODAL": {
+                "OPTIONAL_LABEL": "crwdns1727392:0crwdne1727392:0",
+                "TITLE_ON_EDIT": "crwdns1727394:0{{value}}crwdne1727394:0",
+                "BANNER": "crwdns1727396:0crwdne1727396:0",
+                "HEADER_DESCRIPTION": "crwdns1727398:0crwdne1727398:0",
+                "PLACEHOLDER_DESCRIPTION": "crwdns1732553:0crwdne1732553:0",
+                "TEXT_HOST": "crwdns1727402:0crwdne1727402:0",
+                "HEADER_HOSTNAME": "crwdns1727404:0crwdne1727404:0",
+                "PLACEHOLDER_HOSTNAME": "crwdns1727406:0crwdne1727406:0",
+                "DELETE_BTN": "crwdns1727408:0crwdne1727408:0",
+                "ADD_BTN": "crwdns1727410:0crwdne1727410:0",
+                "BTN_CONFIRM_ON_EDIT": "crwdns1727412:0crwdne1727412:0",
+                "CANCEL_BTN": "crwdns1727414:0crwdne1727414:0",
+                "CANCEL_CONFIRM": "crwdns1727416:0crwdne1727416:0",
+                "VALIDATION": {
+                  "DESCRIPTION": {
+                    "ERRORS_MESSAGE": {
+                      "PATTERN": "crwdns1732555:0crwdne1732555:0",
+                      "LOWERCASELETTER": "crwdns1727420:0crwdne1727420:0",
+                      "MAXLENGTH": "crwdns1732557:0{{maxLength}}crwdne1732557:0",
+                      "MINLENGTH": "crwdns1727422:0{{minLength}}crwdne1727422:0"
+                    }
+                  },
+                  "HOSTNAME": {
+                    "ERRORS_MESSAGE": {
+                      "MINLENGTH": "crwdns1732561:0{{minLength}}crwdne1732561:0",
+                      "PATTERN_HOSTNAME": "crwdns1744972:0crwdne1744972:0",
+                      "REQUIRED": "crwdns1764379:0crwdne1764379:0"
+                    }
+                  }
+                },
+                "ACTION_MESSAGES": {
+                  "PENDING": {
+                    "MESSAGE": "crwdns1727432:0{{name}}crwdne1727432:0",
+                    "ERROR": "crwdns1727434:0{{name}}crwdne1727434:0"
+                  },
+                  "EDIT": {
+                    "MESSAGE": "crwdns1727438:0{{name}}crwdne1727438:0",
+                    "ERROR": "crwdns1727440:0{{name}}crwdne1727440:0",
+                    "ERR_REVERSE_DNS_IP_EDITING_IN_PROGRESS": "crwdns1734220:0crwdne1734220:0"
+                  },
+                  "DELETE": {
+                    "MESSAGE": "crwdns1727442:0{{name}}crwdne1727442:0",
+                    "ERROR": "crwdns1727444:0{{name}}crwdne1727444:0"
+                  }
+                },
+                "IP": "crwdns1733859:0{{ipAddress}}crwdne1733859:0"
+              }
+            }
+          },
+          "GUIDE_BANNER": {
+            "TITLE": "crwdns1727446:0crwdne1727446:0",
+            "DESCRIPTION": "crwdns1727448:0crwdne1727448:0",
+            "BTN": "crwdns1727450:0crwdne1727450:0",
+            "HREF": "crwdns1730475:0crwdne1730475:0"
+          }
+        },
+        "ACTION_MESSAGES": {
+          "PENDING": {
+            "ERROR": "crwdns1727456:0{{name}}crwdne1727456:0",
+            "MESSAGE": "crwdns1733563:0{{name}}crwdne1733563:0"
+          },
+          "EDIT": {
+            "MESSAGE": "crwdns1733565:0{{name}}crwdne1733565:0",
+            "ERROR": "crwdns1733567:0{{name}}crwdne1733567:0"
+          },
+          "DELETE": {
+            "MESSAGE": "crwdns1727464:0{{name}}crwdne1727464:0",
+            "ERROR": "crwdns1727466:0{{name}}crwdne1727466:0"
+          }
+        },
+        "LEGACY": {
+          "INPUT": {
+            "ERRORS_MESSAGE": {
+              "ERR_CLOUDDCS_SETCUSTOMNAME_INVALID_LENGTH": "crwdns1727468:0crwdne1727468:0",
+              "ERR_CLOUDDCS_SERVER_REBOOT_MANAGED": "crwdns1727470:0crwdne1727470:0",
+              "ERR_CLOUDDCS_SERVER_REBOOT_WEBMATRIX": "crwdns1727472:0crwdne1727472:0",
+              "ERR_CLOUDDCS_SERVER_REBOOT_OFFLINE": "crwdns1727474:0crwdne1727474:0",
+              "ERR_CLOUDDCS_SERVER_REBOOT_REBOOT_IN_PROGRESS": "crwdns1727476:0crwdne1727476:0",
+              "ERR_CLOUDDCS_SERVER_REBOOT_SERVICE_EXPIRED": "crwdns1727478:0crwdne1727478:0",
+              "ERR_CLOUDDCS_INVALID_AUTORENEW_INPUT_DATA": "crwdns1727480:0crwdne1727480:0",
+              "VLD_PAYMENT_PUTAUTOMATICRENEWAL_EXPIRE_DATE_OUT_OF_RANGE": "crwdns1727482:0crwdne1727482:0",
+              "ERR_PAYMENT_PUTAUTOMATICRENEWAL_FAILED": "crwdns1727484:0crwdne1727484:0"
+            }
+          }
+        },
+        "VALIDATION_ERROR_MESSAGES": {
+          "SERVICETYPE": {
+            "REQUIRED": "crwdns1734222:0crwdne1734222:0"
+          },
+          "PAYMENT_METHOD": {
+            "REQUIRED": "crwdns1727486:0crwdne1727486:0"
+          },
+          "MONTHS": {
+            "REQUIRED": "crwdns1727488:0crwdne1727488:0",
+            "PATTERN": "crwdns1727490:0{{character}}crwdnd1727490:0{{characters}}crwdne1727490:0"
+          }
+        },
+        "ASYNC_BE_ERROR_MESSAGES": {
+          "FRAUD_RISK": "crwdns1727492:0crwdne1727492:0",
+          "SDD_NOT_ALLOWED": "crwdns1727494:0crwdne1727494:0"
+        },
+        "SPEC": {
+          "TITLE": "crwdns1733749:0crwdne1733749:0"
+        }
+      },
+      "SERVER_FAMILIES": {
+        "EMPTY_TEMPLATE_TABLE": {
+          "ROW_1": "crwdns1727498:0crwdne1727498:0"
+        },
+        "TABLE": {
+          "SEARCH_PLACEHOLDER": "crwdns1727500:0crwdne1727500:0",
+          "COLUMN": {
+            "SERVER_NAME": "crwdns1727502:0crwdne1727502:0",
+            "SERVER": "crwdns1734224:0crwdne1734224:0",
+            "PROCESSOR": "crwdns1727504:0crwdne1727504:0",
+            "RAM": "crwdns1727506:0crwdne1727506:0",
+            "HDD": "crwdns1727508:0crwdne1727508:0",
+            "CONNECTIVITY": "crwdns1727510:0crwdne1727510:0",
+            "LOCATION": "crwdns1727512:0crwdne1727512:0",
+            "PRICE": "crwdns1727514:0crwdne1727514:0"
+          },
+          "REFACTOR_VALUE": {
+            "RAM_VALUE": "crwdns1727522:0{{ram}}crwdne1727522:0",
+            "RAM_VALUE_FROM": "crwdns1727524:0{{ramFrom}}crwdne1727524:0",
+            "RAM_VALUE_TO": "crwdns1727526:0{{ramFrom}}crwdnd1727526:0{{ramTo}}crwdne1727526:0",
+            "HDD_VALUE": "crwdns1727528:0{{hdd}}crwdne1727528:0",
+            "HDD_VALUE_FROM": "crwdns1727530:0{{hddFrom}}crwdne1727530:0",
+            "HDD_VALUE_TO": "crwdns1727532:0{{hddFrom}}crwdnd1727532:0{{hddTo}}crwdne1727532:0",
+            "PRICE_VALUE": "crwdns1727534:0{{price}}crwdne1727534:0",
+            "PRICE_VALUE_FROM": "crwdns1727536:0{{price}}crwdne1727536:0",
+            "SETUP_PRICE_VALUE": "crwdns1727538:0{{setupFeePrice}}crwdne1727538:0"
+          },
+          "INFO_PRICE_TOOLTIP": "crwdns1727540:0crwdne1727540:0",
+          "MORE_ACTION": {
+            "CONFIGURE": "crwdns1727542:0crwdne1727542:0"
+          }
+        },
+        "HEADER": {
+          "TITLE": "crwdns1758539:0crwdne1758539:0"
+        }
+      },
+      "DEPLOYMENT_TABLE": {
+        "REFACTOR_VALUE": {
+          "COLUMN_MAPPING": {
+            "AIA108_22D": {
+              "CONNECTIVITY": "crwdns1727546:0crwdne1727546:0",
+              "LOCATION": "crwdns1727548:0crwdne1727548:0",
+              "PROCESSOR": "crwdns1727554:0crwdne1727554:0",
+              "RAM": "crwdns1741482:0crwdne1741482:0",
+              "HDD": "crwdns1741484:0crwdne1741484:0"
+            },
+            "AIA109_22D": {
+              "CONNECTIVITY": "crwdns1727556:0crwdne1727556:0",
+              "LOCATION": "crwdns1727558:0crwdne1727558:0",
+              "PROCESSOR": "crwdns1727564:0crwdne1727564:0",
+              "RAM": "crwdns1741486:0crwdne1741486:0",
+              "HDD": "crwdns1741488:0crwdne1741488:0"
+            },
+            "AIA110_22D": {
+              "CONNECTIVITY": "crwdns1727566:0crwdne1727566:0",
+              "LOCATION": "crwdns1727568:0crwdne1727568:0",
+              "PROCESSOR": "crwdns1727574:0crwdne1727574:0",
+              "RAM": "crwdns1741490:0crwdne1741490:0",
+              "HDD": "crwdns1741492:0crwdne1741492:0"
+            },
+            "AVA105_22D": {
+              "CONNECTIVITY": "crwdns1727576:0crwdne1727576:0",
+              "LOCATION": "crwdns1727578:0crwdne1727578:0",
+              "PROCESSOR": "crwdns1727584:0crwdne1727584:0",
+              "RAM": "crwdns1741440:0crwdne1741440:0",
+              "HDD": "crwdns1741442:0crwdne1741442:0"
+            },
+            "AVA1061_22D": {
+              "CONNECTIVITY": "crwdns1727586:0crwdne1727586:0",
+              "LOCATION": "crwdns1727588:0crwdne1727588:0",
+              "PROCESSOR": "crwdns1727594:0crwdne1727594:0",
+              "RAM": "crwdns1741444:0crwdne1741444:0",
+              "HDD": "crwdns1741446:0crwdne1741446:0"
+            },
+            "AVA1071_22D": {
+              "CONNECTIVITY": "crwdns1727596:0crwdne1727596:0",
+              "LOCATION": "crwdns1727598:0crwdne1727598:0",
+              "PROCESSOR": "crwdns1727604:0crwdne1727604:0",
+              "RAM": "crwdns1741448:0crwdne1741448:0",
+              "HDD": "crwdns1741450:0crwdne1741450:0"
+            },
+            "AVI101_22D": {
+              "CONNECTIVITY": "crwdns1727606:0crwdne1727606:0",
+              "LOCATION": "crwdns1727608:0crwdne1727608:0",
+              "PROCESSOR": "crwdns1727614:0crwdne1727614:0",
+              "RAM": "crwdns1741428:0crwdne1741428:0",
+              "HDD": "crwdns1741430:0crwdne1741430:0"
+            },
+            "AVI103_22D": {
+              "CONNECTIVITY": "crwdns1727626:0crwdne1727626:0",
+              "LOCATION": "crwdns1727628:0crwdne1727628:0",
+              "PROCESSOR": "crwdns1727634:0crwdne1727634:0",
+              "RAM": "crwdns1741432:0crwdne1741432:0",
+              "HDD": "crwdns1741434:0crwdne1741434:0"
+            },
+            "AVI104_22D": {
+              "CONNECTIVITY": "crwdns1727636:0crwdne1727636:0",
+              "LOCATION": "crwdns1727638:0crwdne1727638:0",
+              "PROCESSOR": "crwdns1727644:0crwdne1727644:0",
+              "RAM": "crwdns1741436:0crwdne1741436:0",
+              "HDD": "crwdns1741438:0crwdne1741438:0"
+            },
+            "PRA10316C_22D": {
+              "CONNECTIVITY": "crwdns1727646:0crwdne1727646:0",
+              "LOCATION": "crwdns1727648:0crwdne1727648:0",
+              "PROCESSOR": "crwdns1727654:0crwdne1727654:0",
+              "RAM": "crwdns1741456:0crwdne1741456:0",
+              "HDD": "crwdns1741458:0crwdne1741458:0"
+            },
+            "PRA1034_22D": {
+              "CONNECTIVITY": "crwdns1727656:0crwdne1727656:0",
+              "LOCATION": "crwdns1727658:0crwdne1727658:0",
+              "PROCESSOR": "crwdns1727664:0crwdne1727664:0",
+              "RAM": "crwdns1741460:0crwdne1741460:0",
+              "HDD": "crwdns1741462:0crwdne1741462:0"
+            },
+            "PRA104_22D": {
+              "CONNECTIVITY": "crwdns1727666:0crwdne1727666:0",
+              "LOCATION": "crwdns1727668:0crwdne1727668:0",
+              "PROCESSOR": "crwdns1727674:0crwdne1727674:0",
+              "RAM": "crwdns1741464:0crwdne1741464:0",
+              "HDD": "crwdns1741466:0crwdne1741466:0"
+            },
+            "PRA105_22D": {
+              "CONNECTIVITY": "crwdns1727676:0crwdne1727676:0",
+              "LOCATION": "crwdns1727678:0crwdne1727678:0",
+              "PROCESSOR": "crwdns1727684:0crwdne1727684:0",
+              "RAM": "crwdns1741468:0crwdne1741468:0",
+              "HDD": "crwdns1741470:0crwdne1741470:0"
+            },
+            "PRI101_22D": {
+              "CONNECTIVITY": "crwdns1727686:0crwdne1727686:0",
+              "LOCATION": "crwdns1727688:0crwdne1727688:0",
+              "PROCESSOR": "crwdns1727694:0crwdne1727694:0",
+              "RAM": "crwdns1741452:0crwdne1741452:0",
+              "HDD": "crwdns1741454:0crwdne1741454:0"
+            },
+            "OF-78-SRV": {
+              "CONNECTIVITY": "crwdns1727706:0crwdne1727706:0",
+              "LOCATION": "crwdns1727708:0crwdne1727708:0",
+              "HDD": "crwdns1727710:0crwdne1727710:0",
+              "RAM": "crwdns1727712:0crwdne1727712:0",
+              "PROCESSOR": "crwdns1727714:0crwdne1727714:0"
+            },
+            "STI1011_22D": {
+              "CONNECTIVITY": "crwdns1727716:0crwdne1727716:0",
+              "LOCATION": "crwdns1727718:0crwdne1727718:0",
+              "PROCESSOR": "crwdns1727724:0crwdne1727724:0",
+              "RAM": "crwdns1741474:0crwdne1741474:0",
+              "HDD": "crwdns1741476:0crwdne1741476:0"
+            },
+            "STI1021_22D": {
+              "CONNECTIVITY": "crwdns1727726:0crwdne1727726:0",
+              "LOCATION": "crwdns1727728:0crwdne1727728:0",
+              "PROCESSOR": "crwdns1727734:0crwdne1727734:0",
+              "RAM": "crwdns1741478:0crwdne1741478:0",
+              "HDD": "crwdns1741480:0crwdne1741480:0"
+            },
+            "AVI201_22D": {
+              "HDD": "crwdns1773577:0crwdne1773577:0",
+              "RAM": "crwdns1773579:0crwdne1773579:0",
+              "PROCESSOR": "crwdns1773581:0crwdne1773581:0",
+              "LOCATION": "crwdns1773583:0crwdne1773583:0",
+              "CONNECTIVITY": "crwdns1773585:0crwdne1773585:0"
+            },
+            "AVI203_22D": {
+              "HDD": "crwdns1773587:0crwdne1773587:0",
+              "RAM": "crwdns1773589:0crwdne1773589:0",
+              "PROCESSOR": "crwdns1773605:0crwdne1773605:0",
+              "LOCATION": "crwdns1773607:0crwdne1773607:0",
+              "CONNECTIVITY": "crwdns1773609:0crwdne1773609:0"
+            },
+            "PRI201_22D": {
+              "HDD": "crwdns1773611:0crwdne1773611:0",
+              "RAM": "crwdns1773613:0crwdne1773613:0",
+              "PROCESSOR": "crwdns1773615:0crwdne1773615:0",
+              "LOCATION": "crwdns1773617:0crwdne1773617:0",
+              "CONNECTIVITY": "crwdns1773619:0crwdne1773619:0"
+            },
+            "PRI202_22D": {
+              "HDD": "crwdns1773621:0crwdne1773621:0",
+              "RAM": "crwdns1773623:0crwdne1773623:0",
+              "PROCESSOR": "crwdns1773625:0crwdne1773625:0",
+              "LOCATION": "crwdns1773627:0crwdne1773627:0",
+              "CONNECTIVITY": "crwdns1773629:0crwdne1773629:0"
+            },
+            "STI201_22D": {
+              "HDD": "crwdns1773631:0crwdne1773631:0",
+              "RAM": "crwdns1773633:0crwdne1773633:0",
+              "PROCESSOR": "crwdns1773635:0crwdne1773635:0",
+              "LOCATION": "crwdns1773637:0crwdne1773637:0",
+              "CONNECTIVITY": "crwdns1773639:0crwdne1773639:0"
+            },
+            "STI202_22D": {
+              "HDD": "crwdns1773641:0crwdne1773641:0",
+              "RAM": "crwdns1773643:0crwdne1773643:0",
+              "PROCESSOR": "crwdns1773645:0crwdne1773645:0",
+              "LOCATION": "crwdns1773647:0crwdne1773647:0",
+              "CONNECTIVITY": "crwdns1773649:0crwdne1773649:0"
+            },
+            "STI203_22D": {
+              "HDD": "crwdns1773651:0crwdne1773651:0",
+              "RAM": "crwdns1773653:0crwdne1773653:0",
+              "PROCESSOR": "crwdns1773655:0crwdne1773655:0",
+              "LOCATION": "crwdns1773657:0crwdne1773657:0",
+              "CONNECTIVITY": "crwdns1773659:0crwdne1773659:0"
+            }
+          }
+        }
+      },
+      "PAYMENT_METHOD_OPTIONS": {
+        "1": "crwdns1732593:0crwdne1732593:0",
+        "2": "crwdns1732595:0crwdne1732595:0",
+        "3": "crwdns1732597:0crwdne1732597:0",
+        "4": "crwdns1732599:0crwdne1732599:0",
+        "5": "crwdns1732601:0crwdne1732601:0",
+        "6": "crwdns1732603:0crwdne1732603:0",
+        "7": "crwdns1732605:0crwdne1732605:0",
+        "8": "crwdns1732607:0crwdne1732607:0",
+        "9": "crwdns1732609:0crwdne1732609:0",
+        "10": "crwdns1732611:0crwdne1732611:0",
+        "11": "crwdns1732613:0crwdne1732613:0",
+        "12": "crwdns1732615:0crwdne1732615:0",
+        "13": "crwdns1732617:0crwdne1732617:0",
+        "14": "crwdns1732619:0crwdne1732619:0",
+        "15": "crwdns1732621:0crwdne1732621:0",
+        "16": "crwdns1732623:0crwdne1732623:0",
+        "17": "crwdns1732625:0crwdne1732625:0",
+        "18": "crwdns1732627:0crwdne1732627:0",
+        "19": "crwdns1732629:0crwdne1732629:0",
+        "20": "crwdns1732631:0crwdne1732631:0",
+        "21": "crwdns1732633:0crwdne1732633:0",
+        "22": "crwdns1732635:0crwdne1732635:0",
+        "23": "crwdns1732637:0crwdne1732637:0",
+        "24": "crwdns1732639:0crwdne1732639:0",
+        "25": "crwdns1732641:0crwdne1732641:0",
+        "26": "crwdns1732643:0crwdne1732643:0",
+        "27": "crwdns1732645:0crwdne1732645:0",
+        "28": "crwdns1732647:0crwdne1732647:0",
+        "29": "crwdns1732649:0crwdne1732649:0",
+        "30": "crwdns1732651:0crwdne1732651:0"
+      },
+      "LAYOUT": {
+        "HEADER": {
+          "TITLE": {
+            "SERVER": "crwdns1764279:0crwdne1764279:0"
+          }
+        }
+      }
+    }
+  }
+}

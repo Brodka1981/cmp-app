@@ -1,0 +1,123 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "MANAGE": {
+        "BACKUPAGENTLESS": {
+          "SPEC": {},
+          "DETAIL": {
+            "INFO_LIST_LABELS": {
+              "NAME": "** Nome",
+              "LINKED_RESOURCE_TYPOLOGY": "** Risorsa associata",
+              "LINKED_RESOURCE_NAME": "** Nome risorsa",
+              "CREATION_DATE": "** Data di creazione",
+              "PROJECT": "** Progetto",
+              "STATE": "** Stato",
+              "RETENTION": "** Retention",
+              "TAG": "** Tag",
+              "BACKUP_TYPOLOGY": "** Tipologia backup",
+              "SIZE": "** Dimensione",
+              "CONFIGURATION": "** Configurazione",
+              "POSITION": "**Posizione"
+            },
+            "REFACTOR_VALUE": {
+              "RETENTION": {
+                "TRUE": "** Sì",
+                "FALSE": "** No"
+              },
+              "BACKUP_TYPOLOGY": {
+                "FULL": "**Full"
+              },
+              "RESOURCE_TYPOLOGY": {
+                "DBAASBACKUP": "**Dbaas",
+                "BLOCKSTORAGEBACKUP": "**Volume"
+              }
+            },
+            "MODAL": {
+              "DELETE": {
+                "TITLE": "** Elimina backup",
+                "PARAGRAPH": "** I seguenti backup saranno eliminati, l'operazione non è reversibile.",
+                "KEYWORD": "ELIMINA",
+                "BUTTON_DELETE": "** Elimina backup",
+                "BUTTON_CANCEL": "Annulla",
+                "DISCLAIMER": "Questa operazione non è reversibile."
+              }
+            }
+          },
+          "EMPTY_LIST": {
+            "TITLE": {
+              "ROW_1": "** Aggiungi Backup Agentless",
+              "ROW_2": "** Configura i tuoi backup per garantire la protezione e la disponibilità dei dati, riducendo il rischio di perdita e supportando i requisiti di continuità operativa."
+            }
+          },
+          "ACTIONS": {
+            "TITLE": "** Azioni Backup Agentless",
+            "BTN_LABEL": {
+              "CREATE": "** Aggiungi nuovo Backup Agentless",
+              "DETAIL": "** Gestisci backup",
+              "DELETE": "** Elimina backup",
+              "EDIT": "** Modifica backup"
+            },
+            "CHOOSE_SERVICE": {
+              "NAME": {
+                "DBAASBACKUP": "** DBaaS",
+                "BLOCKSTORAGEBACKUP": "** Block Storage - Volumi"
+              },
+              "MODAL": {
+                "TITLE": "** Scelta servizio",
+                "PARAGRAPH": "** Scegli il servizio per cui creare un Backup Agentless.",
+                "FORM_FIELDS": {
+                  "SERVICES": {
+                    "LABEL": "** Seleziona il servizio",
+                    "PLACEHOLDER": "** Seleziona il servizio"
+                  }
+                },
+                "BUTTONS": {
+                  "NEXT": "** Prosegui",
+                  "UNDO": "** Annulla"
+                }
+              }
+            }
+          },
+          "FILTER_TABLE": {
+            "SEARCH_PLACEHOLDER": "Cerca..."
+          },
+          "ACTION_MESSAGES": {
+            "DELETE": {
+              "MESSAGE": "** L'eliminazione del Backup Agentless {{name}} è stata presa in carico correttamente.",
+              "ERROR": "** L'eliminazione del Backup Agentless {{name}} non è stata presa in carico correttamente."
+            }
+          }
+        }
+      },
+      "LAYOUT": {
+        "HEADER": {
+          "TITLE": {
+            "BACKUPAGENTLESS": "** Backup Agentless"
+          }
+        },
+        "CARD": {
+          "TITLE": {
+            "BACKUPAGENTLESS": "** Backup Agentless"
+          },
+          "DESCRIPTION": {
+            "BACKUPAGENTLESS": "** Centralizza e automatizza i Backup per i tuoi servizi Cloud (Block Storage e DBaaS) senza la necessità di installare Agent."
+          },
+          "BUTTONS": {
+            "FIRST": {
+              "BACKUPAGENTLESS": "** Vai al Backup Agentless",
+              "BACKUPCONTAINER": "** Vai al Backup Agentless"
+            }
+          }
+        }
+      }
+    },
+    "CART": {
+      "TYPOLOGY": {
+        "BACKUPAGENTLESS": "** Backup Agentless"
+      }
+    }
+  },
+  "SHARED": {
+    "BACKEND_ERROR_MESSAGES": {}
+  }
+}

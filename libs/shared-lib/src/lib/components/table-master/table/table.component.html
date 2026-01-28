@@ -1,0 +1,893 @@
+<ng-container *transloco="let t; read: readTransloco">
+  <!--  test-->
+  <ng-container *transloco="let tn">
+    <!-- N.B [rowHeight]="'auto'" altrimenti rowHeight -->
+    @if (showTable) {
+      <ngx-datatable
+        [id]="id"
+        #myTable
+        class="bootstrap expandable"
+        [ngClass]="classCustom"
+        [rows]="rows"
+        [columnMode]="columnMode"
+        [headerHeight]="_columns && _columns.length > 0 ? headerHeight : 0"
+        [rowHeight]="scrollbarV ? rowHeight : 'auto'"
+        [footerHeight]="scrollbarV ? 0 : getFooterHeight()"
+        [count]="page.totalElements"
+        [offset]="page.pageNumber"
+        [limit]="page.size"
+        [externalPaging]="externalPaging"
+        [externalSorting]="externalSorting"
+        [selected]="selected"
+        [selectionType]="selectionType"
+        [rowIdentity]="rowIdentity"
+        [sortType]="sortType"
+        [sorts]="sorts"
+        [scrollbarH]="scrollbarH"
+        [scrollbarV]="scrollbarV"
+        [summaryRow]="summaryRowEnable"
+        [summaryPosition]="summaryRowPosition"
+        [summaryHeight]="summaryRowHeight"
+        (activate)="onActivate($event)"
+        (select)="onSelect($event)"
+        (sort)="onSort($event)"
+        (page)="setPageTable($event)"
+        [reorderable]="false"
+        [swapColumns]="false"
+        [rowClass]="getRowClass"
+        [virtualization]="!isFirefox">
+        <!-- Selection Type Checkbox - MultipleActions -->
+        @if (selectionType !== 'none' && rows.length > 0) {
+          <ngx-datatable-column
+            [width]="40"
+            [frozenLeft]="!scrollbarV"
+            [sortable]="false"
+            [canAutoResize]="false"
+            [draggable]="false"
+            [resizeable]="false"
+            [headerClass]="getHeaderClass">
+            <ng-template
+              ngx-datatable-header-template
+              let-value="value"
+              let-allRowsSelected="allRowsSelected"
+              let-selectFn="selectFn">
+              <div class="d-flex align-items-center">
+                <div>
+                  <input
+                    id="checkbox-multi-actions-{{ id }}"
+                    type="checkbox"
+                    [checked]="allRowsSelected"
+                    (change)="
+                      changeSelectFnCustom(allRowsSelected, selectFn)
+                    " />
+                  <!--(change)="selectFn(!allRowsSelected)"  default
+                  (change)="changeSelectFnCustom(allRowsSelected, selectFn)"
+                  -->
+                </div>
+                <!-- MultipleActions -->
+                @if (lenghtRowsCheckboxSelected) {
+                  <div
+                    class="content-header-multiple-actions d-flex align-items-center position-fixed">
+                    <div class="header-multiple-actions">
+                      {{ getLengthSelected() }}
+                      {{ t('SHARED.TABLE.SELECTED_ITEMS') }}
+                    </div>
+                    @if (getLengthSelected() != rows.length) {
+                      <aru-button-custom
+                        [id]="'btn-mulitple-actions-select-all'"
+                        [morningstar]="true"
+                        [size]="'sm'"
+                        [isLink]="true"
+                        [isLinkUnderline]="true"
+                        [text]="
+                          t('SHARED.TABLE.SELECT_ALL', {length: rows.length})
+                        "
+                        (handleClickSubmitEvent)="
+                          selectAllRows()
+                        "></aru-button-custom>
+                    }
+                    @if (
+                      optionsMultipleAction && optionsMultipleAction.length
+                    ) {
+                      <aru-select-custom
+                        class="content-aru-select-custom"
+                        [options]="optionsMultipleAction"
+                        [placeholder]="t('SHARED.TABLE.SELECT_ACTIONS')"
+                        [readTransloco]="readTransloco"
+                        [valueSelected]="valueSelectMultipleAction"
+                        [id]="'ng-select-multiple-actions'"
+                        [appendTo]="'#' + id"
+                        (handleChange)="changeMultipleAction($event)">
+                      </aru-select-custom>
+                    }
+                  </div>
+                }
+              </div>
+            </ng-template>
+            <ng-template
+              ngx-datatable-cell-template
+              let-value="value"
+              let-isSelected="isSelected"
+              let-onCheckboxChangeFn="onCheckboxChangeFn">
+              <div class="input_checkbox_custom">
+                <input
+                  type="checkbox"
+                  [checked]="isSelected"
+                  (change)="onCheckboxChangeFn($event)" />
+              </div>
+            </ng-template>
+          </ngx-datatable-column>
+        }
+        <!-- Detail Row - row -->
+        <ngx-datatable-row-detail
+          #myDetailRow
+          [rowHeight]="
+            columnDetailRow?.optionsType?.detailRow?.heightRow || 100
+          ">
+          <ng-template
+            ngx-datatable-row-detail-template
+            let-row="row"
+            let-rowIndex="rowIndex"
+            let-expanded="expanded">
+            <div
+              class="wrapper-detail-row"
+              [class.ps-4]="columnDetailRow?.optionsType?.detailRow?.hideToggle"
+              [attr.row-id]="row.id || row.deploymentId"
+              #rowDetailWrapper>
+              @for (
+                comp of columnDetailRow?.optionsType?.detailRow?.layouts;
+                track comp
+              ) {
+                <div>
+                  @if (getShowCondition(row, comp, 'layout')) {
+                    @switch (comp.type) {
+                      @case ('message') {
+                        <aru-alert [type]="comp?.info">
+                          <div
+                            class="d-flex align-items-baseline"
+                            [style]="'gap: 0.5rem'"
+                            [class.flex-column]="
+                              comp?.direction === 'vertical'
+                            ">
+                            @if (comp?.title) {
+                              <aru-title
+                                [titleTag]="5"
+                                [text]="t(comp?.title)" />
+                            }
+                            <p
+                              class="mb-0"
+                              [innerHtml]="t(comp?.description)"></p>
+                          </div>
+                        </aru-alert>
+                      }
+                      @case ('text') {
+                        @let data = mappingRowDetailData(row, comp);
+                        @for (
+                          item of data;
+                          track item;
+                          let i = $index;
+                          let last = $last
+                        ) {
+                          @if (i > 0) {
+                            <hr />
+                          }
+                          <div
+                            class="wrapper-detail-row__text"
+                            [class.mb-3]="last">
+                            <!-- array di text -->
+                            @for (text of comp.texts; track text) {
+                              <div
+                                class="wrapper-detail-row__text--description"
+                                [style.font-weight]="text.weight || 'normal'">
+                                {{ t(text.value, item) }}
+                              </div>
+                            }
+                          </div>
+                        }
+                      }
+                      @default {
+                        <div>
+                          <strong>WIP</strong>
+                        </div>
+                      }
+                    }
+                  }
+                </div>
+              }
+            </div>
+          </ng-template>
+        </ngx-datatable-row-detail>
+        @for (obj of _columns; track obj; let i = $index) {
+          <ngx-datatable-column
+            [flexGrow]="obj.flexGrow"
+            [width]="obj.width"
+            [frozenLeft]="obj.frozenLeft"
+            [frozenRight]="obj.frozenRight"
+            [sortable]="getSortableColumn(obj)"
+            [prop]="getPropBySortKeyField(obj)"
+            [headerClass]="getHeaderClass"
+            [cellClass]="getCellClass"
+            [resizeable]="false">
+            <ng-template let-column="column" ngx-datatable-header-template>
+              <div class="wrapper-header-column">
+                <div>{{ getNameColumn(obj, 'label') }}</div>
+                <div class="wrapper-header-column__description">
+                  {{ getNameColumn(obj, 'description') }}
+                </div>
+              </div>
+            </ng-template>
+            <ng-template
+              let-row="row"
+              let-rowIndex="rowIndex"
+              let-value="value"
+              let-expanded="expanded"
+              ngx-datatable-cell-template>
+              <!-- Detail Row - toggle -->
+              @if (obj.type === 'detailRow') {
+                @let detail = obj?.optionsType?.detailRow;
+                @if (getConditionExpandRow(detail, row)) {
+                  @if (!detail?.hideToggle && detail?.hideToggle !== true) {
+                    <a
+                      class="wrapper-detail-row__toggle"
+                      [class.datatable-icon-right]="!expanded"
+                      [class.datatable-icon-down]="expanded"
+                      (click)="toggleExpandRow(row, true)">
+                    </a>
+                  }
+                }
+              }
+              <!-- Default -->
+              @if (obj.type === 'default') {
+                <span [id]="row.id + obj.key" class="default-type-wrapper">
+                  @if (obj.optionsType && obj.optionsType.icon) {
+                    <div>
+                      <img
+                        class="default-type-wrapper__img"
+                        [style]="
+                          obj?.optionsType?.style ? obj.optionsType.style : {}
+                        "
+                        src="{{ getIcon(row, obj) }}" />
+                    </div>
+                  }
+                  @if (obj.optionsType && obj.optionsType.iconMorningstar) {
+                    <div class="default-type-wrapper__symbol">
+                      <aru-symbol-custom
+                        [symbol]="obj.optionsType.iconMorningstar.symbol"
+                        [color]="obj.optionsType.iconMorningstar.color">
+                      </aru-symbol-custom>
+                    </div>
+                  }
+                  <!--Template tooltip-->
+                  <ng-template #popTemplate>
+                    <div class="wrapper-tooltip">
+                      {{ tn(getTextTooltip(row, obj)) }}
+                    </div>
+                  </ng-template>
+                  <!--Tooltip-->
+                  @if (
+                    obj?.optionsType?.tooltip && getShowCondition(row, obj)
+                  ) {
+                    <span
+                      [cPopoverTrigger]="'hover'"
+                      [cPopover]="popTemplate"
+                      cPopoverPlacement="top">
+                      {{ tn(getCellDefault(row, obj), row) }}
+                    </span>
+                  } @else if (obj?.optionsType?.crowdinInterpolate) {
+                    @let values = getObjKey(row, obj);
+                    {{
+                      values
+                        ? tn(obj?.optionsType?.crowdinInterpolate, values)
+                        : '-'
+                    }}
+                  } @else {
+                    {{ tn(getCellDefault(row, obj), row) }}
+                  }
+                </span>
+              }
+              <!-- Currency -->
+              @if (obj.type === 'currency') {
+                <div>
+                  @if (getCurrency(row, obj); as price) {
+                    <span>
+                      {{
+                        price.value
+                          | currencyFormat: price?.currency || user.currency
+                      }}
+                    </span>
+                  }
+                </div>
+              }
+              <!-- Link -->
+              <div class="wrapper-link">
+                @if (obj.type === 'link' || obj.type === 'label-link') {
+                  @if (obj.type === 'label-link') {
+                    <div>
+                      {{ getLabelLink(row, obj) }}
+                    </div>
+                  }
+                  <aru-button-custom
+                    [id]="row[obj.key]"
+                    [morningstar]="true"
+                    [kind]="'ghost'"
+                    [text]="getObjKey(row, obj)"
+                    [disabled]="disabledActionLink(row, obj)"
+                    (handleClickSubmitEvent)="columnAction(obj, row)" />
+                }
+              </div>
+              <!-- ModalLink -->
+              <div class="wrapper-link">
+                @if (obj.type === 'modalLink') {
+                  @if (this.getShowCondition(row, obj, obj.type)) {
+                    <aru-button-custom
+                      [id]="row[obj.key]"
+                      [morningstar]="true"
+                      [kind]="'ghost'"
+                      [text]="getModalLinkLabel(row, obj)"
+                      (handleClickSubmitEvent)="columnAction(obj, row)" />
+                  } @else {
+                    <aru-button-custom
+                      [id]="row[obj.key]"
+                      [morningstar]="true"
+                      [kind]="'ghost'"
+                      [disabled]="true"
+                      [text]="
+                        getObjKey(
+                          row,
+                          obj,
+                          obj?.optionsType?.condition?.elseKey
+                        )
+                      " />
+                  }
+                }
+              </div>
+              <!-- ConcatString -->
+              @if (obj.type === 'concatString') {
+                <div>
+                  {{ getConcatString(row, obj) }}
+                </div>
+              }
+              <!-- Date -->
+              @if (obj.type === 'date') {
+                <span>
+                  <!-- Vedere i formati su https://momentjs.com/ */ -->
+                  @if (getDatePipe(row, obj); as dateTime) {
+                    @if(obj?.optionsType?.prefix){
+                      <div>
+                        {{ t(obj?.optionsType?.prefix) }} {{ dateTime?.date }}
+                      </div>
+                    } @else {
+                    <div>
+                      {{ dateTime?.date }}
+                    </div>
+                    <div class="date__time">
+                      {{ dateTime?.time }}
+                    </div>
+                    }
+                  }
+                </span>
+              }
+              <!-- ArrayToString -->
+              @if (obj.type === 'arrayToString') {
+                <div>
+                  @for (a of getObjKey(row, obj); track a) {
+                    <aru-badge-custom
+                      style="font-size: var(--tkn-typo-size-text-lg-above)"
+                      [bgColor]="'bg-dark'"
+                      [text]="a" />
+                  }
+                  @for (tag of obj.tags; track tag) {
+                    @if (
+                      getObjKey(row, tag) && getConditionTag(row, obj, tag)
+                    ) {
+                      <aru-badge-custom
+                        [bgColor]="tag.class"
+                        [text]="
+                          tag?.name ? t(tag.name) : t(getObjKey(row, tag))
+                        " />
+                    }
+                  }
+                </div>
+              }
+              <!-- ArrayToObj -->
+              @if (obj.type === 'arrayToObj') {
+                @for (item of getObjKey(row, obj); track item) {
+                  @switch (obj?.optionsType?.arrayToObj?.type) {
+                    @case ('span') {
+                      <span class="arrayToString">
+                        {{ getArrayToObj(row, obj, item) }}
+                      </span>
+                    }
+                    @default {
+                      <div>
+                        {{ getArrayToObj(row, obj, item) }}
+                      </div>
+                    }
+                  }
+                }
+              }
+              <!-- Length -->
+              @if (obj.type === 'length') {
+                <div>
+                  {{ getObjKey(row, obj)?.length || '' }}
+                </div>
+              }
+              <!-- StringSplit -->
+              @if (obj.type === 'stringSplit') {
+                @if (row[obj.key]) {
+                  @for (a of row[obj.key].split(' '); track a) {
+                    <span class="stringSplit">{{ a }}</span>
+                  }
+                }
+              }
+              <!-- Refactor -->
+              @if (obj.type === 'refactor') {
+                <ng-container>
+                  {{ getRefactorValue(row, obj) }}
+                </ng-container>
+              }
+              <!-- rowsObject -->
+              @if (obj.type === 'rowsObject') {
+                <div class="wrapper-rows-object">
+                  @if (obj?.optionsType?.iconMorningstar) {
+                    <div class="wrapper-rows-object__symbol">
+                      <ng-template #popTemplateRowsObject>
+                        <div class="wrapper-tooltip">
+                          {{ tn(getTextTooltip(row, obj)) }}
+                        </div>
+                      </ng-template>
+                      @if (
+                        obj?.optionsType?.tooltip && getShowCondition(row, obj)
+                      ) {
+                        <span
+                          [cPopoverTrigger]="'hover'"
+                          [cPopover]="popTemplateRowsObject"
+                          cPopoverPlacement="top">
+                          <aru-symbol-custom
+                            [symbol]="obj.optionsType.iconMorningstar.symbol"
+                            [color]="obj.optionsType.iconMorningstar.color">
+                          </aru-symbol-custom>
+                        </span>
+                      } @else {
+                        <aru-symbol-custom
+                          [symbol]="obj.optionsType.iconMorningstar.symbol"
+                          [color]="obj.optionsType.iconMorningstar.color">
+                        </aru-symbol-custom>
+                      }
+                    </div>
+                  }
+                  @if (row[obj.key]) {
+                    <div>
+                      <div class="rowsObject__title">
+                        {{ tn(getTitleRowsObect(row, obj), row) }}
+                      </div>
+                      <div class="rowsObject__description">
+                        {{ tn(getDescriptionRowsObect(row, obj), row) }}
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+              <!--moreButton-->
+              @if (obj.type === 'moreButton') {
+                <div class="d-flex flex-row justify-content-end">
+                  @for (a of obj.more; track a) {
+                    <div class="d-flex justify-content-center">
+                      @if (checkShowTooltip(a, row) != '') {
+                        <div>
+                          <ng-template #popTemplateBtn>
+                            <div class="wrapper-tooltip">
+                              {{ tn(checkShowTooltip(a, row)) }}
+                            </div>
+                          </ng-template>
+                          <span
+                            [cPopoverTrigger]="'hover'"
+                            [cPopover]="popTemplateBtn"
+                            cPopoverPlacement="top">
+                            <aru-button-custom
+                              [morningstar]="true"
+                              [text]="tn(a.name)"
+                              [disabled]="checkDisabledAction(a, row)"
+                              (handleClickSubmitEvent)="actionMore(a, row)">
+                            </aru-button-custom>
+                          </span>
+                        </div>
+                      } @else {
+                        <aru-button-custom
+                          [morningstar]="true"
+                          [text]="tn(a.name)"
+                          [disabled]="checkDisabledAction(a, row)"
+                          (handleClickSubmitEvent)="actionMore(a, row)">
+                        </aru-button-custom>
+                      }
+                    </div>
+                  }
+                </div>
+              }
+              <!--moreCTAs-->
+              @if (obj.type === 'moreCTAs') {
+                <div class="d-flex flex-row justify-content-end">
+                  @for (a of obj.more; track a) {
+                    <div class="d-flex justify-content-center">
+                      <button
+                        type="button"
+                        class="btn-icon"
+                        (click)="actionMore(a, row)"
+                        [disabled]="checkDisabledAction(a, row)">
+                        <!-- TO DO: dynamic action -->
+                        <img [src]="'/assets/icons/' + a.icon + '.svg'" />
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+              <!-- More -->
+              @if (obj.type === 'more') {
+                <div class="wrapper-more">
+                  <div
+                    class="btn-group cursor-pointer-custom"
+                    dropdown
+                    [isDisabled]="selected?.length !== 0"
+                    container="body">
+                    <div
+                      id="button-container"
+                      dropdownToggle
+                      aria-controls="dropdown-container"
+                      class="dropdown-icon-custom">
+                      <aru-symbol-custom
+                        [symbol]="'more'"
+                        [color]="
+                          selected?.length === 0
+                            ? 'rgb(var(--tkn-color-primary-500))'
+                            : 'rgb(var(--tkn-color-neutral-300))'
+                        "
+                        [size]="'sm'">
+                      </aru-symbol-custom>
+                    </div>
+                    <ul
+                      id="dropdown-container"
+                      *dropdownMenu
+                      class="dropdown-menu dropdown-menu-right"
+                      role="menu"
+                      aria-labelledby="button-container">
+                      @for (a of obj.more; track a) {
+                        @if (checkShowAction(a, row)) {
+                          <li
+                            role="menuitem"
+                            class="dropdown-item"
+                            [class.disabled]="checkDisabledAction(a, row)"
+                            (click)="actionMore(a, row)">
+                            @if (a.icon) {
+                              <img src="{{ '/assets/icons/' + a.icon }}" />
+                            }
+                            {{ t(a.name) }}
+                          </li>
+                        }
+                      }
+                    </ul>
+                  </div>
+                </div>
+              }
+              <!-- Tags -->
+              @if (obj.type !== 'arrayToString') {
+                @for (tag of obj.tags; track tag) {
+                  @if (getObjKey(row, tag) && getConditionTag(row, obj, tag)) {
+                    <div class="d-flex">
+                      <span class="m-1">
+                        <aru-badge-custom
+                          [bgColor]="tag.class"
+                          [text]="
+                            tag?.name ? t(tag.name) : t(getObjKey(row, tag))
+                          "></aru-badge-custom>
+                      </span>
+                    </div>
+                  }
+                }
+              }
+
+              <!-- State -->
+              @if (obj.type === 'state') {
+                <span>
+                  <!--Template tooltip-->
+                  <ng-template #popTemplateTooltip>
+                    <div class="wrapper-tooltip">
+                      {{ tn(getTextTooltip(row, obj)) }}
+                    </div>
+                  </ng-template>
+                  <!--Tooltip-->
+                  @if (
+                    obj?.optionsType?.tooltip && getShowCondition(row, obj)
+                  ) {
+                    <span
+                      [cPopoverTrigger]="'hover'"
+                      [cPopover]="popTemplateTooltip"
+                      cPopoverPlacement="top">
+                      <ng-container *ngTemplateOutlet="stateBadge">
+                      </ng-container>
+                    </span>
+                  } @else {
+                    <aru-state
+                      [text]="
+                        row[obj.key]?.text || getTypeState(row, obj, 'text')
+                      "
+                      [skin]="
+                        row[obj.key]?.skin || getTypeState(row, obj, 'skin')
+                      "
+                      [translate]="
+                        obj?.optionsType?.state?.translate === false
+                          ? false
+                          : true
+                      "
+                      [crowdinBase]="
+                        obj?.optionsType?.crowdinBase
+                          ? obj?.optionsType?.crowdinBase
+                          : null
+                      " />
+                  }
+                  <ng-template #stateBadge>
+                    <aru-state
+                      [text]="
+                        row[obj.key]?.text || getTypeState(row, obj, 'text')
+                      "
+                      [skin]="
+                        row[obj.key]?.skin || getTypeState(row, obj, 'skin')
+                      "
+                      [translate]="
+                        obj?.optionsType?.state?.translate === false
+                          ? false
+                          : true
+                      " />
+                  </ng-template>
+                </span>
+              }
+              <!-- Notification -->
+              @if (obj.type === 'notification') {
+                <div>
+                  <div
+                    [className]="
+                      row?.readStatus
+                        ? 'notification-custom'
+                        : 'notification-custom notification-custom__toRead'
+                    "
+                    (click)="cellAction(obj, row)">
+                    <div class="col-12">
+                      <div class="notification-custom__type mb-1">
+                        {{
+                          tn(
+                            'SHELL_FILE.NOTIFICATIONS.MESSAGE.DESCRIPTION.' +
+                              row?.category?.toUpperCase()
+                          )
+                        }}
+                      </div>
+                      <div class="d-flex flex-wrap align-items-center mb-1">
+                        <div class="notification-custom__label">
+                          {{ tn(row?.label, row?.params) }}
+                        </div>
+                        @if (row?.url) {
+                          <div>
+                            <aru-button-custom
+                              [id]="'btn-notifications-table-row'"
+                              [morningstar]="true"
+                              [size]="'sm'"
+                              [isLink]="true"
+                              [isLinkUnderline]="true"
+                              [text]="
+                                row?.params?.btnLabel
+                                  ? tn(
+                                      'SHELL_FILE.NOTIFICATIONS.MESSAGE.BUTTONS.' +
+                                        row?.params?.btnLabel.toUpperCase()
+                                    )
+                                  : tn(
+                                      'SHELL_FILE.NOTIFICATIONS.MESSAGE.BUTTONS.DETAILS'
+                                    )
+                              "
+                              (handleClickSubmitEvent)="
+                                columnAction(obj, row)
+                              "></aru-button-custom>
+                          </div>
+                        }
+                      </div>
+                      <div class="notification-custom__data">
+                        {{ row?.deliveryDate | localizedDate: 'short' }}
+                      </div>
+                    </div>
+                    @if (!row?.readStatus) {
+                      <div>
+                        <span class="notification-custom__badge__value"> </span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+              <!-- Cart - Quantity -->
+              @if (obj.type === 'cartQuantity') {
+                <div>
+                  {{ getCartQuantity(row, obj) }}
+                </div>
+              }
+              <!-- Optional link -->
+              @if (obj.type === 'optionalLink') {
+                <div class="wrapper-link">
+                  @if (row[obj.type]) {
+                    <aru-button-custom
+                      [id]="row[obj.key]"
+                      [morningstar]="true"
+                      [kind]="'ghost'"
+                      [text]="row[obj.key]"
+                      [isLink]="true"
+                      [disabled]="disabledActionLink(row, obj)"
+                      (handleClickSubmitEvent)="
+                        columnAction(obj, row)
+                      "></aru-button-custom>
+                  } @else {
+                    <span class="default-type-wrapper">
+                      <div>
+                        {{ tn(getCellDefault(row, obj)) }}
+                      </div>
+                    </span>
+                  }
+                </div>
+              }
+              <!-- conditionalValueByKey -->
+              @if (obj.type === 'conditionalValueByKey') {
+                {{ tn(getConditionalValueByKey(row, obj)) }}
+              }
+              <!-- tooltip - Disabilitato-->
+              <!--<aru-tooltip-custom
+                *ngIf="obj?.optionsType?.tooltip && getShowTooltip(row, obj)"
+                [forId]="row.id+obj.key"
+                [text]="getTextTooltip(row, obj)">
+              </aru-tooltip-custom>-->
+              <!-- Inserire nuove tipologie di funzionalità -->
+            </ng-template>
+          </ngx-datatable-column>
+        }
+        <ngx-datatable-footer>
+          <ng-template
+            ngx-datatable-footer-template
+            let-rowCount="rowCount"
+            let-pageSize="pageSize"
+            let-selectedCount="selectedCount"
+            let-curPage="curPage"
+            let-offset="offset">
+            @if (!paginationMorningstar) {
+              <div class="datatable-footer-left">
+                <div class="datatable-footer-left__page d-flex">
+                  <div>{{ t('SHARED.TABLE.LENGTHMENU') }}</div>
+                  <div class="content_select">
+                    <aru-select-custom
+                      [options]="pageLimitOptions"
+                      [readTransloco]="readTransloco"
+                      [valueSelected]="pageSize"
+                      [id]="'ng-select-table-page-limit'"
+                      [appendTo]="appendToSelect"
+                      (handleChange)="selectPageSize($event)">
+                    </aru-select-custom>
+                  </div>
+                  <div class="content_page_info">
+                    {{
+                      t('SHARED.TABLE.INFO', {
+                        startPage: curPage === 1 ? 1 : pageSize * offset + 1,
+                        endPage:
+                          pageSize * curPage >= rowCount
+                            ? rowCount
+                            : pageSize * curPage,
+                        maxPage: page.totalElements
+                      })
+                    }}
+                  </div>
+                </div>
+              </div>
+            }
+            <!--datatable-pager custom-->
+            @if (!paginationMorningstar) {
+              <div class="datatable-footer-right justify-content-end">
+                <div class="datatable-footer-right__page d-flex">
+                  <div class="content_page_info">
+                    {{
+                      t('SHARED.TABLE.PAGE_INFO', {
+                        curPage: curPage,
+                        maxPage: getMaxPage()
+                      })
+                    }}
+                  </div>
+                  @if (totalPage > 1) {
+                    <div
+                      class="datatable-icon-left content_icon_left"
+                      [ngClass]="page.pageNumber === 0 ? 'disabled' : ''"
+                      (click)="previousPage()"></div>
+                    <div
+                      class="content_select"
+                      [ngClass]="
+                        totalPage && totalPage < itemsFooterPage + 1
+                          ? 'content_select_hidden'
+                          : ''
+                      ">
+                      <aru-select-custom
+                        [options]="
+                          dataPage && dataPage.length > 0
+                            ? dataPage
+                            : getPages(true)
+                        "
+                        [readTransloco]="readTransloco"
+                        [valueSelected]="curPage"
+                        [id]="'ng-select-table-data-page'"
+                        [appendTo]="appendToSelect"
+                        (handleChange)="changePage($event)">
+                      </aru-select-custom>
+                    </div>
+                    <div
+                      class="datatable-icon-right"
+                      [ngClass]="
+                        page.pageNumber === dataPage.length - 1
+                          ? 'disabled'
+                          : ''
+                      "
+                      (click)="nextPage()"></div>
+                  }
+                </div>
+              </div>
+            }
+            <!-- pagination with component morningstar-->
+            @if (paginationMorningstar) {
+              <div class="aru-pagination-custom-wrapper">
+                <aru-pagination-custom
+                  [selectedPage]="page.pageNumber + 1"
+                  [endPage]="totalPage"
+                  (handleChangePage)="
+                    changePaginationComp($event)
+                  "></aru-pagination-custom>
+              </div>
+            }
+            <!--datatable-pager default-->
+            <!--<datatable-pager
+            [pagerLeftArrowIcon]="'datatable-icon-left'"
+            [pagerRightArrowIcon]="'datatable-icon-right'"
+            [pagerPreviousIcon]="'datatable-icon-prev'"
+            [pagerNextIcon]="'datatable-icon-skip'"
+            [page]="curPage"
+            [size]="pageSize"
+            [count]="rowCount"
+            [hidden]="!(rowCount / pageSize > 1)"
+            (change)="myTable.onFooterPage($event)"
+          ></datatable-pager>-->
+          </ng-template>
+        </ngx-datatable-footer>
+      </ngx-datatable>
+    }
+    @if (customDataToDisplay()) {
+      <div class="datatable-content-empty">
+        <ng-container [ngTemplateOutlet]="emptyCustomTemplate"></ng-container>
+      </div>
+    }
+    @if (noDataToDisplay()) {
+      <div class="datatable-content-empty">
+        <div>{{ t('SHARED.TABLE.NO_DATA_TO_DISPLAY') }}</div>
+      </div>
+    }
+    @if (filterNoDataToDisplay()) {
+      <div class="datatable-content-empty">
+        <div class="datatable-content-empty-filter">
+          <div class="d-flex justify-content-center p-3">
+            <aru-symbol-custom [symbol]="'input-search'"> </aru-symbol-custom>
+          </div>
+          <div class="d-flex justify-content-center fw-bold">
+            {{ t('SHARED.TABLE.FILTER_NO_DATA_TO_DISPLAY_TITLE') }}
+          </div>
+          <div class="d-flex justify-content-center">
+            {{ t('SHARED.TABLE.FILTER_NO_DATA_TO_DISPLAY_SUBTITLE') }}
+          </div>
+          <div class="d-flex justify-content-center p-3">
+            <aru-button-custom
+              [id]="'btn-empty-table-clear-filter'"
+              [morningstar]="true"
+              [kind]="'outline'"
+              [text]="t('SHARED.TABLE.CLEAR_FILTER')"
+              (handleClickSubmitEvent)="clearFilter()">
+            </aru-button-custom>
+          </div>
+        </div>
+      </div>
+    }
+  </ng-container>
+</ng-container>

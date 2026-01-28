@@ -1,0 +1,164 @@
+@mixin font {
+  font-family: 'Arial';
+  font-style: normal;
+  font-weight: bolder;
+  font-size: 14px;
+  line-height: 20px;
+  color: #222222;
+}
+
+.container-flex {
+  display: flex;
+}
+
+.label{
+  margin: 0;
+  padding: 0;
+  @include font;
+}
+
+.monitoring-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px 32px 0;
+  gap: 8px;
+}
+
+.intervall-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px 32px 0;
+  gap: 8px;
+  background: #F9F9F9;
+}
+
+.title-container {
+  display: flex;
+}
+
+.button-calendar-container {
+  display: flex;
+  align-items: end;
+  gap: 24px;
+}
+
+.select-container {
+  //width: 250px;
+}
+
+.select-container-block {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  padding: 16px 32px 16px;
+  gap: 24px;
+}
+
+.select-resource {
+  margin-top: 8px;
+}
+
+.update {
+  padding-left: 16px;
+}
+
+.info-alert{
+  padding: 16px 32px 0 32px;
+}
+
+
+
+
+
+.gray-paragraph {
+  color: rgba(128, 128, 128, 0.5);
+}
+
+.header__icon {
+  margin-right: 5px;
+}
+
+.buttonTxt-monitoring {
+  text-decoration: none;
+  color: #444444;
+  font-weight: normal;
+  padding: 8px 8px 8px 16px
+}
+
+.action-icon {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.radio-item {
+  padding-left: 4px;
+}
+
+.chips-container {
+  display: flex;
+  padding: 8px 32px 0;
+  gap: 16px;
+}
+
+span.ng-arrow{
+  border-color: transparent transparent #1474bd !important;
+}
+
+.content-sortable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  .form-check-input {
+    margin-right: 10px;
+  }
+}
+
+.icon-sortable {
+  img {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.dropdown {
+  font-family: Lato;
+  .dropdown-toggle {
+    color: #3d4d59;
+    font-size: var(--tkn-typo-size-text-md-above);
+    font-weight: 700;
+    line-height: var(--tkn-typo-leading-text);
+    &:hover {
+      color: #2A352E
+    }
+  }
+  .show {
+    color: #2A352E
+  }
+}
+
+.dropdown-menu {
+  min-width: 285px;
+  select {
+    height: 40px;
+    padding: 0 10px;
+  }
+  p {
+    font-weight: bold;
+  }
+}
+
+
+.interval__calendar {
+  display: flex;
+  flex-direction: row;
+  gap: var(--tkn-layout-size-16);
+}

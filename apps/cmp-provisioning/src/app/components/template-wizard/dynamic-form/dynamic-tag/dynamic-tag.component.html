@@ -1,0 +1,30 @@
+<div *transloco="let t">
+  <div class="input-container position-relative" [class.is-invalid]="isInvalid">
+    <form [formGroup]="formGroupRef">
+      @if (beValidationPending) {
+        <aru-spinner-custom
+          class="valid-spinner"
+          [width]="'1rem'"
+          [height]="'1rem'" />
+      }
+      <cmp-input-tag
+        #tagInput
+        [attr.anchor]="attributes.key"
+        [attr.w-readOnly]="attributes.disabled || false"
+        [customErrorsLabel]="attributes.errors"
+        [showMultipleErrors]="true"
+        [formControlName]="attributes.key"
+        [maxItems]="attributes.maxItems"
+        [placeHolder]="'+ ' + t(attributes.placeholder)"
+        [separatorKeyCodes]="attributes.separatorKeysCode ?? []"
+        [secondaryPlaceholder]="t(attributes.secondaryPlaceholder)"
+        [maxLength]="attributes.maxLength"
+        (blur)="updateOnBlur($event)"
+        (onAdd)="validateTag($event)"
+        (onRemove)="validateTag($event)"
+        [beValidating]="beValidationPending"
+        [footer]="t(attributes.patternInfo)">
+      </cmp-input-tag>
+    </form>
+  </div>
+</div>

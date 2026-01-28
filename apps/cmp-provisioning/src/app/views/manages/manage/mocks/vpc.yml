@@ -1,0 +1,280 @@
+kind: Template
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.TITLE
+  onDuplicate:
+    title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.DUPLICATE.TITLE
+    concatLabel: PROVISIONING_FILE.SHARED.PROVISIONING.DUPLICATE.CONCAT_LABEL
+  steps:
+    # Info VPC
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.TITLE
+      widget:
+        - layout: text
+          initializeOn:
+            - create
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.DESCRIPTION
+        - layout: text
+          initializeOn:
+            - edit
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.DESCRIPTION_ON_EDIT
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.VPC_NAME.LABEL
+              input:
+                key: name
+                type: text
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.VPC_NAME.PLACEHOLDER
+                minLength: 4
+                maxLength: 50
+                pattern:
+                  - pattern: '^[a-z\d-]{0,50}$'
+                  - startEndWith: "^(?!-).*[^-]$"
+                  - lowerCaseLetter: "[a-z]"
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.VPC_NAME.FILL_INFO
+                markAsCopyOnDuplicate: true
+                validationBE:
+                  verb: post
+                  service: deployment ## web
+                  url: /web/vpcs/validate?id={{ deploymentId }}
+                  body: provisioning
+                  filterErrorByKey: Name
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.VPC_NAME.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.VPC_NAME.ERRORS_MESSAGE.PATTERN
+                  startEndWith: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.VPC_NAME.ERRORS_MESSAGE.STARTENDWITH
+                  lowerCaseLetter: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.VPC_NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.VPC_NAME.ERRORS_MESSAGE.MINLENGTH
+                  alreadyExist: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.VPC_NAME.ERRORS_MESSAGE.ALREADY_EXIST
+            - summaryType: lengthWithLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.TAG.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.TAG.OPTIONAL_LABEL
+              input:
+                key: tag
+                type: tag
+                required: false
+                maxItems: 5
+                minLength: 4
+                maxLength: 20
+                separatorKeysCode:
+                  - 32
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER
+                secondaryPlaceholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER_2
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.TAG.FILL_INFO
+                pattern: '^[A-Za-z\d-]+$'
+                validationBE:
+                  verb: post
+                  service: deployment ## web
+                  url: /web/vpcs/validate
+                  body: provisioning
+                  filterErrorByKey: Tags
+                errors:
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.MINLENGTH
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.PROJECT.LABEL
+              input:
+                key: project
+                type: select
+                required: true
+                disabledOnEdit: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.PROJECT.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.PROJECT.PLACEHOLDER
+                selected: default
+                fallBackOnFirstNoDefault: true
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.PROJECT.FILL_INFO
+                datasource: projects
+                model:
+                  value: "{{ id }}"
+                  label: "{{ name }}"
+                  default: "{{ defaultProject }}"
+    # VPC position
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.POSITION.TITLE
+      widget:
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.POSITION.INFO_MESSAGE
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.POSITION.DESCRIPTION
+        - layout: tiles
+          datasource: regions
+          model:
+            summaryType: customLabel
+            customLabel: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SUMMARY_LABEL
+            shortLabel: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SHORT_LABEL
+            label: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.LABEL
+            input:
+              checked: false
+              value: "{{ value }}"
+              key: location
+              required: true
+              icon: "{{ flag }}"
+              disabled: "{{ unavailable }}"
+              disabledOnEdit: true
+    # Configuration VPC
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.CONFIGURATION.TITLE
+      widget:
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.CONFIGURATION.MESSAGE.DESCRIPTION
+          buttons:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.CONFIGURATION.MESSAGE.BUTTONS.INFO
+              kind: ghost
+              href: "{{KB_VpcInfo}}"
+        # tutti componenti visibili e istanziati solo in creazione
+        - layout: text
+          initializeOn:
+            - create
+          labels:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.CONFIGURATION.SUBNET.TITLE
+              weight: bold
+        - layout: form
+          initializeOn:
+            - create
+          datasource: "regions[location].autoConfig"
+          observe: location
+          observeValuePath: value
+          elements:
+            - summaryType: inputValue
+              label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.SPEC.SECTION.SUBNET_INFORMATION.FORM_FIELDS.SUBNET_NAME.LABEL
+              input:
+                key: nameSubnet
+                datasource: "context.subnetPreset[location]"
+                observe: location
+                observeValuePath: location
+                model:
+                  value: "{{ name }}"
+                hidden: false
+                type: text
+                disabled: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.CONFIGURATION.SUBNET.FORM_FIELDS.SUBNET_NAME.PLACEHOLDER
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.CONFIGURATION.SUBNET.FORM_FIELDS.SUBNET_NAME.FILL_INFO
+          # SECONDO FORM
+        - layout: text
+          initializeOn:
+            - create
+          labels:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.CONFIGURATION.SECURITY_GROUP.TITLE
+              weight: bold
+        - layout: form
+          initializeOn:
+            - create
+          elements:
+            - summaryType: inputValue
+              label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.SPEC.SECTION.SECURITY_GROUP_INFORMATION.FORM_FIELDS.SECURITY_GROUP_NAME.LABEL
+              input:
+                key: nameSG
+                datasource: "context.securityGroup[location]"
+                observe: location
+                observeValuePath: location
+                model:
+                  value: "{{ name }}"
+                required: true
+                hidden: false
+                type: text
+                disabled: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.CONFIGURATION.SECURITY_GROUP.FORM_FIELDS.SG_NAME.PLACEHOLDER
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.CONFIGURATION.SECURITY_GROUP.FORM_FIELDS.SG_NAME.FILL_INFO
+        # Checkbox default
+        - layout: form
+          elements:
+            - summaryType: optionLabel
+              input:
+                title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.DEFAULT_VPC.TITLE
+                key: defaultResource
+                type: checkbox
+                options:
+                  - value: "true"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.DEFAULT_VPC.RECAP_LABEL
+                datasource: "regions[location].defaultResource"
+                observe: location
+                observeValuePath: value
+                disabledOnEdit:
+                  whenValueIs: true
+                model:
+                  params:
+                    name: "{{ name }}"
+                  disabled: "{{ value }}"
+                  value: "{{ value }}"
+                  descriptionHidden: "{{ value }}"
+                label: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.DEFAULT_VPC.LABEL
+                description: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.DEFAULT_VPC.DESCRIPTION_EXIST_VPC
+        - layout: message
+          type: info
+          title: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.DEFAULT_VPC.MESSAGE_TITLE
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.SECTION.VPC_INFORMATION.FORM_FIELDS.DEFAULT_VPC.MESSAGE_DESCRIPTION
+          direction: vertical
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.MODALS_VPC.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.MODALS_VPC.CANCEL.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.MODALS_VPC.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.MODALS_VPC.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.MODALS_VPC.CANCEL_EDIT.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.MODALS_VPC.CANCEL_EDIT.PARAGRAPHS_1
+    duplicate:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.MODALS_VPC.CANCEL_DUPLICATION.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.MODALS_VPC.CANCEL_DUPLICATION.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.SPEC.MODALS_VPC.CANCEL_DUPLICATION.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.ACTION_MESSAGES.PENDING.MESSAGE
+      duplicate: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.ACTION_MESSAGES.DUPLICATE.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.ACTION_MESSAGES.EDIT.MESSAGE
+    buttons: >-
+      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.ACTION_MESSAGES.PENDING.GHOST_BUTTON

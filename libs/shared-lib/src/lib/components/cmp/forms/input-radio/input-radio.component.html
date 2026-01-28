@@ -1,0 +1,23 @@
+<cmp-input-wrap
+  [header]="showLabel ? (localizeLabel ? (label | transloco) : label) : ''"
+  [errorMessage]="errors | translocoError"
+  [marginBottom]="marginBottom">
+  <aru-input-choice
+    [type]="'radio'"
+    [disabled]="isDisabled"
+    [text]="text"
+    [textPlacement]="textPlacement"
+    [formControlName]="formControlName"
+    [name]="slotName"
+    [symbol]=""
+    [checked]="checked"
+    [id]="id"
+    [slotName]="slotName"
+    (aru-change)="updateChecked($event)">
+    @if (slotName) {
+      <div [slot]="slotName" style="margin-top: 4px">
+        <ng-content></ng-content>
+      </div>
+    }
+  </aru-input-choice>
+</cmp-input-wrap>

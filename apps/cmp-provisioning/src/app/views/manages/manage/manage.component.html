@@ -1,0 +1,45 @@
+@if (template) {
+  <aru-template-wizard
+    #templateWizard
+    [mode]="mode"
+    [template]="template"
+    [externalButtonSubmit]="true"
+    [typologyId]="typologyId"
+    (hasChanges)="hasChanges($event)"
+    (wizardData)="submitData($event)">
+  </aru-template-wizard>
+}
+
+<aru-stickybar-custom [childTemplate]="childTemplate">
+  <ng-template #childTemplate>
+    <aru-cart-custom
+      [unpay]="!this.manageController.hasCart"
+      [parsingMode]="this.manageController.getParsingMode"
+      [show]="this.manageController.isFullLoaded"
+      [data]="cartData"
+      [typologyId]="typologyId"
+      [enable]="manageValid"
+      [readTransloco]="'PROVISIONING_FILE'"
+      (cartCancel)="goBackToProvisioningPage()"
+      (cartConfirm)="templateWizard.submitWizardForm()">
+    </aru-cart-custom>
+  </ng-template>
+</aru-stickybar-custom>
+
+<ng-container *transloco="let t">
+  @if (template) {
+    <aru-custom-modal
+      #cancelCreationModal
+      [title]="t(template?.dismissGuardModal?.title)"
+      [btnStylePosition]="'d-flex justify-content-start'"
+      [btnDismissSkin]="'danger'"
+      [btnDismissLabel]="t(template?.dismissGuardModal?.confirmButton)"
+      [btnDismissCallBack]="dismissCallbackCancel.bind(this)"
+      [btnCloseLabel]="t('PROVISIONING_FILE.SHARED.MODAL.BTN_LABEL.CLOSE')">
+      <div
+        class="pb-2"
+        [innerHtml]="t(template?.dismissGuardModal?.paragraph1)"></div>
+      <div>{{ t(template?.dismissGuardModal?.paragraph2) }}</div>
+    </aru-custom-modal>
+  }
+</ng-container>

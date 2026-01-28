@@ -1,0 +1,19 @@
+<div *transloco="let t; read: 'SHELL_FILE'" class="not-available__wrapper">
+  <div>
+    <div class="not-available__title">
+      {{ t('NOT_AVAILABLE.TITLE') }}
+    </div>
+    <div class="not-available__description">
+      {{ t('NOT_AVAILABLE.DESCRIPTION') }}
+    </div>
+    <div class="not-available__button">
+      <aru-button-custom
+        [id]="'btn-not-availbale-go-to'"
+        [morningstar]="true"
+        [kind]="'outline'"
+        [text]="t('NOT_AVAILABLE.GO_TO_DASHBOARD')"
+        (handleClickSubmitEvent)="goToRoute()">
+      </aru-button-custom>
+    </div>
+  </div>
+</div>

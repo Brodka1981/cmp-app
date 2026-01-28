@@ -1,0 +1,12 @@
+<ng-container *transloco="let t">
+  @if (fieldset.data) {
+    <cmp-accordion-tree-graph
+      [accordionList]="fieldset.data"
+      [symbol]="fieldset.icon ? fieldset.icon : 'orders'"
+      [size]="fieldset.size ? fieldset.size : 'md'"
+      [noContentMessage]="fieldset.noContentMessage">
+    </cmp-accordion-tree-graph>
+  }
+  <!-- <ng-container *ngIf="fieldset.data">
+  </ng-container> -->
+</ng-container>

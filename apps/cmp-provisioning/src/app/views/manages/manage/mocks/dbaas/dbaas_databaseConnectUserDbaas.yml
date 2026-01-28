@@ -1,0 +1,109 @@
+kind: Template_Database_Connect_User
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.TITLE
+  widget:
+    - layout: paragraph
+      description: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.DESCRIPTION
+    - layout: paragraph
+      datasource: "database"
+      title:
+        label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.FORM_FIELDS.NAME_DATABASE
+      description: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.FORM_FIELDS.NAME_DATABASE_VALUE
+      model:
+        params:
+          name: "{{ name }}"
+    - layout: form
+      elements:
+        - summaryType: optionLabel
+          label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.FORM_FIELDS.USER.LABEL
+          input:
+            key: username
+            type: select #input-lookup
+            required: true
+            disabledOnEdit: true
+            attribute: "label"
+            placeholder: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.FORM_FIELDS.USER.PLACEHOLDER
+            options:
+              - value: ""
+                label: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.PROJECT.PLACEHOLDER
+#            selected: default
+            fallBackOnFirstNoDefault: true
+#            infoLabel: >-
+#              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.PROJECT.FILL_INFO
+            datasource: grantableUsers
+            model:
+              value: "{{ username }}"
+              label: "{{ username }}"
+#              default: "{{ defaultProject }}"
+        - summaryType: optionLabel
+          label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.FORM_FIELDS.PERMISSIONS.LABEL
+          input:
+            key: role
+            type: select #input-lookup
+            required: true
+            disabledOnEdit: true
+            attribute: "label"
+            placeholder: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.FORM_FIELDS.PERMISSIONS.PLACEHOLDER
+            options:
+              - value: ""
+                label: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.PROJECT.PLACEHOLDER
+#            selected: default
+            fallBackOnFirstNoDefault: true
+            #            infoLabel: >-
+            #              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.PROJECT.FILL_INFO
+            datasource: roles
+            model:
+              value: "{{ role }}"
+              label: "{{ role }}"
+      #              default: "{{ defaultProject }}"
+
+  button:
+    - label: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.BTN_CONFIRM
+      skin: "primary"
+    - label: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.BTN_CANCEL
+      skin: "primary"
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.CANCEL_CREATE.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.CANCEL_CREATE.BTN_CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.CANCEL_CREATE.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.ACTION_MESSAGES.PENDING.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_CONNECT_USER.ACTION_MESSAGES.EDIT.MESSAGE
+    buttons: >-
+      PROVISIONING_FILE.PROVISIONING.SERVER.ACTION_MESSAGES.PENDING.GHOST_BUTTON
+
+  services:
+    datasource:
+      verb: 'get'
+      service: 'deployment'
+      url: '/web/dbaas/projects/{{projectParentId}}/dbaas/{{deploymentParentId}}/databases/{{deploymentId}}/datasource'
+      #disabled: true
+    #    placeholders:
+    #      service: 'deployment'
+    #      verb: 'get'
+    #      url: '/web/servers/{{deploymentId}}'
+    #    edit:
+    #      service: 'deployment'
+    #      verb: 'put'
+    #      url: '/web/servers/{{deploymentId}}/name'
+    create:
+      service: 'deployment'
+      verb: 'post'
+      url: '/web/dbaas/projects/{{projectParentId}}/dbaas/{{deploymentParentId}}/databases/{{deploymentId}}/grants'

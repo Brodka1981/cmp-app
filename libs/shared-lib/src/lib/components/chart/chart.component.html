@@ -1,0 +1,24 @@
+<div class="position-relative mt-negative">
+    <aru-chart
+    class="chart"
+    [series]="chart.series"
+    [text]="chart.text"
+    [tooltip]="chart.tooltip"
+    [legend]="chart.legend"
+    [style]="chart.style">
+</aru-chart>
+</div>
+
+
+@if(legend.legend.length){
+<div class="legend-custom">
+    @for(legendObj of legend.legend; track legendObj){
+        <div class="d-flex justify-content-start">
+            <span [ngStyle]="{'background-color': legendObj.color}" class="circle"></span>
+            <span> {{legendObj.name | transloco}}  <strong> {{legendObj.value}} </strong> </span>
+        </div>
+    }
+    
+</div>
+
+}

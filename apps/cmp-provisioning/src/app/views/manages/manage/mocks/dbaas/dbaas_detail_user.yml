@@ -1,0 +1,103 @@
+kind: Template_ExternalDetailNested_User
+metadata:
+  version: v1
+externaDetailParent:
+  - dbaas
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.DETAIL.TITLE
+  details:
+    icon: >-
+      user-private
+    name: "{{ username }}"
+    elements:
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO_LIST_LABELS.CREATION_DATE
+        type: date
+        value: "{{ creationDate }}"
+    actions:
+      sectionTitle: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.DETAIL.ACTIONS.TITLE
+      btn:
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.DETAIL.ACTIONS.SET_PASSWORD
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAjVBMVEUAAAAAVaoAgL8AZswAgKokbbYAcaocccYSbbYRd7sPeMMUgMQVc70Ucr4Tc74TdL0UdL0Uc7wTdL4TcrwTdLwUc7wUdL4Tc7wVdL0Udb0UdLwTdLwVdL0Udb0UdL0Uc70UdL0UdLwVdL0UdL0UdL4Udb0UdL0UdL0UdL0UdL0UdL0UdL0UdL0UdL3///872ZX7AAAALXRSTlMAAwQFBgcJCQ4PERpJTmpscHN5hpGZnJ2ur7C4ubzIyczO09be4+vu9Pj5+v4uVz44AAAAAWJLR0QuVNMQhwAAAGZJREFUGNNjYCAesIirCSDz2WR05HUFkeQVdUUZZTWY4XwpHRVtYS1pGJ9ZUoefQ1lXiQuJz8CjqcqNylfgwsFnENPhY+DVkuOE8Zm0RFD4DKy6EkLIfAZGdV1daU5kR7NzceDzIwBY4ghZvrJGCQAAAABJRU5ErkJggg==
+          action:
+            type: manageContent
+            alias: editPasswordUser
+            manageParams:
+              manageMode: edit
+              typologyId: userDbaas
+              deploymentParentId: "{{ parentId }}"
+              projectParentId: "{{ projectParentId }}"
+              otherParams:
+                user: "{{ username }}"
+              enableCancelCreationModal: false
+              refreshDataExternalDetailNested: true
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.DETAIL.ACTIONS.DELETE
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAmFJREFUWEftVztsE0EQfbOXpKGABgpokEIBTWKqSICDS3QESEtSBEQBHaSPhCPRJ3RQINJAWpOEE6WxAYmKhAYKkGiggAIoaHB2h7k9O/HZ91krkSwkn2Sdbmfmzdt365k5Qp8v6nN+/H8EeLp0CFqPJyrneVtUqf7qRVVnBWziv/qxaDadmYBRwYh33ZWIOwH/3DKIbjvtjvk+Ba/uuPg6EbC7b+ifO4CMl4nghPOtdXped8JOdeJLpZPQ2wdB6hiUOQVD95rgn6FwI5GAwSNZH7U2xQsw6gPYfIU39JvWqx+TYhIJcC9yu+gc+qS8lmQCU8UtMMZcsZ38CO9po97170lTYEZkXgLTkQicfwA0LLv4I/dP2Qn5hBzWA+LTkN9h60v4DsPzcjCfdsamn4GpybIkvBsB0CJt1MqdwewXr1lzUF/psjnER9xSLs4BYH/yJogfRALRLQpqD9uh8uJbvs4EJOCJKLLaVOQqjJkVZSKFmBehVNwOzOYp2JMCkpAlYfQamMM7xQjIasyuFO03gfAs7O44Ohvpz0qFRDPPUK8KDAgMFBgo0GcFtH4r1S6whcgYX2rARKwOMMftnjexr3UgbEZ8+exRWzzWXn/ji8Vw5Fpq1vR5mYCWY/Y9N6N4gmeSoGsYlYa0YAkFtda0tNOPhGBFHq60E2xvVvnNyD9TAHnvdhFl2gVvJoF0r5HEtk3PrE9T8CYxNnNwlF2sCPicW9IUr5wJOZuA/RbYLjuP450cJDlGhspZ3whOozNfKB3HsC7I4FFwUoPkVTW8TXpR/ZLn70QgD2Qv9r4T+Afx5bUwhmrE6gAAAABJRU5ErkJggg==
+          action:
+            verb: delete
+            service: deployment
+            url: /web/dbaas/projects/{{projectParentId}}/dbaas/{{parentId}}/users/{{username}}
+            #            queryParams:
+            #              - deleteOnCascade
+            type: delete
+            alias: deleteUser
+            deploymentParentId: "{{ parentId }}"
+            condition:
+              value: "{{ grantedDatabasesCount }}"
+              modal:
+                title: PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.DBAAS_USER_TABLE.MODAL.DELETE.TITLE
+                widget:
+                  - layout: paragraph
+                    description: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.DBAAS_USER_TABLE.MODAL.DELETE.PARAGRAPH_INFO
+                    params:
+                      username: "{{ username }}"
+            modal:
+              button:
+                - label: PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.DBAAS_USER_TABLE.MODAL.DELETE.BUTTON_DELETE
+                  skin: danger
+                - label: SHARED.MODAL.BTN_LABEL.CANCEL
+                  skin: primary
+              title: PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.DBAAS_USER_TABLE.MODAL.DELETE.TITLE
+              keyword: true
+              widget:
+                - layout: paragraph
+                  description: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.DBAAS_USER_TABLE.MODAL.DELETE.PARAGRAPH
+                  listStyle: dots
+                  list: "{{ username }}"
+            messages: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.DBAAS_USER_TABLE.ACTION_MESSAGES.DELETE.MESSAGE
+            messagesNested: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.ACTION_MESSAGES.DELETE_NESTED.MESSAGE
+            param:
+              name: "{{ username }}"
+    #    costList:
+    #      labelCost: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.COSTS
+    #      valueCost: 0
+    #      currency: "EUR"
+    #      labelPricing: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.PRICING_LABEL
+    #      valuePricing:
+    #        "HOUR"
+    widget:
+      - layout: tabs
+        tabData:
+          - tabKey: user
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.DETAIL.TABS.DATABASE.TITLE
+            widget:
+              - layout: table
+                tableTemplateId: dbaasDetailUserDatabase
+                deploymentId: "{{ parentId }}"
+                projectId: "{{ projectParentId }}"
+                userName: "{{ username }}"
+
+  services:
+    deploymentData:
+      verb: 'get'
+      service: 'deployment'
+      url: '/web/dbaas/{{deploymentId}}/users/{{detailId}}'

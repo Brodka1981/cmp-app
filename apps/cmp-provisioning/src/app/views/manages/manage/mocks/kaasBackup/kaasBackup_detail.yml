@@ -1,0 +1,103 @@
+kind: Template_DeploymentDetail_KaasBackup
+metadata:
+  version: v1
+spec:
+  details:
+    icon: cloud-e-server-cloud-server-backup-agentless
+    name: "{{ deployment.name }}"
+    elements:
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.INFO_LIST_LABELS.PROJECT
+        type: text
+        value: "{{deployment.project.name}}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.INFO_LIST_LABELS.STATE
+        type: state
+        value: "{{deployment.state.name}}"
+        badge: "{{deployment.state.badge}}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.INFO_LIST_LABELS.ID
+        type: id
+        value: "{{deployment.deploymentId}}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.INFO_LIST_LABELS.TAGS
+        type: tag
+        value: "{{deployment.tag}}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.INFO_LIST_LABELS.CREATION_DATE
+        type: date
+        value: "{{deployment.creationDate}}"
+    costList:
+      labelCost: PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.INFO_LIST_LABELS.COSTS
+      valueCost: "{{deployment.totalPrice}}"
+      currency: "{{deployment.currency}}"
+      labelPricing: SHELL_FILE.CART.PRICING
+      valuePricing: "{{ deployment.pricing}}"
+    actions:
+      sectionTitle: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.ACTIONS.TITLE
+      btn:
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.ACTIONS.BUTTONS.RESTORE
+          icon: >-
+            data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzNfMjA1MCkiPgo8cGF0aCBkPSJNNi43NSA4LjI1SDNWNC41IiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0yMSAxMkMyMC45OTYzIDkuOTQ5MzkgMjAuMjkyNCA3Ljk2MTU0IDE5LjAwNDggNi4zNjU1MUMxNy43MTczIDQuNzY5NDggMTUuOTIzNCAzLjY2MDk5IDEzLjkxOTkgMy4yMjM1NEMxMS45MTY1IDIuNzg2MDkgOS44MjM4IDMuMDQ1OTEgNy45ODgxOCAzLjk1OTk5QzYuMTUyNTcgNC44NzQwNiA0LjY4NDE0IDYuMzg3NTkgMy44MjU5OSA4LjI1MDAxIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0xNy4yNSAxNS43NUgyMVYxOS41IiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxwYXRoIGQ9Ik0zIDEyQzMgMTQuMzg2OSAzLjk0ODIxIDE2LjY3NjEgNS42MzYwNCAxOC4zNjRDNy4zMjM4NyAyMC4wNTE4IDkuNjEzMDUgMjEgMTIgMjFDMTMuNzIyMSAyMC45OTkzIDE1LjQwNzggMjAuNTA0MiAxNi44NTY4IDE5LjU3MzVDMTguMzA1OCAxOC42NDI5IDE5LjQ1NzEgMTcuMzE1OCAyMC4xNzQgMTUuNzUiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF8zXzIwNTAiPgo8cmVjdCB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==
+          skin: primary
+          action:
+            verb: post
+            service: resource
+            url: "{{deployment.uri}}/restore"
+            type: restore
+            alias: restore
+            modal:
+              button:
+                - label: PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.MODAL.RESTORE.BUTTON_CONFIRM
+                  skin: primary
+                - label: PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.MODAL.RESTORE.BUTTON_CANCEL
+                  skin: primary
+              title: PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.MODAL.RESTORE.TITLE
+              widget:
+                - layout: paragraph
+                  description: PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.MODAL.RESTORE.PARAGRAPH
+            messages: PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.ACTION_MESSAGES.RESTORE.PENDING.MESSAGE
+            param:
+              backupName: "{{ deployment.name }}"
+              kaasName: "{{ deployment.kaas.name }}"
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.ACTIONS.BUTTONS.DELETE
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAmFJREFUWEftVztsE0EQfbOXpKGABgpokEIBTWKqSICDS3QESEtSBEQBHaSPhCPRJ3RQINJAWpOEE6WxAYmKhAYKkGiggAIoaHB2h7k9O/HZ91krkSwkn2Sdbmfmzdt365k5Qp8v6nN+/H8EeLp0CFqPJyrneVtUqf7qRVVnBWziv/qxaDadmYBRwYh33ZWIOwH/3DKIbjvtjvk+Ba/uuPg6EbC7b+ifO4CMl4nghPOtdXped8JOdeJLpZPQ2wdB6hiUOQVD95rgn6FwI5GAwSNZH7U2xQsw6gPYfIU39JvWqx+TYhIJcC9yu+gc+qS8lmQCU8UtMMZcsZ38CO9po97170lTYEZkXgLTkQicfwA0LLv4I/dP2Qn5hBzWA+LTkN9h60v4DsPzcjCfdsamn4GpybIkvBsB0CJt1MqdwewXr1lzUF/psjnER9xSLs4BYH/yJogfRALRLQpqD9uh8uJbvs4EJOCJKLLaVOQqjJkVZSKFmBehVNwOzOYp2JMCkpAlYfQamMM7xQjIasyuFO03gfAs7O44Ohvpz0qFRDPPUK8KDAgMFBgo0GcFtH4r1S6whcgYX2rARKwOMMftnjexr3UgbEZ8+exRWzzWXn/ji8Vw5Fpq1vR5mYCWY/Y9N6N4gmeSoGsYlYa0YAkFtda0tNOPhGBFHq60E2xvVvnNyD9TAHnvdhFl2gVvJoF0r5HEtk3PrE9T8CYxNnNwlF2sCPicW9IUr5wJOZuA/RbYLjuP450cJDlGhspZ3whOozNfKB3HsC7I4FFwUoPkVTW8TXpR/ZLn70QgD2Qv9r4T+Afx5bUwhmrE6gAAAABJRU5ErkJggg==
+          action:
+            verb: delete
+            service: resource
+            url: "{{deployment.uri}}"
+            type: delete
+            modal:
+              button:
+                - label: PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.MODAL.DELETE.BUTTON_DELETE
+                  skin: danger
+                - label: PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.MODAL.DELETE.BUTTON_CANCEL
+                  skin: primary
+              title: PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.MODAL.DELETE.TITLE
+              keyword: true
+              widget:
+                - layout: paragraph
+                  description: PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.MODAL.DELETE.PARAGRAPH
+                  listStyle: dots
+                  list: "{{ deployment.name }}"
+            messages: PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.ACTION_MESSAGES.DELETE.MESSAGE
+            param:
+              backupName: "{{ deployment.name }}"
+    widget:
+      - layout: tabs
+        tabData:
+          - tabKey: kaasBackup_activityLog
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.KAAS_BACKUP.DETAIL.ACTIVITY_LOG.TITLE
+            widget:
+              - layout: mfe
+                app: cmpAuditing
+                module: Component
+                component: Auditing
+                data:
+                  dataSection: "kaasBackup"
+                  deploymentId: "{{ deployment.deploymentId }}"

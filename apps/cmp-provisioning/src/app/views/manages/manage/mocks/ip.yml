@@ -1,0 +1,312 @@
+kind: Template
+metadata:
+  version: v1
+  type: IP
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.METADATA.TITLE
+  description: >-
+    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.METADATA.DESCRIPTION
+  icon: >-
+    data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACcAAAAnCAYAAACMo1E1AAAABHNCSVQICAgIfAhkiAAACYxJREFUWEetmA10l2UVwBn75ivRErXpNsaQSMcSAZMyrERF8wOkBDFJxCgN7EOY4pDPgYUFimFwxMkBUeSgHT2KYSfsVCpGuNThxsY2I2gqCk5xG9vo9/v3vv/z358NNug5557nPve5z733uc997nPfN6HL/6H17dv33ISEhJmHDx+2f5N+wa5du948UdEJJyIAo4aw/m7gciAJ+BA4GWjCwE30RVVVVVuPV8dxGZednX0RCu8CvoGnEumx5fCDqampKxsaGm6B9hNoXaE1078MLMTIP3fWyE4Zl5WVdWnXrl1noHQoBiSjrB78vvT09AdKS0s/CZX36dOne7du3abBMwNaGjyH6F+nX1RdXf1iR43skHH9+vW7urm5+V6UfUmP0NehqIi4WspY70Qaxzwa2sYY5YnQpgbx2JO+uaWl5Z3ExMQ5FRUVvz+WkUc1Licn53qMuAch2fQatR98LgYsjxeMET+DthhYwrx4q8b8jyDMQs5JyGkBr6KfX1lZ+UR7RrZpHEZNZIG373R6ZCTsDW7go+0JQvkN8C3HM48SX9Pa44uTrfC98C7AyOL4Na2My83Nzef41sCUA7SwsJp+Xnu747hT4TcOh2LUKPjPhn8f8BSb2Q68RIz9py1Dg1MpZC4L6ApUJiUl3VBeXl4S8rcyjt3f4dEgtBaFt2HUM20JxqgcjDGF3AgYcwb9QWMK3NubKl2Xw/dH8HZvq/EMz0PwnAbcSUj8pk3jSBGbkHcRMD40zJtXW1v7abgAnp8zb2w1YlAS+IvAFvBGQwAwrSSxuTzwqzUc5U2M1yLz1nY2q4HrmPsLxo1s0zhc/QGCe8CYFR4H3nwN5lLoszHiXvBx5jbG7raW/vv0faE1AfV6DZryP2X8SJBGzIm2EmSP5LYuhX4x89Mw+Gk23Af8XWifEK+nHGFcZmZmNrsrBfaxIEOGgQMHppBUK1l0arDAW9YEFJpooX8BPNlky7paFJ8G/QCQBK07cx6xx+stnQieG/CmgL8EPgtPva5sHPMv1n8ew88hzVRKi8YcHhrPeCXwPAvGhtbbB97L1wsqgnQ/4DG+A8yE/zlvK/hy5ovZ3FQS9jDwu4CRrGvB+EX0ys2j34chQ2pqaqpCPRi3HvqVjCcjb20r45hcweRNegThK8JFuhzButyzKggMM/CXxeazeOPC9dBvDjZt4l4Abmh0QeZ16PH9jTT0TEb3MmA19MnxnquAcAYwLLaiQLg7/oUBzdz54AM0FCFvkEbGhrs/inFr4B2jp1mWBn5PYORr6Pl6jOfOgb4V2Evcmcr+d6x5eXnd6+rqPjagWWCsRBtKP2LQg0UFGDib/n1gP7zeRm/xONY8H28cnjDnrYdvAL1ppoR1F4CbyK8BP4n4Gkx8lcZ4z/c5LSUlpXdZWVldxDgEf5vOt24biqw4Io2jvpDY2IzgnQwPAAr/ATyPM/cYCr7L2Orjd/BcRp/BBj6kfxL6FMAySqPGAunMvcHYC/UYcAswA1lLQn3YYQUzGN7ReO8PEeNQVAhhLlAIcX7MTm4HX4LiBczNNIWgII3dNshjzmO8ENRbbMJNhKcR0GBjdC3KNSLSUF5GZ7K1iFgIyybmr43Rpw71z4Y+J/TcqxDOBa6CaEaPNIz+lfHGgjvpZ9G/T7BG4iFG4VbogzBsKRubHhyvt/5AWlpaJqWUtzqUtw45V6gcKALK0Wd4hPPfRM6zxjP04aFxB1mUSk7ruWfPnoMxzO5iGnPeMPGNLJqAxzLx2Fehj4A2GugFPhTj/ula5pVRB88Ww4L+VTb1FvRJKPZ5LAo8tB55PoGRlpGRkU68GccN0NMTWDAIxr9BeBeC9Vq04QULQ/PUdHg0sIG+hXFPwMLAMsr3ythahqem19fXTxAHjC3pPuqW7VYgdeA9AGUtZPw2Rp8Xp3MHvGcBwxMwYAqIcVWMcQaxsfEtvQLtJoZngs9n9wX0VrQq249H/grNLF9nfoLmY++czbh7GJ4S+hHwXAwtE9z8qGfm6T3Wa7SpphQjHwx0m8hvhn6HntvAYBQTkzDOx1fjnqWTVs9cCow7wD8AvgYUwPfruN1+BF86fBXA6SjtxTifi/N2yOfNZ+5PygTUowG+OG5qDzLPkjcopVaBbtJzFnu92eUAHvtqGfr37//FQ4cOmdm3oGiD8wjydZgL7ENQZozSHzL3APAKMTcCefej8DbkPcF4YsgH/Wnwy5lbyZzFgwXG95B/AfgGPLdNXuOZsbd6fwKWvoLgrzC4O94jgReND4vC9YCJdRCwAt4fBzv9N+t7I3AMCl4IKoy9HiGKz965c+eu4Gnye8OXZY5hAv4yMi4JjY/ZxE/BTU8les6rvTEI7GvN9rELKAZ7scPd0PzassBcBJjXHmGNX1QPg5exLj9GwUPMTWKuWCWAMW18ucki+mZgFAdl0o02HOX37zNeHtqYSCoJCkh308h7mR9bLQTzpgAD1hLI4/1lYKBGemsnWJeFWjwa8F0aRI+uyM2eBz4RPAt8FZvxgyfaqGKyfEGCGCxE3uJoyYTVq1lo2WQCPD92oTge/q3CAW+kxeOtCLKe+1xwi3cw/hgvd4PWz5gCfOytgudB15gzof0DxRe2Id+6zvBaF+a+Vt8Q7Hg7k/7vWA2DF6JVw8DlKLOs0sDHg1s8HuVWFH5gM0Xi4ykDfw9Y5W13M/Q+edsw8hKO0xsbbci1YjZtvcUlioZH/AdOrjuDyerWR9kgjjdwikfMvNWux2UCN06jCqElY8Rw+ss0NPD2YuQZEq0aJzYVOYaJIXAePOUhwxHfrXjvOwh9SqEouKqt3wfs1D9I/QPFGtUT+AwwBm2WXZ+hNDXwWEJjY+PJu3fvlifa0DWS+ee82bTr0dXqL0B7H9XTkeCV96jycXVNKBHDjDe/6JvY5RmMvWFD4PMjJxu8FqgE385bvTk5ObmY8ZUc/RpizY+hSMNjvjy+xWmAVch9sYaLt/s7AqV+XF8HlLBwWLiQ1DKQXX4ZpTV8AB/z9xZyfFUiH0jIif5H8bsE4waziSeh+/1xRDvqvxLcXmIiRcgaBETrsrYEdYaG1yypbkRuq5Kpw56T0VI7uCBWFAXh49wZQ+J5kXk7srwAXTiBweRU3+022zF/gbHLa1hpkeiH9BXE3+bjNc5qh7UvAN7ycbGJu9PHGi5AqCnAN9bK5ESa+e8UDPM3mu/nUdsxPReu5jj8j+I/YF+A421WyH/HsEs7IqDDximMIz6V9GCyPK7GP+MkjvK9ji7+L3wmdhWBGkKrAAAAAElFTkSuQmCC
+  button: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.METADATA.BTN
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.TITLE
+  steps:
+    # Info IP
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.TITLE
+      widget:
+        - layout: text
+          initializeOn:
+            - create
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.DESCRIPTION
+        - layout: text
+          initializeOn:
+            - edit
+          labels:
+            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.DESCRIPTION_ON_EDIT
+        - layout: form
+          elements:
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.NAME_IP.LABEL
+              input:
+                key: name
+                type: text
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.NAME_IP.PLACEHOLDER
+                minLength: 4
+                maxLength: 50
+                pattern:
+                  - pattern: '^[a-z\d-]{0,50}$'
+                  - startEndWith: "^(?!-).*[^-]$"
+                  - lowerCaseLetter: "[a-z]"
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.NAME_IP.FILL_INFO
+                markAsCopyOnDuplicate: true
+                # validationBE:
+                #   verb: get
+                #   service: deployment
+                #   url: /api/v1/user/deployments/validate-resource-name
+                #   queryParams:
+                #     - name
+                #     - typologyId
+                #   paramsToAddOnEdit:
+                #     - id
+
+                #REFACTOR TO-BE:
+                validationBE:
+                  verb: post
+                  service: deployment ## web
+                  url: /web/elasticIps/validate?id={{ deploymentId }}
+                  body: provisioning
+                  filterErrorByKey: Name
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.NAME_IP.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.NAME_IP.ERRORS_MESSAGE.PATTERN
+                  startEndWith: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.NAME_IP.ERRORS_MESSAGE.STARTENDWITH
+                  lowerCaseLetter: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.NAME_IP.ERRORS_MESSAGE.LOWERCASELETTER
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.NAME_IP.ERRORS_MESSAGE.MINLENGTH
+                  alreadyExist: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.NAME_IP.ERRORS_MESSAGE.ALREADY_EXIST
+            - summaryType: lengthWithLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.TAG.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.TAG.OPTIONAL_LABEL
+              input:
+                key: tag
+                type: tag
+                required: false
+                maxItems: 5
+                minLength: 4
+                maxLength: 20
+                separatorKeysCode:
+                  - 32
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.TAG.PLACEHOLDER
+                secondaryPlaceholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.TAG.PLACEHOLDER_2
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.TAG.FILL_INFO
+                pattern: '^[A-Za-z\d-]+$'
+                # validationBE:
+                #   verb: get
+                #   service: deployment
+                #   url: /api/v1/user/deployments/validate-deployment-tag-names
+                #   queryParams:
+                #     - tag
+
+                #REFACTOR TO-BE:
+                validationBE:
+                  verb: post
+                  service: deployment ## web
+                  url: /web/elasticIps/validate
+                  body: provisioning
+                  filterErrorByKey: Tags
+
+                errors:
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.TAG.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.TAG.ERRORS_MESSAGE.MINLENGTH
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.PROJECT.LABEL
+              input:
+                key: project
+                type: select
+                required: true
+                disabledOnEdit: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.PROJECT.PLACEHOLDER
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.PROJECT.PLACEHOLDER
+                selected: default
+                fallBackOnFirstNoDefault: true
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.INFORMATION_IP.FORM_FIELDS.PROJECT.FILL_INFO
+                datasource: projects
+                model:
+                  value: "{{ id }}"
+                  label: "{{ name }}"
+                  default: "{{ defaultProject }}"
+    # IP Position
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.POSITION.TITLE
+      widget:
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.POSITION.INFO_MESSAGE
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.POSITION.DESCRIPTION
+        - layout: tiles
+          datasource: regions
+          onCart: true
+          model:
+            summaryType: customLabel
+            customLabel: "PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SUMMARY_LABEL"
+            shortLabel: "PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SHORT_LABEL"
+            label: "PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.LABEL"
+            input:
+              checked: false
+              value: "{{ value }}"
+              key: location
+              required: true
+              icon: "{{ flag }}"
+              disabled: "{{ unavailable }}"
+              disabledOnEdit: true
+    # IP Configuration
+    #  - title: >-
+    #    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.IP_CONFIGURATION.TITLE
+    #  widget:
+    #    - layout: containerCard
+    #      classData: col-md-12 p-0
+    #      data:
+    #        - id: block_networking
+    #          title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.IP_CONFIGURATION.VPC.BOX_INFO.TITLE
+    #          bodyCustom:
+    #            description: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.IP_CONFIGURATION.VPC.BOX_INFO.ROW_1
+    #            rowsDescription:
+    #              - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.IP_CONFIGURATION.VPC.BOX_INFO.ROW_2
+    #                class: text-gray
+    #          icon: web
+    #          hasInfo: link-external
+    #          hasFooter: false
+    #          infoClick:
+    #            external: false
+    #            type: typology
+    #            typologyId: vpc
+    #            openTarget: _blank
+    #    - layout: paragraph
+    #      title:
+    #        label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.IP_CONFIGURATION.VPC.PARAGRAPH.TITLE
+    #      description: >-
+    #        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.IP_CONFIGURATION.VPC.PARAGRAPH.DESCRIPTION
+    #    - layout: form
+    #      elements:
+    #        - summaryType: optionLabel
+    #          label: >-
+    #            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.IP_CONFIGURATION.VPC.LABEL
+    #          input:
+    #            api:
+    # verb: get
+    # service: deployment
+    # url: "/api/v1/user/deployments/typology/vpc/location/{{ location }}/names?justActive=true"
+    # REFACATORING-TO-BE:
+    #              verb: get
+    #              service: deployment #web
+    #              url: /web/vpcs/select?field=name&JustActive=true&Location={{ location }}
+    #            model:
+    #              value: "{{ key }}"
+    #              label: "{{ name }}"
+    #            selected: default
+    #            observe:
+    #              - observeKey: location
+    #              - observeKey: refresh_vpc
+    #            onInit: true
+    #            disabledOnEdit: true
+    #            key: vpc
+    #            type: select
+    #            required: true
+    #            placeholder: >-
+    #              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.IP_CONFIGURATION.VPC.PLACEHOLDER
+    #            infoLabel: >-
+    #              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.IP_CONFIGURATION.VPC.FILL_INFO
+    #            prefillRules:
+    #              duplicable: false
+    #    - layout: button
+    #      initializeOn:
+    #        - create
+    #        - duplicate
+    #      buttons:
+    #        - label: >-
+    #            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.IP_CONFIGURATION.VPC.BUTTONS.CREATE
+    #          kind: ghost
+    #          skin: primary
+    #          contentEnd:
+    #            symbol: "link-external"
+    #          action:
+    #            type: create
+    #            typologyId: vpc
+    #            openTarget: _blank
+    #            skipOPA: true
+    #        - label: >-
+    #            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.IP_CONFIGURATION.VPC.BUTTONS.REFRESH
+    #          kind: ghost
+    #          skin: secondary
+    #          contentStart:
+    #            symbol: "update"
+    #          action:
+    #            type: refresh
+    #            widgetTarget: vpc
+    #            skipOPA: true
+    # Pricing Plan
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.PRICING_PLAN.TITLE
+      widget:
+        - layout: cards
+          observe: location
+          onInit: true
+          onCart: true
+          api:
+            # verb: get
+            # service: deployment
+            # url: "/api/v1/user/deployments/product/{{ wrapperId }}/product-plan"
+            # ecommerce: true
+
+            #RECATOR TO-BE:
+            verb: get
+            service: deployment
+            url: /web/elasticIps/ecommerce/plans?resource={{ provisioning }}
+            model:
+              summaryType: label
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.PRICING_PLAN.RATE.{{ name }}
+              price:
+                current:
+                  label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.SECTION.PRICING_PLAN.PRICE.{{ name }}
+                  value: "{{ price }}"
+                  currency: "{{ currency }}"
+                oldValue:
+                  label: "PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.PRICING_PLAN.RATE.MONTHLY_PROJECTION"
+                  value: "{{ monthlyProjection }}"
+                  currency: "{{ currency }}"
+              input:
+                value: "{{ name }}"
+                key: price
+                required: true
+                checked: "{{ default }}"
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.MODALS_IP.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.MODALS_IP.CANCEL.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.MODALS_IP.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.MODALS_IP.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.MODALS_IP.CANCEL_EDIT.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.SPEC.MODALS_IP.CANCEL_EDIT.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.ACTION_MESSAGES.PENDING.MESSAGE
+      duplicate: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.ACTION_MESSAGES.DUPLICATE.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.ELASTIC.ACTION_MESSAGES.EDIT.MESSAGE

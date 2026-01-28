@@ -1,0 +1,11 @@
+<div class="row">
+  <aru-billing-wallet-card [wallet]="wallet" class="col-sm-6 col-xs-12 pb-4">
+  </aru-billing-wallet-card>
+
+  @if (wallet && !(wallet.userType === 'ONLINE' && wallet.limit === 0)) {
+    <aru-billing-wallet-switch-card
+      [wallet]="wallet"
+      class="col-sm-6 col-xs-12 pb-4">
+    </aru-billing-wallet-switch-card>
+  }
+</div>

@@ -1,0 +1,97 @@
+<div class="d-flex justify-content-between" *transloco="let t">
+  <div class="width100">
+    <aru-list-action
+      [title]="title"
+      [text]="text"
+      [labelTag]="labelTag"
+      [separatorButtons]="separatorButtons"
+      [tagSkin]="tagSkin"
+      [disabledCheckbox]="disabledCheckbox"
+      [indeterminateCheckbox]="indeterminateCheckbox"
+      [hasCheckbox]="hasCheckbox"
+      [buttons]="buttons"
+      [hasButtons]="hasButtons"
+      [cost]="cost"
+      [hasTag]="hasTag">
+      <div class="container-columns">
+        <div class="left-column">
+          <aru-stack>
+            <aru-text
+              [text]="
+                (leftTextPrefix || leftTextPrefix === 0
+                  ? minDigitsPriceLeftPrefix || maxDigitsPriceLeftPrefix
+                    ? (leftTextPrefix
+                      | currencyFormat
+                        : leftCurrency
+                        : minDigitsPriceLeftPrefix
+                        : maxDigitsPriceLeftPrefix)
+                    : t(leftTextPrefix)
+                  : '') +
+                (leftPrefixSeparator ? leftPrefixSeparator : '') +
+                (leftText || leftText === 0
+                  ? minDigitsPriceLeft || maxDigitsPriceLeft
+                    ? (leftText
+                      | currencyFormat
+                        : leftCurrency
+                        : minDigitsPriceLeft
+                        : maxDigitsPriceLeft)
+                    : t(leftText)
+                  : '') +
+                (leftSuffixSeparator ? leftSuffixSeparator : '') +
+                (leftTextSuffix || leftTextSuffix === 0
+                  ? minDigitsPriceLeftSuffix || maxDigitsPriceLeftSuffix
+                    ? (leftTextSuffix
+                      | currencyFormat
+                        : leftCurrency
+                        : minDigitsPriceLeftSuffix
+                        : maxDigitsPriceLeftSuffix)
+                    : t(leftTextSuffix)
+                  : '')
+              "
+              alignX="start"
+              [ngClass]="colorLeft + ' ' + leftTextWeigh">
+            </aru-text>
+          </aru-stack>
+        </div>
+
+        <div class="right-column">
+          <aru-text
+            [text]="
+              (rightTextPrefix || rightTextPrefix === 0
+                ? minDigitsPriceRightPrefix || maxDigitsPriceRightPrefix
+                  ? (rightTextPrefix
+                    | currencyFormat
+                      : rightCurrency
+                      : minDigitsPriceRightPrefix
+                      : maxDigitsPriceRightPrefix)
+                  : t(rightTextPrefix)
+                : '') +
+              (rightPrefixSeparator ? rightPrefixSeparator : '') +
+              (rightText || rightText === 0
+                ? minDigitsPriceRight || maxDigitsPriceRight
+                  ? (rightText
+                    | currencyFormat
+                      : rightCurrency
+                      : minDigitsPriceRight
+                      : maxDigitsPriceRight)
+                  : t(rightText)
+                : '') +
+              (rightSuffixSeparator ? rightSuffixSeparator : '') +
+              (rightTextSuffix || rightTextSuffix === 0
+                ? minDigitsPriceRightSuffix || maxDigitsPriceRightSuffix
+                  ? (rightTextSuffix
+                    | currencyFormat
+                      : rightCurrency
+                      : minDigitsPriceRightSuffix
+                      : maxDigitsPriceRightSuffix)
+                  : t(rightTextSuffix)
+                : '')
+            "
+            alignX="end"
+            [ngClass]="colorRight + ' ' + rightTextWeigh">
+          </aru-text>
+        </div>
+      </div>
+    </aru-list-action>
+  </div>
+</div>

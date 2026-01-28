@@ -1,0 +1,272 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "MCI": {
+        "LIST": {
+           "HEADER": {
+            "TITLE": "Metal Cloud Infrastructure",
+            "BTN": "Configure Metal Cloud Infrastructure",
+            "CARDS": {
+              "TITLE": "You might like"
+            }
+           },
+           "EMPTY_TEMPLATE_TABLE": {
+            "ROW_1": "Configure new Metal Cloud Infrastructure",
+            "BTN": "Configure Metal Cloud Infrastructure",
+            "ROW_2": "Create your first Metal Cloud Infrastructure and customize it with the services on offer."
+           },
+           "TEMPLATE_TABLE": {
+            "COLUMN": {
+              "NAME": "Name",
+              "SERVICES_NUMBER": "Number of services",
+              "STATUS": "Status",
+              "CREATION_DATE": "Date activated",
+              "DUE_DATE": "Expiry date"
+            },
+            "MORE_ACTION": {
+              "DELETE": "Delete",
+              "MANAGE": "Manage MCI",
+              "MODIFY_NAME": "Edit name"
+            },
+            "TOOLTIP": "Insufficient credit"
+           },
+           "CARDS": {
+            "TITLE": "You might like"
+           },
+           "MODALS": {
+            "DELETE": {
+              "TITLE": "Delete MCI",
+              "PARAGRAPH": "The following MCI will be permanently deleted:",
+              "ELEMENT": "{{elementName}}",
+              "DISCLAIMER": "This action cannot be undone.",
+              "CONFIRM_ELIMINATION": "Enter the keyword to confirm: ",
+              "KEYWORD": "DELETE",
+              "PLACEHOLDER_CONFIRM_ELIMINATION": "Enter text",
+              "BUTTON_DELETE": "Delete MCI",
+              "BANNER": "When the MCI is deleted, the encryption keys stored in it will also be removed. Please note that we do not check for active keys; they will stop working when the MCI is deleted."
+            },
+            "MULTIPLE_DELETE": {
+              "TITLE": "Delete MCI",
+              "ELEMENT": "{{elementName}}",
+              "DISCLAIMER": "This action cannot be undone.",
+              "KEYWORD": "DELETE MCI",
+              "PLACEHOLDER_CONFIRM_ELIMINATION": "Enter text",
+              "BUTTON_DELETE": "Delete MCI"
+            }
+           },
+           "ACTION_MESSAGES": {
+            "PENDING": {
+              "MESSAGE": "The creation of MCI {{name}} has been successfully submitted.",
+              "ERROR": "MCI {{name}} could not be created."
+            },
+            "EDIT": {
+              "MESSAGE": "MCI {{name}} is in the process of being edited.",
+              "ERROR": "MCI {{name}} could not be edited."
+            },
+            "DELETE": {
+              "MESSAGE": "MCI {{name}} is in the process of being deleted.",
+              "ERROR": "MCI {{name}} could not be deleted."
+            }
+           }
+        },
+        "DETAILS": {
+           "TITLE": "MCI details",
+           "STATE": "Status",
+           "SERVICES_NUMBER": "Number of services",
+           "LOCATION": "Location",
+           "CREATION_DATE": "Date activated",
+           "ACTIONS": {
+            "TITLE": "Actions",
+            "BTN": {
+              "RENEW": "Renew now",
+              "UPGRADE": "Upgrade",
+              "RENAME": "Edit MCI name"
+            }
+           },
+           "COSTS": "Cost per month",
+           "EXPIRATION_DATE": "Expiry",
+           "TOGGLE": {
+            "TRUE": "Automatic renewal enabled",
+            "FALSE": "Automatic renewal disabled",
+            "DESCRIPTION": "When the service expires, it will be automatically renewed for the period selected."
+           },
+           "TABS": {
+            "SERVICES": {
+              "TITLE": "Services"
+            }
+           },
+           "TEMPLATE_TABLE": {
+            "COLUMN": {
+              "NAME": "Service name",
+              "TYPE": "Type",
+              "STATUS": "Status"
+            },
+            "MORE_ACTION": {
+              "DELETE": "Delete",
+              "MANAGE": "Manage service",
+              "MODIFY_NAME": "Edit name"
+            }
+           },
+           "MODALS": {
+            "RENEW": {
+              "TITLE": "Enable automatic renewal",
+              "PARAGRAPH": "Choose the renewal frequency and payment method",
+              "CONFIRM_BTN": "Renew",
+              "CANCEL_BTN": "Cancel",
+              "RENEWAL_DURATION_DESCRIPTION": "Renewal frequency",
+              "PAYMENT_METHOD_DESCRIPTION": "Payment method",
+              "NO_PAYMENT_METHOD": "<b>No method selected</b></br>You can add a payment method from your <a href={{text1}} target='blank'>customer area</a>",
+              "SELECT_PLACEHOLDER": "Select",
+              "SUCCESS_MESSAGE": "Automatic renewal enabled",
+              "BANNER": {
+                "TITLE": "You are enabling automatic renewal.",
+                "DESCRIPTION": "You can change your payment method and billing frequency preferences at any time from the management tabs of each individual service."
+              }
+            },
+            "INFO_RENEW": {
+              "TITLE": "Automatic renewal",
+              "PARAGRAPH_1": "Automatic renewal of services can be managed in the customer area.",
+              "PARAGRAPH_2": "Sign in to your customer area to enable or disable automatic renewal of your services.",
+              "CANCEL_BTN": "Close"
+            },
+            "UPGRADE": {
+              "TITLE": "Upgrade",
+              "PARAGRAPH_1": "To proceed with the upgrade, you must open a ticket with Aruba Support, specifying your requirements in detail.",
+              "INFO_BTN": "Go to dedicated website"
+            },
+            "DISABLE_RENEW": {
+              "TITLE_DISABLE": "Disable automatic renewal",
+              "PARAGRAPH_DISABLE_1": "Do you want to disable automatic renewal?",
+              "PARAGRAPH_DISABLE_2": "When it expires on {{date}}, the service will not be automatically renewed.",
+              "TITLE": "Disable automatic renewal",
+              "PARAGRAPH_1": "Automatic renewal is enabled on this service and linked to the following payment method: <b>{{value}}</b>",
+              "PARAGRAPH_2": "With automatic renewals of services, payments are made using the selected method. We remind you that, details of your credit card or PayPal account <b> are not saved </b> by Aruba, but rather by the payment service: <b>Banca Sella</b> (when using credit card) or <b> PayPal</b>.",
+              "TITLE_BANNER": "You are disabling automatic renewal.",
+              "INFO_BANNER": "The payment service provider returns tokens to Aruba with the payment data in encrypted form, allowing credit card and PayPal transactions to be handled in complete security, as the tokens would be unusable by third parties. \n All communication between Aruba and the payment service providers takes place on an HTTPS encrypted channel.",
+              "PARAGRAPH_3": "<b>Do you really want to disable automatic renewal?</b>",
+              "PARAGRAPH_4": "Please note that on the next renewal date, {{date}}, the service will NOT be renewed automatically.",
+              "CONFIRM_BUTTON": "Disable renewal\n",
+              "CANCEL_BUTTON": "Cancel",
+              "SUCCESS_MESSAGE": "Automatic renewal disabled"
+            },
+            "CHANGE_NAME": {
+              "TITLE": "Edit name",
+              "TITLE_ON_EDIT": "Edit name",
+              "PARAGRAPH": "Enter name",
+              "PATTERN_INFO": "The service name must contain between one and 50 alphanumeric characters. The following special characters are permitted: .,;:?!@#$%^&*\\_~'()-/+",
+              "INPUT": {
+                "TITLE": "Enter name",
+                "PLACEHOLDER": "MCI_name",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "This field is required.",
+                  "PATTERN": "Forbidden character entered. </br>The following special characters are permitted: .,;:?!@#$%^&*\\_~'()-/+",
+                  "STARTENDWITH": "The \"{{character}}\" symbol cannot be used at the beginning or end of the name.",
+                  "LOWERCASELETTER": "The name entered must contain at least one lower case letter.",
+                  "MINLENGTH": "Enter a name with at least {{minLength}} characters.",
+                  "ALREADY_EXIST": "The name you entered already exists. Please use a different one."
+                }
+              },
+              "BTN_CONFIRM_ON_EDIT": "Edit name",
+              "BTN_CANCEL": "Cancel",
+              "CANCEL_EDIT": {
+                "TITLE": "Cancel editing name",
+                "PARAGRAPHS_1": "Data entered will be deleted and can no longer be recovered.",
+                "BTN_CONFIRM": "Cancel changes"
+              },
+              "ACTION_MESSAGES": {
+                "EDIT": {
+                  "MESSAGE": "MCI name is in the process of being edited."
+                },
+                "DUPLICATE": {
+                  "GHOST_BUTTON": "See details"
+                },
+                "PENDING": {
+                  "MESSAGE": "MCI name is in the process of being edited.",
+                  "ERROR_MESSAGE": "MCI name could not be edited.",
+                  "GHOST_BUTTON": "See details"
+                }
+              }
+            }
+           },
+           "BANNER_GUIDE": {
+            "BTN": "Read the guide"
+           }
+        },
+        "UP_SELLING": {
+           "DESCRIPTION": {
+            "USECASE": "In the guides section of our website, you’ll find instructions and useful information to help you use the site and our services effectively. We offer organized and accessible information on a variety of topics, providing you with a self-service support resource to enhance your user experience."
+           },
+           "TITLE": {
+            "USECASE": "Guide"
+           },
+           "BTN": {
+            "CONFIG": {
+              "USECASE": "See guide"
+            }
+           }
+        }
+      },
+      "MCI_FAMILIES": {
+        "HEADER": {
+           "TITLE": "Add Metal Cloud Infrastructure"
+        },
+        "MESSAGE": {
+           "DESCRIPTION": "All servers have <b>1Gb/sec unlimited traffic</b> connectivity and are located in the same <b>Bergamo</b> location"
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+           "ROW_1": "No item found"
+        },
+        "TABLE": {
+           "SEARCH_PLACEHOLDER": "Search",
+           "COLUMN": {
+            "SERVER_NAME": "Server model",
+            "NODENUMBER": "N. of nodes",
+            "PROCESSOR": "CPU/GPU",
+            "RAM": "RAM",
+            "HDD": "Disks",
+            "FIREWALL_NAME": "Firewall model",
+            "PRICE": "Price",
+            "PACK": "Package"
+           },
+           "REFACTOR_VALUE": {
+            "RAM_VALUE": "{{ram}} GB",
+            "RAM_VALUE_FROM": "from {{ramFrom}} GB",
+            "RAM_VALUE_TO": "from {{ramFrom}} GB to {{ramTo}} GB",
+            "HDD_VALUE": "{{hdd}} GB",
+            "HDD_VALUE_FROM": "from {{hddFrom}} GB",
+            "HDD_VALUE_TO": "from {{hddFrom}} GB to {{hddTo}} GB",
+            "PRICE_VALUE": "€ {{price}}",
+            "PRICE_VALUE_FROM": "From € {{price}}",
+            "SETUP_PRICE_VALUE": "Setup: €{{setupFeePrice}}"
+           },
+           "MORE_ACTION": {
+            "CONFIGURE": "Configure"
+           }
+        },
+        "MULTIPLE_ACTION": {
+           "MOVE_RESOURCE": "Move resources ({{length}} items)",
+           "XLS": "Export XLS ({{length}} items)"
+        }
+      },
+      "LAYOUT": {
+        "CATEGORIES": {
+           "METALCLOUDINFRASTRUCTURE": "Metal Cloud Infrastructure"
+        },
+        "CARD": {
+           "TITLE": {
+            "MCI": "Metal Cloud Infrastructure"
+           },
+           "DESCRIPTION": {
+            "MCI": "Private Cloud solution with Proxmox technology, based on a hyperconverged infrastructure of physical servers, for dedicated computing power and advanced security."
+           },
+           "BUTTONS": {
+            "FIRST": {
+              "MCI": "Go to Metal Cloud Infrastructure"
+            }
+           }
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,521 @@
+{
+    "_id": {
+      "$oid": "8090ae193d72a7d8fd12224f"
+    },
+    "entity": "outboundRule",
+    "api": {
+      "verb": "get",
+      "service": "deployment",
+      "endpoint": "/web/outboundRules/search?filter=securityGroup:eq({uri})",
+      "parameters": {
+        "filters": [],
+        "limit": 8,
+        "orders": [
+          {
+            "prop": "creationdate",
+            "dir": "desc"
+          }
+        ],
+        "page": 0,
+        "search": "",
+        "dataLimits": [
+          {
+            "name": "8",
+            "Value": 8
+          },
+          {
+            "name": "15",
+            "Value": 15
+          },
+          {
+            "name": "25",
+            "Value": 25
+          },
+          {
+            "name": "50",
+            "Value": 50
+          }
+        ]
+      }
+    },
+    "filters": {
+      "data": [
+        {
+          "key": "protocol",
+          "name": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.PROTOCOL",
+          "path": "properties.protocol",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/outboundRules/select?field=protocol&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true,
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.REFACTOR_VALUE"
+        },
+        {
+          "key": "port",
+          "name": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.PORT",
+          "path": "properties.port.type",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/outboundRules/select?field=port&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "target",
+          "name": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.TYPE",
+          "path": "properties.destination.type",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/outboundRules/select?field=destination&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "target.value",
+          "name": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.DESTINATION",
+          "path": "destinationValue",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/outboundRules/select?field=destinationValue&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "status",
+          "name": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.STATUS",
+          "path": "state.name",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/outboundRules/select?field=status&ParentUri={uri}",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true,
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+        },
+        {
+          "key": "creationDate",
+          "name": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.DATE",
+          "path": "creationDate",
+          "type": "datetime",
+          "nameTranslate": true,
+          "filter_type": "calendar",
+          "filter_function": "between",
+          "filter_options": {
+            "items": {
+              "endPoint": null,
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.CALENDAR_PLACEHOLDER",
+            "state": "default",
+            "singleDatePicker": false,
+            "isDisabled": false
+          },
+          "readFE": true
+        }
+      ],
+      "search": {
+        "keys": [
+          "name"
+        ],
+        "name": "FILTER_TABLE.SEARCH_PLACEHOLDER_SG"
+      },
+      "buttons": [],
+      "manageColumns": true,
+      "selectionType": "none"
+    },
+    "multipleActions": [
+      {
+        "name": "PROJECT.DETAIL.RESOURCES.TABLE.MULTIPLE_ACTION.XLS",
+        "key": "export",
+        "endpoint": "/api/v1/user/deployments/typology/sg_exit_rules/export-deployments",
+        "service": "deployment",
+        "verb": "get",
+        "tame": null,
+        "disabled": false,
+        "opaPropertyName": null
+      }
+    ],
+    "excelOptions": {
+      "rows": [
+        {
+          "id": 1,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_ROLE_OUT_FILTERED",
+          "nameTranslate": true,
+          "checked": false
+        },
+        {
+          "id": 2,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_ROLE_OUT_SELECTED",
+          "nameTranslate": true,
+          "checked": false
+        },
+        {
+          "id": 3,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_ROLE_OUT_ALL",
+          "nameTranslate": true,
+          "checked": true
+        }
+      ],
+      "colums": [
+        {
+          "id": 4,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_SHOW_COLUMNS",
+          "nameTranslate": true,
+          "checked": false
+        },
+        {
+          "id": 5,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_ALL_COLUMNS",
+          "nameTranslate": true,
+          "checked": true
+        }
+      ]
+    },
+    "actions": [
+      {
+        "name": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.MORE_ACTION.DELETE",
+        "key": "delete",
+        "endpoint": "{uri}",
+        "service": "resource",
+        "verb": "delete",
+        "toast": {
+          "button": "PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.ACTION_MESSAGES.DELETE.GHOST_BUTTON",
+          "message": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.RULES.EXIT.ACTION_MESSAGES.DELETE.MESSAGE"
+        }
+      }
+    ],
+    "columns": [
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.NAME",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": true,
+        "frozenRight": false,
+        "key": "name",
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": true
+        },
+        "tags": [],
+        "more": [],
+        "sortFieldKey": "name"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.PROTOCOL",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "properties.protocol",
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.REFACTOR_VALUE"
+        },
+        "sortFieldKey": "protocol"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.PORT",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "properties.port.type",
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "sortFieldKey": "port"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.RANGE_PORT",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozeRight": false,
+        "key": "properties.port.range.min",
+        "sort": true,
+        "type": "concatString",
+        "show": {
+          "value": false,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {
+          "concatString": [
+            "properties.port.range.min",
+            "properties.port.range.max"
+          ],
+          "concatStringSeparator": "-"
+        },
+        "sortFieldKey": "port.range"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.TYPE",
+        "flexGrow": 2,
+        "width": 180,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "properties.destination.type",
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "sortFieldKey": "target.type"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.DESTINATION",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "properties.destinationValue",
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "sortFieldKey": "target.value"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.STATUS",
+        "flexGrow": 2,
+        "width": 200,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "state.name",
+        "sort": true,
+        "type": "state",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "optionsType": {
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE",
+          "state": {
+            "skin": "state.badge",
+            "text": "state.name"
+          }
+        },
+        "sortFieldKey": "status"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.COLUMN.DATE",
+        "flexGrow": 2,
+        "width": 170,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "creationDate",
+        "refactorValue": null,
+        "sort": true,
+        "type": "date",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null,
+        "sortFieldKey": "creationDate"
+      },
+      {
+        "label": null,
+        "flexGrow": 1,
+        "width": 100,
+        "frozenLeft": false,
+        "frozenRight": true,
+        "key": "",
+        "refactorValue": null,
+        "sort": false,
+        "type": "more",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null
+      }
+    ],
+    "emptyTemplate": {
+      "titles": [
+        {
+          "label": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.ROLE_OUT_TABLE.EMPTY_TEMPLATE_TABLE.TITLE.ROW_1",
+          "classCustom": "fw-bold"
+        }
+      ],
+      "icon": "web"
+    },
+    "modal": {
+      "deleteAction": {
+        "button": [
+          {
+            "label": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.MODAL.DELETE.BUTTON_DELETE_ROLE",
+            "skin": "danger"
+          },
+          {
+            "label": "PROVISIONING.DEPLOYMENT_MODAL.DELETE.BUTTON_CANCEL",
+            "skin": "primary"
+          }
+        ],
+        "title": "PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.MODAL.DELETE.TITLE_ROLE_OUT",
+        "keyword": true,
+        "widget": [
+          {
+            "layout": "paragraph",
+            "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SECURITY_GROUP.DETAIL.MODAL.DELETE.PARAGRAPH_ROLE_OUT",
+            "listStyle": "dots",
+            "list": "{{ rowSelected.name }}"
+          },
+          {
+            "layout": "conditional",
+            "if": "{{ rowSelected.nestedResources }}",
+            "then": [
+              {
+                "layout": "message",
+                "type": "warning",
+                "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.ACTION_MESSAGES.DELETE.MESSAGE",
+                "direction": "vertical"
+              },
+              {
+                "layout": "form",
+                "elements": [
+                  {
+                    "paragraph": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.RADIO_LABEL",
+                    "input": {
+                      "key": "deleteOption",
+                      "type": "radio",
+                      "required": true,
+                      "selected": true,
+                      "radioList": [
+                        {
+                          "label": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.OPTION_1",
+                          "value": true,
+                          "actionValue": {
+                            "captchaKey": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.MULTIPLE_DELETE.KEYWORD_OPTION_1"
+                          }
+                        },
+                        {
+                          "label": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.OPTION_2",
+                          "value": false,
+                          "actionValue": {
+                            "captchaKey": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.MULTIPLE_DELETE.KEYWORD_OPTION_2"
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }

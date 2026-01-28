@@ -1,0 +1,35 @@
+<aru-input-wrap
+  [header]="showLabel ? (localizeLabel ? (label | transloco) : label) : ''"
+  [errorMessage]="errors | translocoError">
+  <div class="d-flex justify-content-between align-items-center">
+    <aru-input-date
+      class="w-100"
+      [minDate]="minDate"
+      [maxDate]="maxDate"
+      [placeholder]="
+        placeHolder
+          ? localizePlaceHolder
+            ? (placeHolder | transloco)
+            : placeHolder
+          : ('SHELL_FILE.COMPONENTS.DATE.RANGE' | transloco)
+      "
+      [singleDatePicker]="false"
+      [startDate]="value?.from || ''"
+      [endDate]="value?.to || ''"
+      [size]="size"
+      [state]="errors ? 'danger' : 'default'"
+      (inputValueChange)="intervalChangedByInput($event)"
+      (clickDate)="intervalChangedByClick($event)">
+    </aru-input-date>
+    @if (showApply) {
+      <aru-button
+        [text]="'SHELL_FILE.COMPONENTS.DATE.APPLY' | transloco"
+        [disabled]="!value?.from?.length || !value?.to?.length"
+        [kind]="'ghost'"
+        class="ms-2"
+        (click)="emitPeriod()">
+        >
+      </aru-button>
+    }
+  </div>
+</aru-input-wrap>

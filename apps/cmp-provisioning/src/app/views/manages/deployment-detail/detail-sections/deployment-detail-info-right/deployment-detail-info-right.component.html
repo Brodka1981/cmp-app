@@ -1,0 +1,159 @@
+<div *transloco="let t" class="deployment-detail-right-container">
+  @if (!deploymentDetail?.spec?.details?.costList?.hideWholeSection) {
+    @if (deploymentDetail?.spec?.details?.costList; as cost) {
+      <div class="cost bg-light p-2">
+        <ul class="cost__content mb-0">
+          <li class="pb-0">
+            @if (cost.costArray) {
+              @for (cost of cost.costArray; track cost) {
+                <div class="cost__label">
+                  <span class="fw-bold">{{ t(cost.labelCost) }}</span>
+                </div>
+                <div class="cost__value">
+                  <span>
+                    {{
+                      +(cost.valueCost ?? 0)
+                        | currencyFormat
+                          : cost.currency || user?.currency || 'EUR'
+                    }}
+                    {{ cost.iva ? '+ IVA' : '' }}
+                  </span>
+                </div>
+              }
+            } @else if (!cost.hideCost) {
+              <div class="cost__label">
+                <span class="fw-bold">{{ t(cost.labelCost) }}</span>
+              </div>
+              <div class="cost__value">
+                <span>
+                  {{
+                    +(cost.valueCost ?? 0)
+                      | currencyFormat: cost.currency || user?.currency || 'EUR'
+                  }}
+                  {{ cost.iva ? '+ IVA' : '' }}
+                </span>
+              </div>
+            }
+
+            @if (cost?.labelTotalCost && !cost?.hideLabelTotalCost) {
+              <div>
+                <div class="cost__label">
+                  <span class="fw-bold">{{ t(cost.labelTotalCost) }}</span>
+                </div>
+                <div class="cost__value">
+                  <span>
+                    {{
+                      +(cost.totalCost ?? 0)
+                        | currencyFormat: cost.currency || 'EUR'
+                    }}
+                  </span>
+                </div>
+              </div>
+            }
+            @if (cost?.labelPricing && !cost?.hideLabelPricing) {
+              <div class="cost__label">
+                <span class="fw-bold">{{ t(cost.labelPricing) }}</span>
+              </div>
+            }
+            @if (cost?.valuePricing && !cost?.hideValuePricing) {
+              <div class="cost__value">
+                <span>{{
+                  t(
+                    'PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.PRICING_' +
+                      cost?.valuePricing?.toUpperCase()
+                  )
+                }}</span>
+              </div>
+            }
+            @if (cost?.date) {
+              <div class="cost__date">
+                <span>{{ cost.date | localizedDate: 'dd/MM/yyyy' }}</span>
+              </div>
+            }
+            @if (cost.link && !cost?.hideLink) {
+              <button
+                type="button"
+                [ngClass]="
+                  cost.link.action?.disabled
+                    ? 'text-decoration-none disabled'
+                    : ''
+                "
+                class="p-0 btn btn-link fw-normal"
+                [attr.id]="'cost-info'"
+                (click)="customAction(cost.link.action)">
+                {{ t(cost.link.label) }}
+              </button>
+            }
+            <div>
+              @if (cost.toggle && !cost.toggle?.hidden) {
+                <cmp-input-switch
+                  [attr.w-readOnly]="cost.toggle?.disabled || false"
+                  [id]="cost.toggle?.key"
+                  [checked]="cost.toggle?.value"
+                  [isDisabled]="cost.toggle?.disabled"
+                  [text]="t(getToggleText(cost.toggle))"
+                  (onCheckChange)="
+                    toggleSelectionCallBack($event, cost.toggle)
+                  "></cmp-input-switch>
+              }
+            </div>
+            @if (cost?.widget && !cost?.hideWidget) {
+              <div class="cost__widget">
+                @for (widget of cost.widget; track widget; let i = $index) {
+                  <div>
+                    <div
+                      aruWidgetHost
+                      [sectionIndex]="i"
+                      [widgetParams]="widget"></div>
+                  </div>
+                }
+              </div>
+            }
+          </li>
+        </ul>
+      </div>
+    }
+  }
+
+  <!-- Rifattorizzare costSection, i widget si possono usare per tutto, non solo costi -->
+  @if (deploymentDetail.spec.details.costSection; as costSection) {
+    <div>
+      @for (widget of costSection; track widget; let i = $index) {
+        <div>
+          <div aruWidgetHost [sectionIndex]="i" [widgetParams]="widget"></div>
+        </div>
+      }
+    </div>
+  }
+  @if (deploymentDetail.spec.details.actions; as cta) {
+    <div class="action">
+      <div class="action__content">
+        @if (opaActions.length > 0 && cta) {
+          <aru-dropdown
+            [data]="cta"
+            (handleAction)="customAction($event)"></aru-dropdown>
+          @for (
+            btn of deploymentDetail.spec.details.extraBtn?.btn;
+            track btn;
+            let i = $index
+          ) {
+            @if (!btn.hidden) {
+              <button
+                type="button"
+                class="btn btn-outline-primary"
+                (click)="customAction(btn.action)"
+                [attr.id]="'btn-action-' + i"
+                [class.disabled]="btn.disabled"
+                [disabled]="btn.disabled">
+                @if (btn.icon) {
+                  <img [src]="btn.icon" />
+                }
+                {{ t(btn.label) }}
+              </button>
+            }
+          }
+        }
+      </div>
+    </div>
+  }
+</div>

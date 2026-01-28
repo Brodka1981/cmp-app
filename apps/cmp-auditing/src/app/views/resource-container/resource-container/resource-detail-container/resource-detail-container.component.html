@@ -1,0 +1,28 @@
+<ng-container *transloco="let t; read: 'AUDITING_FILE'">
+  @if (!tab) {
+    <aru-breadcrumb-custom [items]="breadcrumbItems"></aru-breadcrumb-custom>
+  } @else {
+    <div class="pb-1">
+      <aru-button-custom
+        [morningstar]="true"
+        [kind]="'ghost'"
+        [skin]="'primary'"
+        [text]="t('AUDITING.BACKLINK')"
+        [size]="'md'"
+        [contentStart]="contentStart"
+        (handleClickSubmitEvent)="goToBack()"></aru-button-custom>
+    </div>
+  }
+  <aru-section-header
+    [title]="t('AUDITING.CHARGE_DETAIL.TITLE')"></aru-section-header>
+  <div class="row">
+    @if (log) {
+      <aru-auditing-resource-detail-card
+        [charge]="charge"
+        [log]="log"
+        [cardType]="'infoTemplate'"
+        [tab]="tab"
+        class="col-sm-12 col-xs-12 pb-12"></aru-auditing-resource-detail-card>
+    }
+  </div>
+</ng-container>

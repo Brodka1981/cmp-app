@@ -1,0 +1,51 @@
+<ng-container *transloco="let t">
+  <aru-accordion-group>
+    @for (item of accordionList; track item) {
+      <cmp-accordion
+        slot="accordion"
+        [isOpen]="false"
+        [isCardCollapse]="true"
+        [isCollapse]="true"
+        [disabled]="item?.children?.length == 0"
+        (aru-accordion-open)="onOpen()"
+        (aru-accordion-close)="onClose()"
+        class="pb-2">
+        <div class="summary p-1">
+          <div class="d-flex father">
+            <aru-symbol-custom [symbol]="symbol" [size]="size">
+            </aru-symbol-custom>
+            <span class="ps-2">
+              {{ item.name }}
+            </span>
+          </div>
+        </div>
+        <div class="details p-0">
+          @if (item.children.length) {
+            @for (elem of item.children; track elem) {
+              @if (elem?.children?.length) {
+                <cmp-accordion-tree-graph [accordionList]="[elem]">
+                </cmp-accordion-tree-graph>
+              } @else {
+                <div slot="details" class="child ps-3">
+                  <div class="d-flex">
+                    <aru-symbol-custom [symbol]="symbol" [size]="size">
+                    </aru-symbol-custom>
+                    <span class="ps-2">{{ elem.name }}</span>
+                  </div>
+                </div>
+              }
+            }
+          } @else {
+            <ng-container>
+              <div slot="details" class="child">
+                <span class="font-custom">
+                  {{ t(noContentMessage) }}
+                </span>
+              </div>
+            </ng-container>
+          }
+        </div>
+      </cmp-accordion>
+    }
+  </aru-accordion-group>
+</ng-container>

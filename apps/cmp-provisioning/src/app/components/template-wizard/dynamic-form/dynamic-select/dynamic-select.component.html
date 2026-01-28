@@ -1,0 +1,25 @@
+<ng-container *transloco="let t">
+  <div class="dynamic-select" [formGroup]="formGroupRef">
+    @if (loader) {
+      <div class="content-spinner-custom">
+        <aru-spinner-custom [width]="'1.3rem'" [height]="'1.3rem'">
+        </aru-spinner-custom>
+      </div>
+    }
+    <div class="dynamic-select__content">
+      <cmp-select-box
+        [attr.w-readOnly]="attributes.disabled || false"
+        [items]="attributes?.options.length > 0 ? attributes.options : []"
+        [formControlName]="attributes.key"
+        [localizeItems]="true"
+        [id]="attributes.key"
+        [placeHolder]="t(attributes.placeholder)"
+        [emptyLabel]="t(attributes.emptyLabel)"
+        (ngModelChange)="onSelectChange($event)"
+        (open)="preventOpenOnDisabled()"
+        [isDisabled]="attributes.disabled"
+        [footer]="t(attributes?.patternInfo || attributes?.infoLabel)">
+      </cmp-select-box>
+    </div>
+  </div>
+</ng-container>

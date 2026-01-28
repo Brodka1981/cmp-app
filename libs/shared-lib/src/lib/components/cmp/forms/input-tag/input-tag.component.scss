@@ -1,0 +1,173 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+tag-input {
+  --aru-input-border-box-shadow-color: var(--tkn-color-neutral-500);
+  --aru-input-border-box-shadow-size: var(--tkn-ui-interactive-border-size-1);
+  --aru-input-border-focus-box-shadow-size: var(
+    --tkn-ui-interactive-border-size-1
+  );
+  --aru-input-ring-box-shadow-color: var(
+    --tkn-color-outline-primary-focus-ring
+  );
+  --aru-input-ring-box-shadow-size: calc(
+    var(--tkn-ui-interactive-border-size-1) +
+      var(--tkn-ui-interactive-ring-size)
+  );
+  --aru-input-field-height: auto;
+  &.form-control {
+    padding: 0;
+    box-shadow: none;
+
+    & > div {
+      padding: 0 !important;
+      min-height: 40px !important;
+      border-bottom: none !important;
+
+      & > div {
+        min-height: 40px !important;
+        align-content: center !important;
+        padding-left: 0.25rem !important;
+      }
+    }
+
+    &.is-valid,
+    &.is-invalid {
+      background-color: unset;
+    }
+
+    &.is-invalid {
+      background-image: url('./asset/icons/danger.svg');
+      background-size: 1.25rem;
+
+      .ng2-tag-input {
+        padding-right: calc(1.5em + 0.75rem) !important;
+
+        &.ng2-tag-input--focused {
+          --aru-input-border-box-shadow-color: var(
+            --tkn-color-outline-danger-default-border
+          );
+          --aru-input-ring-box-shadow-color: var(
+            --tkn-color-outline-danger-focus-ring
+          );
+          box-shadow: rgba(var(--aru-input-border-box-shadow-color)) 0 0 0
+              var(--aru-input-border-focus-box-shadow-size),
+            0 0 0 var(--aru-input-ring-box-shadow-size)
+              rgba(var(--aru-input-ring-box-shadow-color));
+        }
+      }
+    }
+
+    &.is-valid {
+      //TODO update when possible
+      background-image: url('data:image/svg+xml;base64,PHN2ZyBpZD0iZmFydS1zeW1ib2wtc3VjY2Vzcy1vdXRsaW5lIiBkYXRhLW5hbWU9ImZvcm0gLyBpY29uYSAvIGNoZWNrIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMSIgaGVpZ2h0PSIyMSIgdmlld0JveD0iMCAwIDI0IDI0Ij4NCiAgPGcgc3Ryb2tlPSIjMDk4MDBmIiBzdHJva2Utd2lkdGg9IjEuNSIgZmlsbD0ibm9uZSI+DQo8cGF0aCBkPSJNMTIgMjEuMDlhOS4wOSA5LjA5IDAgMSAwIDAtMTguMTggOS4wOSA5LjA5IDAgMCAwIDAgMTguMThaIi8+DQo8cGF0aCBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGQ9Im0xNSAxMC0zLjc1MSA0TDkgMTEuNiIvPg0KPC9nPg0KPC9zdmc+DQo=');
+      background-size: 1.58rem;
+
+      .ng2-tag-input {
+        padding-right: calc(1.5em + 0.75rem) !important;
+
+        &.ng2-tag-input--focused {
+          --aru-input-border-box-shadow-color: var(
+            --tkn-color-outline-success-default-border
+          );
+          --aru-input-ring-box-shadow-color: var(
+            --tkn-color-outline-success-focus-ring
+          );
+          box-shadow: rgba(var(--aru-input-border-box-shadow-color)) 0 0 0
+              var(--aru-input-border-focus-box-shadow-size),
+            0 0 0 var(--aru-input-ring-box-shadow-size)
+              rgba(var(--aru-input-ring-box-shadow-color));
+        }
+      }
+    }
+
+    &:hover {
+      border: var(--tkn-layout-border-size-1) solid
+        rgb(var(--tkn-color-primary-interactive-default));
+
+      &.is-valid {
+        border: var(--tkn-layout-border-size-1) solid
+          rgb(var(--tkn-color-success-interactive-hover));
+      }
+
+      &.is-invalid {
+        border: var(--tkn-layout-border-size-1) solid
+          rgb(var(--tkn-color-danger-interactive-hover));
+      }
+    }
+
+    &:focus {
+      //border: var(--tkn-layout-border-size-2) solid rgb(var(--tkn-color-primary-interactive-default));
+      //box-shadow: var(--tkn-layout-border-size-0) var(--tkn-layout-border-size-0) var(--tkn-layout-border-size-0) var(--tkn-layout-ring-size-2) rgb(var(--tkn-color-primary-interactive-focus-ring));
+
+      &.is-invalid {
+        //border: var(--tkn-layout-border-size-1) solid rgb(var(--tkn-color-danger-interactive-focus));
+        //--aru-input-border-box-shadow-color: var(--tkn-color-outline-primary-default-border);
+        //box-shadow: rgba(var(--aru-input-border-box-shadow-color)) 0 0 0 var(--aru-input-border-focus-box-shadow-size), 0 0 0 var(--aru-input-ring-box-shadow-size) rgba(var(--aru-input-ring-box-shadow-color));
+      }
+
+      &.is-valid {
+        border: var(--tkn-layout-border-size-1) solid
+          rgb(var(--tkn-color-success-interactive-focus));
+        box-shadow: var(--tkn-layout-border-size-0)
+          var(--tkn-layout-border-size-0) var(--tkn-layout-border-size-0)
+          var(--tkn-layout-ring-size-2)
+          rgb(var(--tkn-color-success-interactive-focus-ring));
+      }
+    }
+
+    .ng2-tag-input {
+      border-radius: 0.25rem;
+      transition: none !important;
+
+      &.ng2-tag-input--focused {
+        --aru-input-border-box-shadow-color: var(
+          --tkn-color-outline-primary-default-border
+        );
+        box-shadow: rgba(var(--aru-input-border-box-shadow-color)) 0 0 0
+            var(--aru-input-border-focus-box-shadow-size),
+          0 0 0 var(--aru-input-ring-box-shadow-size)
+            rgba(var(--aru-input-ring-box-shadow-color));
+
+        &--width {
+          width: 108%;
+        }
+      }
+
+      &.ng2-tag-input--disabled {
+        background-color: rgb(var(--tkn-color-gray-100)) !important;
+        opacity: 1;
+        color: #222222;
+      }
+
+      tag {
+        background: $tkn-color-gray-800 !important;
+        font-family: inherit;
+        color: #fff !important;
+        line-height: 1.8rem;
+        &:hover {
+          box-shadow: none !important;
+        }
+
+        delete-icon:hover {
+          transform: none !important;
+        }
+      }
+      delete-icon {
+        margin-top: -0.1rem;
+        min-width: 20px;
+        path {
+          fill: white !important;
+        }
+      }
+    }
+  }
+  .aru-custom-tag {
+    width: 100%;
+    max-width: 100%;
+    background-color: initial !important;
+    font-family: inherit !important;
+    &::placeholder {
+      opacity: 0.8;
+    }
+  }
+}

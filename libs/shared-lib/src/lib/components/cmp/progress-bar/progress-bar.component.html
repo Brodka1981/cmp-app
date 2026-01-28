@@ -1,0 +1,13 @@
+@if (show === true) {
+  <aru-progress
+    [title]="title | transloco"
+    [skin]="_skin"
+    [progress]="progress"
+    [hasLabel]="hasLabel"
+    [indeterminate]="indeterminate"
+    [hasFooter]="hasFooter"
+    [hasFooterPercentage]="hasFooterPercentage"
+    [headerAlignment]="_headerAlignment"
+    [footerAlignment]="headerAlignment"
+    [footerPercentageAlignment]="footerPercentageAlignment" />
+}

@@ -1,0 +1,822 @@
+{
+  "PROVISIONING_FILE": {
+    "FILTER_TABLE": {
+      "SEARCH_PLACEHOLDER_VOLUME": "Cerca..."
+    },
+    "PROVISIONING": {
+      "DEPLOYMENT_TABLE": {
+        "REFACTOR_VALUE": {
+          "CLOUDSERVER": "Cloud Server",
+          "KAAS": "Container",
+          "CONTAINERREGISTRY": "Container Registry"
+        }
+      },
+      "MANAGE": {
+        "STORAGE": {
+          "BLOCK_STORAGE": {
+            "DETAIL": {
+              "COSTS": "Costo Block Storage",
+              "COSTS_INFO": "Il costo corrisponde alla somma di tutti i volumi e di tutti gli snapshot.",
+              "HEADER": {
+                "BANNERS": {
+                  "LIMIT_STORAGE": "Il limite di Block Storage della tua utenza è predefinito."
+                }
+              },
+              "INFO_LIST_LABELS": {
+                "FREE_STORAGE": "Storage rimanente",
+                "LIMIT": "Limite storage",
+                "SNAPSHOTS": "Numero di snapshot",
+                "USED_STORAGE": "Storage impiegato",
+                "VOLUMES": "Numero di volumi"
+              },
+              "PRICING_LABEL": "Tariffazione",
+              "SNAPSHOT_TABLE": {
+                "COLUMN": {
+                  "DATE": "Data di creazione",
+                  "NAME": "Nome snapshot",
+                  "POSITION": "Posizione",
+                  "PROJECT": "Progetto",
+                  "SIZE": "Dimensione snapshot",
+                  "STATUS": "Stato",
+                  "TAG": "Tag",
+                  "VOLUME": "Nome volume associato",
+                  "ZONE": "Zona",
+                  "BOOTABLE": "** Bootabile"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "TITLE": {
+                    "ROW_1": "Non hai alcuno snapshot"
+                  }
+                },
+                "MORE_ACTION": {
+                  "CREATE": "Crea volume da snapshot",
+                  "DELETE": "Elimina snapshot",
+                  "DETAIL": "Gestisci snapshot"
+                },
+                "MULTIPLE_ACTION": {
+                  "DELETE": "Elimina snapshot ({{length}} elementi)"
+                }
+              },
+              "TABS": {
+                "ACTIVITY_LOG": {
+                  "SOON": {
+                    "BADGE": "COMING SOON",
+                    "BODY": {
+                      "DESCRIPTION": "In questa sezione potrai visualizzare le operazioni eseguite sui volumi fino a un intervallo massimo di 24 mesi.",
+                      "TITLE": "Le attività del tuo Block Storage"
+                    },
+                    "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+                    "TITLE": "Registro attività"
+                  },
+                  "TITLE": "Registro attività"
+                },
+                "MONITORING": {
+                  "SOON": {
+                    "BADGE": "COMING SOON"
+                  }
+                },
+                "SNAPSHOT": {
+                  "HEADER": {
+                    "ACTIONS": {
+                      "CREATE": "Crea nuovo snapshot"
+                    }
+                  },
+                  "TITLE": "Snapshot"
+                },
+                "VOLUMES": {
+                  "HEADER": {
+                    "ACTIONS": {
+                      "CREATE": "Crea nuovo volume"
+                    }
+                  },
+                  "MESSAGE": {
+                    "BUTTONS": {
+                      "INFO": "Maggiori informazioni"
+                    },
+                    "DESCRIPTION": "Utilizza la console Kubernetes per modificare o eliminare i volumi associati ai tuoi cluster Kubernetes."
+                  },
+                  "TITLE": "Volumi"
+                },
+                "BACKUP": {
+                  "ACTIONS": {
+                    "CREATE": "Aggiungi backup"
+                  },
+                  "TITLE": "Backup Agentless"
+                }
+              },
+              "TITLE": "Block Storage",
+              "VOLUMES_TABLE": {
+                "COLUMN": {
+                  "DATE": "Data di creazione",
+                  "DEPLOYMENT_NAME": "Nome volume",
+                  "DIMENSION": "Dimensione",
+                  "ID": "ID",
+                  "NAME_RESOURCE": "Nome risorsa associata",
+                  "POSITION": "Posizione",
+                  "PROJECT": "Progetto",
+                  "SOURCE": "Fonte della creazione",
+                  "STATUS": "Stato",
+                  "TAG": "Tag",
+                  "TYPOLOGY_RESOURCE": "Tipologia risorsa associata",
+                  "VOLUME_TYPOLOGY": "Tipologia volume",
+                  "ZONE": "Zona",
+                  "BOOTABLE": "** Bootabile",
+                  "IMAGE": "** Immagine"
+                },
+                "DETAIL_ROW": {
+                  "MESSAGE": {
+                    "DESCRIPTION": "Una eventuale eliminazione del Cloud Server comporterebbe anche la cancellazione del volume HD0.",
+                    "TITLE": "Il Volume HD0 è stato generato automaticamente al momento della creazione del Cloud Server."
+                  }
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "TITLE": {
+                    "ROW_1": "Non hai alcun volume",
+                    "ROW_2": "Un volume è un'unità logica di archiviazione dati, la cui tariffazione è a partire da 1 GB/h."
+                  }
+                },
+                "MORE_ACTION": {
+                  "DELETE": "Elimina volume",
+                  "DETAIL": "Gestisci volume",
+                  "REMOVE": "Rimuovi",
+                  "SNAPSHOT": "Crea snapshot",
+                  "BACKUP": "Crea backup"
+                },
+                "MULTIPLE_ACTION": {
+                  "REMOVE": "Rimuovi"
+                }
+              }
+            },
+            "METADATA": {
+              "TITLE": "Storage"
+            },
+            "MODAL": {
+              "DELETE": {
+                "BUTTON_CANCEL": "Annulla",
+                "BUTTON_DELETE": "Elimina volumi",
+                "CONFIRM_ELIMINATION": "Digita la parola chiave per confermare:",
+                "ELEMENT": "{{elementName}}",
+                "KEYWORD": "ELIMINA",
+                "PARAGRAPH": "I seguenti volumi saranno eliminati, l'operazione non sarà reversibile.",
+                "PLACEHOLDER_CONFIRM_ELIMINATION": "Inserisci testo",
+                "TITLE": "Elimina volumi"
+              },
+              "MULTIPLE_REMOVE": {
+                "BUTTON_CANCEL": "Chiudi",
+                "BUTTON_DELETE": "Rimuovi righe",
+                "ELEMENT": "{{elementName}}",
+                "PARAGRAPH": "La creazione dei seguenti volumi è fallita, prosegui per rimuoverli.",
+                "TITLE": "Rimuovi righe volume"
+              },
+              "REMOVE": {
+                "BUTTON_CANCEL": "Chiudi",
+                "BUTTON_DELETE": "Rimuovi righe",
+                "ELEMENT": "{{elementName}}",
+                "PARAGRAPH": "La creazione dei seguenti volumi è fallita, prosegui per rimuoverli.",
+                "TITLE": "Rimuovi righe volume"
+              },
+              "SNAPSHOT": {
+                "DELETE": {
+                  "BUTTON_CANCEL": "Annulla",
+                  "BUTTON_DELETE": "Elimina snapshot",
+                  "CONFIRM_ELIMINATION": "Digita la parola chiave per confermare:",
+                  "ELEMENT": "{{elementName}}",
+                  "KEYWORD": "ELIMINA",
+                  "PARAGRAPH": "I seguenti snapshot saranno eliminati, l'operazione non sarà reversibile.",
+                  "PLACEHOLDER_CONFIRM_ELIMINATION": "Inserisci testo",
+                  "TITLE": "Elimina snapshot"
+                },
+                "MULTIPLE_DELETE": {
+                  "GHOST_BUTTON": "** ",
+                  "MESSAGE": "L'eliminazione degli snapshot selezionati è stata presa in carico correttamente.",
+                  "PARAGRAPH": "I seguenti snapshot saranno eliminati, l'operazione non sarà reversibile.",
+                  "TITLE": "Elimina snapshot"
+                }
+              }
+            }
+          },
+          "SNAPSHOT": {
+            "ACTION_MESSAGES": {
+              "ASSOCIATE": {
+                "MESSAGE": "Lo snapshot {{name}} è stato associato correttamente."
+              },
+              "CREATE": {
+                "MESSAGE": "Lo snapshot {{name}} è stato creato correttamente."
+              },
+              "DELETE": {
+                "ERROR": "L'eliminazione dello snapshot {{name}} non è stata presa in carico correttamente.",
+                "MESSAGE": "L'eliminazione dello snapshot {{name}} è stata presa in carico correttamente."
+              },
+              "PENDING": {
+                "ERROR": "La creazione dello snapshot {{name}} non è stata presa in carico correttamente.",
+                "MESSAGE": "La creazione dello snapshot {{name}} è stata presa in carico correttamente."
+              }
+            },
+            "MODALS": {
+              "CANCEL": {
+                "BUTTONS": {
+                  "CONFIRM": "Annulla creazione"
+                },
+                "PARAGRAPHS_1": "Tieni presente che le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "TITLE": "Annulla la creazione dello snapshot"
+              },
+              "CANCEL_EDIT": {
+                "BUTTONS": {
+                  "CONFIRM": "** Annulla modifica"
+                },
+                "PARAGRAPHS_1": "** Tieni presente che le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "TITLE": "** Annulla la modifica dello snapshot"
+              }
+            },
+            "SPEC": {
+              "SECTION": {
+                "CONFIGURATION": {
+                  "DESCRIPTION": "La dimensione dello snapshot è ereditata dal volume di riferimento.",
+                  "LIMIT_RANGE": {
+                    "ERRORS_MESSAGE": {
+                      "NO_SPACE_AVAILABLE": "La creazione dello snapshot non è consentita per spazio insufficiente."
+                    },
+                    "LABEL": "Dimensione in GB",
+                    "SUMMARY_LABEL": " {{value}} GB"
+                  },
+                  "SUBTITLE": "Snapshot",
+                  "TITLE": "Configurazione"
+                },
+                "POSITION": {
+                  "FORM_FIELDS": {
+                    "DATA_CENTER": {
+                      "LABEL": "Zone",
+                      "PARAGRAPH": "Per sfruttare il massimo della ridondanza scegli una zone diversa per ciascun volume."
+                    }
+                  },
+                  "INFO_MESSAGE": "La posizione dello snapshot è ereditata dal volume di riferimento.",
+                  "TITLE": "Posizione"
+                },
+                "SNAPSHOT_INFORMATION": {
+                  "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per il tuo nuovo snapshot.",
+                  "FORM_FIELDS": {
+                    "PROJECT": {
+                      "FILL_INFO": "Seleziona il progetto di destinazione snapshot.",
+                      "LABEL": "Progetto di destinazione",
+                      "PLACEHOLDER": "Seleziona progetto"
+                    },
+                    "SNAPSHOT_NAME": {
+                      "ERRORS_MESSAGE": {
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MAXLENGTH": "Il nome del volume può essere composto da un massimo di {{maxLength}} caratteri.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e, Il carattere {{character}} non è ammesso., I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome."
+                      },
+                      "LABEL": "Nome snapshot",
+                      "PLACEHOLDER": "Nome snapshot",
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito."
+                    },
+                    "TAG": {
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      },
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag ",
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag."
+                    }
+                  },
+                  "TITLE": "Informazioni"
+                },
+                "VOLUME_CHOICE": {
+                  "DESCRIPTION": "Scegli il volume su cui vuoi fare snapshot.",
+                  "FORM_FIELDS": {
+                    "VOLUME": {
+                      "FILL_INFO": "Seleziona qui uno dei volumi creati in precedenza.",
+                      "LABEL": "Scegli volume",
+                      "PLACEHOLDER": "Seleziona volume"
+                    }
+                  },
+                  "TITLE": "Scelta volume"
+                }
+              },
+              "TITLE": "Crea nuovo snapshot",
+              "TITLE_ON_EDIT": "** Modifica snapshot"
+            }
+          },
+          "VOLUMES": {
+            "ACTION_MESSAGES": {
+              "ASSOCIATE": {
+                "MESSAGE": "Il volume {{name}} è stato associato correttamente."
+              },
+              "CREATE": {
+                "MESSAGE": "Il volume {{name}} è stato creato correttamente."
+              },
+              "DELETE": {
+                "ERROR": "L'eliminazione del volume {{name}} non è stata presa in carico correttamente.",
+                "MESSAGE": "L'eliminazione del volume {{name}} è stata presa in carico correttamente."
+              },
+              "EDIT": {
+                "ERROR": "La modifica al volume {{name}} non è stata presa in carico correttamente.",
+                "MESSAGE": "La modifica al volume {{name}} è stata presa in carico correttamente."
+              },
+              "PENDING": {
+                "ERROR": "La creazione del volume {{name}} non è stata presa in carico correttamente.",
+                "MESSAGE": "La creazione del volume {{name}} è stata presa in carico correttamente."
+              }
+            },
+            "DETAIL": {
+              "ACTIONS": {
+                "BUTTONS": {
+                  "DELETE": "Elimina volume",
+                  "EDIT": "Modifica volume",
+                  "SNAPSHOT": "Crea snapshot",
+                  "BACKUP": "Crea backup"
+                },
+                "MESSAGES": {
+                  "DELETE": {
+                    "ERROR": "L'eliminazione del volume {{name}} non è stata presa in carico correttamente."
+                  },
+                  "EDIT": {
+                    "ERROR": "La modifica al volume {{name}} non è stata presa in carico correttamente."
+                  }
+                },
+                "TITLE": "Azioni volume"
+              },
+              "COSTS": "Costo volume",
+              "INFO_LIST_LABELS": {
+                "CREATION_DATE": "Data di creazione",
+                "ID": "ID",
+                "POSITION": "Posizione",
+                "BOOTABLE": "** Bootabile",
+                "IMAGE": "** Immagine",
+                "RELATED_RESOURCE_NAME": "Nome risorsa associata",
+                "RELATED_TYPOLOGY": "Tipologia risorsa associata",
+                "SIZE": "Dimensione",
+                "STATE": "Stato",
+                "TAGS": "Tag",
+                "VOLUME_TYPOLOGY": "Tipologia volume",
+                "ZONE": "Zona"
+              },
+              "MODALS": {
+                "DELETE": {
+                  "BUTTONS": {
+                    "CANCEL": "Annulla",
+                    "CONFIRM": "Elimina volume"
+                  },
+                  "PARAGRAPH": "I seguenti volumi saranno eliminati, l'operazione non sarà reversibile.",
+                  "TITLE": "Elimina volume"
+                }
+              },
+              "TABS": {
+                "ACTIVITY_LOG": {
+                  "SOON": {
+                    "BADGE": "COMING SOON",
+                    "BODY": {
+                      "DESCRIPTION": "In questa sezione potrai visualizzare le operazioni eseguite sui volumi fino a un intervallo massimo di 24 mesi.",
+                      "TITLE": "Le attività del tuo Volume"
+                    },
+                    "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+                    "TITLE": "Registro attività"
+                  },
+                  "TITLE": "Registro attività"
+                },
+                "BACKUP": {
+                  "ACTIONS": {
+                    "CREATE": "Aggiungi backup"
+                  },
+                  "TITLE": "Backup Agentless"
+                }
+              }
+            },
+            "METADATA": {
+              "TITLE": "Volumi"
+            },
+            "MODALS_VOLUME": {
+              "CANCEL": {
+                "BTN_LABEL": {
+                  "CONFIRM": "Annulla creazione"
+                },
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "PARAGRAPHS_2": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "TITLE": "Annulla la creazione del volume"
+              },
+              "CANCEL_EDIT": {
+                "BTN_LABEL": {
+                  "CONFIRM": "Annulla modifica"
+                },
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "PARAGRAPHS_2": "** Confermi di voler annullare la modifica del volume?",
+                "TITLE": "Annulla la modifica del volume"
+              }
+            },
+            "SPEC": {
+              "SECTION": {
+                "CONFIGURATION": {
+                  "BLOCK_STORAGE": {
+                    "DESCRIPTION": "Seleziona la dimensione che vuoi assegnare a questo volume.",
+                    "TITLE": "Block Storage"
+                  },
+                  "LIMIT_RANGE": {
+                    "ERRORS_MESSAGE": {
+                      "NO_SPACE_AVAILABLE": "Il valore inserito non è consentito poichè lo spazio è insufficiente.",
+                      "RANGE": "Il valore inserito non è ammesso.",
+                      "REQUIRED": "Il campo è obbligatorio."
+                    },
+                    "FILL_INFO": "Puoi inserire la dimensione del volume a partire da un minimo di {{min}}",
+                    "LABEL": "Dimensione in GB",
+                    "PLACEHOLDER": "Inserire dimensione volume",
+                    "SUMMARY_LABEL": " {{value}} GB"
+                  },
+                  "MESSAGE": {
+                    "BUTTONS": {
+                      "INFO": "Maggiori informazioni"
+                    },
+                    "DESCRIPTION": "In questa sezione puoi configurare i volumi da associare poi alle tue risorse."
+                  },
+                  "TITLE": "Configurazione",
+                  "TYPOLOGIES": {
+                    "PERFORMANCE": {
+                      "LABEL": "Performance",
+                      "PARAGRAPH": "Volume ottimizzato per carichi di lavoro intensivi"
+                    },
+                    "PRICE": {
+                      "FROM_TO": "a partire da",
+                      "LABEL": "{{value}}"
+                    },
+                    "STANDARD": {
+                      "LABEL": "Standard",
+                      "PARAGRAPH": "Volume ottimizzato per carichi di lavoro con requisiti I/O moderati"
+                    }
+                  }
+                },
+                "POSITION": {
+                  "DESCRIPTION_1": "Indica in quale region sarà posizionato il tuo volume.",
+                  "DESCRIPTION_2": "Seleziona la region per poter selezionale la zona.",
+                  "FORM_FIELDS": {
+                    "DATA_CENTER": {
+                      "LABEL": "Zone",
+                      "PARAGRAPH": "Un volume creato in una specifica zona potrà essere connesso solo a risorse localizzate nella medesima zona."
+                    },
+                    "ENTIRE_REGION": {
+                      "LABEL": "Disponibilità volume per tutte le risorse della region, per sfruttare il massimo della ridondanza."
+                    }
+                  },
+                  "INFO_MESSAGE": "Una volta scelta, la posizione del volume non potrà essere modificata.",
+                  "TITLE": "Posizione"
+                },
+                "VOLUMES_INFORMATION": {
+                  "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per il tuo nuovo volume.",
+                  "FORM_FIELDS": {
+                    "OTHER_ERROR_MESSAGES": {
+                      "DATA_CENTER_CANNOT": "Data center non permesso",
+                      "EXISTING_DEPENDENCIES": "Problema di dipendenze",
+                      "INVALID_DATA_CENTER": "Data center non valido",
+                      "INVALID_PROJECT_ID": "Project ID non valido",
+                      "INVALID_STATE": "Stato non valido",
+                      "LINKED_RESOURCE_LOCATION_NOT_VALID": "Luogo risorsa collegata non valido",
+                      "LINKED_RESOURCE_NOT_VALID": "Risorsa collegata non valida",
+                      "LINKED_RESOURCE_REQUIRED": "Risorsa collegata richiesta",
+                      "MAX_SIZE_EXCEEDED": "Dimensione massima del volume superata",
+                      "MIN_SIZE_NOT_RESPECTED": "Dimensione minima non rispettata",
+                      "MISSING_USER_ID": "ID utente non trovato",
+                      "NO_STORAGE_DEFINED": "Nessuno storage definito",
+                      "NOT_FOUND": "Elemento non trovato",
+                      "ORDER_REQUIRED": "Ordine richiesto"
+                    },
+                    "PROJECT": {
+                      "FILL_INFO": "Seleziona il progetto a cui assegnare questo volume. Se non effettuerai una scelta, il volume verrà assegnato al progetto di default.",
+                      "LABEL": "Progetto di destinazione",
+                      "PLACEHOLDER": "Progetto di destinazione"
+                    },
+                    "TAG": {
+                      "ERRORS_MESSAGE": {
+                        "DUPLICATE": "Tag inserito più volte.",
+                        "MAXLENGTH": "Inserisci un nome composto da al massimo {{maxLength}} caratteri.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "MISSING_REQUIRED_CHARS_FOR_TAGS": "Il tag deve contenere almeno una lettera.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]"
+                      },
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag"
+                    },
+                    "VOLUMES_NAME": {
+                      "ERRORS_MESSAGE": {
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MAXLENGTH": "Il nome del volume può essere composto da un massimo di {{maxLength}} caratteri.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e, Il carattere {{character}} non è ammesso., I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome."
+                      },
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                      "LABEL": "Nome volume",
+                      "PLACEHOLDER": "Nome volume"
+                    }
+                  },
+                  "TITLE": "Informazioni"
+                }
+              },
+              "TITLE": "Crea nuovo volume",
+              "TITLE_ON_EDIT": "Modifica volume",
+              "BANNERS": {
+                "BACKUP": "Backup in corso",
+                "BUTTONS": {
+                  "INFO": "Maggiori informazioni"
+                }
+              }
+            }
+          }
+        },
+        "BLOCKSTORAGEBACKUP": {
+          "SPEC": {
+            "TITLE": "Crea Backup Agentless",
+            "TITLE_ON_EDIT": "Modifica Backup Agentless",
+            "SECTION": {
+              "VOLUMES": {
+                "TITLE": "Scelta volume",
+                "DESCRIPTION": "Scegli il volume specifico per cui creare un Backup Agentless.",
+                "INFO_MESSAGE": "Puoi selezionare solo volumi \"In uso\" o \"Non in uso\"",
+                "LABEL": "Seleziona volume",
+                "PLACEHOLDER": "Scegli volume specifico",
+                "FILL_INFO": "Puoi selezionare uno dei volumi creati in precedenza."
+              },
+              "INFORMATION": {
+                "TITLE": "Informazioni",
+                "DESCRIPTION": "Scegli nome e tag per il tuo Backup Agentless.",
+                "FORM_FIELDS": {
+                  "NAME": {
+                    "LABEL": "Nome Backup",
+                    "PLACEHOLDER": "Nome_Cloud_Backup_Agent",
+                    "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "Il campo è obbligatorio.",
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                      "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome.",
+                      "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                    }
+                  },
+                  "TAG": {
+                    "LABEL": "Tag",
+                    "PLACEHOLDER": "Tag",
+                    "OPTIONAL": "(opzionale)",
+                    "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                    "ERRORS_MESSAGE": {
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                    }
+                  }
+                }
+              },
+              "STORAGE_TYPOLOGY": {
+                "TITLE": "Tipologia Storage",
+                "DESCRIPTION": "Scegli tra una delle opzioni",
+                "BLOCKSTORAGE": {
+                  "LABEL": "Full",
+                  "SUMMARY_LABEL": "Full"
+                }
+              },
+              "CONFIGURATION": {
+                "TITLE": "Configurazione",
+                "INFO_MESSAGE": "Stai configurando un backup \"Full\".",
+                "RETENTION": {
+                  "LABEL": "Desidero attivare il periodo di retention",
+                  "PERIOD": {
+                    "LABEL": "Per quanti giorni vuoi che il tuo backup sia conservato?",
+                    "FILL_INFO": "Il periodo partirà dal giorno stesso dell'attivazione.",
+                    "ERRORS_MESSAGE": {
+                      "RANGE": "Il valore inserito non è ammesso.",
+                      "REQUIRED": "Il campo è obbligatorio."
+                    },
+                    "SUMMARY_LABEL": "Periodo di retention {{value}} giorni"
+                  }
+                }
+              },
+              "PRICING_PLAN": {
+                "TITLE": "Frequenza di tariffazione",
+                "PRICE": {
+                  "HOUR": "{{value}}/ora GB",
+                  "MONTH": "{{value}}/mese"
+                },
+                "RATE": {
+                  "HOUR": "Tariffazione oraria",
+                  "MONTH": "Mensile",
+                  "MONTHLY_PROJECTION": "( {{value}}/mese GB )"
+                }
+              }
+            },
+            "MODALS": {
+              "CANCEL": {
+                "TITLE": "Annulla la creazione del Backup Agentless",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "BTN_LABEL": {
+                  "CONFIRM": "Annulla creazione"
+                }
+              },
+              "CANCEL_EDIT": {
+                "TITLE": "Annulla la modifica al Backup Agentless",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "BTN_LABEL": {
+                  "CONFIRM": "Annulla modifica"
+                }
+              }
+            }
+          },
+          "DETAIL": {
+            "INFO_LIST_LABELS": {
+              "NAME": "Nome",
+              "SIZE": "Dimensione",
+              "POSITION": "Posizione",
+              "PROJECT": "Progetto",
+              "ASSOCIATED_RESOURCE": "Tipologia risorsa associata",
+              "RESOURCE_NAME": "Nome risorsa associata",
+              "TYPOLOGY": "Tipologia backup",
+              "RETENTION": "Retention",
+              "STATE": "Stato",
+              "ID": "ID",
+              "TAGS": "Tag",
+              "CREATION_DATE": "Data di creazione",
+              "FREQUENCY_PLAN": "**Frequenza di tariffazione"
+            },
+            "REFACTOR_VALUE": {
+              "RETENTION": {
+                "TRUE": "Sì",
+                "FALSE": "No"
+              },
+              "BACKUP_TYPOLOGY": {
+                "FULL": "Full"
+              }
+            },
+            "COSTS": "Costo",
+            "COSTS_INFO": "Il costo corrisponde alla somma di tutti i volumi e di tutti gli snapshot.",
+            "ACTIONS": {
+              "BUTTONS": {
+                "DELETE": "Elimina",
+                "EDIT": "Modifica",
+                "DETAIL": "Gestisci",
+                "RESTORE": "Restore"
+              },
+              "TITLE": "Azioni backup"
+            },
+            "MODAL": {
+              "DELETE": {
+                "BUTTON_CANCEL": "Annulla",
+                "BUTTON_DELETE": "Elimina backup",
+                "PARAGRAPH": "I seguenti backup saranno eliminati, l'operazione non sarà reversibile.",
+                "TITLE": "Elimina backup"
+              }
+            }
+          },
+          "ACTIVITY_LOG": {
+            "TITLE": "Registro attività"
+          },
+          "EMPTY_LIST": {
+            "TITLE": {
+              "ROW_1": "Aggiungi nuovo Backup",
+              "BUTTONS": {
+                "ONDEMAND": "Aggiungi nuovo Backup Agentless"
+              }
+            }
+          },
+          "FILTER_TABLE": {
+            "SEARCH_PLACEHOLDER": "Cerca..."
+          },
+          "RESTORE": {
+            "MODAL": {
+              "TITLE": "Restore",
+              "INFO_MESSAGE": "È possibile fare il restore solo sui volumi disponibili per questa operazione.",
+              "RADIO": {
+                "LABEL": "Su quale volume vuoi fare il ripristino del backup?",
+                "EXISTING": "Volume originario - {{name}}",
+                "NEW": "Volume esistente"
+              },
+              "CHOOSE_VOLUME": "Altro volume",
+              "BTN_CONFIRM": "Prosegui",
+              "BTN_CANCEL": "Annulla",
+              "CANCEL_CREATE": {
+                "TITLE": "Annulla la creazione del restore",
+                "BTN_CONFIRM": "Annulla creazione",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili."
+              },
+              "ACTION_MESSAGES": {
+                "PENDING": {
+                  "MESSAGE": "Il restore del backup agentless {{backupName}} sul volume {{volumeName}} è stato preso in carico correttamente."
+                },
+                "CREATE": {
+                  "SUCCESS": "**Il restore è stato creato correttamente.",
+                  "DANGER": {
+                    "KO": "KO"
+                  }
+                }
+              }
+            }
+          },
+          "ACTION_MESSAGES": {
+            "PENDING": {
+              "MESSAGE": "La creazione del Backup Agentless {{name}} è stata presa in carico correttamente.",
+              "ERROR_MESSAGE": "La creazione del Backup Agentless {{name}} non è stata presa in carico correttamente.",
+              "GHOST_BUTTON": "Vai al dettaglio"
+            },
+            "DELETE": {
+              "MESSAGE": "L'eliminazione del Backup Agentless {{name}} è stata presa in carico correttamente.",
+              "ERROR": "L'eliminazione del Backup Agentless {{name}} non è stata presa in carico correttamente."
+            },
+            "EDIT": {
+              "MESSAGE": "La modifica al Backup Agentless {{name}} è avvenuta correttamente.",
+              "ERROR": "La modifica al Backup Agentless {{name}} è fallita."
+            }
+          }
+        },
+        "BLOCKSTORAGERESTORE": {
+          "ACTION_MESSAGES": {
+            "PENDING": {
+              "MESSAGE": "Il restore del backup agentless {{backupName}} sul volume {{volumeName}} è stato preso in carico correttamente.",
+              "ERROR_MESSAGE": "Il restore del backup agentless {{backupName}} sul volume {{volumeName}} non è stato preso in carico correttamente."
+            }
+          }
+        }
+      }
+    },
+    "LAYOUT": {
+      "CARD": {
+        "TITLE": {
+          "BLOCK_STORAGE_BACKUP": "Storage Backup"
+        },
+        "DESCRIPTION": {
+          "BLOCK_STORAGE_BACKUP": "Storage Backup"
+        }
+      }
+    },
+    "SHARED": {
+      "BACKEND_ERROR_MESSAGES": {
+        "STORAGE": {
+          "SNAPSHOTS": {
+            "SNAPSHOT_NAME": {
+              "LOWERCASELETTER": "Il nome dello snapshot deve contenere almeno una lettera minuscola.",
+              "MAXLENGTH": "Il nome dello snapshot può essere composto da un massimo di {{maxLength}} caratteri.",
+              "MINLENGTH": "Il nome dello snapshot deve essere composto da un minimo di {{minLength}} caratteri.",
+              "PATTERN": "Il nome dello snapshot contiene un carattere non ammesso.",
+              "REQUIRED": "Il nome dello snapshot è un dato obbligatorio.",
+              "DUPLICATE": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+            },
+            "STORAGE_LIMIT": {
+              "PATTERN": "La dimensione dello snapshot inserito non è ammessa."
+            },
+            "TAGS": {
+              "DUPLICATE": "Hai già inserito un tag con lo stesso nome per questo snapshot.",
+              "MAX_SIZE_EXCEEDED": "Hai inserito un numero di tag non consentito.",
+              "MAXLENGTH": "Il tag dello snapshot può essere composto da un massimo di {{maxLength}} caratteri.",
+              "MINLENGTH": "Il tag dello snapshot deve essere composto da un minimo di {{minLength}} caratteri.",
+              "PATTERN": "Il tag dello snapshot contiene un carattere non ammesso.",
+              "MISSING_REQUIRED_CHAR": "Il tag che hai inserito deve contenere almeno una lettera."
+            }
+          },
+          "VOLUMES": {
+            "STORAGE_LIMIT": {
+              "PATTERN": "La dimensione del volume inserito non è ammessa."
+            },
+            "TAGS": {
+              "DUPLICATE": "Hai già inserito un tag con lo stesso nome per questo volume.",
+              "MAX_SIZE_EXCEEDED": "Hai inserito un numero di tag non consentito.",
+              "MAXLENGTH": "Il tag del volume può essere composto da un massimo di {{maxLength}} caratteri.",
+              "MINLENGTH": "Il tag del volume deve essere composto da un minimo di {{minLength}} caratteri.",
+              "MISSING_REQUIRED_CHAR": "Il tag che hai inserito deve contenere almeno una lettera.",
+              "PATTERN": "Il tag del volume contiene un carattere non ammesso."
+            },
+            "VOLUME_NAME": {
+              "DUPLICATE": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente.",
+              "LOWERCASELETTER": "Il nome volume deve contenere almeno una lettera minuscola.",
+              "MAXLENGTH": "Il nome del volume può essere composto da un massimo di {{maxLength}} caratteri.",
+              "MINLENGTH": "Il nome del volume deve essere composto da un minimo di {{minLength}} caratteri.",
+              "PATTERN": "Il nome volume contiene un carattere non ammesso.",
+              "REQUIRED": "Il nome volume è un dato obbligatorio."
+            }
+          }
+        },
+        "BLOCKSTORAGEBACKUP": {
+          "NAME": {
+            "MISSING_REQUIRED_CHARS": "Il nome backup agentless deve contenere almeno una lettera minuscola.",
+            "MAXLENGTH": "Il nome del Backup Agentless può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+            "PATTERN": "Il nome del Backup Agentless contiene un carattere non ammesso.",
+            "REQUIRED": "Il nome del Backup Agentless è un dato obbligatorio.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+          },
+          "TAGS": {
+            "TOO_MANY_TAGS": "Hai inserito un numero di tag non consentito.",
+            "MAXLENGTH": "Il tag del Backup Agentless può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MINLENGTH": "Il tag del Backup Agentless deve essere composto da un minimo di {{minLength}} caratteri.",
+            "MISSING_REQUIRED_CHAR": "Il tag che hai inserito deve contenere almeno una lettera.",
+            "PATTERN": "Il tag del Backup Agentless contiene un carattere non ammesso.",
+            "DUPLICATES": "Hai già inserito un tag con lo stesso nome per questo Backup Agentless."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+<div
+  class="section__header d-flex"
+  *transloco="let t; read: 'PROVISIONING_FILE'">
+  <aru-section-header [title]="t('PROJECT.TITLE')"></aru-section-header>
+  @if (btnProjectsActions && btnProjectsActions['key']) {
+    <aru-button-custom
+      class="pb-2"
+      [id]="'btn-create-project'"
+      [morningstar]="true"
+      [disabled]="btnProjectsActions && btnProjectsActions['disabled']"
+      [contentStart]="{symbol: 'add'}"
+      [text]="t('PROJECT.BTN.CREATE')"
+      (handleClickSubmitEvent)="createProject()">
+    </aru-button-custom>
+  }
+</div>
+<aru-project-list
+  (handleActionsView)="handleActionsView($event)"></aru-project-list>

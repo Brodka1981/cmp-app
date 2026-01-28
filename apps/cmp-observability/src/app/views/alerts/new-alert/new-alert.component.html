@@ -1,0 +1,804 @@
+@if (dataSource) {
+  <ng-container *transloco="let t; read: 'OBSERVABILITY_FILE'">
+    <!-- <aru-breadcrumb-custom [items]="breadcrumbItems"></aru-breadcrumb-custom> -->
+    <div class="section__header d-flex">
+      <aru-section-header [title]="t(title)"></aru-section-header>
+      <aru-button
+        [kind]="'ghost'"
+        [isLink]="true"
+        [text]="t(fileName + '.INFO_MORE')"
+        [contentStart]="{
+          symbol: 'link-external'
+        }"
+        (click)="navigateToKB()">
+      </aru-button>
+    </div>
+    <ng-template #informational>
+      <form [formGroup]="informationalForm">
+        <div class="row">
+          <div class="col-md-4">
+            <cmp-input-string
+              [label]="t(fileName + '.ACCORDIONS.INFO.FORM.ALERT_NAME')"
+              [footer]="t(fileName + '.ACCORDIONS.INFO.FORM.ALERT_NAME_TEXT')"
+              formControlName="name"
+              [showMultipleErrors]="true"
+              [maxLength]="50"
+              [placeHolder]="t(fileName + '.ACCORDIONS.INFO.FORM.ALERT_NAME')">
+            </cmp-input-string>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <cmp-input-tag
+              [label]="
+                t(fileName + '.ACCORDIONS.INFO.FORM.ALERT_TAG') +
+                ' ' +
+                t(fileName + '.ACCORDIONS.INFO.FORM.OPTIONAL')
+              "
+              [footer]="t(fileName + '.ACCORDIONS.INFO.FORM.ALERT_TAG_TEXT')"
+              [errorLabel]="
+                t(fileName + '.ACCORDIONS.INFO.FORM.ALERT_TAG_ERROR')
+              "
+              [maxLength]="20"
+              formControlName="tags"
+              [maxItems]="5">
+            </cmp-input-tag>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <cmp-input-string
+              [label]="
+                t(fileName + '.ACCORDIONS.INFO.FORM.ALERT_NOTES') +
+                ' ' +
+                t(fileName + '.ACCORDIONS.INFO.FORM.OPTIONAL')
+              "
+              class="pb-1"
+              formControlName="description"
+              [maxLength]="1200"
+              [multiline]="true"
+              [placeHolder]="t(fileName + '.ACCORDIONS.INFO.FORM.ALERT_NOTES')">
+            </cmp-input-string>
+          </div>
+        </div>
+        <div>
+          <hr />
+          @if (!edit) {
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'outline'"
+              [disabled]="informationalForm && informationalForm.invalid"
+              [text]="t(fileName + '.BTN.NEXT')"
+              (handleClickSubmitEvent)="
+                handleClickSubmitEvent(0, informationalForm)
+              ">
+            </aru-button-custom>
+          }
+          @if (edit) {
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'outline'"
+              [disabled]="getModifyDisabledConfirm(informationalForm)"
+              [text]="t(fileName + '.BTN.CONFIRM')"
+              (handleClickSubmitEvent)="confirmEditEvent(0, informationalForm)">
+            </aru-button-custom>
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'ghost'"
+              [disabled]="getModifyDisabledCancel(informationalForm)"
+              [text]="t(fileName + '.BTN.CANCEL')"
+              (handleClickSubmitEvent)="cancelEditEvent(0, informationalForm)">
+            </aru-button-custom>
+          }
+        </div>
+      </form>
+    </ng-template>
+    <ng-template #service>
+      @if (showAll) {
+        <form [formGroup]="serviceForm">
+          <div class="row">
+            <div class="col-md-4">
+              <cmp-select-box
+                [label]="
+                  t(fileName + '.ACCORDIONS.SERVICE.FORM.SERVICE_TYPOLOGY')
+                "
+                [items]="serviceTypologyOptions | translocoObject: 'label'"
+                formControlName="serviceTypology"
+                [isDisabled]="disableTypologyService"
+                (ngModelChange)="changeTypology($event)"
+                [localizeItems]="true" />
+            </div>
+          </div>
+          @if (serviceForm.get('serviceTypology')?.value === 'vpnTunnels') {
+            <div>
+              <aru-vpn-alert-service-step
+                [allResources]="resp"
+                [onEdit]="edit"
+                [serviceForm]="serviceForm" />
+            </div>
+          }
+          @if (serviceForm.get('serviceTypology')?.value == 'observability') {
+            <div class="row">
+              <div class="col-md-4">
+                <!-- formControlName="typology" -->
+                <cmp-select-box
+                  [label]="t(fileName + '.ACCORDIONS.SERVICE.FORM.COMPONENT')"
+                  [items]="clusterTypologyOptions | translocoObject: 'label'"
+                  formControlName="clusterTypology"
+                  (ngModelChange)="changeObservabilityTypology($event)"
+                  [localizeItems]="true" />
+              </div>
+            </div>
+          }
+          <div class="row">
+            <div class="col-md-4">
+              <!-- <ng-container
+              *ngIf="
+                serviceForm.get('serviceTypology')?.value != 'observability' &&
+                serviceForm.get('serviceTypology')?.value != 'vpc'
+              ">
+                    <aru-cmp-text
+                      [weight]="'bold'"
+                      [text]="t(fileName + '.ACCORDIONS.SERVICE.FORM.SERVICE_NAME')">
+                    </aru-cmp-text>
+                  </ng-container> -->
+              @if (serviceForm.get('serviceTypology')?.value == 'vpc') {
+                <div>
+                  <cmp-select-box
+                    [label]="
+                      t(fileName + '.ACCORDIONS.SERVICE.FORM.SERVICE_NAME')
+                    "
+                    [items]="resourceNameOptions"
+                    formControlName="resourceId"
+                    [localizeItems]="true"
+                    (ngModelChange)="changeVDCresourceName($event)" />
+                </div>
+              }
+              @if (
+                serviceForm.get('serviceTypology')?.value != 'vpc' &&
+                serviceForm.get('serviceTypology')?.value != 'vpnTunnels' &&
+                (!serviceForm.get('clusterTypology')?.value ||
+                  serviceForm.get('clusterTypology')?.value == 'cluster')
+              ) {
+                <div>
+                  <!-- <ng-container
+                *ngIf="
+                  serviceForm.get('serviceTypology')?.value == 'observability'
+                ">
+                        <aru-cmp-text
+                          [weight]="'bold'"
+                  [text]="
+                    t(
+                      fileName +
+                        '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_CLUSTER'
+                    )
+                  "
+                          [marginBottom]="0">
+                        </aru-cmp-text>
+                      </ng-container> -->
+                  <!-- [showLabel]="
+                  serviceForm.get('serviceTypology')?.value == 'observability'
+                    ? false
+                    : true
+                " -->
+                  <cmp-input-lookup
+                    [errorLabel]="
+                      serviceForm.get('serviceTypology')?.value ==
+                      'observability'
+                        ? t(
+                            fileName +
+                              '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_CLUSTER_FIELD'
+                          )
+                        : t(fileName + '.ACCORDIONS.SERVICE.FORM.SERVICE_NAME')
+                    "
+                    [label]="
+                      serviceForm.get('serviceTypology')?.value ==
+                      'observability'
+                        ? t(
+                            fileName +
+                              '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_CLUSTER'
+                          )
+                        : t(fileName + '.ACCORDIONS.SERVICE.FORM.SERVICE_NAME')
+                    "
+                    [items]="resourceNameOptions"
+                    [inputSearchIsDisabled]="disableNameService"
+                    [selectAllText]="
+                      t(fileName + '.ACCORDIONS.SERVICE.FORM.ALL')
+                    "
+                    [inputSearchPlaceholder]="
+                      resourceNameSelected.length > 70
+                        ? (resourceNameSelected | slice: 0 : 70) + '...'
+                        : resourceNameSelected
+                    "
+                    [selectAll]="
+                      resourceNameOptions.length > 1 &&
+                      serviceForm.get('serviceTypology')?.value != 'vpc'
+                    "
+                    [noResultText]="
+                      t(fileName + '.ACCORDIONS.SERVICE.FORM.NO_ITEMS')
+                    "
+                    formControlName="resourceId"
+                    [chosenChoiceType]="'checkbox'"
+                    [multiple]="true"
+                    (ngModelChange)="changeresourceName($event)"
+                    [id]="'resourceName'">
+                  </cmp-input-lookup>
+                </div>
+              }
+              @if (
+                serviceForm.get('serviceTypology')?.value == 'observability' &&
+                serviceForm.get('clusterTypology')?.value == 'nodePool'
+              ) {
+                <div>
+                  <!-- formControlName="typology" -->
+                  <cmp-select-box
+                    [label]="
+                      t(
+                        fileName +
+                          '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_CLUSTER'
+                      )
+                    "
+                    [errorLabel]="
+                      t(
+                        fileName +
+                          '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_CLUSTER_FIELD'
+                      )
+                    "
+                    [items]="clusterOptions"
+                    formControlName="cluster"
+                    (ngModelChange)="changeCluster($event)" />
+                </div>
+                <div>
+                  <cmp-input-lookup
+                    [label]="
+                      t(
+                        fileName +
+                          '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_NODEPOOL'
+                      )
+                    "
+                    [errorLabel]="
+                      t(
+                        fileName +
+                          '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_NODEPOOL_FIELD'
+                      )
+                    "
+                    [items]="resourceNameOptions"
+                    [inputSearchIsDisabled]="disableNameService"
+                    [selectAllText]="
+                      t(fileName + '.ACCORDIONS.SERVICE.FORM.ALL')
+                    "
+                    [inputSearchPlaceholder]="
+                      resourceNameSelected.length > 70
+                        ? (resourceNameSelected | slice: 0 : 70) + '...'
+                        : resourceNameSelected
+                    "
+                    [selectAll]="resourceNameOptions.length > 1"
+                    [noResultText]="
+                      t(fileName + '.ACCORDIONS.SERVICE.FORM.NO_ITEMS')
+                    "
+                    formControlName="resourceId"
+                    [chosenChoiceType]="'checkbox'"
+                    [multiple]="true"
+                    (ngModelChange)="changeresourceName($event)"
+                    [id]="'resourceName'">
+                  </cmp-input-lookup>
+                </div>
+              }
+              @if (
+                serviceForm.get('serviceTypology')?.value == 'observability' &&
+                serviceForm.get('clusterTypology')?.value == 'node'
+              ) {
+                <div class="row">
+                  <div>
+                    <!-- formControlName="typology" -->
+                    <cmp-select-box
+                      [label]="
+                        t(
+                          fileName +
+                            '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_CLUSTER'
+                        )
+                      "
+                      [errorLabel]="
+                        t(
+                          fileName +
+                            '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_CLUSTER_FIELD'
+                        )
+                      "
+                      [items]="clusterOptions"
+                      formControlName="cluster"
+                      (ngModelChange)="changeCluster($event)" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div>
+                    <!-- formControlName="typology" -->
+                    <cmp-select-box
+                      [label]="
+                        t(
+                          fileName +
+                            '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_NODEPOOL'
+                        )
+                      "
+                      [errorLabel]="
+                        t(
+                          fileName +
+                            '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_NODEPOOL_FIELD'
+                        )
+                      "
+                      [items]="nodePoolOptions"
+                      formControlName="nodePool"
+                      (ngModelChange)="changeNodePool($event)" />
+                  </div>
+                </div>
+                <div class="row">
+                  <cmp-input-lookup
+                    [label]="
+                      t(
+                        fileName + '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_NODE'
+                      )
+                    "
+                    [items]="resourceNameOptions"
+                    [errorLabel]="
+                      t(
+                        fileName +
+                          '.ACCORDIONS.SERVICE.FORM.CONFIGURATION_NODE_FIELD'
+                      )
+                    "
+                    [inputSearchIsDisabled]="disableNameService"
+                    [selectAllText]="
+                      t(fileName + '.ACCORDIONS.SERVICE.FORM.ALL')
+                    "
+                    [inputSearchPlaceholder]="
+                      resourceNameSelected.length > 70
+                        ? (resourceNameSelected | slice: 0 : 70) + '...'
+                        : resourceNameSelected
+                    "
+                    [selectAll]="resourceNameOptions.length > 1"
+                    [noResultText]="
+                      t(fileName + '.ACCORDIONS.SERVICE.FORM.NO_ITEMS')
+                    "
+                    formControlName="resourceId"
+                    [chosenChoiceType]="'checkbox'"
+                    [multiple]="true"
+                    (ngModelChange)="changeresourceName($event)"
+                    [id]="'resourceName'">
+                  </cmp-input-lookup>
+                </div>
+              }
+            </div>
+          </div>
+          @if (serviceForm.get('serviceTypology')?.value == 'vpc') {
+            <div>
+              <div class="row">
+                <div class="col-md-4">
+                  <cmp-select-box
+                    [label]="t(fileName + '.ACCORDIONS.SERVICE.FORM.VDC')"
+                    [items]="vdcOptions"
+                    [errorLabel]="
+                      t(fileName + '.ACCORDIONS.SERVICE.FORM.VDC_FIELD')
+                    "
+                    [placeHolder]="t('ALERTS.ACCORDIONS.SERVICE.FORM.NO_VDC')"
+                    formControlName="vdc"
+                    [localizeItems]="true"
+                    (ngModelChange)="changeVDC($event)" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-4">
+                  <cmp-input-lookup
+                    [label]="t(fileName + '.ACCORDIONS.SERVICE.FORM.VM')"
+                    [items]="vmOptions"
+                    [errorLabel]="
+                      t(fileName + '.ACCORDIONS.SERVICE.FORM.VM_FIELD')
+                    "
+                    [inputSearchIsDisabled]="disableNameService"
+                    [selectAllText]="
+                      t(fileName + '.ACCORDIONS.SERVICE.FORM.ALL')
+                    "
+                    [inputSearchPlaceholder]="
+                      vmNameSelected.length > 70
+                        ? (vmNameSelected | slice: 0 : 70) + '...'
+                        : vmNameSelected
+                    "
+                    [selectAll]="vmOptions.length > 1"
+                    [noResultText]="
+                      t(fileName + '.ACCORDIONS.SERVICE.FORM.NO_VM')
+                    "
+                    formControlName="vm"
+                    [chosenChoiceType]="'checkbox'"
+                    [multiple]="true"
+                    [id]="'vm'"
+                    (ngModelChange)="changeVM($event)">
+                  </cmp-input-lookup>
+                </div>
+              </div>
+            </div>
+          }
+          <div>
+            <hr />
+            @if (!edit) {
+              <aru-button-custom
+                type="submit"
+                [id]="'btn-create-new-alert'"
+                [morningstar]="true"
+                [kind]="'outline'"
+                [disabled]="serviceForm && serviceForm.invalid"
+                [text]="t(fileName + '.BTN.NEXT')"
+                (handleClickSubmitEvent)="
+                  handleClickSubmitEvent(1, serviceForm)
+                ">
+              </aru-button-custom>
+            }
+            @if (edit) {
+              <aru-button-custom
+                type="submit"
+                [id]="'btn-create-new-alert'"
+                [morningstar]="true"
+                [kind]="'outline'"
+                [disabled]="getModifyDisabledConfirm(serviceForm)"
+                [text]="t(fileName + '.BTN.CONFIRM')"
+                (handleClickSubmitEvent)="confirmEditEvent(1, serviceForm)">
+              </aru-button-custom>
+              <aru-button-custom
+                type="submit"
+                [id]="'btn-create-new-alert'"
+                [morningstar]="true"
+                [kind]="'ghost'"
+                [disabled]="getModifyDisabledCancel(serviceForm)"
+                [text]="t(fileName + '.BTN.CANCEL')"
+                (handleClickSubmitEvent)="cancelEditEvent(1, serviceForm)">
+              </aru-button-custom>
+            }
+          </div>
+        </form>
+      }
+    </ng-template>
+    <ng-template #configuration>
+      <form [formGroup]="configurationForm">
+        <div class="row">
+          <div class="col-md-2">
+            <!-- formControlName="resourceTypology" -->
+            <cmp-select-box
+              [label]="
+                t(fileName + '.ACCORDIONS.CONFIGURATION.FORM.RESOURCE_TYPOLOGY')
+              "
+              [errorLabel]="
+                t(fileName + '.ACCORDIONS.CONFIGURATION.FORM.RESOURCE_TYPOLOGY')
+              "
+              [items]="resourceOptions | translocoObject: 'label'"
+              formControlName="resourceTypology"
+              [isDisabled]="disableResourceMetric"
+              (ngModelChange)="changeResource($event)"
+              [localizeItems]="true" />
+          </div>
+          <div class="col-md-2">
+            <!-- formControlName="metric" -->
+            <!-- <cmp-select-box [items]="metricOptions" formControlName="metric" [disabled]="true"/> -->
+            <cmp-select-box
+              [label]="
+                t(
+                  fileName +
+                    '.ACCORDIONS.CONFIGURATION.FORM.CONFIGURATION_METRIC'
+                )
+              "
+              [items]="metricOptions"
+              formControlName="metric"
+              [localizeItems]="true"
+              [isDisabled]="disableResourceMetric"
+              (ngModelChange)="metricChange($event)" />
+          </div>
+          <div class="col-md-2">
+            <!-- formControlName="typology" -->
+            <cmp-select-box
+              [label]="
+                t(
+                  fileName + '.ACCORDIONS.CONFIGURATION.FORM.CONFIGURATION_RULE'
+                )
+              "
+              [footer]="
+                t(
+                  fileName +
+                    '.ACCORDIONS.CONFIGURATION.FORM.CONFIGURATION_RULE_TEXT'
+                )
+              "
+              [errorLabel]="
+                t(
+                  fileName + '.ACCORDIONS.CONFIGURATION.FORM.CONFIGURATION_RULE'
+                )
+              "
+              [items]="ruleOptions | translocoObject: 'label'"
+              formControlName="rule"
+              [localizeItems]="true" />
+          </div>
+          <div class="col-md-2">
+            <div class="row p-custom">
+              <div class="col-9">
+                <cmp-input-int
+                  [label]="
+                    t(
+                      fileName +
+                        '.ACCORDIONS.CONFIGURATION.FORM.CONFIGURATION_LIMIT'
+                    )
+                  "
+                  [footer]="
+                    t(
+                      fileName +
+                        '.ACCORDIONS.CONFIGURATION.FORM.CONFIGURATION_LIMIT_TEXT'
+                    )
+                  "
+                  [errorLabel]="
+                    t(
+                      fileName +
+                        '.ACCORDIONS.CONFIGURATION.FORM.CONFIGURATION_LIMIT'
+                    )
+                  "
+                  formControlName="theshold"
+                  (ngModelChange)="changeTheshold()"
+                  [min]="0"
+                  [max]="maxValue">
+                </cmp-input-int>
+              </div>
+              <span class="col-3 align-self-center">
+                {{ t(fileName + unit) }}
+              </span>
+            </div>
+          </div>
+          <div class="col-md-2">
+            <!-- formControlName="typology" -->
+            <cmp-select-box
+              [label]="
+                t(
+                  fileName + '.ACCORDIONS.CONFIGURATION.FORM.CONFIGURATION_TIME'
+                )
+              "
+              [footer]="
+                t(
+                  fileName +
+                    '.ACCORDIONS.CONFIGURATION.FORM.CONFIGURATION_TIME_TEXT'
+                )
+              "
+              [errorLabel]="
+                t(
+                  fileName + '.ACCORDIONS.CONFIGURATION.FORM.CONFIGURATION_TIME'
+                )
+              "
+              [items]="durationOptions | translocoObject: 'label'"
+              formControlName="duration" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-2">
+            <cmp-input-checkbox
+              formControlName="state"
+              [placeHolder]="t(fileName + '.ACCORDIONS.INFO.FORM.ALERT_NAME')"
+              [checked]="
+                configurationForm.get('state')?.value == true ||
+                configurationForm.get('state')?.value == 'ACTIVE'
+              "
+              [text]="
+                configurationForm.get('state')?.value == true ||
+                configurationForm.get('state')?.value == 'ACTIVE'
+                  ? t(
+                      fileName +
+                        '.ACCORDIONS.CONFIGURATION.FORM.CONFIGURATION_ACTIVE'
+                    )
+                  : t(
+                      fileName +
+                        '.ACCORDIONS.CONFIGURATION.FORM.CONFIGURATION_INACTIVE'
+                    )
+              "
+              [textPlacement]="'right'"
+              [type]="'switch'">
+            </cmp-input-checkbox>
+          </div>
+        </div>
+        <div>
+          <hr />
+          @if (!edit) {
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'outline'"
+              [disabled]="configurationForm && configurationForm.invalid"
+              [text]="t(fileName + '.BTN.NEXT')"
+              (handleClickSubmitEvent)="
+                handleClickSubmitEvent(2, configurationForm)
+              ">
+            </aru-button-custom>
+          }
+          @if (edit) {
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'outline'"
+              [disabled]="getModifyDisabledConfirm(configurationForm)"
+              [text]="t(fileName + '.BTN.CONFIRM')"
+              (handleClickSubmitEvent)="confirmEditEvent(2, configurationForm)">
+            </aru-button-custom>
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'ghost'"
+              [disabled]="getModifyDisabledCancel(configurationForm)"
+              [text]="t(fileName + '.BTN.CANCEL')"
+              (handleClickSubmitEvent)="cancelEditEvent(2, configurationForm)">
+            </aru-button-custom>
+          }
+        </div>
+      </form>
+    </ng-template>
+    <ng-template #notification>
+      <form [formGroup]="notificationForm">
+        <div class="row">
+          <!-- <div class="pb-2">
+                              <aru-text
+                                class="form-label ng-star-inserted"
+                              [text]="t(fileName + '.ACCORDIONS.COMUNICATION.TEXT')"></aru-text>
+                            </div> -->
+          <div class="col-md-4">
+            <!-- formControlName="panel" -->
+            <cmp-input-checkbox
+              [text]="t(fileName + '.ACCORDIONS.COMUNICATION.FORM.PANEL_TEXT')"
+              [checked]="notificationForm.get('panel')?.value"
+              formControlName="panel">
+            </cmp-input-checkbox>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <!-- formControlName="email" -->
+            <cmp-input-checkbox
+              [text]="
+                t(fileName + '.ACCORDIONS.COMUNICATION.FORM.EMAIL_TEXT', {
+                  userEmail: userInformations ? userInformations.email : ''
+                })
+              "
+              formControlName="email">
+            </cmp-input-checkbox>
+          </div>
+        </div>
+        <!-- <div class="row">
+                        <div class="col-md-4"> -->
+        <!-- formControlName="sms" -->
+        <!-- <cmp-input-checkbox
+              [text]="
+                t(fileName + '.ACCORDIONS.COMUNICATION.FORM.SMS_TEXT', {
+                  userNumber: userInformations
+                    ? userInformations.mobileNumber
+                    : ''
+                })
+              "
+                          formControlName="sms">
+                        </cmp-input-checkbox>
+                      </div>
+                    </div>
+                    <span class="text-muted aru-fs-xs ng-star-inserted col-md-4">
+                      {{ t(fileName + '.ACCORDIONS.COMUNICATION.FORM.SMS_INFO_TEXT') }}
+                    </span>-->
+        <div>
+          <hr />
+          @if (!edit) {
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'outline'"
+              [disabled]="notificationForm && notificationForm.invalid"
+              [text]="t(fileName + '.BTN.NEXT')"
+              (handleClickSubmitEvent)="
+                handleClickSubmitEvent(3, notificationForm)
+              ">
+            </aru-button-custom>
+          }
+          @if (edit) {
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'outline'"
+              [disabled]="getModifyDisabledConfirm(notificationForm)"
+              [text]="t(fileName + '.BTN.CONFIRM')"
+              (handleClickSubmitEvent)="confirmEditEvent(3, notificationForm)">
+            </aru-button-custom
+            ><aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'ghost'"
+              [disabled]="getModifyDisabledCancel(notificationForm)"
+              [text]="t(fileName + '.BTN.CANCEL')"
+              (handleClickSubmitEvent)="cancelEditEvent(3, notificationForm)">
+            </aru-button-custom>
+          }
+        </div>
+      </form>
+    </ng-template>
+    @for (item of alertAccordions; track item; let i = $index) {
+      <div>
+        <cmp-accordion
+          [isOpen]="item.isOpen"
+          [isCardCollapse]="true"
+          [disabled]="this.edit ? false : item.disabled"
+          [hasContentEnd]="true"
+          (onAccordionOpen)="onAccordionClick(i)">
+          <div class="summary">{{ item.title }}</div>
+          <div class="hasContentEnd">{{ getAccordionSummary(i) }}</div>
+          <div class="details">
+            <div>
+              <div class="pb-2">
+                {{ item.text }}
+                <a (click)="updateUserData()">
+                  {{ item?.link }}
+                </a>
+              </div>
+              <ng-container
+                [ngTemplateOutlet]="item?.formTemplate"></ng-container>
+            </div>
+          </div>
+        </cmp-accordion>
+      </div>
+    }
+  </ng-container>
+  <aru-stickybar-custom [childTemplate]="cartTemplate">
+    <ng-template #cartTemplate>
+      <ng-container *transloco="let t; read: 'PROVISIONING_FILE'">
+        <div class="cart-body d-flex justify-content-end mb-1">
+          <div class="d-flex">
+            <aru-button-custom
+              [id]="'btn-create-cancel'"
+              [morningstar]="true"
+              [kind]="'ghost'"
+              [text]="t('PROVISIONING.CART.BTN_CANCEL')"
+              (handleClickSubmitEvent)="emitCancel()" />
+            <aru-button-custom
+              [id]="'btn-create-confirm'"
+              [morningstar]="true"
+              [kind]="'solid'"
+              [disabled]="disable"
+              [text]="t('PROVISIONING.CART.BTN_CONFIRM')"
+              (handleClickSubmitEvent)="emitConfirm()" />
+          </div>
+        </div>
+      </ng-container>
+    </ng-template>
+  </aru-stickybar-custom>
+  <ng-container *transloco="let t; read: 'OBSERVABILITY_FILE'">
+    <aru-custom-modal
+      #cancelCreationModal
+      [title]="t(modalTitle)"
+      [btnStylePosition]="'d-flex justify-content-start'"
+      [btnDismissSkin]="'danger'"
+      [btnDismissLabel]="
+        t('ALERTS.MODAL.' + (edit ? 'EDIT' : 'CREATE') + '.BTN_CONFIRM')
+      "
+      [btnDismissCallBack]="dismissCallbackCancel.bind(this)"
+      [btnCloseCallBack]="closeCallbackCancel.bind(this)"
+      [btnCloseLabel]="
+        t('ALERTS.MODAL.' + (edit ? 'EDIT' : 'CREATE') + '.BTN_CLOSE')
+      ">
+      <div class="pb-2" [innerHtml]="t('ALERTS.MODAL.CREATE.TEXT')"></div>
+    </aru-custom-modal>
+    <aru-custom-modal
+      #dependencyCreationModal
+      [title]="t(modalTitleDependency)"
+      [btnStylePosition]="'d-flex justify-content-start'"
+      [btnDismissSkin]="'danger'"
+      [btnDismissLabel]="t('ALERTS.MODAL.CREATE.DEPENDENCY_BTN_CONFIRM')"
+      [btnDismissCallBack]="dismissCallbackDependencyCancel.bind(this)"
+      [btnCloseCallBack]="closeCallbackDependencyCancel.bind(this)"
+      [btnCloseLabel]="t('ALERTS.MODAL.CREATE.DEPENDENCY_BTN_CLOSE')">
+      <div
+        class="pb-2"
+        [innerHtml]="t('ALERTS.MODAL.CREATE.DEPENDENCY_TEXT')"></div>
+    </aru-custom-modal>
+  </ng-container>
+}

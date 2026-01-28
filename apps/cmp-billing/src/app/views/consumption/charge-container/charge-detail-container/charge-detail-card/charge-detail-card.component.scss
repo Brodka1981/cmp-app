@@ -1,0 +1,66 @@
+.info-list {
+  padding-left: 0;
+
+  a {
+    text-decoration: none;
+  }
+
+  ul {
+    padding-left: 0 !important;
+  }
+
+  li {
+    display: flex;
+    flex-direction: row;
+    padding-bottom: 0.5rem;
+  }
+
+  &__name {
+    flex: 0 0 10rem;
+  }
+
+  &__value {
+    display: flex;
+    flex-direction: column;
+    font-weight: var(--tkn-typo-weight-bold);
+
+    .custom-select {
+      padding: 0.2rem 6rem 0.2rem 1rem;
+    }
+  }
+
+  &__label {
+    font-size: 0.8rem;
+    font-weight: normal;
+    color: rgb(var(--tkn-color-gray-500));
+  }
+
+  &__icon-value {
+    display: flex;
+    flex-direction: row;
+    align-items: var(--tkn-layout-align-order-center);
+    gap: 0.5rem;
+
+    .icon {
+      height: 1rem;
+      width: auto;
+      margin-left: auto;
+    }
+  }
+}
+
+.modal-title {
+  font-weight: var(--tkn-typo-weight-bold);
+}
+
+.card-value-link:hover {
+  cursor: pointer;
+}
+
+.textSpace {
+  margin: var(--tkn-layout-spacing-md);
+}
+
+.card-content {
+  color: #0397D6;
+}

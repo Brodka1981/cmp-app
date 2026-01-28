@@ -1,0 +1,15 @@
+<aru-input-wrap id="input-wrap" [hasHeader]="false" class="time-picker-wrap">
+  <aru-input-time 
+    placeholder="{{ placeholder }}" 
+    [isDisabled]="isDisabled" 
+    [state]="state" 
+    [size]="size" 
+    [hour]="hour"
+    [minute]="minute" 
+    [inputMin]="inputMin"
+    [inputMax]="inputMax"
+    [singleDatePicker]="singleDatePicker" 
+    [validators]="validators"
+    (inputValueChange)="inputValueChange($event)">
+  </aru-input-time>
+</aru-input-wrap>

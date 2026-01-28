@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <g id="gestione-accessi" transform="translate(-146 -124)">
+    <rect id="Rettangolo_1712" data-name="Rettangolo 1712" width="24" height="24" transform="translate(146 124)" fill="#3d4d59" opacity="0"/>
+    <path id="lock" d="M7,10V7A5,5,0,0,1,17,7v3h1a1.916,1.916,0,0,1,2,1.833v8.333A1.916,1.916,0,0,1,18,22H6a1.916,1.916,0,0,1-2-1.833V11.833A1.916,1.916,0,0,1,6,10Zm2,0h6V7A3,3,0,0,0,9,7ZM6,12v8H18V12Zm6,5a1,1,0,1,1,1-1A1,1,0,0,1,12,17Z" transform="translate(146 124)" fill="#3d4d59" fill-rule="evenodd"/>
+  </g>
+</svg>

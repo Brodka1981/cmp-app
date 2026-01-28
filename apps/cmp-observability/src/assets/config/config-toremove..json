@@ -1,0 +1,19 @@
+{
+  "production": false,
+  "stage": false,
+  "dev": false,
+  "local": true,
+  "host": "http://localhost:8080",
+  "apiPrefix":"/api",
+  "signalRService": "{apiPrefix}/notificationservice/messages",
+  "CatalogueService": "{apiPrefix}/catalogueservice",
+  "DeploymentService": "{apiPrefix}/deploymentservice",
+  "DeploymentProfile": "{apiPrefix}/profileservice",
+  "DeploymentDashboard": "{apiPrefix}/dashboardservice",
+  "DeploymentTranslate": "{apiPrefix}/translateservice",
+  "NotificationService": "{apiPrefix}/notificationservice",
+  "SubnetService": "{apiPrefix}/subnetservice",
+  "BillingService": "{apiPrefix}/billingservice",
+  "AuditingService": "{apiPrefix}/auditingservice",
+  "MonitoringService": "{apiPrefix}/meteringservice"
+}

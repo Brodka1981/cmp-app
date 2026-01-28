@@ -1,0 +1,27 @@
+<div [formGroup]="formGroupRef" *transloco="let t">
+  @if (fieldControl) {
+    <cmp-input-string
+      class="mt-1"
+      [attr.w-readOnly]="attributes.disabled || false"
+      [id]="attributes.key"
+      [multiline]="true"
+      [attr.anchor]="attributes.key"
+      [customErrorsLabel]="attributes.errors"
+      [showMultipleErrors]="true"
+      [minLength]="attributes.minLength"
+      [maxLength]="attributes.maxLength"
+      [formControlName]="attributes.key"
+      [isDisabled]="attributes.disabled"
+      [placeHolder]="t(attributes.placeholder)"
+      [onInputGroup]="this.attributes.onInputGroup"
+      [inputGroupStatus]="this.attributes.inputGroupStatus"
+      [footer]="
+        t(attributes.patternInfo, {
+          counter: counter
+        })
+      "
+      (keydown)="trimValue($event)"
+      (input)="updateCounter($event)">
+    </cmp-input-string>
+  }
+</div>

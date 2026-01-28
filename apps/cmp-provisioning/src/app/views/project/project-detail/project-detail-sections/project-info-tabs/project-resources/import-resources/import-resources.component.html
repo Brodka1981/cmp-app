@@ -1,0 +1,64 @@
+<div *transloco="let t; read: 'PROVISIONING_FILE'">
+  <form class="import-resource" [formGroup]="formData">
+    @for (widget of template; track widget; let i = $index) {
+      <div>
+        <div
+          aruWidgetHost
+          [sectionIndex]="i"
+          [widgetParams]="widget"
+          (widgetOutput)="verifyDebitMode($event)"></div>
+      </div>
+    }
+  </form>
+  @if (showTable) {
+    <div>
+      <p>
+        {{
+          t(
+            'PROJECT.DETAIL.TABS.RESOURCES.MODALS.IMPORT_RESOURCE.TABLE_PARAGRAPHS'
+          )
+        }}
+      </p>
+      <div class="dataTables_wrapper mb-4">
+        <aru-table-custom
+          [id]="'table-project-detail-import'"
+          [rows]="rows"
+          [columns]="columns"
+          [columnMode]="'flex'"
+          [footerHeight]="60"
+          [headerHeight]="60"
+          [page]="page"
+          [externalPaging]="true"
+          [pageLimitOptions]="pageLimitOptions"
+          [selected]="selected"
+          [selectionType]="SelectionType.checkbox"
+          [classCustom]="'table-projects-custom'"
+          [readTransloco]="'PROVISIONING_FILE'"
+          [sortType]="'multi'"
+          [appendToSelect]="'aru-import-resources'"
+          (handlePageSize)="handlePageSize($event)"
+          (handleSort)="handleSort($event)"
+          (handlePage)="handlePage($event)"
+          (handleSelected)="handleSelected($event)">
+        </aru-table-custom>
+      </div>
+    </div>
+  }
+
+  <!--aru-alert
+  *ngIf="showAlert"
+  [type]="'warning'"
+  [title]="t('SHARED.ALERT.TITLE')"
+    [description]="
+      t(
+        'PROJECT.DETAIL.TABS.RESOURCES.MODALS.MOVE_RESOURCE.WARNING.PARAGRAPHS',
+        {
+          debitMode: t(
+            this.projectSelectedDetail.debitMode === 0
+              ? 'PROJECT.DEBIT_MODE.WALLET'
+              : 'PROJECT.DEBIT_MODE.FINAL_BALANCE'
+          ).toLowerCase()
+        }
+      )
+    "></aru-alert-->
+</div>

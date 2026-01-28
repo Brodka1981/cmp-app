@@ -1,0 +1,133 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.panel {
+  margin-bottom: 1rem;
+}
+.wizard__accordions {
+  .widget {
+    &__form--fields {
+      .w-input-groups {
+        &__container {
+          @include media-breakpoint-up(md) {
+            width: 32rem;
+          }
+        }
+      }
+
+      .w-single-input {
+        .dynamic-fields {
+          @include media-breakpoint-up(md) {
+            width: 32rem;
+          }
+        }
+      }
+
+      .inline {
+        .w-input-groups {
+          &__container {
+            width: 100%;
+
+            @include media-breakpoint-up(md) {
+              min-width: 32rem;
+            }
+          }
+        }
+        .w-single-input {
+          @include media-breakpoint-up(md) {
+            width: 32rem;
+          }
+          .dynamic-fields {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}
+
+.wizard__accordions {
+  .cmp-modal {
+    .w-single-input {
+      .dynamic-fields {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.wizard {
+  &__recap {
+    h3,
+    h4,
+    h5 {
+      margin-bottom: 0;
+    }
+
+    .recap {
+      background-color: rgba(var(--tkn-color-primary-300), 0.1);
+
+      &__item {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding: 0.5rem 0;
+
+        &:not(:last-child) {
+          border-bottom: 2px solid rgb(var(--tkn-color-gray-200));
+        }
+        &:not(:last-child) {
+          align-items: flex-start;
+        }
+
+        &:first-of-type {
+          align-items: center;
+        }
+      }
+
+      .item {
+        &__title {
+          margin-bottom: 0.5em;
+        }
+
+        &__labels {
+          display: flex;
+          flex-direction: column;
+        }
+
+        &__link {
+          position: relative;
+          padding-left: 2rem;
+          &:before {
+            content: '';
+            width: 2rem;
+            height: 142%;
+            background: url('/assets/icons/info.svg') no-repeat;
+            background-position: center;
+            position: absolute;
+            left: -0.1rem;
+            top: -0.2rem;
+            background-size: 63%;
+          }
+        }
+
+        &__date {
+          font-style: italic;
+        }
+        &__amount {
+          font-weight: bold;
+          &.total {
+            color: rgb(var(--tkn-color-light-blue-500));
+          }
+        }
+      }
+    }
+  }
+
+  &__btn {
+    @include media-breakpoint-down(md) {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+}

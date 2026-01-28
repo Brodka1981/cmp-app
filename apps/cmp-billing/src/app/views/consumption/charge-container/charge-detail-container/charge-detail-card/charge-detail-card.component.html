@@ -1,0 +1,107 @@
+<ng-container *transloco="let t; read: 'BILLING_FILE'">
+  <aru-card-custom
+    [header]="t(card.title)"
+    [buttons]="card.buttons"
+    [childTemplate]="template"
+    (handleSubmitButton)="toggleModal()">
+    <ng-template #template>
+      @switch (cardType) {
+        @case ('amountTemplate') {
+          <div>
+            <ng-container *ngTemplateOutlet="amountTemplate"></ng-container>
+          </div>
+        }
+        @default {
+          <div>
+            <ng-container *ngTemplateOutlet="infoTemplate"></ng-container>
+          </div>
+        }
+      }
+    </ng-template>
+  </aru-card-custom>
+
+  <ng-template #infoTemplate>
+    <div class="info-list">
+      <ul>
+        @if (data?.dataSection) {
+          <li>
+            <span class="info-list__name">
+              {{ t('BILLING.CHARGE_DETAIL.INFO.PROJECT_NAME') }}
+            </span>
+            <div class="info-list__value text-break">
+              <span class="info-list__value">
+                {{ data.projectName }}
+              </span>
+            </div>
+          </li>
+        }
+        <li>
+          <span class="info-list__name">
+            {{ t('BILLING.CHARGE_DETAIL.INFO.NAME') }}
+          </span>
+          <div class="info-list__value text-break">
+            @if (isLink) {
+              <a class="card-value-link" (click)="openOptionalLink(charge)">
+                {{ charge.name }}
+              </a>
+            } @else {
+              <span class="info-list__value"> {{ charge.name }}</span>
+            }
+          </div>
+        </li>
+        <li>
+          <span class="info-list__name">{{
+            t('BILLING.CHARGE_DETAIL.INFO.CATEGORY')
+          }}</span>
+          <span class="info-list__value"> {{ charge.category }}</span>
+        </li>
+        <li>
+          <span class="info-list__name">{{
+            t('BILLING.CHARGE_DETAIL.INFO.TIPOLOGY')
+          }}</span>
+          <span class="info-list__value">
+            {{
+              t(
+                'BILLING.CHARGE_DETAIL.LIST_TABLE.VALUES.' +
+                  charge.tipology.toUpperCase()
+              )
+            }}</span
+          >
+        </li>
+        <li>
+          <span class="info-list__name">{{
+            t('BILLING.CHARGE_DETAIL.INFO.QUANTITY')
+          }}</span>
+          <span class="info-list__value"> {{ totalCount }}</span>
+        </li>
+        <li>
+          <span class="info-list__name">{{
+            t('BILLING.CHARGE_DETAIL.INFO.POSITION')
+          }}</span>
+          <span class="info-list__value"> {{ charge.dataCenter }}</span>
+        </li>
+        <li>
+          <span class="info-list__name">{{
+            t('BILLING.CHARGE_DETAIL.INFO.DATE')
+          }}</span>
+          <span class="info-list__value">
+            {{ charge.chargeData | localizedDate: 'dd/MM/yyyy' }}</span
+          >
+        </li>
+      </ul>
+    </div>
+  </ng-template>
+
+  <ng-template #amountTemplate>
+    <div>
+      <aru-title
+        class="card-content"
+        [text]="
+          charge.totalPrice
+            | currencyFormat: user?.currency || 'EUR'
+            | whitespace
+        "
+        [titleTag]="3"></aru-title>
+    </div>
+  </ng-template>
+</ng-container>

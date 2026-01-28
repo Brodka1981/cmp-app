@@ -1,0 +1,8 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+.section {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

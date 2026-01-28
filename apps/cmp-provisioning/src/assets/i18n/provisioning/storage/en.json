@@ -1,0 +1,328 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "MANAGE": {
+        "STORAGE": {
+          "BLOCK_STORAGE": {
+            "METADATA": {
+              "TITLE": "Storage"
+            },
+            "DETAIL": {
+              "HEADER": {
+                "BANNERS": {
+                  "LIMIT_STORAGE": "Il limite di Block Storage della tua utenza è predefinito."
+                }
+              },
+              "COSTS": "Costo Block Storage",
+              "COSTS_INFO": "Il costo corrisponde alla somma di tutti volumi in uso.",
+              "INFO_LIST_LABELS": {
+                "LIMIT": "Limite storage",
+                "USED_STORAGE": "Storage impiegato",
+                "FREE_STORAGE": "Storage rimanente",
+                "VOLUMES": "Numero di volumi"
+              },
+              "PRICING_LABEL": "Tariffazione",
+              "TITLE": "Block Storage",
+              "TABS": {
+                "VOLUMES": {
+                  "TITLE": "Volumi",
+                  "MESSAGE": {
+                    "DESCRIPTION": "Utilizza la console Kubernetes per modificare o eliminare i volumi associati ai tuoi cluster Kubernetes.",
+                    "BUTTONS": {
+                      "INFO": "Maggiori informazioni"
+                    }
+                  },
+                  "HEADER": {
+                    "ACTIONS": {
+                      "CREATE": "Crea nuovo volume"
+                    }
+                  }
+                },
+                "MONITORING": {
+                  "SOON": {
+                    "BADGE": "COMING SOON"
+                  }
+                },
+                "ACTIVITY_LOG": {
+                  "TITLE": "Registro attività",
+                  "SOON": {
+                    "TITLE": "Registro attività",
+                    "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+                    "BADGE": "COMING SOON",
+                    "BODY": {
+                      "TITLE": "Le attività del tuo Block Storage",
+                      "DESCRIPTION": "In questa sezione potrai visualizzare le operazioni eseguite sui volumi fino a un intervallo massimo di 24 mesi."
+                    }
+                  }
+                }
+              },
+              "VOLUMES_TABLE": {
+                "COLUMN": {
+                  "DEPLOYMENT_NAME": "Nome volume",
+                  "ID": "ID",
+                  "TAG": "Tag",
+                  "PROJECT": "Progetto",
+                  "DATE": "Data di creazione",
+                  "STATUS": "Stato",
+                  "TYPOLOGY_RESOURCE": "Tipologia risorsa associata",
+                  "NAME_RESOURCE": "Nome risorsa associata",
+                  "SOURCE": "Fonte della creazione",
+                  "DIMENSION": "Dimensione",
+                  "POSITION": "Posizione",
+                  "ZONE": "Zona"
+                },
+                "MORE_ACTION": {
+                  "DETAIL": "Gestisci volume",
+                  "DELETE": "Elimina volume",
+                  "REMOVE": "Rimuovi"
+                },
+                "MULTIPLE_ACTION": {
+                  "REMOVE": "Rimuovi"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "TITLE": {
+                    "ROW_1": "Non hai alcun volume",
+                    "ROW_2": "Un volume è un'unità logica di archiviazione dati, la cui tariffazione è a partire da 1 GB/h."
+                  }
+                },
+                "DETAIL_ROW": {
+                  "MESSAGE": {
+                    "DESCRIPTION": "Una eventuale eliminazione del Cloud Server comporterebbe anche la cancellazione del volume HD0.",
+                    "TITLE": "Il Volume HD0 è stato generato automaticamente al momento della creazione del Cloud Server."
+                  }
+                }
+              }
+            },
+            "MODAL": {
+              "DELETE": {
+                "TITLE": "Elimina volumi",
+                "PARAGRAPH": "I seguenti volumi saranno eliminati, l'operazione non sarà reversibile.",
+                "ELEMENT": "{{elementName}}",
+                "CONFIRM_ELIMINATION": "Digita la parola chiave per confermare:",
+                "KEYWORD": "ELIMINA",
+                "PLACEHOLDER_CONFIRM_ELIMINATION": "Inserisci testo",
+                "BUTTON_DELETE": "Elimina volumi",
+                "BUTTON_CANCEL": "Annulla"
+              },
+              "REMOVE": {
+                "TITLE": "Rimuovi righe volume",
+                "PARAGRAPH": "La creazione dei seguenti volumi è fallita, prosegui per rimuoverli.",
+                "ELEMENT": "{{elementName}}",
+                "BUTTON_DELETE": "Rimuovi righe",
+                "BUTTON_CANCEL": "Chiudi"
+              },
+              "MULTIPLE_REMOVE": {
+                "TITLE": "Rimuovi righe volume",
+                "PARAGRAPH": "La creazione dei seguenti volumi è fallita, prosegui per rimuoverli.",
+                "ELEMENT": "{{elementName}}",
+                "BUTTON_DELETE": "Rimuovi righe",
+                "BUTTON_CANCEL": "Chiudi"
+              }
+            }
+          },
+          "VOLUMES": {
+            "METADATA": {
+              "TITLE": "Volumi"
+            },
+            "SPEC": {
+              "TITLE": "Crea nuovo volume",
+              "TITLE_ON_EDIT": "Modifica volume",
+              "SECTION": {
+                "VOLUMES_INFORMATION": {
+                  "TITLE": "Informazioni",
+                  "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per il tuo nuovo volume.",
+                  "FORM_FIELDS": {
+                    "VOLUMES_NAME": {
+                      "LABEL": "Nome volume",
+                      "PLACEHOLDER": "Nome volume",
+                      "FILL_INFO": "Puoi inserire un massimo di 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, l’unico simbolo ammesso è il “-“, lo spazio non è consentito.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi. </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                      }
+                    },
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire un massimo di 20 digitazioni, utilizzando caratteri alfanumerici in minuscolo e in maiuscolo. L'unico simbolo consentito è \"-\". Premi invio o spazio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "MAXLENGTH": "Inserisci un nome composto da al massimo {{maxLength}} caratteri.",
+                        "DUPLICATE": "Tag inserito più volte."
+                      }
+                    },
+                    "PROJECT": {
+                      "LABEL": "Progetto di destinazione",
+                      "PLACEHOLDER": "Progetto di destinazione",
+                      "FILL_INFO": "Seleziona il progetto a cui assegnare questo volume. Se non effettuerai una scelta, il volume verrà assegnato al progetto di default."
+                    },
+                    "OTHER_ERROR_MESSAGES": {
+                      "MISSING_USER_ID": "ID utente non trovato",
+                      "MAX_SIZE_EXCEEDED": "Dimensione massima del volume superata",
+                      "LINKED_RESOURCE_REQUIRED": "Risorsa collegata richiesta",
+                      "LINKED_RESOURCE_NOT_VALID": "Risorsa collegata non valida",
+                      "LINKED_RESOURCE_LOCATION_NOT_VALID": "Luogo risorsa collegata non valido",
+                      "NO_STORAGE_DEFINED": "Nessuno storage definito",
+                      "MIN_SIZE_NOT_RESPECTED": "Dimensione minima non rispettata",
+                      "INVALID_PROJECT_ID": "Project ID non valido",
+                      "INVALID_DATA_CENTER": "Data center non valido",
+                      "DATA_CENTER_CANNOT": "Data center non permesso",
+                      "ORDER_REQUIRED": "Ordine richiesto",
+                      "EXISTING_DEPENDENCIES": "Problema di dipendenze",
+                      "INVALID_STATE": "Stato non valido",
+                      "NOT_FOUND": "Elemento non trovato"
+                    }
+                  }
+                },
+                "POSITION": {
+                  "TITLE": "Posizione",
+                  "INFO_MESSAGE": "Una volta scelta, la posizione del volume non potrà essere modificata.",
+                  "DESCRIPTION_1": "Indica in quale region sarà posizionato il tuo volume.",
+                  "DESCRIPTION_2": "Seleziona la region per poter selezionale la zona.",
+                  "FORM_FIELDS": {
+                    "DATA_CENTER": {
+                      "LABEL": "Zone",
+                      "PARAGRAPH": "Per sfruttare il massimo della ridondanza scegli una zona diversa per ogni volume."
+                    }
+                  }
+                },
+                "CONFIGURATION": {
+                  "TITLE": "Configurazione",
+                  "MESSAGE": {
+                    "DESCRIPTION": "In questa sezione puoi configurare i volumi da associare poi alle tue risorse.",
+                    "BUTTONS": {
+                      "INFO": "Maggiori informazioni"
+                    }
+                  },
+                  "BLOCK_STORAGE": {
+                    "TITLE": "Block Storage",
+                    "DESCRIPTION": "Seleziona la dimensione che vuoi assegnare a questo volume."
+                  },
+                  "LIMIT_RANGE": {
+                    "LABEL": "Limite di Storage in GB",
+                    "FILL_INFO": "Puoi inserire la dimensione del volume a partire da un minimo di {{min}}",
+                    "PLACEHOLDER": "Inserire dimensione volume",
+                    "ERRORS_MESSAGE": {
+                      "RANGE": "** Il valore inserito non è ammesso.",
+                      "REQUIRED": "** Il campo è obbligatorio.",
+                      "NO_SPACE_AVAILABLE": "** Il valore inserito non è consentito poichè lo spazio è insufficiente."
+                    },
+                    "SUMMARY_LABEL": " {{value}} GB"
+                  }
+                }
+              },
+              "MODALS_VPC": {
+                "CANCEL": {
+                  "TITLE": "Annulla creazione volume",
+                  "PARAGRAPH": "Tieni presente che le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla creazione"
+                  }
+                },
+                "CANCEL_EDIT": {
+                  "TITLE": "Annulla modifica volume",
+                  "PARAGRAPH": "Tieni presente che le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla modifica"
+                  }
+                }
+              }
+            },
+            "DETAIL": {
+              "INFO_LIST_LABELS": {
+                "STATE": "Stato",
+                "ID": "ID",
+                "TAGS": "Tag",
+                "SIZE": "Dimensione",
+                "POSITION": "Posizione",
+                "ZONE": "Zona",
+                "RELATED_TYPOLOGY": "Tipologia risorsa associata",
+                "RELATED_RESOURCE_NAME": "Nome risorsa associata",
+                "CREATION_DATE": "Data di creazione"
+              },
+              "COSTS": "Costo",
+              "ACTIONS": {
+                "TITLE": "Azioni volume",
+                "BUTTONS": {
+                  "EDIT": "Modifica volume",
+                  "DELETE": "Elimina volume"
+                },
+                "MESSAGES": {
+                  "EDIT": {
+                    "MESSAGE": "La modifica al volume {{name}} è stata presa in carico correttamente.",
+                    "ERROR": "La modifica al volume {{name}} non è stata presa in carico correttamente."
+                  },
+                  "DELETE": {
+                    "MESSAGE": "L'eliminazione del volume {{name}} è stata presa in carico correttamente.",
+                    "ERROR": "L'eliminazione del volume {{name}} non è stata presa in carico correttamente."
+                  }
+                }
+              },
+              "MODALS": {
+                "DELETE": {
+                  "TITLE": "Elimina volume",
+                  "PARAGRAPH": "I seguenti volumi saranno eliminati, l'operazione non sarà reversibile.",
+                  "BUTTONS": {
+                    "CONFIRM": "Elimina volume",
+                    "CANCEL": "Annulla"
+                  }
+                }
+              },
+              "TABS": {
+                "ACTIVITY_LOG": {
+                  "TITLE": "Registro attività",
+                  "SOON": {
+                    "TITLE": "Registro attività",
+                    "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+                    "BADGE": "COMING SOON",
+                    "BODY": {
+                      "TITLE": "Le attività del tuo Volume",
+                      "DESCRIPTION": "In questa sezione potrai visualizzare le operazioni eseguite sui volumi fino a un intervallo massimo di 24 mesi."
+                    }
+                  }
+                }
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": " La richiesta di creazione del volume è stata presa in carico"
+              },
+              "CREATE": {
+                "MESSAGE": "Il volume {{name}} è stato creato correttamente."
+              },
+              "EDIT": {
+                "MESSAGE": "La richiesta di modifica del volume è stata presa in carico"
+              },
+              "DELETE": {
+                "MESSAGE": "La richiesta di cancellazione del volume è stata presa in carico"
+              },
+              "GHOST_BUTTON": ""
+            }
+          }
+        }
+      },
+      "CART": {
+        "TYPOLOGY": {
+          "VOLUME": "** Volume"
+        }
+      },
+      "LAYOUT": {
+        "CARD": {
+          "BUTTONS": {
+            "MORE_INFO": "** Maggiori informazioni",
+            "FIRST": {
+              "BLOCKSTORAGE": "** Vai al Block Storage"
+            }
+          }
+        }
+      }
+    }
+  }
+}

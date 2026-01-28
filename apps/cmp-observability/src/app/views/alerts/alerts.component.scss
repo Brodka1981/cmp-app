@@ -1,0 +1,18 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.section {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.container_custom {
+  padding-top: var(--tkn-layout-size-16);
+  padding-left: 0px;
+}
+
+.more-info {
+  margin-left: 20px;
+}

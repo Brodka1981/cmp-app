@@ -1,0 +1,509 @@
+kind: Template_DeploymentDetail_ContainerRegistry
+metadata:
+  version: v1
+actions:
+  setPassword: &setPassword
+    alias: setPassword # azione che arriverà dal back-end che blocca o meno il pulsante
+    type:
+      setpassword # lo metto minuscolo perchè a codice esiste gia un type, quindi evitiamo duplicazione di codice
+      # NON UTILIZZARE IL TYPE CHANGEPASSWORD: a codice è incompleto
+    verb: put
+    service: resource
+    url: "{{ deployment.uri }}/resetAdminPassword"
+    body:
+      - password
+    loader: true
+    modal:
+      button:
+        - label: PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.BUTTONS.CONFIRM
+        - label: PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.BUTTONS.UNDO
+          skin: primary
+      title: PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.TITLE
+      widget:
+        - layout: paragraph
+          description: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.PARAGRAPH
+        - layout: form
+          elements:
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.INPUTS.PASSWORD.LABEL
+              input:
+                key: password
+                type: password
+                minLength: 14
+                maxLength: 64
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.INPUTS.PASSWORD.PLACEHOLDER
+                patternInfo: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.INPUTS.PASSWORD.FILL_INFO
+                pattern:
+                  - pattern: ^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[!"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~]).+$
+                  - threeSameConsecutiveCharacters: ^(?!.*(.)\1\1)
+                  - username: ^(?!.*{{deployment.username}})
+                  - space: ^(?!.*\s)
+                errors:
+                  threeSameConsecutiveCharacters: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.INPUTS.PASSWORD.ERRORS_MESSAGE.THREESAMECONSECUTIVECHARACTERS
+                  username: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.INPUTS.PASSWORD.ERRORS_MESSAGE.USERNAME
+                  required: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.INPUTS.PASSWORD.ERRORS_MESSAGE.REQUIRED
+                  minlength: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.INPUTS.PASSWORD.ERRORS_MESSAGE.MINLENGTH
+                  pattern: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.INPUTS.PASSWORD.ERRORS_MESSAGE.PATTERN
+                  space: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.INPUTS.PASSWORD.ERRORS_MESSAGE.SPACE
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.INPUTS.CONFIRM_PASSWORD.LABEL
+              input:
+                key: confirmPassword
+                type: password
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.INPUTS.CONFIRM_PASSWORD.PLACEHOLDER
+                errors:
+                  passwordMismatch: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.PASSWORD.INPUTS.CONFIRM_PASSWORD.ERRORS_MESSAGE.PASSWORDMISMATCH
+
+    messages: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTION_MESSAGES.SET_PASSWORD.MESSAGE
+    param:
+      name: "{{ deployment.name }}"
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TITLE
+  banners:
+    - layout: conditional
+      if: "{{ deployment.passwordSet }}"
+      # banner visible when password could be set
+      else:
+        - layout: message
+          type: info
+          title: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.PASSWORD_INFO.TITLE
+          description: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.PASSWORD_INFO.DESCRIPTION
+          buttons:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTIONS.BTN_LABEL.PASSWORD.SET
+              kind: outline
+              action: *setPassword
+  details:
+    icon: >-
+      cloud-container-registry
+    name: "{{ deployment.name }}"
+    elements:
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.INFO_LIST_LABELS.STATE
+        type: state
+        value: "{{ deployment.state.name }}"
+        badge: "{{ deployment.state.badge }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.INFO_LIST_LABELS.ID
+        type: id
+        value: "{{ deployment.deploymentId }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.INFO_LIST_LABELS.TAG
+        value: "{{ deployment.tag }}"
+        type: tag
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.INFO_LIST_LABELS.LOCATION
+        type: location
+        attributes:
+          value: "{{ deployment.region.name }}"
+          icon: "{{ deployment.region.flag }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.INFO_LIST_LABELS.PROJECT
+        type: text
+        value: "{{ deployment.project.name }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.INFO_LIST_LABELS.USERNAME
+        type: text
+        value: "{{ deployment.username }}"
+      #- label: >-
+      #    PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.INFO_LIST_LABELS.HARBOR_VERSION
+      #  type: text
+      #  value: "{{ deployment.harborVersion }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.INFO_LIST_LABELS.PRIVATE_HARBOR_LINK
+        type: text
+        value: "{{ deployment.privateHarborLink }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.INFO_LIST_LABELS.HARBOR_LINK
+        type: text
+        value: "{{ deployment.harborLink }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.INFO_LIST_LABELS.FQDN
+        type: text
+        value: "{{ deployment.fqdn }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.INFO_LIST_LABELS.CREATION_DATE
+        type: date
+        value: "{{ deployment.creationDate }}"
+    info: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.INFO
+    actions:
+      sectionTitle: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTIONS.TITLE
+      btn:
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTIONS.BTN_LABEL.EDIT
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAjVBMVEUAAAAAVaoAgL8AZswAgKokbbYAcaocccYSbbYRd7sPeMMUgMQVc70Ucr4Tc74TdL0UdL0Uc7wTdL4TcrwTdLwUc7wUdL4Tc7wVdL0Udb0UdLwTdLwVdL0Udb0UdL0Uc70UdL0UdLwVdL0UdL0UdL4Udb0UdL0UdL0UdL0UdL0UdL0UdL0UdL0UdL3///872ZX7AAAALXRSTlMAAwQFBgcJCQ4PERpJTmpscHN5hpGZnJ2ur7C4ubzIyczO09be4+vu9Pj5+v4uVz44AAAAAWJLR0QuVNMQhwAAAGZJREFUGNNjYCAesIirCSDz2WR05HUFkeQVdUUZZTWY4XwpHRVtYS1pGJ9ZUoefQ1lXiQuJz8CjqcqNylfgwsFnENPhY+DVkuOE8Zm0RFD4DKy6EkLIfAZGdV1daU5kR7NzceDzIwBY4ghZvrJGCQAAAABJRU5ErkJggg==
+          action:
+            type: edit
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTIONS.BTN_LABEL.PASSWORD.SET
+          icon: >-
+            data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzUyMF8xMikiPgo8cGF0aCBkPSJNNy4xNzY5IDcuODIzMDFDNy4yMTE4OSA3Ljg1Nzk5IDcuMjM1NzEgNy45MDI1NyA3LjI0NTM3IDcuOTUxMUM3LjI1NTAyIDcuOTk5NjMgNy4yNTAwNyA4LjA0OTk0IDcuMjMxMTMgOC4wOTU2NUM3LjIxMjIgOC4xNDEzNyA3LjE4MDEzIDguMTgwNDQgNy4xMzg5OSA4LjIwNzkzQzcuMDk3ODUgOC4yMzU0MiA3LjA0OTQ4IDguMjUwMDkgNyA4LjI1MDA5QzYuOTUwNTIgOC4yNTAwOSA2LjkwMjE1IDguMjM1NDIgNi44NjEgOC4yMDc5M0M2LjgxOTg2IDguMTgwNDQgNi43ODc3OSA4LjE0MTM3IDYuNzY4ODYgOC4wOTU2NUM2Ljc0OTkyIDguMDQ5OTQgNi43NDQ5NyA3Ljk5OTYzIDYuNzU0NjMgNy45NTExQzYuNzY0MjggNy45MDI1NyA2Ljc4ODExIDcuODU3OTkgNi44MjMxIDcuODIzMDFDNi44NzAwNyA3Ljc3NjE5IDYuOTMzNjggNy43NDk5MSA3IDcuNzQ5OTFDNy4wNjYzMSA3Ljc0OTkxIDcuMTI5OTIgNy43NzYxOSA3LjE3NjkgNy44MjMwMSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTIuMTc2NCA3LjgyMzAxQzEyLjIxMTQgNy44NTc5OSAxMi4yMzUyIDcuOTAyNTcgMTIuMjQ0OSA3Ljk1MTFDMTIuMjU0NSA3Ljk5OTYzIDEyLjI0OTYgOC4wNDk5NCAxMi4yMzA2IDguMDk1NjVDMTIuMjExNyA4LjE0MTM3IDEyLjE3OTYgOC4xODA0NCAxMi4xMzg1IDguMjA3OTNDMTIuMDk3NCA4LjIzNTQyIDEyLjA0OSA4LjI1MDA5IDExLjk5OTUgOC4yNTAwOUMxMS45NSA4LjI1MDA5IDExLjkwMTcgOC4yMzU0MiAxMS44NjA1IDguMjA3OTNDMTEuODE5NCA4LjE4MDQ0IDExLjc4NzMgOC4xNDEzNyAxMS43Njg0IDguMDk1NjVDMTEuNzQ5NCA4LjA0OTk0IDExLjc0NDUgNy45OTk2MyAxMS43NTQxIDcuOTUxMUMxMS43NjM4IDcuOTAyNTcgMTEuNzg3NiA3Ljg1Nzk5IDExLjgyMjYgNy44MjMwMUMxMS44Njk2IDcuNzc2MTkgMTEuOTMzMiA3Ljc0OTkxIDExLjk5OTUgNy43NDk5MUMxMi4wNjU4IDcuNzQ5OTEgMTIuMTI5NCA3Ljc3NjE5IDEyLjE3NjQgNy44MjMwMSIgc3Ryb2tlPSJibGFjayIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMTcuMTc2OSA3LjgyMzAxQzE3LjIxMTkgNy44NTc5OSAxNy4yMzU3IDcuOTAyNTcgMTcuMjQ1NCA3Ljk1MTFDMTcuMjU1IDcuOTk5NjMgMTcuMjUwMSA4LjA0OTk0IDE3LjIzMTEgOC4wOTU2NUMxNy4yMTIyIDguMTQxMzcgMTcuMTgwMSA4LjE4MDQ0IDE3LjEzOSA4LjIwNzkzQzE3LjA5NzggOC4yMzU0MiAxNy4wNDk1IDguMjUwMDkgMTcgOC4yNTAwOUMxNi45NTA1IDguMjUwMDkgMTYuOTAyMSA4LjIzNTQyIDE2Ljg2MSA4LjIwNzkzQzE2LjgxOTkgOC4xODA0NCAxNi43ODc4IDguMTQxMzcgMTYuNzY4OSA4LjA5NTY1QzE2Ljc0OTkgOC4wNDk5NCAxNi43NDUgNy45OTk2MyAxNi43NTQ2IDcuOTUxMUMxNi43NjQzIDcuOTAyNTcgMTYuNzg4MSA3Ljg1Nzk5IDE2LjgyMzEgNy44MjMwMUMxNi44NzAxIDcuNzc2MTkgMTYuOTMzNyA3Ljc0OTkxIDE3IDcuNzQ5OTFDMTcuMDY2MyA3Ljc0OTkxIDE3LjEyOTkgNy43NzYxOSAxNy4xNzY5IDcuODIzMDEiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEwIDEzSDVDNC43MzczNCAxMy4wMDAxIDQuNDc3MjMgMTIuOTQ4NCA0LjIzNDU1IDEyLjg0NzlDMy45OTE4NiAxMi43NDc0IDMuNzcxMzYgMTIuNjAwMSAzLjU4NTYzIDEyLjQxNDRDMy4zOTk4OSAxMi4yMjg2IDMuMjUyNTggMTIuMDA4MSAzLjE1MjA5IDExLjc2NTVDMy4wNTE2MSAxMS41MjI4IDIuOTk5OTMgMTEuMjYyNyAzIDExVjVDMi45OTk5MyA0LjczNzM0IDMuMDUxNjEgNC40NzcyMyAzLjE1MjA5IDQuMjM0NTVDMy4yNTI1OCAzLjk5MTg2IDMuMzk5ODkgMy43NzEzNiAzLjU4NTYzIDMuNTg1NjNDMy43NzEzNiAzLjM5OTg5IDMuOTkxODYgMy4yNTI1OCA0LjIzNDU1IDMuMTUyMDlDNC40NzcyMyAzLjA1MTYxIDQuNzM3MzQgMi45OTk5MyA1IDNIMTlDMTkuMjYyNyAyLjk5OTkzIDE5LjUyMjggMy4wNTE2MSAxOS43NjU1IDMuMTUyMDlDMjAuMDA4MSAzLjI1MjU4IDIwLjIyODYgMy4zOTk4OSAyMC40MTQ0IDMuNTg1NjNDMjAuNjAwMSAzLjc3MTM2IDIwLjc0NzQgMy45OTE4NiAyMC44NDc5IDQuMjM0NTVDMjAuOTQ4NCA0LjQ3NzIzIDIxLjAwMDEgNC43MzczNCAyMSA1VjgiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTEzLjY0MzMgMTYuNjgzMUwxMS4zMTQ5IDE5LjAxNjRDMTEuMTEzNyAxOS4yMTkzIDExLjAwMDYgMTkuNDkzMiAxMSAxOS43Nzg5VjIwLjkyMTRDMTEgMjEuMjA3NSAxMS4xMTM2IDIxLjQ4MTggMTEuMzE1OSAyMS42ODQxQzExLjUxODIgMjEuODg2NCAxMS43OTI1IDIyIDEyLjA3ODYgMjJIMTMuMjI1OUMxMy4zNjc3IDIyLjAwMDIgMTMuNTA4MSAyMS45NzIyIDEzLjYzODkgMjEuOTE3OEMxMy43Njk4IDIxLjg2MzMgMTMuODg4NiAyMS43ODM0IDEzLjk4ODQgMjEuNjgyN0wxNi4zMTIgMTkuMzU0MkMxNi43Mzc2IDE5LjUwMzIgMTcuMTg0NiAxOS41ODE5IDE3LjYzNTUgMTkuNTg3MUMxOC41NDggMTkuNjAyMSAxOS40NDE1IDE5LjMyNiAyMC4xODY0IDE4Ljc5ODlDMjAuOTMxNCAxOC4yNzE3IDIxLjQ4OSAxNy41MjEgMjEuNzc4NCAxNi42NTU1QzIyLjA2NzggMTUuNzkgMjIuMDczOSAxNC44NTQ4IDIxLjc5NTkgMTMuOTg1NkMyMS41MTc4IDEzLjExNjQgMjAuOTcwMSAxMi4zNTg0IDIwLjIzMjEgMTEuODIxNUMxOS40OTQxIDExLjI4NDcgMTguNjA0MiAxMC45OTY5IDE3LjY5MTYgMTFDMTYuNzc5MSAxMS4wMDMxIDE1Ljg5MTIgMTEuMjk2OSAxNS4xNTY4IDExLjgzODdDMTQuNDIyNSAxMi4zODA2IDEzLjg3OTkgMTMuMTQyMyAxMy42MDc4IDE0LjAxMzRDMTMuMzM1NiAxNC44ODQ0IDEzLjM0ODEgMTUuODE5NiAxMy42NDMzIDE2LjY4MzFWMTYuNjgzMVoiIHN0cm9rZT0iYmxhY2siIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPHBhdGggZD0iTTE3LjkyNzEgMTUuMDczMUMxNy45NjIxIDE1LjEwODEgMTcuOTg1OSAxNS4xNTI3IDE3Ljk5NTYgMTUuMjAxMkMxOC4wMDUyIDE1LjI0OTcgMTguMDAwMyAxNS4zIDE3Ljk4MTMgMTUuMzQ1N0MxNy45NjI0IDE1LjM5MTUgMTcuOTMwMyAxNS40MzA1IDE3Ljg4OTIgMTUuNDU4QzE3Ljg0OCAxNS40ODU1IDE3Ljc5OTcgMTUuNTAwMiAxNy43NTAyIDE1LjUwMDJDMTcuNzAwNyAxNS41MDAyIDE3LjY1MjMgMTUuNDg1NSAxNy42MTEyIDE1LjQ1OEMxNy41NyAxNS40MzA1IDE3LjUzOCAxNS4zOTE1IDE3LjUxOSAxNS4zNDU3QzE3LjUwMDEgMTUuMyAxNy40OTUyIDE1LjI0OTcgMTcuNTA0OCAxNS4yMDEyQzE3LjUxNDUgMTUuMTUyNyAxNy41MzgzIDE1LjEwODEgMTcuNTczMyAxNS4wNzMxQzE3LjYyMDMgMTUuMDI2MyAxNy42ODM5IDE1IDE3Ljc1MDIgMTVDMTcuODE2NSAxNSAxNy44ODAxIDE1LjAyNjMgMTcuOTI3MSAxNS4wNzMxIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjEuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjwvZz4KPGRlZnM+CjxjbGlwUGF0aCBpZD0iY2xpcDBfNTIwXzEyIj4KPHJlY3Qgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiBmaWxsPSJ3aGl0ZSIvPgo8L2NsaXBQYXRoPgo8L2RlZnM+Cjwvc3ZnPgo=
+          action: *setPassword
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTIONS.BTN_LABEL.HARBOR
+          icon: >-
+            data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAxOCAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik03LjkzNjY3IDYuNDU2NjhDOC4yMjk1NiA2LjE2Mzc4IDguNzA0NDQgNi4xNjM3OCA4Ljk5NzMzIDYuNDU2NjhMMTAuOTk3MyA4LjQ1NjY4QzExLjI5MDIgOC43NDk1NyAxMS4yOTAyIDkuMjI0NDQgMTAuOTk3MyA5LjUxNzM0TDguOTk3MzMgMTEuNTE3M0M4LjcwNDQ0IDExLjgxMDIgOC4yMjk1NiAxMS44MTAyIDcuOTM2NjcgMTEuNTE3M0M3LjY0Mzc4IDExLjIyNDQgNy42NDM3OCAxMC43NDk2IDcuOTM2NjcgMTAuNDU2N0w5LjQwNjM0IDguOTg3MDFMNy45MzY2NyA3LjUxNzM0QzcuNjQzNzggNy4yMjQ0NCA3LjY0Mzc4IDYuNzQ5NTcgNy45MzY2NyA2LjQ1NjY4WiIgZmlsbD0iIzE0NzRCRCIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTAuMjUgOC45OTAxNkMwLjI1MDQ2NyA4LjU3NTk1IDAuNTg2NjMxIDguMjQwNTQgMS4wMDA4NCA4LjI0MUw5LjAwMDg0IDguMjUwMDFDOS40MTUwNiA4LjI1MDQ3IDkuNzUwNDcgOC41ODY2NCA5Ljc1IDkuMDAwODVDOS43NDk1MyA5LjQxNTA2IDkuNDEzMzcgOS43NTA0NyA4Ljk5OTE2IDkuNzUwMDFMMC45OTkxNTYgOS43NDFDMC41ODQ5NDMgOS43NDA1NCAwLjI0OTUzNCA5LjQwNDM3IDAuMjUgOC45OTAxNloiIGZpbGw9IiMxNDc0QkQiLz4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNC44ODIyIDEuNzU1MTFMNC42NTMxMSAzLjg4ODIxQzQuNjQzNzQgMy44OTAxNyA0LjYzNDM0IDMuODkxOTQgNC42MjQ5IDMuODkzNTNDNC4zODMwNiAzLjkzNDM4IDQuMTYzMTUgNC4wNTg2IDQuMDAzMzIgNC4yNDQ2NEMzLjg0NDYzIDQuNDI5MzYgMy43NTUxMSA0LjY2MzQ2IDMuNzUgNC45MDY4MlY2LjQ0MzAxQzMuNzUgNi44NTcyMiAzLjQxNDIxIDcuMTkzMDEgMyA3LjE5MzAxQzIuNTg1NzkgNy4xOTMwMSAyLjI1IDYuODU3MjIgMi4yNSA2LjQ0MzAxVjQuODg3OThDMi4yNTk1NSA0LjI5MjQxIDIuNDc3MzkgMy43MTg5NyAyLjg2NTU0IDMuMjY3MTZDMy4yNTAzMSAyLjgxOTMgMy43Nzg0NSAyLjUxODk2IDQuMzU5NzIgMi40MTcxMkwxNC42MTM5IDAuMjc4OEMxNC42MzY2IDAuMjc0MDY4IDE0LjY1OTUgMC4yNzAzOTEgMTQuNjgyNSAwLjI2Nzc4QzE1LjA2NTkgMC4yMjQzMTMgMTUuNDU0MSAwLjI2MDA2OSAxNS44MjMxIDAuMzcyODMyQzE2LjE5MTkgMC40ODU1MyAxNi41MzM2IDAuNjcyNzQ0IDE2LjgyNzEgMC45MjI4NzZDMTcuMTIwMiAxLjE3MTkzIDE3LjM1NDggMS40ODI0OCAxNy41MTQzIDEuODMyNDVDMTcuNjczMyAyLjE4MTI1IDE3Ljc1MzcgMi41NjA2NyAxNy43NSAyLjk0MzkyVjE1LjIyMjlDMTcuNzQ4MSAxNS41OTc0IDE3LjY2MTkgMTUuOTY2OCAxNy40OTc4IDE2LjMwMzVDMTcuMzMzOSAxNi42NCAxNy4wOTY0IDE2LjkzNTQgMTYuODAzIDE3LjE2NzdDMTYuNTA5MiAxNy40MDEgMTYuMTY5NyAxNy41NzAxIDE1LjgwNjUgMTcuNjY0QzE1LjQ0MzIgMTcuNzU3OSAxNS4wNjQ0IDE3Ljc3NDYgMTQuNjk0MyAxNy43MTI5TDQuNDM1NjYgMTYuMDMyM0MzLjgzNzc0IDE1Ljk0NDggMy4yOTAwNSAxNS42NDgzIDIuODg5OTEgMTUuMTk1MkMyLjQ4Nzk2IDE0Ljc0MDEgMi4yNjExNSAxNC4xNTY3IDIuMjUwMTIgMTMuNTQ5NkwyLjI0OTg4IDEzLjUzNkwyLjI1IDExLjYzNkMyLjI1IDExLjIyMTggMi41ODU3OSAxMC44ODYgMyAxMC44ODZDMy40MTQyMSAxMC44ODYgMy43NSAxMS4yMjE4IDMuNzUgMTEuNjM2VjEzLjUyODNDMy43NTU5MSAxMy43NzcgMy44NDk0NCAxNC4wMTU3IDQuMDE0MiAxNC4yMDIyQzQuMTgwMjcgMTQuMzkwMyA0LjQwNzg1IDE0LjUxMyA0LjY1NjE5IDE0LjU0ODZMNC42NzEyNSAxNC41NTA5TDE0LjkzODMgMTYuMjMyOUwxNC45NDA1IDE2LjIzMzJDMTUuMTAzNyAxNi4yNjA1IDE1LjI3MDggMTYuMjUzMiAxNS40MzEgMTYuMjExN0MxNS41OTEyIDE2LjE3MDMgMTUuNzQwOSAxNi4wOTU3IDE1Ljg3MDQgMTUuOTkyOEwxNS44NzE2IDE1Ljk5MThDMTUuOTg4OSAxNS44OTkgMTYuMDgzOCAxNS43ODEgMTYuMTQ5MyAxNS42NDY2QzE2LjIxNDYgMTUuNTEyNyAxNi4yNDkgMTUuMzY1OCAxNi4yNSAxNS4yMTY5VjIuOTMxNEMxNi4yNTE5IDIuNzY2OTcgMTYuMjE3NiAyLjYwNDE0IDE2LjE0OTQgMi40NTQ1MUMxNi4wODEyIDIuMzA0ODcgMTUuOTgwOCAyLjE3MjExIDE1Ljg1NTUgMi4wNjU2NkwxNS44NTQ0IDIuMDY0N0MxNS43MTcxIDEuOTQ3NjYgMTUuNTU3MyAxLjg2MDA2IDE1LjM4NDggMS44MDczNUMxNS4yMjIxIDEuNzU3NjQgMTUuMDUxNCAxLjczOTk0IDE0Ljg4MjIgMS43NTUxMVoiIGZpbGw9IiMxNDc0QkQiLz4KPC9zdmc+Cg==
+          action:
+            type: goto
+            alias: goToHarbor
+            url: "{{ deployment.harborLink }}"
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTIONS.BTN_LABEL.DELETE
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAmFJREFUWEftVztsE0EQfbOXpKGABgpokEIBTWKqSICDS3QESEtSBEQBHaSPhCPRJ3RQINJAWpOEE6WxAYmKhAYKkGiggAIoaHB2h7k9O/HZ91krkSwkn2Sdbmfmzdt365k5Qp8v6nN+/H8EeLp0CFqPJyrneVtUqf7qRVVnBWziv/qxaDadmYBRwYh33ZWIOwH/3DKIbjvtjvk+Ba/uuPg6EbC7b+ifO4CMl4nghPOtdXped8JOdeJLpZPQ2wdB6hiUOQVD95rgn6FwI5GAwSNZH7U2xQsw6gPYfIU39JvWqx+TYhIJcC9yu+gc+qS8lmQCU8UtMMZcsZ38CO9po97170lTYEZkXgLTkQicfwA0LLv4I/dP2Qn5hBzWA+LTkN9h60v4DsPzcjCfdsamn4GpybIkvBsB0CJt1MqdwewXr1lzUF/psjnER9xSLs4BYH/yJogfRALRLQpqD9uh8uJbvs4EJOCJKLLaVOQqjJkVZSKFmBehVNwOzOYp2JMCkpAlYfQamMM7xQjIasyuFO03gfAs7O44Ohvpz0qFRDPPUK8KDAgMFBgo0GcFtH4r1S6whcgYX2rARKwOMMftnjexr3UgbEZ8+exRWzzWXn/ji8Vw5Fpq1vR5mYCWY/Y9N6N4gmeSoGsYlYa0YAkFtda0tNOPhGBFHq60E2xvVvnNyD9TAHnvdhFl2gVvJoF0r5HEtk3PrE9T8CYxNnNwlF2sCPicW9IUr5wJOZuA/RbYLjuP450cJDlGhspZ3whOozNfKB3HsC7I4FFwUoPkVTW8TXpR/ZLn70QgD2Qv9r4T+Afx5bUwhmrE6gAAAABJRU5ErkJggg==
+          action:
+            verb: delete
+            service: resource
+            url: "{{ deployment.uri }}"
+            loader: true
+            type: delete
+            modal:
+              button:
+                - label: PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.DELETE.BUTTON_DELETE
+                  skin: danger
+                - label: PROVISIONING.DEPLOYMENT_MODAL.DELETE.BUTTON_CANCEL
+                  skin: primary
+              title: PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.DELETE.TITLE
+              keyword: true
+              widget:
+                - layout: message
+                  type: warning
+                  direction: vertical
+                  title: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.DELETE.MESSAGE.WARNING.TITLE
+                  description: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.DELETE.MESSAGE.WARNING.DESCRIPTION
+                - layout: paragraph
+                  description: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.MODAL.DELETE.PARAGRAPH
+                  listStyle: dots
+                  list: "{{ deployment.name }}"
+            messages: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.ACTION_MESSAGES.DELETE.MESSAGE
+            param:
+              name: "{{ deployment.name }}"
+    costList:
+      labelCost: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.COSTS
+      valueCost: "{{ deployment.totalPrice }}"
+      currency: "{{ deployment.currency }}"
+      labelPricing: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.PRICING_LABEL
+      valuePricing: "{{ deployment.pricing }}"
+    widget:
+      - layout: tabs
+        tabData:
+          - tabKey: configuration
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.CONFIGURATION.TITLE
+            widget:
+              - layout: column
+                hasBackground: true
+                border: true
+                width: 1
+                columns:
+                  - widgets:
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.CONFIGURATION.SIZE.TITLE
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.CONFIGURATION.SIZE.DESCRIPTION
+                                    value:
+                                      name: "{{ deployment.size.name }}"
+                                      ram: "{{ deployment.size.ram }}"
+                                      connections: "{{ deployment.size.connections }}"
+                                      cpu: "{{ deployment.size.cpu }}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.CONFIGURATION.STORAGE.TITLE
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: button
+                                toRight: true
+                                buttons:
+                                  - label: "{{ deployment.volume.name }}"
+                                    isLinkUnderline: true
+                                    action:
+                                      skipOPA: true
+                                      type: detail
+                                      alias: showDetail
+                                      manageParams:
+                                        typologyId: volume
+                                        deploymentId: "{{ deployment.volume.id}}"
+                                        deploymentParentId: "{{ deployment.region.value }}"
+          - tabKey: networking
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.TITLE
+            widget:
+              - layout: column
+                width: 2
+                columns:
+                  - width: 1 #VPC NETWORK
+                    noPadding: true
+                    widgets:
+                      - layout: column
+                        hasBackground: true
+                        border: true
+                        columns:
+                          - widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.VPC_NETWORK.TITLE
+                                    dimension: xl
+                                    weight: bold
+                              - layout: column
+                                noPadding: true
+                                width: 2
+                                columns:
+                                  - noPadding: true
+                                    widgets:
+                                      - layout: text
+                                        labels:
+                                          - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.VPC_NETWORK.NAME
+                                            noPaddingBottom: true
+                                          - text: "{{ deployment.vpc.name }}"
+                                            weight: bold
+                                            noPaddingBottom: true
+                                  - noPadding: true
+                                    widgets:
+                                      - layout: button
+                                        toRight: true
+                                        buttons:
+                                          - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.VPC_NETWORK.BTN.MANAGE
+                                            kind: ghost
+                                            action:
+                                              skipOPA: true
+                                              type: detail
+                                              alias: showDetail
+                                              typologyId: vpc
+                                              deploymentId: "{{ deployment.vpc.id}}"
+                              - layout: divider
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.SUBNET.TITLE
+                                    dimension: md
+                                    weight: bold
+                              - layout: column
+                                noPadding: true
+                                width: 2
+                                columns:
+                                  - noPadding: true
+                                    widgets:
+                                      - layout: text
+                                        labels:
+                                          - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.SUBNET.NAME
+                                            noPaddingBottom: true
+                                          - text: "{{ deployment.subnet.name }}"
+                                            weight: bold
+                                            noPaddingBottom: true
+                                  - noPadding: true
+                                    widgets:
+                                      - layout: button
+                                        toRight: true
+                                        buttons:
+                                          - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.SUBNET.BTN.MANAGE
+                                            kind: ghost
+                                            action:
+                                              skipOPA: true
+                                              type: detail
+                                              alias: showDetail
+                                              manageParams:
+                                                typologyId: subnet
+                                                deploymentId: "{{ deployment.subnet.id}}"
+                                                deploymentParentId: "{{ deployment.vpc.id}}"
+                                                deploymentParentName: "{{ deployment.vpc.name}}"
+                              - layout: divider
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.SECURITY_GROUP.TITLE
+                                    dimension: md
+                                    weight: bold
+                              - layout: column
+                                noPadding: true
+                                width: 2
+                                columns:
+                                  - noPadding: true
+                                    widgets:
+                                      - layout: text
+                                        labels:
+                                          - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.SECURITY_GROUP.NAME
+                                            noPaddingBottom: true
+                                          - text: "{{ deployment.securityGroup.name }}"
+                                            weight: bold
+                                            noPaddingBottom: true
+                                  - noPadding: true
+                                    widgets:
+                                      - layout: button
+                                        toRight: true
+                                        buttons:
+                                          - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.SECURITY_GROUP.BTN.MANAGE
+                                            kind: ghost
+                                            action:
+                                              skipOPA: true
+                                              type: detail
+                                              alias: showDetail
+                                              manageParams:
+                                                typologyId: securityGroup
+                                                deploymentId: "{{ deployment.securityGroup.id}}"
+                                                deploymentParentId: "{{ deployment.vpc.id}}"
+                                                deploymentParentName: "{{ deployment.vpc.name}}"
+                  - width: 1 #ELASTICIP
+                    noPadding: true
+                    widgets:
+                      - layout: column
+                        hasBackground: true
+                        border: true
+                        columns:
+                          - widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.ELASTIC_IP.TITLE
+                                    dimension: xl
+                                    weight: bold
+                              # elasticIp connesso
+                              - layout: conditional
+                                if: "{{ deployment.elasticIp.connected }}"
+                                then:
+                                  - layout: column
+                                    width: 2
+                                    columns:
+                                      - noPadding: true
+                                        widgets:
+                                          - layout: text
+                                            labels:
+                                              - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.ELASTIC_IP.LABELS.NAME
+                                                noPaddingBottom: true
+                                              - text: "{{ deployment.elasticIp.connected.name }}"
+                                                dimension: md
+                                                weight: bold
+                                          - layout: text
+                                            labels:
+                                              - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.ELASTIC_IP.LABELS.IP
+                                                noPaddingBottom: true
+                                              - text: "{{ deployment.elasticIp.connected.ip }}"
+                                                weight: bold
+                                                # noPaddingBottom: true
+                                      - noPadding: true
+                                        widgets:
+                                          - layout: button
+                                            toRight: true
+                                            buttons:
+                                              - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.ELASTIC_IP.BTN.DISCONNECT
+                                                kind: ghost
+                                                action:
+                                                  type: edit
+                                                  alias: disconnectIp
+                                                  scrollTo:
+                                                    fragment: elasticIpConnected
+                                                  manageParams:
+                                                    initValues:
+                                                      - property: elasticIp
+                                                        # value: "{{ deployment.elasticIp.connected.key }}" # il be deve ritornare la key
+                                                        disabled: true
+                                                      - property: elasticIpConnected
+                                                        value: false
+                                                        disabled: true
+                                  - layout: divider
+                              # elasticIp collegabili
+                              - layout: conditional
+                                if: "{{ deployment.elasticIp.associable }}"
+                                then:
+                                  - layout: widgetsOnColumns
+                                    data: "{{ deployment.elasticIp.associable }}"
+                                    style:
+                                      maxHeight: "300px"
+                                    model:
+                                      widgetsOnLeft:
+                                        - layout: text
+                                          labels:
+                                            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.ELASTIC_IP.LABELS.NAME
+                                              noPaddingBottom: true
+                                            - text: "{{[[ name ]]}}"
+                                              dimension: md
+                                              weight: bold
+                                        - layout: text
+                                          labels:
+                                            - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.ELASTIC_IP.LABELS.IP
+                                              noPaddingBottom: true
+                                            - text: "{{[[ ip ]]}}"
+                                              dimension: md
+                                              weight: bold
+                                              # noPaddingBottom: true
+                                      widgetsOnRight:
+                                        - layout: button
+                                          toRight: true
+                                          buttons:
+                                            - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.ELASTIC_IP.BTN.ASSOCIATE
+                                              kind: ghost
+                                              action:
+                                                type: edit
+                                                alias: connectIp
+                                                scrollTo:
+                                                  fragment: elasticIpConnected
+                                                manageParams:
+                                                  initValues:
+                                                    - property: elasticIp
+                                                      value: "{{[[ key ]]}}" # il be deve ritornare la key
+                                                      disabled: true
+                                                    - property: elasticIpConnected
+                                                      value: true
+                                                      disabled: true
+                                  - layout: divider
+                              # elasticIp acquistabili/configurabili
+                              - layout: column
+                                width: 2
+                                columns:
+                                  - noPadding: true
+                                    widgets:
+                                      - layout: text
+                                        labels:
+                                          - text: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.ELASTIC_IP.LABELS.IP
+                                            noPaddingBottom: true
+                                          - text: "--"
+                                            weight: bold
+                                            noPaddingBottom: true
+                                  - noPadding: true
+                                    widgets:
+                                      - layout: button
+                                        toRight: true
+                                        buttons:
+                                          - label: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.NETWORKING.ELASTIC_IP.BTN.BUY
+                                            kind: ghost
+                                            contentEnd:
+                                              symbol: arrow-right
+                                            action:
+                                              skipOPA: true
+                                              type: create
+                                              alias: createIp
+                                              typologyId: elasticIp
+          - tabKey: activity
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER_REGISTRY.DETAIL.TABS.ACTIVITY.TITLE
+            widget:
+              - layout: mfe
+                app: cmpAuditing
+                module: Component
+                component: Auditing
+                data:
+                  dataSection: "containerRegistry"
+                  deploymentId: "{{ deployment.deploymentId }}"

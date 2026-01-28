@@ -1,0 +1,123 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "MANAGE": {
+        "BACKUPAGENTLESS": {
+          "SPEC": {},
+          "DETAIL": {
+            "INFO_LIST_LABELS": {
+              "NAME": "crwdns1875003:0crwdne1875003:0",
+              "LINKED_RESOURCE_TYPOLOGY": "crwdns1875005:0crwdne1875005:0",
+              "LINKED_RESOURCE_NAME": "crwdns1875007:0crwdne1875007:0",
+              "CREATION_DATE": "crwdns1875009:0crwdne1875009:0",
+              "PROJECT": "crwdns1875011:0crwdne1875011:0",
+              "STATE": "crwdns1875013:0crwdne1875013:0",
+              "RETENTION": "crwdns1875015:0crwdne1875015:0",
+              "TAG": "crwdns1875017:0crwdne1875017:0",
+              "BACKUP_TYPOLOGY": "crwdns1875019:0crwdne1875019:0",
+              "SIZE": "crwdns1875021:0crwdne1875021:0",
+              "CONFIGURATION": "crwdns1875023:0crwdne1875023:0",
+              "POSITION": "crwdns1875025:0crwdne1875025:0"
+            },
+            "REFACTOR_VALUE": {
+              "RETENTION": {
+                "TRUE": "crwdns1875027:0crwdne1875027:0",
+                "FALSE": "crwdns1875029:0crwdne1875029:0"
+              },
+              "BACKUP_TYPOLOGY": {
+                "FULL": "crwdns1875031:0crwdne1875031:0"
+              },
+              "RESOURCE_TYPOLOGY": {
+                "DBAASBACKUP": "crwdns1875033:0crwdne1875033:0",
+                "BLOCKSTORAGEBACKUP": "crwdns1875035:0crwdne1875035:0"
+              }
+            },
+            "MODAL": {
+              "DELETE": {
+                "TITLE": "crwdns1875037:0crwdne1875037:0",
+                "PARAGRAPH": "crwdns1875039:0crwdne1875039:0",
+                "KEYWORD": "crwdns1875041:0crwdne1875041:0",
+                "BUTTON_DELETE": "crwdns1875043:0crwdne1875043:0",
+                "BUTTON_CANCEL": "crwdns1875045:0crwdne1875045:0",
+                "DISCLAIMER": "crwdns1875047:0crwdne1875047:0"
+              }
+            }
+          },
+          "EMPTY_LIST": {
+            "TITLE": {
+              "ROW_1": "crwdns1875049:0crwdne1875049:0",
+              "ROW_2": "crwdns1875051:0crwdne1875051:0"
+            }
+          },
+          "ACTIONS": {
+            "TITLE": "crwdns1875053:0crwdne1875053:0",
+            "BTN_LABEL": {
+              "CREATE": "crwdns1875055:0crwdne1875055:0",
+              "DETAIL": "crwdns1875057:0crwdne1875057:0",
+              "DELETE": "crwdns1875059:0crwdne1875059:0",
+              "EDIT": "crwdns1875061:0crwdne1875061:0"
+            },
+            "CHOOSE_SERVICE": {
+              "NAME": {
+                "DBAASBACKUP": "crwdns1875063:0crwdne1875063:0",
+                "BLOCKSTORAGEBACKUP": "crwdns1875065:0crwdne1875065:0"
+              },
+              "MODAL": {
+                "TITLE": "crwdns1875067:0crwdne1875067:0",
+                "PARAGRAPH": "crwdns1875069:0crwdne1875069:0",
+                "FORM_FIELDS": {
+                  "SERVICES": {
+                    "LABEL": "crwdns1875071:0crwdne1875071:0",
+                    "PLACEHOLDER": "crwdns1875073:0crwdne1875073:0"
+                  }
+                },
+                "BUTTONS": {
+                  "NEXT": "crwdns1875075:0crwdne1875075:0",
+                  "UNDO": "crwdns1875077:0crwdne1875077:0"
+                }
+              }
+            }
+          },
+          "FILTER_TABLE": {
+            "SEARCH_PLACEHOLDER": "crwdns1875079:0crwdne1875079:0"
+          },
+          "ACTION_MESSAGES": {
+            "DELETE": {
+              "MESSAGE": "crwdns1875081:0{{name}}crwdne1875081:0",
+              "ERROR": "crwdns1875083:0{{name}}crwdne1875083:0"
+            }
+          }
+        }
+      },
+      "LAYOUT": {
+        "HEADER": {
+          "TITLE": {
+            "BACKUPAGENTLESS": "crwdns1875085:0crwdne1875085:0"
+          }
+        },
+        "CARD": {
+          "TITLE": {
+            "BACKUPAGENTLESS": "crwdns1875087:0crwdne1875087:0"
+          },
+          "DESCRIPTION": {
+            "BACKUPAGENTLESS": "crwdns1875089:0crwdne1875089:0"
+          },
+          "BUTTONS": {
+            "FIRST": {
+              "BACKUPAGENTLESS": "crwdns1875091:0crwdne1875091:0",
+              "BACKUPCONTAINER": "crwdns1875093:0crwdne1875093:0"
+            }
+          }
+        }
+      }
+    },
+    "CART": {
+      "TYPOLOGY": {
+        "BACKUPAGENTLESS": "crwdns1875095:0crwdne1875095:0"
+      }
+    }
+  },
+  "SHARED": {
+    "BACKEND_ERROR_MESSAGES": {}
+  }
+}

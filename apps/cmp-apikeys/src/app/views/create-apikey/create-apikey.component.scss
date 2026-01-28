@@ -1,0 +1,137 @@
+
+.stepper-container {
+  padding: 1rem 25% 3rem 25%;
+}
+
+.card-title {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgb(var(--tkn-color-primary-500));
+}
+
+.max-w-50 {
+  max-width: 50%;
+}
+
+.chart-card {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.password-container {
+  padding-right: 8px;
+}
+
+.is-password {
+  -webkit-text-security: disc !important;
+}
+
+.form-label{
+  margin-bottom: 0;
+  font-weight: bold;
+  .optional_label{
+    font-weight: normal;
+    font-style: italic;
+    color: rgb(var(--tkn-color-gray-iron));
+  }
+}
+
+
+//TODO remove when stepper fixed
+section {
+  .aru-step-group {
+    display: flex;
+    width: 100%;
+    height: max-content;
+    align-items: center;
+  }
+
+  .aru-step-group__first {
+    width: auto;
+    display: flex;
+  }
+
+  .aru-step-group__second {
+    display: flex;
+    align-items: center;
+    width: auto;
+  }
+
+  .aru-step__active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+
+  .aru-step__active--inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.5rem;
+    height: 0.5rem;
+    background-color: rgba(34,34,34);
+    border-radius: 50%;
+    position: absolute;
+  }
+
+  .aru-step__checked--dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 0.8rem;
+    height: 0.8rem;
+    background-color: rgba(34,34,34);
+    border-radius: 50%;
+    position: absolute;
+  }
+
+  .aru-step__active--outer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1rem;
+    min-width: 1rem;
+    height: 1rem;
+    min-height: 1rem;
+    background: rgba(255,255,255);
+    border: 0.125rem solid rgba(34,34,34);
+    border-radius: 50%;
+  }
+
+  .aru-step {
+    font-size: 0.75rem;
+  }
+
+  .aru-step__text {
+    padding-top: 3rem;
+    min-width: max-content;
+  }
+
+  .aru-step__hr {
+    width: 100%;
+    min-width: 2.5rem;
+    height: 0.125rem;
+    //background-color: rgba(34,34,34);
+    background-color: rgba(155, 155, 155);
+    border: none;
+    opacity: initial;
+  }
+
+  .aru-step__tocheck--dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(0.5rem + 0.25rem);
+    min-width: calc(0.5rem + 0.25rem);
+    height: calc(0.5rem + 0.25rem);
+    min-height: calc(0.5rem + 0.25rem);
+    background: rgba(255,255,255);
+    border: 0.125rem solid rgba(155, 155, 155);
+    border-radius: 50%;
+  }
+}

@@ -1,0 +1,15 @@
+<aru-card
+  [hasSymbol]="icon"
+  [body]="true"
+  [header]="header | transloco"
+  [showInfoIcon]="hasInfo"
+  [iconTooltipText]="infoText"
+  [hasFooter]="true"
+  [transparent]="transparent"
+  [buttons]="buttonsToShow">
+  @if (pagination) {
+    <ng-container
+      *ngTemplateOutlet="body; context: {$implicit: pagination.itemsToShow}">
+    </ng-container>
+  }
+</aru-card>

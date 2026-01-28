@@ -1,0 +1,11 @@
+<ng-container *transloco="let t">
+  <aru-soon-custom
+    [title]="t(fieldset?.title)"
+    [badge]="{
+      text: t(fieldset?.badge),
+      bgColor: fieldset?.badgeClass
+    }"
+    [description]="t(fieldset?.description)"
+    [bodyTitle]="t(fieldset?.bodyTitle)"
+    [bodyDescription]="t(fieldset?.bodyDescription)"></aru-soon-custom>
+</ng-container>

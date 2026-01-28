@@ -1,0 +1,813 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "MANAGE": {
+        "CONTAINER": {
+          "SPEC": {
+            "SECTION": {
+              "NODE_POOL_CONFIG": {
+                "FORM_FIELDS": {
+                  "AUTOSCALING": {
+                    "OPTIONS": {
+                      "ACTIVE": "** Autoscaling attivo.",
+                      "NOT_ACTIVE": "** Autoscaling non attivo."
+                    },
+                    "PARAGRAPH": "** Descrizione funzionalità autoscaling"
+                  },
+                  "REPLICAS_RANGE": {
+                    "MIN": {
+                      "LABEL": "** Min.",
+                      "PLACEHOLDER": "** min",
+                      "FILL_INFO": "** Min {{min}}",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "** Il campo è obbligatorio.",
+                        "RANGE": "** Il valore deve essere compreso tra {{min}} e {{max}}."
+                      }
+                    },
+                    "MAX": {
+                      "LABEL": "** Max.",
+                      "PLACEHOLDER": "** max",
+                      "FILL_INFO": "** Max {{ max }}",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "** Il campo è obbligatorio.",
+                        "RANGE": "** Il valore deve essere compreso tra {{min}} e {{max}}."
+                      }
+                    },
+                    "ERRORS_MESSAGE": {
+                      "RANGE": "** Il valore deve essere compreso tra {{min}} e {{max}}."
+                    }
+                  }
+                }
+              },
+              "NETWORKING": {
+                "ATTRIBUTES": {
+                  "FORM_FIELDS": {
+                    "CIDR": {
+                      "POD": {
+                        "LABEL": "**Pod-Cidr",
+                        "OPTIONAL_LABEL": "** (opzionale)",
+                        "FILL_INFO": "**Indicare regole di composizione eventuali.",
+                        "RETE": {
+                          "PLACEHOLDER": "**Rete",
+                          "ERRORS_MESSAGE": {
+                            "PATTERN": "**Il formato inserito non è ammesso."
+                          }
+                        },
+                        "HOST": {
+                          "PLACEHOLDER": "**Host",
+                          "ERRORS_MESSAGE": {
+                            "MIN": "**L'host inserito non è ammesso.",
+                            "MAX": "**L'host inserito non è ammesso.",
+                            "RANGE": "**L'host inserito non è ammesso."
+                          }
+                        }
+                      }
+                    },
+                    "PRIVATE": {
+                      "NAME": "**Rendi il cluster privato"
+                    },
+                    "RANGE_IP": {
+                      "TITLE": "**Range IP",
+                      "DESCRIPTION": "**Aggiungi i Range IP in white list (opzionale)",
+                      "ADD": "** + Aggiungi Range IP",
+                      "REMOVE": "** Elimina",
+                      "FILL_INFO": "**Suggerimento",
+                      "ERRORS_MESSAGE": {
+                        "UNIQUE_PAIR": "**La combinazione rete e host è già stata inserita."
+                      },
+                      "RETE": {
+                        "PLACEHOLDER": "**Rete",
+                        "ERRORS_MESSAGE": {
+                          "PATTERN": "**Il formato inserito non è ammesso.",
+                          "REQUIRED": "** Il campo è obbligatorio."
+                        }
+                      },
+                      "HOST": {
+                        "PLACEHOLDER": "**Host",
+                        "ERRORS_MESSAGE": {
+                          "MIN": "**L'host inserito non è ammesso.",
+                          "MAX": "**L'host inserito non è ammesso.",
+                          "RANGE": "**L'host inserito non è ammesso.",
+                          "REQUIRED": "** Il campo è obbligatorio."
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "DETAIL": {
+            "INFO_LIST_LABELS": {
+              "POD": "**POD CIDR",
+              "REPLICAS_RANGE": "** Min. {{min}} - Max. {{max}}"
+            },
+            "AUTOSCALER": {
+              "PARAGRAPH": "** Per l'attivazione dell'autoscaler, abilita il servizio sul tuo cluster e installa l'applicazione tramite helm chart.",
+              "CHART_ACTION": "** Visualizza chart pre-compilata",
+              "MODAL": {
+                "TITLE": "** Helm chart",
+                "BUTTONS": {
+                  "COPY": "** Copia",
+                  "UNDO": "** Annulla"
+                }
+              }
+            },
+            "NODE_POOLS_TABLE": {
+              "COLUMN": {
+                "AUTOSCALING": "** Autoscaling"
+              },
+              "DETAIL_ROW": {
+                "IP": {
+                  "TEXT": {
+                    "TITLE": "** ID Nodo {{ id }}",
+                    "DESCRIPTION": "** Macchina: {{name}}",
+                    "PHASE": "**Phase: {{phase}}"
+                  }
+                }
+              }
+            },
+            "ACTIONS": {
+              "CHOOSE_SERVICE": {
+                "NAME": {
+                  "KAASBACKUP": "**Kaas",
+                  "BLOCKSTORAGEBACKUP": "**Block Storage - Volumi"
+                },
+                "MODAL": {
+                  "TITLE": "**Scelta servizio",
+                  "PARAGRAPH": "**Scegli il servizio per cui creare un Backup Agentless.",
+                  "FORM_FIELDS": {
+                    "SERVICES": {
+                      "LABEL": "**Seleziona il servizio",
+                      "PLACEHOLDER": "**Seleziona il servizio"
+                    }
+                  },
+                  "BUTTONS": {
+                    "NEXT": "**Prosegui",
+                    "UNDO": "**Annulla"
+                  }
+                }
+              }
+            }
+          },
+          "TABS": {
+            "BACKUPS": {
+              "ACTIONS": {
+                "CREATE": "**Crea backup"
+              }
+            }
+          }
+        },
+        "KAAS_BACKUP": {
+          "SPEC": {
+            "TITLE": "**Crea Backup",
+            "SECTION": {
+              "CLUSTER": {
+                "TITLE": "**Scelta del cluster",
+                "LABEL": "**Scegli cluster",
+                "PLACEHOLDER": "**Scegli cluster"
+              },
+              "RETENTION": {
+                "LABEL": "**Destideri attivare il periodo di retention?",
+                "PERIOD": {
+                  "LABEL": "**Seleziona il periodo di retention in giorni",
+                  "FILL_INFO": "**Il periodo di retention viene calcolato a partire dal momento in cui viene attivato.",
+                  "ERRORS_MESSAGE": {
+                    "RANGE": "** Il valore deve essere compreso tra {{min}} e {{max}}.",
+                    "REQUIRED": "** Il campo è obbligatorio."
+                  }
+                }
+              },
+              "INFO": {
+                "TITLE": "**Informazioni",
+                "TEXT": "**Scegli nome, tag e progetto di destinazione per il tuo nuovo backup.",
+                "NAME": {
+                  "LABEL": "**Nome backup",
+                  "PLACEHOLDER": "**Nome backup",
+                  "FILL_INFO": "**Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                  "ERRORS_MESSAGE": {
+                    "REQUIRED": "**Il campo è obbligatorio.",
+                    "PATTERN": "**[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                    "STARTENDWITH": "**Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                    "LOWERCASELETTER": "**Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                    "MINLENGTH": "**Inserisci un nome composto da almeno {{minLength}} caratteri."
+                  }
+                },
+                "TAG": {
+                  "LABEL": "**Tag",
+                  "OPTIONAL_LABEL": "**(opzionale)",
+                  "PLACEHOLDER": "**Tag",
+                  "FILL_INFO": "**Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                  "ERRORS_MESSAGE": {
+                    "PATTERN": "**[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                    "MINLENGTH": "**Inserisci un nome composto da almeno {{minLength}} caratteri."
+                  }
+                },
+                "PROJECT": {
+                  "LABEL": "**Progetto di destinazione",
+                  "PLACEHOLDER": "**Seleziona progetto",
+                  "FILL_INFO": "**Seleziona il progetto a cui assegnare questo volume. Se non effettuerai una scelta, il volume verrà assegnato al progetto di default"
+                }
+              },
+              "PRICING_PLAN": {
+                "TITLE": "**Frequenza di tariffazione",
+                "PRICE": {
+                  "HOUR": "**{{value}}/ora",
+                  "MONTH": "**{{value}}/mese"
+                },
+                "RATE": {
+                  "HOUR": "**Oraria",
+                  "MONTH": "**Mensile",
+                  "MONTHLY_PROJECTION": "**( {{value}}/mese )"
+                }
+              }
+            },
+            "MODALS": {
+              "CANCEL": {
+                "TITLE": "**Annulla la creazione del Kaas Backup",
+                "PARAGRAPHS_1": "**Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "PARAGRAPHS_2": "**Confermi di voler annullare la creazione del Kaas Backup?",
+                "BTN_LABEL": {
+                  "CONFIRM": "**Annulla creazione"
+                }
+              },
+              "CANCEL_EDIT": {
+                "TITLE": "**Annulla la modifica al Kaas Backup",
+                "PARAGRAPHS_1": "**Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "PARAGRAPHS_2": "**Confermi di voler annullare la modifica del Kaas Backup?",
+                "BTN_LABEL": {
+                  "CONFIRM": "**Annulla modifica"
+                }
+              }
+            }
+          },
+          "DETAIL": {
+            "INFO_LIST_LABELS": {
+              "PROJECT": "**Progetto",
+              "STATE": "**Stato",
+              "ID": "**ID",
+              "TAGS": "**Tag",
+              "CREATION_DATE": "**Data di creazione",
+              "COSTS": "**Costo"
+            },
+            "ACTIONS": {
+              "TITLE": "**Azioni backup",
+              "BUTTONS": {
+                "RESTORE": "**Restore backup",
+                "DELETE": "**Elimina backup"
+              }
+            },
+            "MODAL": {
+              "DELETE": {
+                "TITLE": "**Elimina backup",
+                "PARAGRAPH": "**I seguenti backup saranno eliminati, l'operazione non è reversibile.",
+                "KEYWORD": "ELIMINA",
+                "BUTTON_DELETE": "**Elimina backup",
+                "BUTTON_CANCEL": "**Annulla"
+              },
+              "RESTORE": {
+                "TITLE": "**Conferma Restore",
+                "BUTTON_CONFIRM": "**Conferma",
+                "BUTTON_CANCEL": "**Annulla",
+                "PARAGRAPH": "**Confermi di voler effettuare il restore del backup del Control Plane selezionato? In questo modo la configurazione attuale del Control Plane sarà sostituita."
+              }
+            },
+            "ACTIVITY_LOG": {
+              "TITLE": "**Registro attività"
+            }
+          },
+          "ACTIONS": {
+            "CREATE": {
+              "DISABLE_REASONS": {
+                "KAAS_BACKUP_IN_CREATION": "** Non è possibile creare un nuovo backup perché è in corso la creazione di un altro backup.",
+                "KAAS_NOT_ACTIVE": "** Non è possibile creare un backup perché il cluster non è attivo."
+              }
+            }
+          },
+          "ACTION_MESSAGES": {
+            "PENDING": {
+              "MESSAGE": "** La creazione del Backup {{name}} è stata presa in carico correttamente.",
+              "ERROR_MESSAGE": "** La creazione del Backup {{name}} non è stata presa in carico correttamente.",
+              "GHOST_BUTTON": "** Vai al dettaglio"
+            },
+            "EDIT": {
+              "MESSAGE": "** La modifica al Backup {{name}} è stata presa in carico correttamente.",
+              "ERROR": "** La modifica del Backup {{name}} non è stata presa in carico correttamente."
+            },
+            "DELETE": {
+              "MESSAGE": "**L'eliminazione del Backup {{name}} è stata presa in carico correttamente.",
+              "ERROR": "**L'eliminazione del Backup {{name}} non è stata presa in carico correttamente."
+            },
+            "RESTORE": {
+              "PENDING": {
+                "MESSAGE": "Il restore del backup agentless {{backupName}} sul cluster {{kaasName}} è stato preso in carico correttamente.",
+                "ERROR_MESSAGE": "Il restore del backup agentless {{backupName}} sul cluster {{kaasName}} non è stato preso in carico correttamente."
+              }
+            }
+          }
+        },
+        "CONTAINER_REGISTRY": {
+          "SPEC": {
+            "TITLE": "Crea nuovo Container Registry",
+            "TITLE_ON_EDIT": "Modifica Container Registry",
+            "SECTION": {
+              "CONTAINER_REGISTRY_INFORMATION": {
+                "TITLE": "Informazioni",
+                "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per il tuo nuovo Container Registry.",
+                "DESCRIPTION_ON_EDIT": "Puoi modificare nome e tag per il tuo Container Registry.",
+                "FORM_FIELDS": {
+                  "CONTAINER_REGISTRY_NAME": {
+                    "LABEL": "Nome Container Registry",
+                    "PLACEHOLDER": "Nome Container Registry",
+                    "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "Il campo è obbligatorio.",
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                      "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                      "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                    }
+                  },
+                  "TAG": {
+                    "LABEL": "Tag",
+                    "OPTIONAL_LABEL": "(opzionale)",
+                    "PLACEHOLDER": "Tag",
+                    "PLACEHOLDER_2": "Tag",
+                    "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                    "ERRORS_MESSAGE": {
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                    }
+                  },
+                  "PROJECT": {
+                    "LABEL": "Progetto di destinazione",
+                    "PLACEHOLDER": "Progetto di destinazione",
+                    "FILL_INFO": "Seleziona il progetto a cui assegnare questo Container Registry. Se non effettuerai una scelta, il Container Registry verrà assegnato al progetto di default."
+                  }
+                }
+              },
+              "POSITION": {
+                "TITLE": "Posizione",
+                "INFO_MESSAGE": "Una volta scelta, la posizione del Container Registry non potrà essere modificata.",
+                "DESCRIPTION": "Indica in quale region sarà posizionato il tuo Container Registry."
+              },
+              "CONFIGURATION": {
+                "TITLE": "Configurazione",
+                "SIZE": {
+                  "INFO_MESSAGE": "Una volta scelta, la taglia del Container Registry non potrà essere modificata.",
+                  "ATTRIBUTES": {
+                    "CPU": "{{value}} vCPU",
+                    "RAM": "{{value}} GB di RAM",
+                    "CONNECTIONS": "fino a {{value}} connessioni"
+                  },
+                  "PERIOD": {
+                    "HOUR": "{{value}}/ora",
+                    "MONTH": "{{value}}/mese"
+                  },
+                  "TITLE": "Taglia",
+                  "DESCRIPTION": "Scegli la taglia più adatta alle tue esigenze.",
+                  "FORM_FIELDS": {
+                    "SUMMARY_LABEL": "{{connectionNumber}} connessioni",
+                    "PRICE": "{{value}}"
+                  }
+                },
+                "STORAGE": {
+                  "TITLE": "Storage",
+                  "DESCRIPTION": "Seleziona il volume del tuo Container Registry.",
+                  "FORM_FIELDS": {
+                    "VOLUME": {
+                      "LABEL": "Volume",
+                      "PLACEHOLDER": "Seleziona Volume",
+                      "FILL_INFO": "Puoi selezionare qui uno dei volumi disponibili creati in precedenza nella stessa region e nello stesso progetto del Container Registry."
+                    }
+                  },
+                  "INFO_MESSAGE": "Affinché la creazione del Container Registry vada a buon fine, devi selezionare un volume inutilizzato/vuoto."
+                }
+              },
+              "NETWORK": {
+                "TITLE": "Networking",
+                "BOX_INFO": {
+                  "TITLE": "Virtual Private Cloud Network",
+                  "ROW_2": "Il servizio VPC Network non ha costo.",
+                  "ROW_1": "VPC Network ti permette di connettere il tuo Container Registry ad altri servizi Aruba Cloud tramite una rete privata, configurabile con Subnet e Security Group."
+                },
+                "INFO_MESSAGE": {
+                  "BUTTONS": {
+                    "INFO": "Maggiori informazioni"
+                  },
+                  "INFO_MESSAGE": " Se stai creando il tuo primo VPC Network, la coppia region/progetto viene configurata automaticamente. Se hai già creato VPC Network in precedenza, puoi utilizzare i valori di default già configurati oppure selezionarne altri."
+                },
+                "VIRTUAL_PRIVATE_CLOUD": {
+                  "AUTOCONFIG": {
+                    "PRESET": "Configurazione automatica attiva",
+                    "NO_PRESET": "Configurazione automatica non attiva"
+                  },
+                  "VPC": {
+                    "TITLE": "Virtual Private Cloud",
+                    "LABEL": "Nome VPC Network",
+                    "PLACEHOLDER": "Seleziona VPC Network",
+                    "FILL_INFO": {
+                      "NO_PRESET": "Puoi selezionare qui uno dei VPC Network creati in precedenza.",
+                      "PRESET": "Nome automatico, potrai modificarlo in seguito alla creazione."
+                    }
+                  },
+                  "SUBNET": {
+                    "LABEL": "Nome Subnet",
+                    "PLACEHOLDER": "Seleziona Subnet",
+                    "FILL_INFO": {
+                      "NO_PRESET": "Puoi selezionare qui una delle Subnet create in precedenza.",
+                      "PRESET": "Nome automatico, potrai modificarlo in seguito alla creazione."
+                    }
+                  },
+                  "SG": {
+                    "LABEL": "Nome Security Group",
+                    "PLACEHOLDER": "Seleziona Security Group",
+                    "FILL_INFO": {
+                      "NO_PRESET": "Puoi selezionare qui uno dei Security Group creati in precedenza.",
+                      "PRESET": "Nome automatico, potrai modificarlo in seguito alla creazione."
+                    }
+                  }
+                },
+                "ELASTIC_IP": {
+                  "TITLE": "Elastic IP",
+                  "DESCRIPTION": "Collega un Elastic IP per rendere pubblico il tuo Container Registry. Potrai modificare la scelta in seguito.",
+                  "NOT_USED_ADDABLE": {
+                    "LABEL_TRUE": "Collegamento attivo",
+                    "LABEL_FALSE": "Collegamento non attivo"
+                  },
+                  "LABEL": "Seleziona Elastic IP",
+                  "PLACEHOLDER": {
+                    "NOT_USED_ADDABLE_FALSE": "Nessun elemento trovato",
+                    "NOT_USED_ADDABLE_TRUE": "Seleziona Elastic IP"
+                  },
+                  "FILL_INFO": {
+                    "NOT_USED_ADDABLE_FALSE": "Puoi selezionare qui uno degli Elastic IP disponibili, nella stessa region e nello stesso progetto del Container Registry.",
+                    "NOT_USED_ADDABLE_TRUE": "Puoi selezionare qui uno degli Elastic IP creati in precedenza."
+                  }
+                },
+                "WARNING_MESSAGE": {
+                  "INFO_MESSAGE": "Assicurati che il Security Group abbia una regola in entrata con <strong>porta 443<strong>."
+                }
+              },
+              "ACCOUNT": {
+                "TITLE": "Account",
+                "DESCRIPTION": "Inserisci lo username da utilizzare per il tuo Container Registry.",
+                "FORM_FIELDS": {
+                  "USERNAME": {
+                    "LABEL": "Username",
+                    "PLACEHOLDER": "Username",
+                    "FILL_INFO": "Usa da 3 a 128 caratteri. No simboli e no spazio. ",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "Il campo è obbligatorio.",
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Carattere {{character}} non ammesso.,  Caratteri {{characters}} non ammessi., ) ]]",
+                      "MINLENGTH": " Scrivi almeno 3 caratteri.",
+                      "NO_ADMIN": "Valore inserito non è ammesso."
+                    }
+                  }
+                }
+              },
+              "PRICING_PLAN": {
+                "TITLE": "Frequenza di tariffazione",
+                "PRICE": {
+                  "HOUR": "{{value}}/ora",
+                  "MONTH": "{{value}}/mese"
+                },
+                "RATE": {
+                  "HOUR": "Oraria",
+                  "MONTH": "Mensile",
+                  "MONTHLY_PROJECTION": "( {{value}}/mese )"
+                }
+              }
+            },
+            "MODALS": {
+              "CANCEL": {
+                "TITLE": "Annulla la creazione del Container Registry",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "PARAGRAPHS_2": "Confermi di voler annullare la creazione del Container Registry?",
+                "BTN_LABEL": {
+                  "CONFIRM": "Annulla creazione"
+                }
+              },
+              "CANCEL_EDIT": {
+                "TITLE": "Annulla la modifica al Container Registry",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "PARAGRAPHS_2": "Confermi di voler annullare la modifica del Container Registry?",
+                "BTN_LABEL": {
+                  "CONFIRM": "Annulla modifica"
+                }
+              }
+            }
+          },
+          "DETAIL": {
+            "COSTS": "Costo Container Registry",
+            "PRICING_LABEL": "Tariffazione",
+            "INFO_LIST_LABELS": {
+              "NAME": "Nome Container Registry",
+              "SIZE": "Taglia",
+              "ID": "ID",
+              "VOLUME": "Volume",
+              "CREATION_DATE": "Data di creazione",
+              "PROJECT": "Progetto",
+              "STATE": "Stato",
+              "LOCATION": "Posizione",
+              "TAG": "Tag",
+              "FREQUENCY_PLAN": "Frequenza di tariffazione",
+              "VPC_NETWORK": "VPC Network",
+              "SUBNET": "Subnet",
+              "SECURITY_GROUP": "Security Group",
+              "ELASTIC_IP": "Elastic IP",
+              "USERNAME": "Username",
+              "HARBOR_VERSION": "Versione",
+              "PRIVATE_HARBOR_LINK": "URL privato",
+              "HARBOR_LINK": "URL pubblico",
+              "FQDN": "URL primario"
+            },
+            "PASSWORD_INFO": {
+              "TITLE": "Imposta la password per il tuo Container Registry.",
+              "DESCRIPTION": "Per la tua sicurezza non teniamo le password salvate, ma potrai sempre reimpostarla se la dimenticherai."
+            },
+            "MODAL": {
+              "PASSWORD": {
+                "TITLE": "Imposta password",
+                "PARAGRAPH": "Imposta la password per il tuo Container Registry. Per la tua sicurezza non teniamo le password salvate, ma potrai sempre reimpostarla se la dimenticherai.",
+                "INPUTS": {
+                  "PASSWORD": {
+                    "LABEL": "Inserisci password",
+                    "PLACEHOLDER": "Inserisci password",
+                    "FILL_INFO": "Almeno 14 caratteri alfanumerici tra cui lettera minuscola, lettera maiuscola, 1 numero e 1 carattere speciale. NO spazi, NO 3 caratteri uguali di fila, NO username nella password.",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "Il campo è obbligatorio.",
+                      "SPACE": "Il carattere \" \" non è ammesso.",
+                      "PATTERN": "La password deve contenere almeno una lettera maiuscola, una lettera minuscola, un numero e un carattere speciale tra  !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~.",
+                      "USERNAME": "La password non può contenere lo username.",
+                      "MINLENGTH": "Inserisci una password composta da almeno {{minLength}} caratteri.",
+                      "THREESAMECONSECUTIVECHARACTERS": "La password non può contenere 3 caratteri uguali di fila."
+                    }
+                  },
+                  "CONFIRM_PASSWORD": {
+                    "LABEL": "Ripeti password",
+                    "PLACEHOLDER": "Ripeti password",
+                    "ERRORS_MESSAGE": {
+                      "PASSWORDMISMATCH": "Le password non corrispondono."
+                    }
+                  }
+                },
+                "BUTTONS": {
+                  "CONFIRM": "Conferma",
+                  "UNDO": "Annulla"
+                }
+              },
+              "DELETE": {
+                "TITLE": "Elimina Container Registry",
+                "PARAGRAPH": "I seguenti Container Registry saranno eliminati, l'operazione non è reversibile.",
+                "KEYWORD": "ELIMINA",
+                "BUTTON_DELETE": "Elimina Container Registry",
+                "BUTTON_CANCEL": "Annulla",
+                "DISCLAIMER": "Questa operazione non è reversibile.",
+                "MESSAGE": {
+                  "WARNING": {
+                    "TITLE": "Attenzione",
+                    "DESCRIPTION": "Una volta eliminato il Container Registry, le immagini salvate nel volume associato non saranno più utilizzabili. <br>Ti consigliamo di trasferire le immagini su un nuovo Registry prima di eliminarlo."
+                  }
+                }
+              }
+            },
+            "TABS": {
+              "CONFIGURATION": {
+                "TITLE": "Configurazione",
+                "SIZE": {
+                  "TITLE": "Taglia",
+                  "DESCRIPTION": "{{name}}: {{cpu}} vCPU / {{ram}} GB RAM / fino a {{connections}} connessioni"
+                },
+                "STORAGE": {
+                  "TITLE": "Volume"
+                }
+              },
+              "NETWORKING": {
+                "TITLE": "Networking",
+                "VPC_NETWORK": {
+                  "TITLE": "VPC Network",
+                  "NAME": "Nome VPC",
+                  "BTN": {
+                    "MANAGE": "Gestisci"
+                  }
+                },
+                "SUBNET": {
+                  "TITLE": "Subnet",
+                  "NAME": "Nome Subnet",
+                  "BTN": {
+                    "MANAGE": "Gestisci"
+                  }
+                },
+                "SECURITY_GROUP": {
+                  "TITLE": "Security Group",
+                  "NAME": "Nome Security Group",
+                  "BTN": {
+                    "MANAGE": "Gestisci"
+                  }
+                },
+                "ELASTIC_IP": {
+                  "TITLE": "Elastic IP",
+                  "NAME": "Indirizzo IP",
+                  "BTN": {
+                    "MANAGE": "Gestisci",
+                    "ASSOCIATE": "Collega",
+                    "DISCONNECT": "Scollega",
+                    "BUY": "Acquista"
+                  },
+                  "LABELS": {
+                    "NAME": "Nome",
+                    "IP": "Indirizzo IP"
+                  }
+                }
+              },
+              "ACTIVITY": {
+                "TITLE": "Registro attività"
+              }
+            }
+          },
+          "EMPTY_LIST": {
+            "TITLE": {
+              "ROW_1": "Configura Container Registry",
+              "ROW_2": "Potrai poi salvare e usare le immagini nei tuoi progetti cloud e richiamarle direttamente dai tuoi servizi container. "
+            }
+          },
+          "ACTIONS": {
+            "TITLE": "Azioni Container Registry",
+            "BTN_LABEL": {
+              "CREATE": "Crea Container Registry",
+              "DETAIL": "Gestisci Container Registry",
+              "DELETE": "Elimina Container Registry",
+              "EDIT": "Modifica Container Registry",
+              "PASSWORD": {
+                "SET": "Imposta password"
+              },
+              "HARBOR": "Accedi ad Harbor",
+              "VOLUME": {
+                "CREATE": "Crea volume"
+              }
+            }
+          },
+          "FILTER_TABLE": {
+            "SEARCH_PLACEHOLDER": "Cerca..."
+          },
+          "ACTION_MESSAGES": {
+            "CREATE": {
+              "MISSING_VOLUME": "Prima di configurare un Container Registry va impostato un volume."
+            },
+            "DELETE": {
+              "MESSAGE": "L'eliminazione del Container Registry {{name}} è stata presa in carico correttamente.",
+              "ERROR": "L'eliminazione del Container Registry {{name}} non è stata presa in carico correttamente."
+            },
+            "PENDING": {
+              "MESSAGE": "La creazione del Container Registry {{name}} è stata presa in carico correttamente.",
+              "ERROR_MESSAGE": "La creazione del Container Registry {{name}} non è stata presa in carico correttamente.",
+              "GHOST_BUTTON": "Vai al dettaglio"
+            },
+            "EDIT": {
+              "MESSAGE": "La modifica al Container Registry {{name}} è stata presa in carico correttamente.",
+              "ERROR": "La modifica del Container Registry {{name}} non è stata presa in carico correttamente."
+            },
+            "SET_PASSWORD": {
+              "MESSAGE": "La password è stata impostata correttamente."
+            }
+          }
+        }
+      },
+      "CART": {
+        "TYPOLOGY": {
+          "CONTAINER_REGISTRY": "Container Registry"
+        }
+      },
+      "LAYOUT": {
+        "HEADER": {
+          "TITLE": {
+            "CONTAINERREGISTRY": "Container Registry"
+          }
+        },
+        "CARD": {
+          "TITLE": {
+            "CONTAINERREGISTRY": "Container Registry"
+          },
+          "DESCRIPTION": {
+            "CONTAINERREGISTRY": "Potrai salvare e usare le immagini nei tuoi progetti cloud e richiamarle direttamente dai tuoi servizi container."
+          },
+          "BUTTONS": {
+            "FIRST": {
+              "CONTAINERREGISTRY": "Vai ai Container Registry"
+            }
+          }
+        }
+      }
+    },
+    "SHARED": {
+      "BACKEND_ERROR_MESSAGES": {
+        "CONTAINERREGISTRY": {
+          "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente.",
+          "NAME": {
+            "REQUIRED": "Il nome Container Registry è un dato obbligatorio.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente.",
+            "PATTERN": "Il nome Container Registry contiene un carattere non ammesso.",
+            "MINLENGTH": "Il nome Container Registry deve essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il nome Container Registry può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome Container Registry deve contenere almeno una lettera minuscola.",
+            "NOT_UNIQUE": "Hai già creato un Container Registry con lo stesso nome."
+          },
+          "TAG": {
+            "PATTERN": "Il tag del Container Registry contiene un carattere non ammesso.",
+            "MISSING_REQUIRED_CHARS": "Il tag che hai inserito deve contenere almeno una lettera.",
+            "DUPLICATES": "Hai già inserito un tag con lo stesso nome per questo Container Registry.",
+            "MINLENGTH": "Il tag del Container Registry deve essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il tag del Container Registry può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "Hai inserito un numero di tag non consentito."
+          },
+          "ADMINUSER": {
+            "REQUIRED": "Username obbligatorio.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente.",
+            "PATTERN": "Lo username contiene un carattere non ammesso.",
+            "MINLENGTH": "Lo username deve essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Lo username può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome Container Registry deve contenere almeno una lettera minuscola.",
+            "BLANK_NOTALLOWED": "Username obbligatorio.",
+            "ADMINSTRING_INVALID": "Username deve essere diverso da \"admin\" (sia maiuscolo che minuscolo)."
+          },
+          "PASSWORD": {
+            "REQUIRED": "Password obbligatoria.",
+            "MISSING_CHARS": "La password deve contenere un numero, una lettera maiuscola,  una lettera minuscola e un carattere speciale tra !\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~.",
+            "PATTERN": "C'è un carattere non ammesso, riprova.",
+            "MINLENGTH": "Minimo {{minLength}} caratteri ammessi.",
+            "MAXLENGTH": "Massimo {{maxLength}} caratteri ammessi.",
+            "INVALID_SEQUENCE": "La password contiene più di 3 caratteri uguali ripetuti in successione.",
+            "USERNAME_MATCH": "La password contiene lo username.",
+            "FAIL": "L'impostazione della password è fallita.",
+            "SUCCESS": "La password è stata impostata correttamente.",
+            "NOTCHANGED": "La nuova password non è stata impostata.\n",
+            "IDENTICAL": "La nuova password non può essere uguale alla precedente."
+          }
+        },
+        "K8S": {
+          "WHITELIST": {
+            "IP": {
+              "INVALID_FORMAT": "** WHITELIST.IP.INVALID_FORMAT",
+              "MAXCOUNT": "** WHITELIST.IP.MAXCOUNT"
+            },
+            "NODEPOOL": {
+              "NODES": {
+                "MINCOUNT": "** NODEPOOL.NODES.REQUIRED",
+                "MAXCOUNT": "** NODEPOOL.NODES.MINCOUNT",
+                "MINCOUNTBELOWALLOWED": "** NODEPOOL.NODES.MAXCOUNT",
+                "MAXCOUNTABOVEALLOWED": "** NODEPOOL.NODES.MINCOUNTBELOWALLOWED",
+                "OUTOFAUTOSCALINGRANGE": "** NODEPOOL.NODES.MAXCOUNTABOVEALLOWED",
+                "REQUIRED": "** NODEPOOL.NODES.REQUIRED"
+              }
+            },
+            "RANGE_IP": {
+              "PODPATTERN": "** RANGE_IP.PODPATTERN",
+              "PODCIDROVERLAP": "** RANGE_IP.PODCIDROVERLAP"
+            }
+          }
+        },
+        "KAASBACKUP": {
+          "NAME": {
+            "MINLENGTH": "** KAASBACKUP.NAME.MINLENGTH",
+            "MAXLENGTH": "** KAASBACKUP.NAME.MAXLENGTH",
+            "REQUIRED": "** KAASBACKUP.NAME.REQUIRED",
+            "MISSING_REQUIRED_CHARS": "** KAASBACKUP.NAME.MISSING_REQUIRED_CHARS",
+            "ALREADY_EXIST": "** KAASBACKUP.NAME.ALREADY_EXIST",
+            "PATTERN": "** KAASBACKUP.NAME.PATTERN"
+          },
+          "TAG": {
+            "MINLENGTH": "** KAASBACKUP.TAG.MINLENGTH",
+            "MAXLENGTH": "** KAASBACKUP.TAG.MAXLENGTH",
+            "PATTERN": "** KAASBACKUP.TAG.PATTERN",
+            "MISSING_REQUIRED_CHARS": "** KAASBACKUP.TAG.MISSING_REQUIRED_CHARS",
+            "TOO_MANY_TAGS": "** KAASBACKUP.TAG.TOO_MANY_TAGS"
+          },
+          "DUPLICATES": "** KAASBACKUP.DUPLICATES",
+          "PROPERTIES": {
+            "LOCATION": {
+              "INVALID": "** KAASBACKUP.PROPERTIES.LOCATION.INVALID",
+              "MISMATCH": "** KAASBACKUP.PROPERTIES.LOCATION.MISMATCH"
+            },
+            "KAAS": {
+              "REQUIRED": "** KAASBACKUP.PROPERTIES.KAAS.REQUIRED",
+              "INVALIDSTATUS": "** KAASBACKUP.PROPERTIES.KAAS.INVALIDSTATUS",
+              "OTHERBACKUPINCREATION": "** KAASBACKUP.PROPERTIES.KAAS.OTHERBACKUPINCREATION"
+            },
+            "RETENTIONDAYS": {
+              "INVALID": "** KAASBACKUP.PROPERTIES.RETENTIONDAYS.INVALID"
+            },
+            "TYPE": {
+              "REQUIRED": "** KAASBACKUP.PROPERTIES.TYPE.REQUIRED",
+              "INVALID": "** KAASBACKUP.PROPERTIES.TYPE.INVALID"
+            }
+          },
+          "STATUS": {
+            "NOTVALID": "** KAASBACKUP.STATUS.NOTVALID"
+          },
+          "INVALIDSTATUS": "** KAASBACKUP.INVALIDSTATUS"
+        }
+      }
+    }
+  }
+}

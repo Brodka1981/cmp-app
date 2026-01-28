@@ -1,0 +1,19 @@
+aru-accordion::part(accordion-wrapper) {
+  background: white;
+}
+
+.father {
+  font-weight: bold;
+  -webkit-tap-highlight-color: rgb(var(--tkn-color-primary-50));
+  font-size: var(--tkn-typo-size-title-md-below);
+  color: black;
+  margin-bottom: 1rem;
+}
+
+.child {
+  font-weight: bold;
+  -webkit-tap-highlight-color: rgb(var(--tkn-color-primary-50));
+  font-size: var(--tkn-typo-size-title-md-below);
+  color: black;
+  margin-bottom: 1rem;
+}

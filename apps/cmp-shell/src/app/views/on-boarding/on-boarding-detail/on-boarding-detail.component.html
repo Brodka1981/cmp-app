@@ -1,0 +1,111 @@
+<div
+  class="onBoardingDetail__wrapper container"
+  *transloco="let t; read: 'SHELL_FILE.ON_BOARDING.DETAIL'">
+  <aru-breadcrumb-custom
+    [morningstar]="true"
+    [items]="breadcrumbItems"
+    (handleItemClick)="handleItemClickBreadcrumb($event)">
+  </aru-breadcrumb-custom>
+  <div class="onBoardingDetail__header">
+    <div class="onBoardingDetail__header__title">
+      {{ t('HEADER.TITLE.' + widgetId | uppercase) }}
+    </div>
+    <div>
+      <aru-button-custom
+        [morningstar]="true"
+        [contentEnd]="{
+          symbol: 'arrow-right',
+          color: 'neutral'
+        }"
+        [kind]="'ghost'"
+        [disabled]="tecnicalPanelDisabled"
+        [text]="t('HEADER.BUTTON')"
+        (handleClickSubmitEvent)="handleClickButtonPanel()">
+      </aru-button-custom>
+    </div>
+  </div>
+  <div class="onBoardingDetail__card">
+    <div class="onBoardingDetail__card__icon">
+      @if (widget) {
+        <div>
+          <aru-symbol-custom [symbol]="widget?.iconLocal"> </aru-symbol-custom>
+        </div>
+      }
+    </div>
+    <div class="onBoardingDetail__card__number">
+      {{
+        t('CARDS.OF', {
+          selected: numberCard.selected + 1,
+          length: numberCard.length
+        })
+      }}
+    </div>
+    <div class="onBoardingDetail__card__title">
+      {{ t('CARDS.' + widgetId + '.TITLE' | uppercase) }}
+    </div>
+    <div class="onBoardingDetail__card__description">
+      <div>
+        @switch (widgetId) {
+          @case ('dashboard') {
+            <div>
+              {{ t('CARDS.DASHBOARD.DESCRIPTION.ROW_1') }}
+            </div>
+          }
+          @case ('project') {
+            <div>
+              {{ t('CARDS.PROJECT.DESCRIPTION.ROW_1') }}
+            </div>
+          }
+          @case ('manage') {
+            <div>
+              {{ t('CARDS.MANAGE.DESCRIPTION.ROW_1') }}
+            </div>
+          }
+          @case ('utilities') {
+            <div>
+              {{ t('CARDS.UTILITIES.DESCRIPTION.ROW_1') }}
+            </div>
+            <div>
+              {{ t('CARDS.UTILITIES.DESCRIPTION.ROW_2') }}
+            </div>
+            <div>
+              {{ t('CARDS.UTILITIES.DESCRIPTION.ROW_3') }}
+            </div>
+          }
+        }
+      </div>
+    </div>
+    <div class="onBoardingDetail__card__footer">
+      <div>
+        @if (numberCard.selected !== 0) {
+          <aru-button-custom
+            [morningstar]="true"
+            [contentStart]="{
+              symbol: 'arrow-left',
+              color: 'neutral'
+            }"
+            [kind]="'ghost'"
+            [text]="t('CARDS.FOOTER.PREVIOUS')"
+            (handleClickSubmitEvent)="
+              handlePreviousEvent($event)
+            "></aru-button-custom>
+        }
+      </div>
+      <div>
+        @if (numberCard.selected + 1 !== numberCard.length) {
+          <aru-button-custom
+            [morningstar]="true"
+            [contentEnd]="{
+              symbol: 'arrow-right',
+              color: 'neutral'
+            }"
+            [kind]="'outline'"
+            [text]="t('CARDS.FOOTER.FOLLOWING')"
+            (handleClickSubmitEvent)="
+              handleFollowingEvent($event)
+            "></aru-button-custom>
+        }
+      </div>
+    </div>
+  </div>
+</div>

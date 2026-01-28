@@ -1,0 +1,205 @@
+<ng-container
+  *transloco="let t; read: 'MONITORING_FILE'"
+  class="monitoring-container">
+  <div class="intervall-container">
+    <div class="button-calendar-container">
+      <cmp-input-buttons
+        [label]="t('MONITORING.FILTERS.TIME.TEXT')"
+        [items]="timeframes"
+        [ngModel]="queryParams[0].value"
+        (onValueChanged)="changeTimeFrame($event)"></cmp-input-buttons>
+      <aru-button-custom
+        [id]="'button-arrow-back'"
+        [morningstar]="true"
+        [kind]="'outline'"
+        [size]="'md'"
+        [contentStart]="{symbol: 'arrow-left'}"
+        [disabled]="disableLeftArrow"
+        (handleClickSubmitEvent)="changeIntervalSlider('left')">
+      </aru-button-custom>
+      <aru-button-custom
+        [id]="'button-arrow-forward'"
+        [morningstar]="true"
+        [kind]="'outline'"
+        [size]="'md'"
+        [disabled]="disableRightArrow"
+        [contentStart]="{symbol: 'arrow-right'}"
+        (handleClickSubmitEvent)="changeIntervalSlider('right')">
+      </aru-button-custom>
+      <cmp-input-calendar-range
+        [label]="t('MONITORING.FILTERS.INTERVAL.TEXT')"
+        [minDate]="minSelect"
+        [maxDate]="maxSelect"
+        [startDate]="startDateCalendar"
+        [endDate]="endDateCalendar"
+        (onPeriodChange)="changePeriod($event)">
+      </cmp-input-calendar-range>
+    </div>
+  </div>
+  <div class="d-flex select-container-block">
+    <cmp-select-box
+      [label]="t('MONITORING.FILTERS.TYPE_RESOURCES.TEXT')"
+      class="select-container"
+      [items]="resourceTypeOptionsDefault | translocoObject: 'label'"
+      [ngModel]="queryParams[3].value"
+      (ngModelChange)="setResourceType($event)"
+      [localizeItems]="true" />
+
+    <cmp-input-lookup
+      [label]="t('MONITORING.FILTERS.RESOURCES.TEXT')"
+      class="select-container"
+      [items]="nodePoolOptionList"
+      selectAllText="MONITORING_FILE.MONITORING.FILTERS.RESOURCES.SELECT_ALL_VALUE"
+      [selectAll]="nodePoolOptionList.length > 1"
+      [noResultText]="t('MONITORING.FILTERS.NO_RESULT')"
+      [ngModel]="nodePoolsSelected"
+      (ngModelChange)="nodePoolsSelectionChange($event)"
+      [chosenChoiceType]="'checkbox'"
+      [multiple]="true"
+      [inputSearchPlaceholder]="
+        nodePoolsSelected.length === nodePoolOptionList.length &&
+        nodePoolOptionList.length > 1
+          ? t('MONITORING.FILTERS.RESOURCES.SELECT_ALL_VALUE')
+          : nodePoolsSelectedString
+      "
+      [id]="'resources'">
+    </cmp-input-lookup>
+  </div>
+  @if (
+    (!(nodePoolsSelected.length === nodePoolOptionList.length) &&
+      nodePoolsSelected.length) ||
+    showPeriodChip
+  ) {
+    <div class="chips-container d-flex">
+      @if (!(nodePoolsSelected.length === nodePoolOptionList.length)) {
+        @for (nodePool of nodePoolsSelected; track nodePool; let i = $index) {
+          <aru-chips-custom
+            [kind]="'solid'"
+            [value]="'Node Pool: ' + nodePool"
+            (remove)="[removeChipFlow(nodePool), setMetricsFlow()]" />
+        }
+      }
+      @if (showPeriodChip) {
+        <aru-chips-custom
+          [kind]="'solid'"
+          [value]="periodChipText"
+          (remove)="[changeTimeFrame('H'), setMetricsFlow()]" />
+      }
+      <aru-button-custom
+        [id]="'button-filter-remove'"
+        [morningstar]="true"
+        [size]="'md'"
+        [isLink]="true"
+        [isLinkUnderline]="true"
+        [text]="t('MONITORING.FILTERS.REMOVE_ALL_FILTERS')"
+        (handleClickSubmitEvent)="
+          [changeTimeFrame('H'), setNodePoolChipList()]
+        ">
+      </aru-button-custom>
+    </div>
+  }
+  <div class="d-flex align-items-center update">
+    <div class="dropdown">
+      <button
+        #manageCharts
+        class="btn btn-link buttonTxt-monitoring"
+        role="button"
+        id="dropdownMenuLink"
+        data-bs-toggle="dropdown"
+        data-bs-auto-close="outside"
+        aria-expanded="false">
+        <div class="header__icon">
+          <svg-icon src="/assets/icons/more.svg" />
+        </div>
+        {{ t('MONITORING.CHARTS.MANAGE') }}
+      </button>
+      <ul
+        class="dropdown-menu p-2"
+        [class.show]="showDropdown"
+        aria-labelledby="dropdownMenuLink">
+        <bs-sortable
+          [(ngModel)]="chartsfilterDefault"
+          [itemTemplate]="itemTemplateSortable"
+          fieldName="id"
+          itemClass="sortable-item"
+          itemActiveClass="sortable-item-active"
+          placeholderItem="Drag here"
+          placeholderClass="placeholderStyle text-center"
+          wrapperClass="sortable-wrapper">
+        </bs-sortable>
+        <ng-template #itemTemplateSortable let-item="item" let-index="index">
+          <div class="content-sortable">
+            <div>
+              <input
+                class="form-check-input"
+                type="checkbox"
+                value="{{ item.initData.value }}"
+                [checked]="isOptionSelected(item.initData.value)"
+                (click)="toggleSelection($event, item.initData.value)" />
+              <label class="form-check-label">
+                {{ t(item.initData.name) }}
+              </label>
+            </div>
+            <div>
+              <span class="icon-sortable">
+                <img src="/assets/icons/drag.svg" />
+              </span>
+            </div>
+          </div>
+        </ng-template>
+        <div class="d-flex flex-column align-items-center">
+          <aru-button
+            [kind]="'ghost'"
+            [text]="t('MONITORING.CHARTS.RESTORE_BUTTON')"
+            (click)="applyChartFiltersReset(manageCharts)">
+          </aru-button>
+          <aru-separator spacing="sm"> </aru-separator>
+          <aru-button
+            [kind]="'outline'"
+            [text]="t('MONITORING.CHARTS.APPLY_BUTTON')"
+            (click)="applyChartFiltersChanges(manageCharts)">
+          </aru-button>
+        </div>
+      </ul>
+    </div>
+    <div>
+      <aru-button-custom
+        [class]="
+          'btn btn-link button__remove__decoration button__hover__primary'
+        "
+        [type]="'button'"
+        [label]="t('MONITORING.CHARTS.REFRESH')"
+        [srcIcon]="'/assets/icons/update.svg'"
+        [style]="'font-weight: normal; color: #444444;'"
+        (click)="setMetricsFlow(true)">
+      </aru-button-custom>
+    </div>
+    @if (updateDateString) {
+      <div class="header__date">
+        {{ t('MONITORING.CHARTS.DATE_REFRESH') }} {{ updateDateString }}
+      </div>
+    }
+  </div>
+  <div class="info-alert">
+    @if (alertMessage) {
+      <aru-alert
+        [description]="alertMessage"
+        [type]="'info'"
+        [buttons]="[
+          {
+            text: t('MONITORING.CHARTS.ALERT.MORE_INFO'),
+            kind: 'ghost',
+            payload: {href: creditManagementLink}
+          }
+        ]">
+      </aru-alert>
+    }
+  </div>
+  <card-generator
+    [timeFrameOrPeriodFormatter]="timeFrameOrPeriodFormatter"
+    [filteredChartsDataWrapper]="filteredChartsDataWrapper"
+    [sliderInterval]="sliderInterval"
+    [queryParams]="queryParams"
+    (queryParamsChange)="exportChart($event)">
+  </card-generator>
+</ng-container>

@@ -1,0 +1,17 @@
+<ng-container *transloco="let t; read: 'AUDITING_FILE'">
+  <aru-section-header [title]="t('AUDITING.TITLE')"></aru-section-header>
+  <!-- update label more_info -->
+  <aru-alert
+    class="info-alert"
+    [description]="t('AUDITING.ALERT')"
+    [type]="'info'"
+    [buttons]="[
+      {
+        text: t('AUDITING.MORE_INFO'),
+        kind: 'ghost',
+        payload: {href: creditManagementLink}
+      }
+    ]">
+  </aru-alert>
+  <aru-auditing-resource-container></aru-auditing-resource-container>
+</ng-container>

@@ -1,0 +1,9 @@
+@for (
+  widget of templateUpdated.spec.details.widget;
+  track widget;
+  let i = $index
+) {
+  <div>
+    <div aruWidgetHost [sectionIndex]="i" [widgetParams]="widget"></div>
+  </div>
+}

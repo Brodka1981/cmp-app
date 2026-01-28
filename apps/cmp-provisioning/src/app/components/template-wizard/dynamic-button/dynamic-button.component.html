@@ -1,0 +1,47 @@
+@let padding = 'pb-' + (fieldset.paddingBottom ?? 2);
+<div
+  [class]="
+    fieldset.toRight
+      ? 'dynamic-button d-flex justify-content-end align-items-center ' +
+        padding
+      : 'dynamic-button d-flex justify-content-between align-items-center ' +
+        padding
+  "
+  *transloco="let t">
+  <div class="d-flex gap-2">
+    @for (btn of fieldset?.buttons; track btn) {
+      <!-- content btn
+      {
+      symbol: 'arrow-right',
+      color: 'neutral'
+      }"
+      -->
+      <aru-button-custom
+        [id]="'dynamic-btn-' + (btn.action?.alias ?? btn.action?.type)"
+        [morningstar]="true"
+        [skin]="btn?.skin ?? 'primary'"
+        [kind]="btn.kind ?? 'solid'"
+        [disabled]="btn?.disabled"
+        [contentEnd]="btn?.contentEnd"
+        [contentStart]="btn?.contentStart"
+        [isLink]="btn.isLinkUnderline ?? btn.isLink"
+        [isLinkUnderline]="btn.isLinkUnderline"
+        [text]="t(btn.label)"
+        (handleClickSubmitEvent)="emitAction(btn.action)"
+        (handlMouseOver)="showTooltip($event, btn)"
+        (handlMouseLeave)="hideTooltip($event, btn)" />
+      @if (btn?.tooltip; as tooltip) {
+        @if (tooltip?.showifDisabled === true && btn.disabled) {
+          @if (btn?.tooltip; as tooltip) {
+            <aru-tooltip-custom
+              [forId]="'dynamic-btn-' + (btn.action?.alias ?? btn.action?.type)"
+              [placement]="tooltip.placement"
+              [trigger]="'mouseenter'">
+              <p class="text-center m-0 p-1">{{ t(tooltip.text) }}</p>
+            </aru-tooltip-custom>
+          }
+        }
+      }
+    }
+  </div>
+</div>

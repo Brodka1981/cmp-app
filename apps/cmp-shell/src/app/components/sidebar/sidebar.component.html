@@ -1,0 +1,181 @@
+<aside
+  class="offcanvas offcanvas-start aru-sidebar"
+  data-bs-scroll="true"
+  data-bs-backdrop="true"
+  tabindex="-1"
+  id="offcanvasResponsive">
+  @if (width < 992) {
+    <div class="btn-close-aside border-bottom">
+      <button
+        id="btn-close"
+        type="button"
+        class="btn-close text-reset"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#offcanvasResponsive"
+        aria-label="Close"></button>
+    </div>
+  }
+  <div class="offcanvas-body p-0 pt-3" *transloco="let t; read: 'SHELL_FILE'">
+    <div>
+      @if (getCart()) {
+        <div class="px-2 pb-1">
+          <aru-button-custom
+            [id]="'btn-wallet-edit'"
+            [morningstar]="true"
+            [kind]="'gradient'"
+            [skin]="'selling'"
+            [contentEnd]="{symbol: 'arrow-right'}"
+            [text]="t('WALLET')"
+            (handleClickSubmitEvent)="openCart()"></aru-button-custom>
+        </div>
+      }
+      @for (sideNav of navMenu; track sideNav) {
+        <div class="px-2">
+          <div class="py-1" [tourAnchor]="sideNav.id ?? ''">
+            @if (sideNav.title) {
+              <div
+                class="offcanvas-header py-1"
+                [ngClass]="{'pt-2 border-gray-dark': width < 992}">
+                <span class="aru-title">{{ t(sideNav.title) }}</span>
+              </div>
+            }
+            @if (sideNav.attributeMenus) {
+              <ul class="aru-menu list-unstyled mb-0">
+                @for (item of sideNav.attributeMenus; track item) {
+                  <li>
+                    @if (item.subMenu.length === 0) {
+                      <div
+                        class="d-flex justify-content-end align-items-center content-button">
+                        <button
+                          [attr.id]="
+                            item.icon ?? item.label ?? item.routeChild
+                              | lowercase
+                              | removeWhiteSpace
+                          "
+                          [tourAnchor]="
+                            item.icon ?? item.label ?? item.routeChild ?? ''
+                          "
+                          class="btn btn-toggle align-items-center rounded"
+                          [class.active]="
+                            item.route
+                              ? item.routeChild
+                                ? getActiveMenu(item)
+                                : router.url.includes(item.route)
+                              : false
+                          "
+                          (click)="openUrl(item)">
+                          <div class="aru-icon">
+                            <aru-symbol-custom [symbol]="item.icon">
+                            </aru-symbol-custom>
+                          </div>
+                          <span class="aru-text">{{ t(item.label) }}</span>
+                          @if (item.badge) {
+                            <aru-badge-custom
+                              class="aru-badge-item-menu"
+                              [bgColor]="item?.badge?.bgColor"
+                              [text]="item?.badge?.text">
+                            </aru-badge-custom>
+                          }
+                        </button>
+                        <!--Badge number-->
+                        <!--<span
+                        *ngIf="item.badge && item.badge.value && item.badge.value > 0"
+                        class="position-absolute badge rounded-pill border border-light aru-icon-notification-badge">
+                        {{item?.badge?.value}}
+                      </span>-->
+                      </div>
+                    }
+                    @if (item.subMenu.length > 0) {
+                      <div class="d-flex flex-column content-button">
+                        <button
+                          [tourAnchor]="
+                            item.icon ?? item.label ?? item.routeChild ?? ''
+                          "
+                          class="btn btn-toggle align-items-center rounded"
+                          type="button"
+                          [attr.id]="
+                            item.icon ?? item.label ?? item.routeChild ?? ''
+                              | lowercase
+                              | removeWhiteSpace
+                          "
+                          (click)="item.open = !item.open">
+                          <div class="aru-icon">
+                            <aru-symbol-custom [symbol]="item.icon">
+                            </aru-symbol-custom>
+                          </div>
+                          <div class="aru-icon aru-icon-dropdown">
+                            <aru-symbol-custom
+                              [symbol]="
+                                item.open
+                                  ? 'input-arrow-up'
+                                  : 'input-arrow-down'
+                              ">
+                            </aru-symbol-custom>
+                          </div>
+                          <span class="aru-text">{{ t(item.label) }}</span>
+                        </button>
+                        <ul
+                          [ngClass]="!item.open ? 'd-none' : ''"
+                          class="btn-toggle-nav list-unstyled pb-1 aru-submenu"
+                          *transloco="let tn">
+                          @for (submenu of item.subMenu; track submenu) {
+                            <li>
+                              <a
+                                [class.activeSubMenu]="
+                                  submenu.routeChild
+                                    ? router.url.includes(submenu.routeChild)
+                                    : false
+                                "
+                                class="aru-text-submenu rounded"
+                                [attr.id]="
+                                  submenu.label | lowercase | removeWhiteSpace
+                                "
+                                (click)="openSubUrl($event, item, submenu)">
+                                <div class="aru-text-submenu__wrapper">
+                                  <div class="aru-text-submenu__wrapper__title">
+                                    {{ tn(submenu.label) }}
+                                  </div>
+                                  @if (submenu.badge) {
+                                    <aru-badge-custom
+                                      class="aru-badge-item-menu d-flex"
+                                      [bgColor]="submenu?.badge?.bgColor"
+                                      [text]="submenu?.badge?.text">
+                                    </aru-badge-custom>
+                                  }
+                                </div>
+                              </a>
+                            </li>
+                          }
+                        </ul>
+                      </div>
+                    }
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+        </div>
+      }
+    </div>
+    <div class="wrapper-feedback">
+      @if (getChatBot() && showChatBotLang) {
+        <aru-button-custom
+          [id]="'btn-chat-bot'"
+          [morningstar]="true"
+          [kind]="'outline'"
+          [contentStart]="{symbol: 'chat'}"
+          [text]="t('CHAT_BOT')"
+          [hasMaxWidth]="false"
+          (handleClickSubmitEvent)="openChatBot()"></aru-button-custom>
+      }
+      <aru-button-custom
+        [id]="'btn-dashboard-edit'"
+        [morningstar]="true"
+        [kind]="'outline'"
+        [contentStart]="{symbol: 'chat'}"
+        [text]="t('FEEDBACK')"
+        [hasMaxWidth]="false"
+        (handleClickSubmitEvent)="openGetFeedback()"></aru-button-custom>
+    </div>
+  </div>
+</aside>

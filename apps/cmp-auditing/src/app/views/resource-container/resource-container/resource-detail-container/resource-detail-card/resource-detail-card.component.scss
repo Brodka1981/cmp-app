@@ -1,0 +1,89 @@
+.info-list {
+  padding-left: var(--tkn-layout-size-0);
+  overflow: hidden;
+
+  a {
+    text-decoration: none;
+  }
+
+  ul {
+    padding-left: var(--tkn-layout-size-0) !important;
+  }
+
+  li {
+    display: flex;
+    flex-direction: row;
+    padding-bottom: 0.5rem;
+  }
+
+  &__name {
+    flex: 0 0 10rem;
+  }
+
+  &__value {
+    display: flex;
+    flex-direction: column;
+    font-weight: var(--tkn-typo-weight-bold);
+  }
+}
+
+.info-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-list-left {
+  float: left;
+  width: 30%;
+}
+
+.info-list-right {
+  float: right;
+  width: 70%;
+}
+
+.card-value-link:hover {
+  cursor: pointer;
+}
+
+.info-card {
+  margin: 1rem;
+}
+
+.textSpace {
+  margin: var(--tkn-layout-spacing-md);
+}
+
+.chart-card {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--tkn-layout-size-8);
+    padding-bottom: var(--tkn-layout-size-16);
+
+    .panel-body {
+      font-weight: var(--tkn-typo-weight-regular);
+      margin-top: var(--tkn-layout-size-8);
+      margin-bottom: var(--tkn-layout-size-8);
+
+      padding-left: var(--tkn-layout-size-16);
+      padding-right: var(--tkn-layout-size-16);
+
+      aru-button {
+        --aru-button-padding-y: var(--tkn-layout-size-4);
+        --aru-button-padding-x: var(--tkn-layout-size-0);
+        --aru-button-font-weight: var(--tkn-typo-weight-regular);
+      }
+    }
+  }
+}
+
+.dropdownSelect {
+  display: block;
+}
+
+.me-text-gap {
+  margin-right: 0.25rem;
+}

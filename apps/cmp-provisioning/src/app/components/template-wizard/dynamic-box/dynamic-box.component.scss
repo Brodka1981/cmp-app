@@ -1,0 +1,15 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.widget {
+  &--box {
+    display: flex;
+
+    .box {
+      &__element--text {
+        line-height: 1.7rem;
+        display: flex;
+        flex-direction: column;
+      }
+    }
+  }
+}

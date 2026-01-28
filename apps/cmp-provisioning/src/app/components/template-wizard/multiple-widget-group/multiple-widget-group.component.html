@@ -1,0 +1,136 @@
+@if (!loader) {
+  <div *transloco="let t">
+    <div [attr.anchor]="this.fieldset.groupKey" [attr.anchorArray]="true">
+      @if (fieldset.banner; as banner) {
+        <aru-alert
+          [title]="t(banner?.title)"
+          [description]="
+            t(banner?.paragraph, {
+              minElements: minElements,
+              maxElements: maxElements
+            })
+          "
+          [direction]="banner?.direction">
+        </aru-alert>
+      }
+      @for (group of fieldset.groups; track group; let gIndex = $index) {
+        <div [attr.anchor]="group.id" class="group-container">
+          <div class="group-main">
+            <div
+              class="d-flex pt-2 align-items-center"
+              [ngClass]="{
+                'pb-3 gap-5': fieldset.groupTitle
+              }">
+              <div class="d-flex flex-column">
+                @if (fieldset.groupTitle) {
+                  <span class="pb-1 aru-fs-sm d-inline-block fw-bold">
+                    {{ t(fieldset.groupTitle) + ' ' + (gIndex + 1) }}
+                  </span>
+                }
+                @if (fieldset.groupTitle && this.maxElements) {
+                  <span>
+                    {{ getGroupsCount(gIndex) }}
+                  </span>
+                }
+              </div>
+              @let showRemoveGroup = showRemoveMoreElements();
+              @if (showRemoveGroup && fieldset?.remove?.align !== 'right') {
+                <aru-button-custom
+                  [id]="this.fieldset.groupKey + '-remove-group-' + gIndex"
+                  [morningstar]="true"
+                  [kind]="'ghost'"
+                  [contentStart]="{symbol: 'delete'}"
+                  [text]="t(fieldset?.remove?.btnLabel)"
+                  (handleClickSubmitEvent)="removeElement(gIndex)">
+                </aru-button-custom>
+              }
+            </div>
+            <div
+              [class.d-flex]="
+                showRemoveGroup && fieldset?.remove?.align == 'right'
+              ">
+              <div>
+                @for (widget of group; track widget; let w = $index) {
+                  <ng-container
+                    aruWidgetHost
+                    [sectionIndex]="gIndex"
+                    [formArray]="formArrayRef"
+                    [widgetParams]="widget"
+                    [context]="
+                      context
+                        ? context + '.' + this.fieldset.groupKey + '.' + gIndex
+                        : this.fieldset.groupKey + '.' + gIndex
+                    ">
+                  </ng-container>
+                }
+              </div>
+
+              @if (showRemoveGroup && fieldset?.remove?.align == 'right') {
+                <aru-button-custom
+                  [style.margin-top]="'1.7rem'"
+                  [id]="this.fieldset.groupKey + '-remove-group-' + gIndex"
+                  [morningstar]="true"
+                  [kind]="'ghost'"
+                  [contentStart]="{symbol: 'delete'}"
+                  [text]="t(fieldset?.remove?.btnLabel)"
+                  (handleClickSubmitEvent)="removeElement(gIndex)">
+                </aru-button-custom>
+              }
+            </div>
+          </div>
+          @if (
+            showAddMoreElements(
+              fieldset.canAddMoreElements,
+              gIndex,
+              fieldset.groups.length - 1
+            )
+          ) {
+            <div class="mt-1 mb-2">
+              <aru-button-custom
+                [id]="this.fieldset.groupKey + '-add-group-' + (gIndex + 1)"
+                [morningstar]="true"
+                [kind]="'ghost'"
+                [contentStart]="{symbol: 'add'}"
+                [disabled]="disabledAddMoreElements(gIndex)"
+                [text]="t(fieldset?.add?.btnLabel)"
+                (handleClickSubmitEvent)="addGroupToArray(gIndex)">
+              </aru-button-custom>
+            </div>
+          }
+          @if (showDivider) {
+            <hr class="py-1" />
+          }
+        </div>
+      }
+    </div>
+    @if (fieldset?.remove?.confirmModal; as confirmModal) {
+      <aru-custom-modal
+        #deleteConfirmModal
+        [title]="t(confirmModal.title, confirmModal.extraInfo)"
+        [btnStylePosition]="'d-flex justify-content-start'"
+        [btnDismissSkin]="confirmModal.buttons?.confirm?.skin"
+        [btnDismissKind]="confirmModal.buttons?.confirm?.kind"
+        [btnDismissLabel]="t(confirmModal.buttons?.confirm?.label)"
+        [btnDismissCallBack]="
+          removeGroupToArray.bind(this, confirmModal.extraInfo?.index)
+        "
+        [btnCloseLabel]="t(confirmModal.buttons?.cancel?.label)"
+        [deleteConfirmKeyword]="true">
+        <div class="pb-3">
+          {{ t(confirmModal?.paragraph) }}
+          <ul class="mt-1">
+            <li>
+              {{ confirmModal?.extraInfo?.name }}
+            </li>
+          </ul>
+          {{ t(confirmModal?.disclaimer) }}
+        </div>
+      </aru-custom-modal>
+    }
+  </div>
+} @else {
+  <aru-spinner-custom
+    class="d-flex justify-content-center mb-3"
+    [width]="'1.3rem'"
+    [height]="'1.3rem'"></aru-spinner-custom>
+}

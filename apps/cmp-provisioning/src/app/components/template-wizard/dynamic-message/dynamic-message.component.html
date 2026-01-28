@@ -1,0 +1,27 @@
+<ng-container *transloco="let t">
+  <aru-alert
+    [direction]="fieldset?.direction"
+    [type]="fieldset?.type"
+    [ghostButtonText]="t(fieldset?.btn?.label)"
+    [outlinedButtonText]="t(fieldset?.outlineBtn?.label)"
+    [isClosable]="fieldset?.isClosable"
+    [buttons]="setButtons()"
+    (handleSubmit)="emitEvent($event)">
+    <div
+      class="d-flex align-items-baseline"
+      [style]="'gap: 0.5rem'"
+      [class.flex-column]="fieldset?.direction === 'vertical'">
+      @if (fieldset?.title?.text ?? fieldset?.title; as title) {
+        <aru-title [titleTag]="5" [text]="t(title, titleParams | dateFormat)" />
+      }
+      <p
+        [innerHtml]="
+          t(
+            fieldset?.description ?? fieldset?.paragraph?.text
+              | locationLimitRefactor: paragraphParams,
+            paragraphParams | dateFormat
+          )
+        "></p>
+    </div>
+  </aru-alert>
+</ng-container>

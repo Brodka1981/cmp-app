@@ -1,0 +1,64 @@
+<aru-card-custom
+  *transloco="let t"
+  [hasSymbol]="card.icon"
+  [header]="t(card.title)"
+  [bodyDescription]="t(card.description)"
+  [buttons]="card.buttons | translocoObject: 'text'"
+  [hasFooter]="false"
+  [childTemplate]="childTemplate"
+  (handleSubmitButton)="handleSubmitButton($event)">
+  <ng-template #childTemplate>
+    @if (loader) {
+      <cmp-skeleton-group [type]="'text'" [items]="1" />
+      <cmp-skeleton-group [type]="'text'" [items]="1" />
+    }
+    @if (!loader) {
+      @for (element of data; track element) {
+        <div class="account">
+          <div class="account__badge">
+            <aru-state
+              [text]="'ACCOUNT.' + element?.status?.value"
+              [skin]="element?.status?.badge" />
+          </div>
+          <div class="account__title">
+            {{
+              t(
+                'DASHBOARD_FILE.ACCOUNT.CARD.ELEMENTS.TITLE.' +
+                  element?.type?.toUpperCase() +
+                  '.' +
+                  element?.status?.value.toUpperCase()
+              )
+            }}
+          </div>
+          <div class="account__description">
+            {{
+              t(
+                'DASHBOARD_FILE.ACCOUNT.CARD.ELEMENTS.DESCRIPTION.' +
+                  element?.type?.toUpperCase() +
+                  '.' +
+                  element?.status?.value.toUpperCase()
+              )
+            }}
+          </div>
+          <div class="account__btn">
+            <aru-button-custom
+              (click)="handleBtnDetail(element)"
+              [morningstar]="true"
+              [attr.id]="'account-btn-' + element.type"
+              [kind]="'ghost'"
+              [disabled]="element.disabled"
+              [text]="
+                t(
+                  'DASHBOARD_FILE.ACCOUNT.CARD.ELEMENTS.BTN_DETAIL.' +
+                    element?.type?.toUpperCase() +
+                    '.' +
+                    element?.status?.value.toUpperCase()
+                )
+              ">
+            </aru-button-custom>
+          </div>
+        </div>
+      }
+    }
+  </ng-template>
+</aru-card-custom>

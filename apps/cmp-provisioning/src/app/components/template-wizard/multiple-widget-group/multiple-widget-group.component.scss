@@ -1,0 +1,60 @@
+.group-container {
+  display: grid;
+
+  .group-main {
+    padding-top: 2rem;
+    position: relative;
+
+    // &:after {
+    //   content: '';
+    //   width: 60%;
+    //   height: 1px;
+    //   position: absolute;
+    //   background: rgb(var(--tkn-color-gray-200));
+    //   display: block;
+    //   margin-top: 0.2rem;
+    // }
+    &:first-of-type {
+      padding-top: 0;
+    }
+    &:last-of-type {
+      padding-bottom: 1rem;
+    }
+  }
+
+  .btn-add {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+
+    img {
+      display: flex;
+      width: 1rem;
+      position: relative;
+    }
+
+    &.disabled,
+    &.btn-disabled,
+    &:disabled {
+      text-decoration: none;
+      img {
+        filter: grayscale(1) opacity(0.3);
+      }
+    }
+  }
+}
+
+//To be removed when the component's evo updates are released.
+div[anchor="hostNames"]{
+  .group-container{
+    &:after {
+      content: '';
+      width: 100% !important;
+      position: relative !important;
+    }
+  }
+}
+
+.text-preline {
+  white-space: pre-line;
+}

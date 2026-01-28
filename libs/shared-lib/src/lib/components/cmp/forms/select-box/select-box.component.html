@@ -1,0 +1,27 @@
+<cmp-input-wrap
+  [header]="showLabel ? (localizeLabel ? (label | transloco) : label) : ''"
+  [errorMessage]="errors | translocoError"
+  [footer]="footer"
+  [state]="state">
+  <aru-input-select
+    #aruSelect
+    [selected]="
+      selectedItem ? (selectedItem | translocoObject: 'text') : selectedItem
+    "
+    [placeholder]="
+      placeHolder
+        ? localizePlaceHolder
+          ? (placeHolder | transloco)
+          : placeHolder
+        : ('SHELL_FILE.COMPONENTS.SELECT' | transloco)
+    "
+    [sections]="innerItems | translocoObject: 'text'"
+    [hasStateSymbol]="true"
+    [disabled]="isDisabled"
+    [size]="size"
+    [state]="errors ? 'danger' : 'default'"
+    (change)="selectItem($event)"
+    [maxHeight]="24.76"
+    [positionPanel]="'fixed'">
+  </aru-input-select>
+</cmp-input-wrap>

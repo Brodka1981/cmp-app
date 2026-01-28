@@ -1,0 +1,93 @@
+kind: Template_Create_Database_Dbaas
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.TITLE
+  widget:
+    - layout: message
+      type: info
+      description: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.MESSAGE.INFO_MESSAGE
+      buttons:
+        - text: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.MESSAGE.BUTTONS_INFO
+          kind: ghost
+          href: "{{KB_databaseDbaas}}"
+    - layout: paragraph
+      description: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.PARAGRAPH
+      listStyle: dots
+      list: "{{ payload.deploymentParentName }}"
+    - layout: form
+      elements:
+        - summaryType: inputValue
+          label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.FORM_FIELDS.USERNAME.LABEL
+          input:
+            key: name
+            type: text
+            required: true
+            placeholder: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.FORM_FIELDS.USERNAME.PLACEHOLDER
+            minLength: 4
+            maxLength: 50
+            pattern:
+              - pattern: '^[a-z\d-]{0,50}$'
+              - startEndWith: "^(?!-).*[^-]$"
+              - lowerCaseLetter: "[a-z]"
+            patternInfo: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.FORM_FIELDS.USERNAME.FILL_INFO
+            markAsCopyOnDuplicate: true
+            #            validationBE:
+            #              verb: post
+            #              service: deployment
+            #              url: /web/kaas/validate?id={{ deploymentId }}
+            #              body: provisioning
+            #              filterErrorByKey: Name
+            errors:
+              required: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.REQUIRED
+              pattern: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.PATTERN
+              startEndWith: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.STARTENDWITH
+              lowerCaseLetter: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.LOWERCASELETTER
+              minlength: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.MINLENGTH
+  button:
+    - label: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.BTN_CONFIRM
+      skin: "primary"
+    - label: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.BTN_CANCEL
+      skin: "primary"
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.CANCEL_CREATE.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.CANCEL_CREATE.BTN_CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.CANCEL_CREATE.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.SERVER.ACTION_MESSAGES.PENDING.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.SERVER.ACTION_MESSAGES.EDIT.MESSAGE
+    buttons: >-
+      PROVISIONING_FILE.PROVISIONING.SERVER.ACTION_MESSAGES.PENDING.GHOST_BUTTON
+
+  services:
+    datasource:
+#      verb: 'get'
+#      service: 'deployment'
+#      url: '/web/dbaas/datasource' # da inserire il suo
+      disabled: true
+#    placeholders:
+#      service: 'deployment'
+#      verb: 'get'
+#      url: '/web/servers/{{deploymentId}}'
+#    edit:
+#      service: 'deployment'
+#      verb: 'put'
+#      url: '/web/servers/{{deploymentId}}/name'

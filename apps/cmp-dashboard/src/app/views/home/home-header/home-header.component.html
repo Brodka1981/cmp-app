@@ -1,0 +1,144 @@
+<div class="d-flex flex-wrap row" *transloco="let t; read: 'DASHBOARD_FILE'">
+  <div class="col-xl-4 col-lg-12">
+    <aru-section-header [title]="t('DASHBOARD')"></aru-section-header>
+  </div>
+  <div class="header col-xl-8 col-lg-12">
+    <div class="d-flex align-items-center">
+      <div class="dropdown">
+        <button
+          #manageDashboard
+          class="btn btn-link dropdown-toggle"
+          role="button"
+          id="dropdownMenuLink"
+          data-bs-toggle="dropdown"
+          data-bs-auto-close="outside"
+          aria-expanded="false"
+          (click)="setBtnDropdown()">
+          <div class="header__icon">
+            <svg-icon src="/assets/icons/more.svg" />
+          </div>
+          {{ t('MENU.TITLE') }}
+        </button>
+        <!--SORTABLE-->
+        <!--<ul class="dropdown-menu p-2" aria-labelledby="dropdownMenuLink">
+        <ng-template #itemTemplateSortable let-item="item" let-index="index">
+          <div class="content-sortable">
+            <div>
+              <input
+                class="form-check-input"
+                type="checkbox"
+                value="{{ item.initData.show }}"
+                [checked]="item.initData.show"
+                [disabled]="item.initData.disabled"
+                (click)="handleCheck(item.initData)" />
+                <label class="form-check-label">
+                  {{ t('MANAGE_WIDGET.' + item.value | uppercase) }}
+                </label>
+              </div>
+              <div>
+                <span class="icon-sortable">
+                  <img src="/assets/icons/drag.svg" />
+                </span>
+              </div>
+            </div>
+          </ng-template>
+          <bs-sortable
+            [(ngModel)]="tempDataFilter"
+            [itemTemplate]="itemTemplateSortable"
+            fieldName="id"
+            itemClass="sortable-item"
+            itemActiveClass="sortable-item-active"
+            placeholderItem="Drag here"
+            placeholderClass="placeholderStyle text-center"
+          wrapperClass="sortable-wrapper"></bs-sortable>
+          <div class="managed-footer">
+            <aru-button-custom
+              [id]="'button-filter-widget-reset'"
+              [morningstar]="true"
+              [isLink]="true"
+              [isLinkUnderline]="true"
+              [text]="t('MENU.RESET')"
+              (handleClickSubmitEvent)="
+                resetManageDashboard(manageDashboard)
+              "></aru-button-custom>
+            <hr class="hr-divider" />
+            <aru-button-custom
+              [id]="'button-filter-widget-confirm'"
+              [morningstar]="true"
+              [kind]="'outline'"
+              [text]="t('MENU.APPLY')"
+              [contentEnd]="{
+                loading: loaderUpdateWidget,
+                spinnerColor: 'accent'
+              }"
+              (handleClickSubmitEvent)="
+                handleEmitCheck(manageDashboard)
+              "></aru-button-custom>
+          </div>
+        </ul>-->
+        <ul class="dropdown-menu p-2" aria-labelledby="dropdownMenuLink">
+          <div class="content-sortable d-grid">
+            @for (item of tempDataFilter; track item) {
+              <div>
+                <div>
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    value="{{ item.show }}"
+                    [checked]="item.show"
+                    [disabled]="item.disabled"
+                    (click)="handleCheck(item)" />
+                  <label class="form-check-label">
+                    {{ t('MANAGE_WIDGET.' + item.id | uppercase) }}
+                  </label>
+                </div>
+              </div>
+            }
+          </div>
+          <div class="managed-footer">
+            <aru-button-custom
+              [id]="'button-filter-widget-reset'"
+              [morningstar]="true"
+              [isLink]="true"
+              [isLinkUnderline]="true"
+              [text]="t('MENU.RESET')"
+              (handleClickSubmitEvent)="
+                resetManageDashboard(manageDashboard)
+              "></aru-button-custom>
+            <hr class="hr-divider" />
+            <aru-button-custom
+              [id]="'button-filter-widget-confirm'"
+              [morningstar]="true"
+              [kind]="'outline'"
+              [text]="t('MENU.APPLY')"
+              [contentEnd]="{
+                loading: loaderUpdateWidget,
+                spinnerColor: 'accent'
+              }"
+              (handleClickSubmitEvent)="
+                handleEmitCheck(manageDashboard)
+              "></aru-button-custom>
+          </div>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <aru-button-custom
+        (click)="handleUpdate()"
+        [morningstar]="true"
+        [id]="'account-btn-'"
+        [kind]="'ghost'"
+        [skin]="'secondary'"
+        [text]="t('HEADER.UPDATE')"
+        [contentStart]="{symbol: 'update'}">
+      </aru-button-custom>
+    </div>
+
+    @if (updateDate) {
+      <div class="header__date">
+        {{ t('HEADER.DATA_UPDATED_TO') }} {{ updateDate }}
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,149 @@
+kind: Template_Create_User_Dbaas
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.TITLE
+  widget:
+    #    - layout: message
+    #      initializeOn:
+    #        - create
+    #      type: info
+    #      description: >-
+    #        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.MESSAGE.INFO_MESSAGE
+    #      buttons:
+    #        - text: >-
+    #            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.MESSAGE.BUTTONS_INFO
+    #          kind: ghost
+    #          href: "{{KB_userDbaas}}"
+    - layout: paragraph
+      initializeOn:
+        - edit
+      datasource: "users"
+      description: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.DESCRIPTION
+      model:
+        params:
+          name: "{{ username }}"
+    - layout: form
+      elements:
+        - summaryType: inputValue
+          initializeOn:
+            - create
+          label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.FORM_FIELDS.USERNAME.LABEL
+          input:
+            key: username
+            type: text
+            required: true
+            placeholder: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.FORM_FIELDS.USERNAME.PLACEHOLDER
+            minLength: 1
+            maxLength: 50
+            #            pattern:
+            #              - pattern: '^[a-z\d-]{0,50}$'
+            #              - startEndWith: "^(?!-).*[^-]$"
+            #              - lowerCaseLetter: "[a-z]"
+            #            patternInfo: >-
+            #              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.FORM_FIELDS.USERNAME.FILL_INFO
+            markAsCopyOnDuplicate: true
+            #            validationBE:
+            #              verb: post
+            #              service: deployment
+            #              url: /web/kaas/validate?id={{ deploymentId }}
+            #              body: provisioning
+            #              filterErrorByKey: Name
+            errors:
+              required: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.REQUIRED
+              pattern: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.PATTERN
+              startEndWith: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.STARTENDWITH
+              lowerCaseLetter: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.LOWERCASELETTER
+              minlength: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.MINLENGTH
+        - summaryType: inputValue
+          label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.FORM_FIELDS.PASSWORD.LABEL
+          input:
+            key: password
+            type: password
+            minLength: 8
+            maxLength: 20
+            showPasswordBtn: true
+            #            disabledOnEdit: true
+            required: true
+            placeholder: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.FORM_FIELDS.PASSWORD.PLACEHOLDER
+            pattern:
+              - pattern: '^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9])(?=.*[!#$%&()*+,-./:;=?@[\]\\_{|}])[A-Za-z0-9!#$%&()*+,-./:;=?@[\]\\_{|}]{0,20}$|^.{0,7}$'
+            patternInfo: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.FORM_FIELDS.PASSWORD.FILL_INFO
+            errors:
+              required: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.SPEC.SECTION.CLOUD_SERVER_INFORMATION.FORM_FIELDS.CLOUD_SERVER_SSH.PASSWORD.ERRORS_MESSAGE.REQUIRED
+              minlength: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.SPEC.SECTION.CLOUD_SERVER_INFORMATION.FORM_FIELDS.CLOUD_SERVER_SSH.PASSWORD.ERRORS_MESSAGE.MINLENGTH
+              pattern: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.SPEC.SECTION.CLOUD_SERVER_INFORMATION.FORM_FIELDS.CLOUD_SERVER_SSH.PASSWORD.ERRORS_MESSAGE.PATTERN
+        - summaryType: inputValue
+          label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.FORM_FIELDS.CONFIRM_PASSWORD.LABEL
+          input:
+            key: confirmPassword
+            type: password
+            showPasswordBtn: true
+            #            disabledOnEdit: true
+            required: true
+            placeholder: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.FORM_FIELDS.CONFIRM_PASSWORD.PLACEHOLDER
+            errors:
+              minlength: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.SPEC.SECTION.CLOUD_SERVER_INFORMATION.FORM_FIELDS.CLOUD_SERVER_SSH.REPEATPASSWORD.ERRORS_MESSAGE.MINLENGTH
+              passwordMismatch: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.SPEC.SECTION.CLOUD_SERVER_INFORMATION.FORM_FIELDS.CLOUD_SERVER_SSH.REPEATPASSWORD.ERRORS_MESSAGE.REQUIRED
+
+  button:
+    - label: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.BTN_CONFIRM
+      skin: "primary"
+    - label: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.BTN_CANCEL
+      skin: "primary"
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.CANCEL_CREATE.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.CANCEL_CREATE.BTN_CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.CANCEL_CREATE.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.ACTION_MESSAGES.PENDING.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_USER.ACTION_MESSAGES.EDIT.MESSAGE
+  #    buttons: >-
+  #      PROVISIONING_FILE.PROVISIONING.SERVER.ACTION_MESSAGES.PENDING.GHOST_BUTTON
+
+  services:
+    datasource:
+      verb: 'get'
+      service: 'deployment'
+      url: '/web/dbaas/projects/{{projectParentId}}/dbaas/{{deploymentParentId}}/users/{{otherParams.user}}/password/datasource'
+      initializeOn:
+        - edit
+    #      disabled: true
+    placeholders:
+      disabled: true
+    #      service: 'deployment'
+    #      verb: 'get'
+    #      url: '/web/servers/{{deploymentId}}'
+    edit:
+      service: 'deployment'
+      verb: 'put'
+      url: '/web/dbaas/projects/{{projectParentId}}/dbaas/{{deploymentParentId}}/users/{{otherParams.user}}/password'
+    create:
+      service: 'deployment'
+      verb: 'post'
+      url: '/web/dbaas/projects/{{projectParentId}}/dbaas/{{deploymentParentId}}/users'

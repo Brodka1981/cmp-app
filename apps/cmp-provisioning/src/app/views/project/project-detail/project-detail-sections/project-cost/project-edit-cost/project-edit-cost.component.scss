@@ -1,0 +1,23 @@
+.prj-edit-cost {
+  & .widget-card {
+    .form-group {
+      display: flex;
+      flex: 0 0 calc(50% - 25px);
+      flex-wrap: wrap;
+      gap: 10px 15px;
+      .form-check {
+        flex: 0 0 calc(51% - 12.5px);
+      }
+    }
+  }
+
+  .text-info-container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .section-icon {
+    width: 1rem;
+  }
+}

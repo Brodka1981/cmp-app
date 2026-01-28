@@ -1,0 +1,17 @@
+<ng-container *transloco="let t">
+  @if (!morningstar && items && items.length > 0) {
+    <c-breadcrumb class="breadcrumb-custom">
+      @for (bread of items; track bread) {
+        <c-breadcrumb-item
+          [routerLink]="bread.url ? bread.url : null"
+          [queryParams]="bread?.queryParams"
+          [active]="bread.active"
+          >{{ t(bread.label) }}</c-breadcrumb-item
+        >
+      }
+    </c-breadcrumb>
+  }
+  @if (morningstar) {
+    <aru-breadcrumb [breadcrumbItems]="items"> </aru-breadcrumb>
+  }
+</ng-container>

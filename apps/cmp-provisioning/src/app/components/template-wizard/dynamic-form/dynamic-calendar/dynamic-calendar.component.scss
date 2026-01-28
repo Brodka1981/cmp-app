@@ -1,0 +1,15 @@
+.dynamic-form .widget__form--fields .form-group>.inline {
+    float: left;
+    margin-right: 1rem;
+    max-width: 21rem;
+    width: 100%;
+}
+
+.calendar-form-group{
+    width: 20rem;
+}
+
+/*prevents the calendar located at the bottom of an accordion from being partially hidden*/
+.accordion-collapse{
+    overflow: clip!important 
+}

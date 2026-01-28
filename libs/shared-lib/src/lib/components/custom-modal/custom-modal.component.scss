@@ -1,0 +1,19 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.modal-title {
+  font-weight: bold;
+  font-size: 1.125rem;
+}
+
+.modal-header {
+  border-top-left-radius: 0.25rem;
+  border-top-right-radius: 0.25rem;
+}
+
+.modal-body-no-padding {
+  padding-bottom: 0rem;
+}
+
+.not-display {
+  display: none;
+}

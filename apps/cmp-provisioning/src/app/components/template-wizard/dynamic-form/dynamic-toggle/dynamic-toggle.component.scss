@@ -1,0 +1,58 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.toggle-contaner {
+  display: flex;
+  align-items: center;
+  padding-top: 0.5rem;
+
+  .toggle {
+    --width: 50px;
+    --height: calc(var(--width) / 2);
+    --border-radius: calc(var(--height) / 2);
+    display: inline-block;
+    padding-right: 1rem;
+    cursor: pointer;
+
+    &.disabled {
+      cursor: initial;
+
+      .toggle__input:checked ~ .toggle__fill {
+        background: rgb(var(--tkn-color-gray-200));
+      }
+    }
+
+    &__input {
+      display: none;
+    }
+    &__fill {
+      position: relative;
+      width: var(--width);
+      height: var(--height);
+      border-radius: var(--border-radius);
+      background: rgba(var(--tkn-color-secondary-interactive-default));
+      transition: background-color 0.2s;
+      padding: 0.8rem;
+
+      &::after {
+        content: '';
+        position: absolute;
+        transform: translateY(-50%);
+        left: 0.4rem;
+        height: 1.2rem;
+        width: 1.2rem;
+        background: #ffffff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+        border-radius: var(--border-radius);
+        transition: transform 0.2s;
+      }
+    }
+
+    &__input:checked ~ .toggle__fill {
+      background: rgba(var(--tkn-color-primary-500), 1);
+
+      &::after {
+        transform: translate(18px, -50%);
+      }
+    }
+  }
+}

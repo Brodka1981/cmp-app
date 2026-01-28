@@ -1,0 +1,12 @@
+<div *transloco="let t">
+    <aru-chart-custom
+        [type]="fieldset?.type"
+        [data]="fieldset?.data"
+        [showLegend]="fieldset?.showLegend"
+        [showTooltip]="fieldset?.showTooltip"
+        [title]="t(fieldset?.title)"
+        [subtitle]="t(fieldset?.subtitle)"
+        [titleStyle]="fieldset?.titleStyle"
+        [subtitleStyle]="fieldset?.subtitleStyle">
+</aru-chart-custom>
+</div>

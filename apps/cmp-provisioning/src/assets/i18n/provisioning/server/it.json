@@ -1,0 +1,553 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "SERVER": {
+        "LIST": {
+          "EMPTY_TEMPLATE_TABLE": {
+            "ROW_1": "Configura nuovo server",
+            "ROW_2": "Crea il tuo primo server e personalizzalo con i servizi disponibili.",
+            "BTN": "Aggiungi server"
+          },
+          "TEMPLATE_TABLE": {
+            "COLUMN": {
+              "NAME": "Nome server",
+              "MODEL": "Modello",
+              "SERVER": "Server",
+              "PROCESSOR": "CPU/GPU",
+              "STATUS": "Stato",
+              "LOCATION": "Location",
+              "OPERATING_SYSTEM": "Sistema operativo",
+              "DUE_DATE": "Data scadenza"
+            },
+            "MORE_ACTION": {
+              "DELETE": "Elimina",
+              "MANAGE": "Gestisci server",
+              "MODIFY_NAME": "Modifica nome"
+            }
+          },
+          "CARDS": {
+            "TITLE": "Ti potrebbero interessare"
+          }
+        },
+        "DETAIL": {
+          "COSTS": "Costo mensile",
+          "EXPIRATION_DATE": "Scadenza",
+          "INFO_LIST_LABELS": {
+            "ADMIN": "Admin",
+            "STATE": "Stato",
+            "MODEL": "Modello",
+            "SERVER": "Server",
+            "PROCESSOR": "Processore",
+            "GPU": "GPU",
+            "RAM": "RAM",
+            "DISK": "Dischi",
+            "POSITION": "Location",
+            "OPERATING_SYSTEM": "Sistema operativo",
+            "MAIN_IP": "IP primario",
+            "CREATION_DATE": "Data di attivazione",
+            "PRESENT_IN": "Presente in"
+          },
+          "ACTIONS": {
+            "TITLE": "Azioni server",
+            "EDIT_NAME": "Modifica nome",
+            "RENEW_NOW": "Rinnova ora",
+            "UPGRADE": "Upgrade",
+            "UPGRADE_RENEW": "Upgrade e rinnovo",
+            "RESTART": "Riavvia"
+          },
+          "MODAL": {
+            "RENEW": {
+              "TITLE": "Attiva rinnovo automatico",
+              "PARAGRAPH": "Scegli la frequenza di rinnovo e il metodo di pagamento da utilizzare",
+              "CONFIRM_BTN": "Rinnova",
+              "CANCEL_BTN": "Annulla",
+              "RENEWAL_DURATION_DESCRIPTION": "Frequenza di rinnovo",
+              "PAYMENT_METHOD_DESCRIPTION": "Metodo di pagamento",
+              "NO_PAYMENT_METHOD": "<b>Nessun metodo di pagamento associato</b></br>Per aggiungere un metodo di pagamento puoi andare in <a href={{text1}} target='blank'>area clienti</a>",
+              "BANNER": {
+                "TITLE": "Stai attivando il rinnovo automatico.",
+                "DESCRIPTION": "Potrai modificare le tue scelte su frequenza e metodo di pagamento in qualsiasi momento attraverso le schede di gestione di ogni singolo servizio."
+              },
+              "SUCCESS_MESSAGE": "Rinnovo automatico attivato con successo",
+              "SELECT_PLACEHOLDER": "Seleziona"
+            },
+            "CHANGE_NAME": {
+              "TITLE_ON_EDIT": "Modifica nome server",
+              "PARAGRAPH": "Modifica il nome del tuo server",
+              "PATTERN_INFO": "Inserisci un nome che comprenda meno di 50 caratteri.",
+              "INPUT": {
+                "TITLE": "Nome server",
+                "PLACEHOLDER": "Nome server",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "Il campo è obbligatorio.",
+                  "PATTERN": "È stato inserito un carattere non valido. </br> I caratteri speciali ammissibili sono: .,;:?!@#$%^&*\\_~'()-/+",
+                  "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                  "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                  "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                  "MAXLENGTH": "Inserisci un nome composto da massimo {{maxLength}} caratteri.",
+                  "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                }
+              },
+              "BTN_CONFIRM_ON_EDIT": "Modifica nome server",
+              "BTN_CANCEL": "Annulla",
+              "CANCEL_EDIT": {
+                "TITLE": "Annulla la modifica del nome",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "BTN_CONFIRM": "Annulla modifica"
+              }
+            },
+            "RESTART": {
+              "TITLE": "Riavvio server",
+              "PARAGRAPH": "Procedi con questa azione per riavviare il server dedicato.",
+              "CONFIRM_BTN": "Riavvia server",
+              "CANCEL_BTN": "Annulla"
+            },
+            "INFO_RENEW": {
+              "TITLE": "Rinnovo automatico",
+              "CONFIRM_BTN": "Conferma",
+              "CANCEL_BTN": "Chiudi"
+            },
+            "DISABLE_RENEW": {
+              "TITLE_DISABLE": "Disattiva rinnovo automatico",
+              "PARAGRAPH_DISABLE_1": "Vuoi disattivare il rinnovo automatico?",
+              "PARAGRAPH_DISABLE_2": "Alla scadenza del {{date}} non verrà effettuato il rinnovo automatico del servizio.",
+              "TITLE": "Disattiva rinnovo automatico",
+              "PARAGRAPH_1": "Rinnovo automatico è attivo su questo servizio ed è associato a questo metodo di pagamento: <b> {{value}} </b>",
+              "TITLE_BANNER": "Stai disattivando il rinnovo automatico.",
+              "INFO_BANNER": "Il fornitore del servizio di pagamento restituisce ad Aruba dei token contenenti i dati di pagamento in forma criptata, consentendo di gestire le transazioni con carta di credito e PayPal in totale sicurezza, in quanto i token sarebbero inutilizzabili da terze parti. \n Tutte le comunicazioni tra Aruba e i fornitori dei servizi di pagamento avvengono su canale cifrato HTTPS.",
+              "PARAGRAPH_3": "<b>Vuoi disattivare il rinnovo automatico? </b>",
+              "PARAGRAPH_4": "Tieni presente che al prossimo rinnovo, previsto per il {{date}}, il servizio non sarà rinnovato automaticamente.",
+              "CONFIRM_BUTTON": "Disattiva rinnovo",
+              "CANCEL_BUTTON": "Annulla",
+              "SUCCESS_MESSAGE": "Rinnovo automatico disattivato con successo",
+              "PARAGRAPH_2": "Con il rinnovo automatico viene addebitato direttamente sul metodo di pagamento selezionato il costo di rinnovo del tuo servizio. Ti ricordiamo inoltre, che i dati della tua carta di credito o del tuo account PayPal <b> non vengono memorizzati </b> da Aruba, ma dal fornitore del servizio di pagamento scelto: <b>Banca Sella</b> (nel caso di pagamento con carta di credito) o <b> PayPal</b>."
+            }
+          },
+          "MANAGE_PAYMENT": "Gestisci pagamento",
+          "TOGGLE": {
+            "TRUE": "Rinnovo automatico attivo",
+            "FALSE": "Rinnovo automatico non attivo",
+            "DESCRIPTION": "Con il rinnovo automatico attivo, alla scadenza il servizio verrà rinnovato automaticamente per il periodo desiderato."
+          },
+          "TABS": {
+            "CONFIGURATION": {
+              "TAB_TITLE": "Configurazione e accessori",
+              "QUANTITY": "Quantità: {{value}}"
+            },
+            "PLESK": {
+              "TAB_TITLE": "Plesk",
+              "LICENSE_CODE": "Codice licenza",
+              "DESCRIPTION": "Descrizione",
+              "ACTIVATION_DATE": "Data attivazione",
+              "IP_SERVER": "IP Server",
+              "ACTIVATION_CODE": "Codice di attivazione",
+              "BTN_DONE": "Termina",
+              "NO_PLESK": "Non sono presenti licenze Plesk",
+              "END_MODAL": {
+                "TITLE": "Termina licenza",
+                "BTN_CONFIRM": "Termina licenza",
+                "BTN_CANCEL": "Annulla",
+                "KEYWORD": "TERMINA",
+                "DISCLAIMER": "L'operazione non è reversibile.",
+                "TEXT_CONFIRM": "Confermi di voler terminare la licenza Plesk {{value}}?"
+              },
+              "ADDONS": {
+                "TEXT": "Add-on Licenza",
+                "DESCRIPTION": "{{name}} / Data di attivazione: {{date}}"
+              }
+            },
+            "IP_ADDRESS": {
+              "TAB_TITLE": "Indirizzi IP",
+              "BTN_CREATE": "Aggiungi indirizzo IP",
+              "TABLE": {
+                "COLUMN": {
+                  "IP": "IP",
+                  "TYPE": "Tipologia",
+                  "DESCRIPTION": "Descrizione",
+                  "DNS": "Reverse DNS",
+                  "DOMAIN": "Dominio"
+                },
+                "TYPOLOGY_VALUE": {
+                  "PRIMARY": "IP primario",
+                  "MANAGEMENT": "IP interafaccia di gestione",
+                  "ADDITIONAL": "IP aggiuntivo"
+                },
+                "STATUS": {
+                  "INCREATION": "Creazione in corso",
+                  "FAILED": "Fallito",
+                  "ACTIVE": "Attivo",
+                  "DELETING": "Eliminazione in corso",
+                  "DELETED": "Eliminato",
+                  "UPDATING": "Aggiornamento in corso",
+                  "INACTIVE": "Inattivo"
+                },
+                "MORE_ACTION": {
+                  "MANAGE": "Gestisci IP"
+                }
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "ROW_1": "Nessun indirizzo IP"
+              },
+              "SEARCH_PLACEHOLDER": "Cerca...",
+              "MULTIPLE_ACTION": {
+                "MOVE_RESOURCE": "Sposta risorse ({{length}} elementi)",
+                "XLS": "Esporta XLS ({{length}} elementi)"
+              },
+              "MODAL": {
+                "OPTIONAL_LABEL": "(opzionale)",
+                "TITLE_ON_EDIT": "Gestione IP {{value}}",
+                "BANNER": "Le modifiche verranno applicate entro 48 ore.",
+                "HEADER_DESCRIPTION": "Modifica la descrizione per questo IP",
+                "PLACEHOLDER_DESCRIPTION": "Inserisci descrizione.",
+                "TEXT_HOST": "Aggiungi un nuovo host alla tabella Reverse DNS.",
+                "HEADER_HOSTNAME": "Hostname",
+                "PLACEHOLDER_HOSTNAME": "Nuovo hostname",
+                "DELETE_BTN": "Elimina",
+                "ADD_BTN": "Aggiungi hostname",
+                "BTN_CONFIRM_ON_EDIT": "Conferma",
+                "CANCEL_BTN": "Annulla",
+                "CANCEL_CONFIRM": "Annulla aggiunta indirizzo IP",
+                "VALIDATION": {
+                  "DESCRIPTION": {
+                    "ERRORS_MESSAGE": {
+                      "PATTERN": "È stato inserito un carattere non valido. </br> I caratteri speciali ammissibili sono: .,;:?!@#$%^&*\\_~'()-/+",
+                      "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                      "MAXLENGTH": "Inserisci un nome composto da massimo {{maxLength}} caratteri.",
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                    }
+                  },
+                  "HOSTNAME": {
+                    "ERRORS_MESSAGE": {
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                      "PATTERN_HOSTNAME": "L'hostname digitato non è valido. Digitare un hostname valido come .example.com",
+                      "REQUIRED": "Il campo è obbligatorio."
+                    }
+                  }
+                },
+                "ACTION_MESSAGES": {
+                  "PENDING": {
+                    "MESSAGE": "La modifica del server {{name}} è stata presa in carico correttamente.",
+                    "ERROR": "La modifica del server {{name}} non è stata presa in carico correttamente."
+                  },
+                  "EDIT": {
+                    "MESSAGE": "La modifica del server {{name}} è stata presa in carico correttamente.",
+                    "ERROR": "La modifica del server {{name}} non è stata presa in carico correttamente.",
+                    "ERR_REVERSE_DNS_IP_EDITING_IN_PROGRESS": "Non è possibile fare i cambiamenti richiesti in quanto c'è già una modifica in corso."
+                  },
+                  "DELETE": {
+                    "MESSAGE": "L'eliminazione del server {{name}} è stata presa in carico correttamente.",
+                    "ERROR": "L'eliminazione del server {{name}} non è stata presa in carico correttamente."
+                  }
+                },
+                "IP": "<strong>IP</strong>: {{ipAddress}}"
+              }
+            }
+          },
+          "GUIDE_BANNER": {
+            "TITLE": "Scarica la guida AI in PDF",
+            "DESCRIPTION": "Scopri di più sul Framework Ollama + WebUI e su come sperimentare l'AI generativa basata su testi, immagini e documenti sul tuo Server GPU: scarica la guida e scopri come usare il Framework direttamente sul tuo server.",
+            "BTN": "Scarica la guida",
+            "HREF": "https://mediacdn.aruba.it/documents/serverdedicati/ArubaServerDedicati-ComeEseguireModellidiA.pdf"
+          }
+        },
+        "ACTION_MESSAGES": {
+          "PENDING": {
+            "ERROR": "La modifica del server {{name}} non è stata presa in carico correttamente.",
+            "MESSAGE": "La modifica nome del server {{name}} è stata completata correttamente."
+          },
+          "EDIT": {
+            "MESSAGE": "La modifica nome del server {{name}} è stata completata correttamente.",
+            "ERROR": "La modifica nome del server {{name}} non è stata completata correttamente."
+          },
+          "DELETE": {
+            "MESSAGE": "L'eliminazione del server {{name}} è stata presa in carico correttamente.",
+            "ERROR": "L'eliminazione del server {{name}} non è stata presa in carico correttamente."
+          }
+        },
+        "LEGACY": {
+          "INPUT": {
+            "ERRORS_MESSAGE": {
+              "ERR_CLOUDDCS_SETCUSTOMNAME_INVALID_LENGTH": "La lunghezza deve essere compresa tra 4 e 50 caratteri",
+              "ERR_CLOUDDCS_SERVER_REBOOT_MANAGED": "Impossibile riavviare un server managed. Contattare l'assistenza",
+              "ERR_CLOUDDCS_SERVER_REBOOT_WEBMATRIX": "Impossibile riavviare un server webmatrix. Contattare l'assistenza",
+              "ERR_CLOUDDCS_SERVER_REBOOT_OFFLINE": "Impossibile riavviare un server offline. Contattare l'assistenza",
+              "ERR_CLOUDDCS_SERVER_REBOOT_REBOOT_IN_PROGRESS": "Il server è già in fase di riavvio",
+              "ERR_CLOUDDCS_SERVER_REBOOT_SERVICE_EXPIRED": "Si è verificato un errore",
+              "ERR_CLOUDDCS_INVALID_AUTORENEW_INPUT_DATA": "Si è verificato un errore",
+              "VLD_PAYMENT_PUTAUTOMATICRENEWAL_EXPIRE_DATE_OUT_OF_RANGE": "Si è verificato un errore, servizio prossimo alla scadenza",
+              "ERR_PAYMENT_PUTAUTOMATICRENEWAL_FAILED": "Si è verificato un errore"
+            }
+          }
+        },
+        "VALIDATION_ERROR_MESSAGES": {
+          "SERVICETYPE": {
+            "REQUIRED": "Il tipo di servizio è obbligatorio."
+          },
+          "PAYMENT_METHOD": {
+            "REQUIRED": "Il metodo di pagamento è obbligatorio."
+          },
+          "MONTHS": {
+            "REQUIRED": "Il numero di mesi è obbligatorio.",
+            "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]"
+          }
+        },
+        "ASYNC_BE_ERROR_MESSAGES": {
+          "FRAUD_RISK": "Si è verificato un errore",
+          "SDD_NOT_ALLOWED": "Si è verificato un errore, metodo di pagamento non consentito"
+        },
+        "SPEC": {
+          "TITLE": "Aggiungi server"
+        }
+      },
+      "SERVER_FAMILIES": {
+        "EMPTY_TEMPLATE_TABLE": {
+          "ROW_1": "Nessun elemento presente"
+        },
+        "TABLE": {
+          "SEARCH_PLACEHOLDER": "Modello",
+          "COLUMN": {
+            "SERVER_NAME": "Modello",
+            "SERVER": "Server",
+            "PROCESSOR": "CPU/GPU",
+            "RAM": "RAM",
+            "HDD": "Dischi",
+            "CONNECTIVITY": "Connettività",
+            "LOCATION": "Location",
+            "PRICE": "Prezzo /mese"
+          },
+          "REFACTOR_VALUE": {
+            "RAM_VALUE": "{{ram}} GB",
+            "RAM_VALUE_FROM": "da {{ramFrom}} GB",
+            "RAM_VALUE_TO": "da {{ramFrom}} GB a {{ramTo}} GB",
+            "HDD_VALUE": "{{hdd}} GB",
+            "HDD_VALUE_FROM": "da {{hddFrom}} GB",
+            "HDD_VALUE_TO": "da {{hddFrom}} GB a {{hddTo}} GB",
+            "PRICE_VALUE": "{{price}} €",
+            "PRICE_VALUE_FROM": "da {{price}} €",
+            "SETUP_PRICE_VALUE": "Setup: {{setupFeePrice}} €"
+          },
+          "INFO_PRICE_TOOLTIP": "Setup gratuito se ordini per almeno 6 mesi.",
+          "MORE_ACTION": {
+            "CONFIGURE": "Configura"
+          }
+        },
+        "HEADER": {
+          "TITLE": "Aggiungi Server"
+        }
+      },
+      "DEPLOYMENT_TABLE": {
+        "REFACTOR_VALUE": {
+          "COLUMN_MAPPING": {
+            "AIA108_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Centro Italia",
+              "PROCESSOR": "AMD Ryzen7 7700x o sup. 8 Core; GPU: GeForce RTX 4070S",
+              "RAM": "da 64 GB a 128 GB",
+              "HDD": "da 2x 2 TB"
+            },
+            "AIA109_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Centro Italia",
+              "PROCESSOR": "AMD Ryzen9 7900x o sup. 12 Core; GPU: GeForce RTX 4080S",
+              "RAM": "128 GB",
+              "HDD": "da 2x 2 TB"
+            },
+            "AIA110_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Centro Italia",
+              "PROCESSOR": "2x AMD EPYC 9124 16 Core; GPU: Nvidia L40S",
+              "RAM": "da 128 GB a 1536 GB",
+              "HDD": "da 2x 480 GB"
+            },
+            "AVA105_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Centro Italia",
+              "PROCESSOR": "AMD Ryzen5 7600x o sup. 6 Core",
+              "RAM": "da 32 GB a 64 GB",
+              "HDD": "da 2x 500 GB"
+            },
+            "AVA1061_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Centro Italia",
+              "PROCESSOR": "AMD Ryzen7 7700x o sup. 8 Core",
+              "RAM": "da 64 GB a 128 GB",
+              "HDD": "da 2x 1 TB"
+            },
+            "AVA1071_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Centro Italia",
+              "PROCESSOR": "AMD Ryzen9 7900x o sup. 12 Core",
+              "RAM": "128 GB",
+              "HDD": "da 2x 1 TB"
+            },
+            "AVI101_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "Intel Xeon E-2324G o sup. 4 Core",
+              "RAM": "da 32 GB a 128 GB",
+              "HDD": "da 2x 480 GB"
+            },
+            "AVI103_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "Intel Xeon Silver 4309y o sup. 8 Core",
+              "RAM": "da 64 GB a 512 GB",
+              "HDD": "da 2x 480 GB"
+            },
+            "AVI104_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Centro Italia",
+              "PROCESSOR": "Intel Raptor Lake I5 13500 o sup. 14 Core",
+              "RAM": "da 32 GB a 64 GB",
+              "HDD": "da 2x 500 GB"
+            },
+            "PRA10316C_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "AMD EPYC 7313p 16 Core",
+              "RAM": "da 64 GB a 1024 GB",
+              "HDD": "da 2x 480 GB"
+            },
+            "PRA1034_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "AMD EPYC 7543P o sup 32 Core",
+              "RAM": "da 64 GB a 768 GB",
+              "HDD": "da 2x 480 GB"
+            },
+            "PRA104_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "AMD EPYC 9124 16 Core",
+              "RAM": "da 128 GB a 768 GB",
+              "HDD": "da 2x 480 GB"
+            },
+            "PRA105_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "2x AMD EPYC 9124 16 Core",
+              "RAM": "da 128 GB a 1536 GB",
+              "HDD": "da 2x 480 GB"
+            },
+            "PRI101_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "Intel Xeon Silver 4314 o sup. 16 Core",
+              "RAM": "da 64 GB a 128 GB",
+              "HDD": "da 2x 480 GB"
+            },
+            "OF-78-SRV": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo - Centro Italia",
+              "HDD": "**xxxxxxxxxxxxxxxxx",
+              "RAM": "**xxxxxxxxxxxxxxxxx",
+              "PROCESSOR": "**xxxxxxxxxxxxxxxxx"
+            },
+            "STI1011_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "Intel Xeon E-2324G o sup. 4 Core",
+              "RAM": "da 16 GB a 128 GB",
+              "HDD": "da 4x 8 TB"
+            },
+            "STI1021_22D": {
+              "CONNECTIVITY": "1 Gb/s",
+              "LOCATION": "Arezzo / Bergamo",
+              "PROCESSOR": "Intel Xeon Silver 4309y o sup. 8 Core",
+              "RAM": "da 32 GB a 512 GB",
+              "HDD": "da 4x 8 TB"
+            },
+            "AVI201_22D": {
+              "HDD": "da 2x 480 GB",
+              "RAM": "da 32 GB a 128 GB",
+              "PROCESSOR": "Xeon 6325P 4 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            },
+            "AVI203_22D": {
+              "HDD": "da 2x 480 GB",
+              "RAM": "da 128 GB a 1024 GB",
+              "PROCESSOR": "Intel Xeon 4509Y 8 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            },
+            "PRI201_22D": {
+              "HDD": "da 2x 480 GB",
+              "RAM": "da 128 GB a 1024 GB",
+              "PROCESSOR": "Intel Xeon 6542Y 24 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            },
+            "PRI202_22D": {
+              "HDD": "da 2x 480 GB",
+              "RAM": "da 128 GB a 1024 GB",
+              "PROCESSOR": "2x Intel Xeon 6542Y 24 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            },
+            "STI201_22D": {
+              "HDD": "da 2x 8 TB",
+              "RAM": "da 32 GB a 128 GB",
+              "PROCESSOR": "Xeon 6325P 4 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            },
+            "STI202_22D": {
+              "HDD": "da 4x 8 TB",
+              "RAM": "da 64 GB a 1024 GB",
+              "PROCESSOR": "Intel Xeon 4509Y 8 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            },
+            "STI203_22D": {
+              "HDD": "da 4x 8 TB",
+              "RAM": "da 64 GB a 1024 GB",
+              "PROCESSOR": "Intel Xeon Gold 6526Y 16 Core",
+              "LOCATION": "Arezzo / Bergamo",
+              "CONNECTIVITY": "1 Gb/s"
+            }
+          }
+        }
+      },
+      "PAYMENT_METHOD_OPTIONS": {
+        "1": "1 mese",
+        "2": "2 mesi",
+        "3": "3 mesi",
+        "4": "4 mesi",
+        "5": "5 mesi",
+        "6": "6 mesi",
+        "7": "7 mesi",
+        "8": "8 mesi",
+        "9": "9 mesi",
+        "10": "10 mesi",
+        "11": "11 mesi",
+        "12": "12 mesi",
+        "13": "13 mesi",
+        "14": "14 mesi",
+        "15": "15 mesi",
+        "16": "16 mesi",
+        "17": "17 mesi",
+        "18": "18 mesi",
+        "19": "19 mesi",
+        "20": "20 mesi",
+        "21": "21 mesi",
+        "22": "22 mesi",
+        "23": "23 mesi",
+        "24": "24 mesi",
+        "25": "25 mesi",
+        "26": "26 mesi",
+        "27": "27 mesi",
+        "28": "28 mesi",
+        "29": "29 mesi",
+        "30": "30 mesi"
+      },
+      "LAYOUT": {
+        "HEADER": {
+          "TITLE": {
+            "SERVER": "Server Dedicati"
+          }
+        }
+      }
+    }
+  }
+}

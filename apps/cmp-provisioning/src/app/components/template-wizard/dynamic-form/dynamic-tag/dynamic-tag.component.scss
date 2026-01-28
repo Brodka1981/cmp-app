@@ -1,0 +1,34 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+tag-input {
+  &.form-control {
+    .ng2-tag-input {
+      &.ng2-tag-input--focused {
+        &--width {
+          width: 108%;
+        }
+      }
+
+      &.ng2-tag-input--disabled {
+        background-color: rgb(var(--tkn-color-gray-100)) !important;
+        opacity: 1;
+        color: #222222;
+      }
+    }
+  }
+}
+
+.dynamic-form {
+  .widget__form {
+    &--fields {
+      tag-input {
+        &.form-control {
+          &.is-invalid,
+          &.is-valid {
+            padding-right: 0;
+          }
+        }
+      }
+    }
+  }
+}

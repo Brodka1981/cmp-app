@@ -1,0 +1,28 @@
+
+  <div class="d-flex justify-content-between align-items-center">
+    <aru-input-date
+      [aruId]="aruId"
+      class="w-100"
+      [minDate]="minDate"
+      [maxDate]="maxDate"
+      [placeholder]="placeholder"
+      [singleDatePicker]="true"
+      [startDate]="value?.from || ''"
+      [endDate]="value?.to || ''"
+      [size]="size"
+      [state]="errors ? 'danger' : 'default'"
+      (inputValueChange)="intervalChangedByInput($event)"
+      (clickDate)="intervalChangedByClick($event)">
+    </aru-input-date>
+    @if (showApply) {
+      <aru-button
+        [text]="'SHELL_FILE.COMPONENTS.DATE.APPLY' | transloco"
+        [disabled]="!value?.from?.length || !value?.to?.length"
+        [kind]="'ghost'"
+        class="ms-2"
+        (click)="emitPeriod()">
+        >
+      </aru-button>
+    }
+  </div>
+

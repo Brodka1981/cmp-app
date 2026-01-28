@@ -1,0 +1,18 @@
+<ng-container *transloco="let t; read: 'BILLING_FILE'">
+  <aru-card-custom
+    class="col-sm-6 col-xs-12 pb-4"
+    [header]="header"
+    [buttons]="buttons"
+    [childTemplate]="template"
+    (handleSubmitButton)="toggleModal()">
+    <ng-template #template>
+      <div class="card-content">
+        <aru-title
+          [text]="
+            wallet.limit | currencyFormat: wallet.currency : 2 : 2 | whitespace
+          "
+          [titleTag]="3"></aru-title>
+      </div>
+    </ng-template>
+  </aru-card-custom>
+</ng-container>

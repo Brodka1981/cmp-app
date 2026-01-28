@@ -1,0 +1,464 @@
+{
+  "OBSERVABILITY_FILE": {
+    "RESOURCE_NAME": "{{vpcName}}",
+    "LOADING": "Loading...",
+    "REMOVE_ALL_FILTERS": "Clear all filters",
+    "CHIPS_INTERVAL_TITLE": "Interval: ",
+    "MORE_INFO": "More info",
+    "CHIPS_TYPOLOGY": "Service type: ",
+    "CHIPS_CATEGORY": "Service category: ",
+    "CHART": {
+      "METRIC": {
+        "USED": "Usage in %",
+        "USED_MHZ": "Usage in MHz",
+        "USED_GB": "Usage in GB",
+        "ASSIGNED": "Assigned in GB",
+        "THROUGHPUT": "Throughput in kB/s",
+        "DISK_I/O": "Disk I/O in kB/s",
+        "THROUGHPUT_I/O": "Throughput (incoming/outgoing) in kB/s",
+        "THROUGHPUT_I": "Incoming",
+        "THROUGHPUT_O": "Outgoing",
+        "THROUGHPUT_R/W": "Throughput (read/write) in kB/s",
+        "THROUGHPUT_R": "Read",
+        "THROUGHPUT_W": "Write",
+        "OPERATION_R/W": "IOPS",
+        "OPERATION_R": "Read",
+        "OPERATION_W": "Write",
+        "ERRORS_I/O": "Dropped packets",
+        "ERRORS_I": "Incoming",
+        "ERRORS_O": "Outgoing",
+        "LATENCY": "Latency in ms",
+        "INCOMING": "Incoming",
+        "OUTGOING": "Outgoing",
+        "READ": "Read",
+        "WRITE": "Write"
+      }
+    },
+    "FILTER_TABLE": {
+      "FILTERS": "Filtri",
+      "KEYWORD": "Parola chiave",
+      "NO_ITEMS_FOUND": "Nessun elemento trovato",
+      "SHOW_SELECT_ELEMENTS": "Mostra elementi con:",
+      "SELECT_FILTER": "Seleziona filtro",
+      "EXPORT_XLS": "Esporta XLS",
+      "REMOVE_ALL_FILTERS": "Cancella tutti i filtri",
+      "MANAGE_COLUMNS": "Vista colonne",
+      "SEARCH_PLACEHOLDER": "Cerca...",
+      "DATE_PLACEHOLDER": "gg/mm/anno - gg/mm/anno",
+      "CONFIRM_FILTER": "Applica",
+      "RESET_COLUMNS_FILTER": "Ripristina vista originale"
+    },
+    "SHARED": {
+      "TABLE": {
+        "LENGTHMENU": "Elementi per pagina:",
+        "INFO": "{{startPage}} - {{endPage}} di {{maxPage}} elementi",
+        "PAGE_INFO": "Pagina {{curPage}} di {{maxPage}}",
+        "NO_DATA_TO_DISPLAY": "Nessun dato da mostrare",
+        "FILTER_NO_DATA_TO_DISPLAY_TITLE": "La tua ricerca non ha prodotto risultati.",
+        "FILTER_NO_DATA_TO_DISPLAY_SUBTITLE": "Rimuovi i filtri inseriti o prova di nuovo con una diversa impostazione.",
+        "CLEAR_FILTER": "Rimuovi filtri",
+        "SELECT_ALL": "Seleziona tutti ({{length}})",
+        "SELECTED_ITEMS": "Elementi selezionati",
+        "SELECT_ACTIONS": "**Scegli azione"
+      }
+    },
+    "OBSERVABILITY": {
+      "TITLE": "Managed Kubernetes Monitoring",
+      "TYPOLOGY": "Kubernetes Clusters",
+      "ALERTS": {
+        "TAB_INFO_TEXT": "**In questa sezione trovi gli avvisi da te creati e un riepilogo di quelli ricevuti in relazione al servizio {{serviceTypology}}"
+      },
+      "TAB": {
+        "RESOURCES": "Resources",
+        "ALERTS": "**Avvisi"
+      },
+      "FILTERS": {
+        "SELECT_METRIC": "Metric",
+        "CLUSTER": "Clusters",
+        "MEMORY": "Memory",
+        "NET": "Network",
+        "NETWORK": "**Rete",
+        "CPU": "CPU",
+        "DISK": "Disk",
+        "SELECT_PROJECT": "Select project",
+        "SELECT_PRODUCT": "Select cluster",
+        "PROJECT_NO_RESULT": "No project",
+        "PRODUCT_NO_RESULT": "No cluster",
+        "ALL": "All",
+        "TIME": {
+          "TEXT": "Select interval",
+          "BTN": {
+            "HOUR": "Past HOUR",
+            "DAY": "Past DAY",
+            "WEEK": "Past WEEK",
+            "MONTH": "Past MONTH"
+          }
+        },
+        "PROJECTS": {
+          "SELECT_ALL_VALUE": "All"
+        },
+        "PRODUCTS": {
+          "SELECT_ALL_VALUE": "All"
+        },
+        "INTERVAL": {
+          "TEXT": "Choose interval"
+        }
+      },
+      "CHIPS": {
+        "FIRST_TITLE": "Project: ",
+        "SECOND_TITLE": "Cluster: ",
+        "CATEGORY": "Container"
+      },
+      "CHARTS": {
+        "MANAGE": "Manage charts",
+        "DOWNLOAD": "Download charts",
+        "RESTORE_BUTTON": "Restore original view",
+        "APPLY_BUTTON": "Apply",
+        "REFRESH": "Update",
+        "DATA_UPDATED_TO": "Updated to"
+      },
+      "MODAL": {
+        "INFO": {
+          "HEADER": "Details",
+          "MEMORY_TITLE": "Memory",
+          "MEMORY": "The chart shows memory usage in GB.",
+          "NET_TITLE": "Network",
+          "NET": "The chart shows network usage in kB/s.",
+          "CPU_TITLE": "CPU",
+          "CPU": "The chart shows usage in percentage of CPU.",
+          "DISK_TITLE": "Disk",
+          "DISK": "The chart shows disk usage in GB."
+        }
+      }
+    },
+    "VPC": {
+      "TITLE": "Virtual Private Cloud (VMware) Monitoring",
+      "TYPOLOGY": "Virtual Private Cloud (VMware)",
+      "LEGACY": "Go to the Control Panel",
+      "ALERT": "Sign in to the Aruba Cloud Control Panel to manage this service.",
+      "MORE_INFO": "Go to the Control Panel",
+      "ALERTS": {
+        "TAB_INFO_TEXT": "**In questa sezione trovi gli avvisi da te creati e un riepilogo di quelli ricevuti in relazione al servizio {{serviceTypology}}"
+      },
+      "TAB": {
+        "RESOURCES": "Resources",
+        "ALERTS": "**Avvisi"
+      },
+      "CARD": {
+        "VCPU": "vCPU",
+        "VM": "VM",
+        "POSITION": "Location",
+        "RAM": "Memory",
+        "DISK": "Total disk space",
+        "UNIT_MEASURE_RAM": "GB",
+        "UNIT_MEASURE_STORAGE": "GB"
+      },
+      "INFO_CARD": {
+        "TITLE": "Virtual Private Cloud (VMware)",
+        "SUBTITLE": "No active Virtual Private Cloud (VMware)",
+        "TEXT": "You can manage this service from the Control Panel"
+      },
+      "FILTERS": {
+        "SELECT_PROJECT": "Select Virtual Data Center",
+        "SELECT_PRODUCT": "Select VM",
+        "PROJECT_NO_RESULT": "No Virtual Data Center",
+        "PRODUCT_NO_RESULT": "No VM",
+        "PROJECTS": {
+          "SELECT_ALL_VALUE": "All"
+        },
+        "PRODUCTS": {
+          "SELECT_ALL_VALUE": "All"
+        }
+      },
+      "CHIPS": {
+        "FIRST_TITLE": "Virtual Data Center: ",
+        "SECOND_TITLE": "VM: "
+      },
+      "MODAL": {
+        "INFO": {
+          "HEADER": "Details",
+          "MEMORY_TITLE": "Memory",
+          "MEMORY": "The chart shows the memory assigned and used for each Virtual Machine. Usage is available in % or in GB.",
+          "NET_TITLE": "Network",
+          "NET": "The chart shows network performance in terms of:\n • Throughput: total speed, incoming and outgoing (in kB/s);\n • Dropped packets: number of incoming and outgoing packets discarded.",
+          "CPU_TITLE": "CPU",
+          "CPU": "The chart shows the usage of CPU for each Virtual Machine. Details can be displayed in % or in MHz.",
+          "DISK_TITLE": "Disk",
+          "DISK": "The chart shows the performance of the Disk in terms of:\n • Throughput: total speed, read and write (in kB/s);\n • IOPS: Number of read and write operations performed in the sample 20 second period; \n • Latency: average response time of read and write operations in the sample 20 second period."
+        }
+      }
+    },
+    "CLOUD": {
+      "TITLE": "Cloud PRO VMware Monitoring",
+      "TYPOLOGY": "Cloud PRO VMware",
+      "LEGACY": "Go to the Control Panel",
+      "ALERT": "Sign in to the Aruba Cloud Control Panel to manage this service.",
+      "MORE_INFO": "Go to the Control Panel",
+      "ALERTS": {
+        "TAB_INFO_TEXT": "**In questa sezione trovi gli avvisi da te creati e un riepilogo di quelli ricevuti in relazione al servizio {{serviceTypology}}"
+      },
+      "TAB": {
+        "RESOURCES": "Resources",
+        "ALERTS": "**Avvisi"
+      },
+      "INFO_CARD": {
+        "TITLE": "Cloud PRO VMware",
+        "SUBTITLE": "No active Cloud PRO VMware found",
+        "TEXT": "You can manage this service from the Control Panel"
+      },
+      "FILTERS": {
+        "SELECT_PROJECT": "Select location",
+        "SELECT_PRODUCT": "Select Cloud PRO",
+        "PROJECT_NO_RESULT": "No location",
+        "PRODUCT_NO_RESULT": "No Cloud PRO",
+        "PROJECTS": {
+          "SELECT_ALL_VALUE": "All"
+        },
+        "PRODUCTS": {
+          "SELECT_ALL_VALUE": "All"
+        }
+      },
+      "CHIPS": {
+        "FIRST_TITLE": "Location: ",
+        "SECOND_TITLE": "Cloud PRO: "
+      },
+      "MODAL": {
+        "INFO": {
+          "HEADER": "Details",
+          "MEMORY_TITLE": "Memory",
+          "MEMORY": "The chart shows the memory assigned and used for each Virtual Machine. Usage is available in % or in GB.",
+          "NET_TITLE": "Rete",
+          "NET": "Il grafico mostra il comportamento della rete in termini di:\n • Throughput: velocità complessiva, in ricezione e in trasmissione (in kB/s);\n • Pacchetti persi: numero di pacchetti scartati in ricezione e in trasmissione.",
+          "CPU_TITLE": "CPU",
+          "CPU": "The chart shows the usage of CPU for each Virtual Machine. Details can be displayed in % or in MHz.",
+          "DISK_TITLE": "Disco",
+          "DISK": "Il grafico mostra il comportamento del Disco in termini di:\n • Throughput: velocità complessiva, in lettura e in scrittura (in kB/s);\n • IOPS: Numero di operazioni in lettura e scrittura effettuate nel periodo di campionamento di 20 secondi;\n • Latenza: tempo di risposta medio  delle operazioni in lettura e in scrittura nel periodo di campionamento di 20 secondi."
+        }
+      }
+    },
+    "COMPUTING": {
+      "TITLE": "Cloud Server monitoring",
+      "TYPOLOGY": "Cloud Server",
+      "ALERT": "Statistics allow you to monitor the status of your Cloud Server. Data is available for up to 30 days.",
+      "ALERTS": {
+        "TAB_INFO_TEXT": "**In questa sezione trovi gli avvisi da te creati e un riepilogo di quelli ricevuti in relazione al servizio {{serviceTypology}}"
+      },
+      "TAB": {
+        "RESOURCES": "Resources",
+        "ALERTS": "**Avvisi"
+      },
+      "INFO_CARD": {
+        "TITLE": "**Cloud PRO VMware"
+      },
+      "FILTERS": {
+        "SELECT_PROJECT": "Select project",
+        "SELECT_PRODUCT": "Select Cloud Server",
+        "PROJECT_NO_RESULT": "No project",
+        "PRODUCT_NO_RESULT": "No Cloud Server",
+        "PROJECTS": {
+          "SELECT_ALL_VALUE": "All"
+        },
+        "PRODUCTS": {
+          "SELECT_ALL_VALUE": "All"
+        }
+      },
+      "CHIPS": {
+        "FIRST_TITLE": "Project: ",
+        "SECOND_TITLE": "Cloud Server: ",
+        "CATEGORY": "Computing"
+      },
+      "MODAL": {
+        "INFO": {
+          "HEADER": "Details",
+          "MEMORY_TITLE": "Memory",
+          "MEMORY": "The chart shows memory usage in GB.",
+          "NET_TITLE": "Network",
+          "NET": "The chart shows network performance in terms of:\n • Throughput: total speed, incoming and outgoing (in kB/s);\n • Dropped packets: number of incoming and outgoing packets discarded.",
+          "CPU_TITLE": "CPU",
+          "CPU": "The chart shows usage in percentage of CPU.",
+          "DISK_TITLE": "Disk",
+          "DISK": "The chart shows the performance of the Disk in terms of:\n • Disk I/O: total speed, read and write (in kB/s);\n • IOPS: number of read and write operations; \n • Latency: average response time of read and write operations."
+        }
+      }
+    },
+    "ALERTS": {
+      "TITLE": "**Avvisi di monitoraggio",
+      "ALERT_DETAIL_TITLE": "**Dettaglio avviso",
+      "RECEIVED_ALERT_DETAIL": "**Dettaglio avviso ricevuto",
+      "RECEIVED_ALERT_DETAIL_NOTES": "**Note",
+      "NOTES_NOT_FOUND": "**Nessuna nota inserita",
+      "NEW_ALERT": "**Crea nuovo avviso",
+      "INFO_TEXT": "**In questa sezione trovi gli avvisi da te creati e un riepilogo di quelli ricevuti",
+      "INFO_MORE": "**Maggiori informazioni sulla guida",
+      "CREATED_MESSAGE": "**L'avviso {{alertName}} è stato creato con successo .",
+      "EDIT_MESSAGE": "**La modifica all'avviso {{alertName}} è avvenuta correttamente.",
+      "DELETE_MESSAGE": "**L'avviso {{alertName}} è stato eliminato correttamente.",
+      "DELETE_FAIL_MESSAGE": "**L'eliminazione dell'avviso {{alertName}} è fallita.",
+      "CREATED_FAIL_MESSAGE": "**La creazione dell'avviso {{alertName}} è fallita.",
+      "EDIT_FAIL_MESSAGE": "**La modifica all'avviso {{alertName}} è fallita.",
+      "GHOST_BUTTON": "**vai al dettaglio",
+      "CATEGORY": {
+        "COMPUTING": "**Computing",
+        "CONTAINER": "**Container"
+      },
+      "TYPOLOGY": {
+        "OBSERVABILITY": "**Cluster Kubernetes",
+        "COMPUTING": "**Cloud Server",
+        "VPC": "**Virtuale Private Cloud (VMware)",
+        "CLOUD": "**Cloud PRO VMware"
+      },
+      "RESOURCE": {
+        "MEMORY": "**Memoria",
+        "NETWORK": "**Rete",
+        "CPU": "**CPU",
+        "DISK": "**Disco"
+      },
+      "ALERT_LIST": {
+        "CREATED_ALERTS_TITLE": "**Avvisi creati da te",
+        "RECEIVED_ALERTS_TITLE": "**Riepilogo avvisi ricevuti",
+        "EMPTY_TEMPLATE": {
+          "CREATED_ROW1": "**Nessun avviso creato",
+          "CREATED_ROW2": "**Dopo aver creato degli avvisi, potrai trovare qui le relative informazioni",
+          "RECEIVED_ROW1": "**Nessun avviso ricevuto",
+          "RECEIVED_ROW2": "**Dopo che aver ricevuto degli avvisi, potrai trovare qui le relative informazioni"
+        },
+        "TABLE": {
+          "MANAGE": "**Gestisci",
+          "DISABLE": "**Disattiva",
+          "ACTIVE": "**Attiva",
+          "DELETE": "**Elimina",
+          "SELECT_FILTER": "Seleziona filtro",
+          "SELECT_FITER": "",
+          "CALENDAR_PLACEHOLDER": "**gg/mm/anno - gg/mm/anno",
+          "STATE": "**Stato",
+          "SERVICE_CATEGORY": "**Categoria servizio",
+          "SERVICE_TYPOLOGY": "**Tipologia servizio",
+          "SERVICE_NUMBER": "**Numero servizi",
+          "RESOURCE": "**Risorsa",
+          "METRIC": "**Metrica",
+          "LAST_RECEPTION": "**Ultima ricezione",
+          "LAST_ACTIVATION": "**Ultima attivazione",
+          "CREATION_DATE": "**Data di creazione",
+          "RECEPTION_DATE": "**Data ricezione",
+          "LAST_EDIT": "**Ultima modifica",
+          "ALERT_NAME": "**Nome avviso",
+          "COMPONENT": "**Componente",
+          "CREATED_ALERT_NAME": "**Nome avviso creato",
+          "RULE": "**Regola",
+          "THESHOLD": "**Soglia",
+          "DURATION": "**Durata",
+          "CHANNEL": "**Canale",
+          "RECEIVED_ALERT_ID": "**ID avviso ricevuto",
+          "ALERT_ID": "**Alert ID",
+          "SERVICE_NAME": "**Nome servizio",
+          "CREATION_DATE_TIME": "**Data e ora creazione",
+          "RECEPTION_DATE_TIME": "**Data e ora ricezione",
+          "THRESHOLD_EXCEEDED": "**Superamento soglia",
+          "VALUES": {
+            "ACTIVE": "**Attivo",
+            "INACTIVE": "**Disattivato"
+          }
+        }
+      },
+      "ACCORDIONS": {
+        "INFO": {
+          "TITLE": "**1. Informazioni",
+          "TEXT": "**Scegli nome e tag per il tuo nuovo avviso",
+          "FORM": {
+            "ALERT_NAME": "**Nome avviso",
+            "ALERT_NAME_TEXT": "**Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è '-' (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+            "ALERT_TAG": "**Tag",
+            "ALERT_TAG_TEXT": "**Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è '-', premi invio o spazio per separare fra loro i tag.",
+            "ALERT_NOTES": "**Nota",
+            "OPTIONAL": "**(Opzionale)"
+          }
+        },
+        "SERVICE": {
+          "TITLE": "**2. Servizio",
+          "TEXT": "**Seleziona il servizio a cui vuoi collegare questo avviso",
+          "FORM": {
+            "SERVICE_TYPOLOGY": "**Tipologia servizio",
+            "SERVICE_NAME": "**Nome servizio",
+            "SELECT_SERVICE_TYPOLOGY": "**Seleziona tipologia servizio",
+            "SELECT_SERVICE_NAME": "**Seleziona nome servizio",
+            "VDC": "**Seleziona Virtual Data Center",
+            "VM": "**Seleziona VM",
+            "ALL": "**Tutti",
+            "NO_ITEMS": "**Nessun risultato",
+            "CLUSTER": "**Cluster Kubernetes",
+            "VPC": "**Virtual Private Cloud (VMware)",
+            "CLOUD_PRO": "**Cloud PRO VMware",
+            "CLOUD_SERVER": "**Cloud server",
+            "CLUSTER_OPTION": "**Cluster",
+            "NODEPOOL": "**Node Pool",
+            "NODE": "**Nodo",
+            "COMPONENT": "**Aggregazione componenti",
+            "CONFIGURATION_CLUSTER": "**Seleziona cluster",
+            "CONFIGURATION_NODEPOOL": "**Seleziona nodepool",
+            "CONFIGURATION_NODE": "**Seleziona node"
+          }
+        },
+        "CONFIGURATION": {
+          "TITLE": "**3. Configurazione",
+          "TEXT": "**Imposta di seguito le condizioni desiderate per l'invio dell'avviso che hai creato.",
+          "MHZ": "**MHz",
+          "KBS": "**kB/s",
+          "GB": "**GB",
+          "MS": "**ms",
+          "PERCENTAGE": "**%",
+          "FORM": {
+            "CONFIGURATION_METRIC": "**Metrica",
+            "CONFIGURATION_RULE": "**Regola",
+            "CONFIGURATION_LIMIT": "**Soglia",
+            "CONFIGURATION_LIMIT_TEXT": "**Inserisci un valore per la soglia",
+            "CONFIGURATION_INACTIVE": "**Avviso non attivo",
+            "CONFIGURATION_ACTIVE": "**Avviso attivo",
+            "RESOURCE_TYPOLOGY": "**Risorsa",
+            "CONFIGURATION_TIME": "**Durata",
+            "CONFIGURATION_TIME_TEXT": "**Seleziona l'intervallo di tempo necessario a far partire l'avviso",
+            "TIME": {
+              "5": "**5 min",
+              "10": "**10 min",
+              "30": "**30 min",
+              "60": "**1 h"
+            },
+            "GREATER": "**Maggiore",
+            "GREATER_OR_EQUAL": "**Maggiore o uguale",
+            "LESS": "**Minore",
+            "LESS_OR_EQUAL": "**minore o uguale"
+          }
+        },
+        "COMUNICATION": {
+          "TITLE": "**4. Comunicazione",
+          "TEXT": "**Imposta di seguito le condizioni desiderate per ricevere l'avviso. Se vuoi aggiornare i tuoi contatti dovrai accedere al Pannello di Controllo e, dopo averli modificati, uscire e rientrare dalla Cloud Management Platform.",
+          "LINK": "**Aggiorna i tuoi dati",
+          "FORM": {
+            "PANEL_TEXT": "**Notifiche sul pannello",
+            "EMAIL_TEXT": "**E-mail: {{userEmail}}",
+            "SMS_TEXT": "**SMS *: {{userNumber}}",
+            "SMS_INFO_TEXT": "** * 0,10 € per sms, addebitati sul tuo account nel Portafoglio residuo."
+          }
+        }
+      },
+      "BTN": {
+        "CREATE": "**Crea nuovo avviso",
+        "NEXT": "**Prosegui",
+        "EDIT": "**Modifica",
+        "DELETE": "**Elimina",
+        "ACTIONS": "**Azioni"
+      },
+      "MODAL": {
+        "TITLE": "**Elimina avvisi",
+        "TEXT": "**I seguenti avvisi saranno eliminati, l'operazione non sarà reversibile.",
+        "DELETE": "**Elimina avvisi",
+        "CANCEL": "**Annulla",
+        "CREATE": {
+          "TITLE": "**Annulla la creazione dell'avviso",
+          "TEXT": "**Tieni presente che le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+          "BTN_CONFIRM": "**Annulla creazione",
+          "BTN_CLOSE": "**Chiudi"
+        }
+      }
+    }
+  }
+}

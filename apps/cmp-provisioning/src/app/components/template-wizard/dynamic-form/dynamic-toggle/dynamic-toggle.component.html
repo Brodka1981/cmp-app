@@ -1,0 +1,56 @@
+@if (!loader) {
+  <div
+    class="toggle-contaner d-grid"
+    *transloco="let t"
+    [formGroup]="formGroupRef">
+    @if (attributes.price; as price) {
+      @if (price.label) {
+        <span class="form-label pb-1">
+          {{ t(price.label) }}{{ price.value | currencyFormat: price.currency }}
+        </span>
+      }
+      @if (price.subLabel) {
+        <span class="text-muted pb-2 aru-fs-xs">{{ t(price.subLabel) }} </span>
+      }
+    }
+    <div class="d-flex align-items-center">
+      <cmp-input-switch
+        [attr.w-readOnly]="attributes.disabled || false"
+        [id]="attributes.key"
+        [formControlName]="attributes.key"
+        [attr.anchor]="attributes.key"
+        [checked]="attributes.value"
+        [isDisabled]="attributes.disabled"
+        (onCheckChange)="toggleSelectionCallBack($event)"
+        [textPlacement]="(attributes?.textPlacement || 'right')"
+        [text]="t(getLabelOfToggleFieldByValue(attributes))"></cmp-input-switch>
+      <!-- <label
+      class="toggle"
+      [for]="attributes.key"
+      [class.disabled]="attributes.disabled"
+      (click)="preventClick(attributes.disabled)">
+      <input
+        *ngIf="fieldControl"
+        class="toggle__input"
+        type="checkbox"
+        (change)="toggleSelectionCallBack($event)"
+        [id]="attributes.key"
+        [checked]="attributes.value"
+        [name]="attributes.key"
+        [formControl]="fieldControl"
+        [attr.anchor]="attributes.key"
+        [attr.disabled]="attributes.disabled"
+        [readOnly]="attributes.disabled" />
+        <div class="toggle__fill"></div>
+      </label> -->
+      <!-- <span class="info-list__label">
+      {{ t(getLabelOfToggleFieldByValue(attributes)) }}
+    </span> -->
+    </div>
+  </div>
+} @else {
+  <aru-spinner-custom
+    class="d-flex justify-content-center mb-3"
+    [width]="'1.3rem'"
+    [height]="'1.3rem'"></aru-spinner-custom>
+}

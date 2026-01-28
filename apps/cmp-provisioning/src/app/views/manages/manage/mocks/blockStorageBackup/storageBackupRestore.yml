@@ -1,0 +1,94 @@
+kind: Template
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.RESTORE.MODAL.TITLE
+  widget:
+    - layout: message
+      type: info
+      description: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.RESTORE.MODAL.INFO_MESSAGE
+    #Radio for existing or new choice
+    - layout: form
+      elements:
+        - label: PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.RESTORE.MODAL.RADIO.LABEL
+          input:
+            key: restoreResource
+            type: radio
+            required: true
+            showAlways: true
+            datasource: context.restore.radios
+            model:
+              value: "{{ value }}"
+              label: PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.RESTORE.MODAL.RADIO.{{ value }}
+              disabled: "{{ disabled }}"
+              params:
+                name: "{{ name }}"
+    #Select for volume's choice
+    - layout: conditional
+      onInit: true
+      observe: restoreResource
+      observeCallback:
+        if: new
+        then:
+          - enable
+        else:
+          - disable
+      then:
+        - layout: form
+          elements:
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.RESTORE.MODAL.CHOOSE_VOLUME
+              input:
+                key: volume
+                type: select
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.RESTORE.MODAL.CHOOSE_VOLUME
+                options:
+                  - value: ""
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.RESTORE.MODAL.CHOOSE_VOLUME
+                datasource: context.restore.volumes
+                model:
+                  value: "{{ value }}"
+                  label: "{{ name }}"
+            - input:
+                key: volumeName
+                type: text
+                hidden: true
+                observe: volume
+                datasource: context.restore.volumes[value={{volume}}]
+                model:
+                  value: "{{ name }}"
+  button:
+    - label: PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.RESTORE.MODAL.BTN_CONFIRM
+      skin: "primary"
+    - label: PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.RESTORE.MODAL.BTN_CANCEL
+      skin: "primary"
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.RESTORE.MODAL.CANCEL_CREATE.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.RESTORE.MODAL.CANCEL_CREATE.BTN_CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGEBACKUP.RESTORE.MODAL.CANCEL_CREATE.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGERESTORE.ACTION_MESSAGES.PENDING.MESSAGE
+      # create: >-
+      #   PROVISIONING_FILE.PROVISIONING.MANAGE.BLOCKSTORAGERESTORE.ACTION_MESSAGES.CREATE.MESSAGE.SUCCESS
+  services:
+    datasource:
+      verb: "get"
+      service: "deployment"
+      url: "/web/blockStorageBackupRestore/datasource?id={{deploymentId}}"
+      # disabled: true
+    placeholders:
+      disabled: true
+    create:
+      service: "deployment"
+      verb: "post"
+      url: "/web/blockStorageBackupRestore?id={{deploymentId}}"

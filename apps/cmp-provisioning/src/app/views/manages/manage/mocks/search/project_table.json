@@ -1,0 +1,351 @@
+{
+  "_id": {
+    "$oid": "63ef4a62b0ab9ed48e6834e8"
+  },
+  "entity": "project",
+  "api": {
+    "verb": "get",
+    "service": "deployment",
+    "endpoint": "/web/projects/search",
+    "parameters": {
+      "page": 0,
+      "limit": 8,
+      "filters": [],
+      "orders": [
+        {
+          "prop": "default",
+          "dir": "desc"
+        },
+        {
+          "prop": "creationdate",
+          "dir": "desc"
+        }
+      ],
+      "search": "",
+      "dataLimits": [
+        {
+          "name": "8",
+          "Value": 8
+        },
+        {
+          "name": "15",
+          "Value": 15
+        },
+        {
+          "name": "25",
+          "Value": 25
+        },
+        {
+          "name": "50",
+          "Value": 50
+        }
+      ]
+    }
+  },
+  "filters": {
+    "data": [
+      {
+        "key": "tag",
+        "name": "PROJECT.LIST_TABLE.HEADER_COLUMN.TAG",
+        "path": "tag",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "in",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/projects/select?field=tag",
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": true,
+          "clearable": true,
+          "multiple": true,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "resourcesCount",
+        "name": "PROJECT.LIST_TABLE.HEADER_COLUMN.RESOURCE_NUMBER",
+        "path": "resourcesCount",
+        "type": "number_single_value",
+        "nameTranslate": true,
+        "filter_type": "fromToNumber",
+        "filter_function": "between",
+        "filter_options": {
+          "items": {
+            "endPoint": null,
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "creationDate",
+        "name": "PROJECT.LIST_TABLE.HEADER_COLUMN.CREATION_DATE",
+        "path": "creationDate",
+        "type": "datetime",
+        "nameTranslate": true,
+        "filter_type": "calendar",
+        "filter_function": "between",
+        "filter_options": {
+          "items": {
+            "endPoint": null,
+            "data": []
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.CALENDAR_PLACEHOLDER",
+          "state": "default",
+          "singleDatePicker": false,
+          "isDisabled": false
+        },
+        "readFE": true
+      }
+    ],
+    "search": {
+      "keys": [
+        "name"
+      ]
+    },
+    "buttons": [],
+    "manageColumns": true
+  },
+  "multipleActions": [
+    {
+      "name": "PROJECT.LIST_TABLE.MULTIPLE_ACTION.EXPORT_XLS",
+      "key": "export",
+      "endpoint": "/api/v1/user/projects/export-projects-to-excel",
+      "service": "project",
+      "verb": "get",
+      "tame": null,
+      "disabled": false,
+      "opaPropertyName": null
+    },
+    {
+      "name": "PROJECT.LIST_TABLE.MULTIPLE_ACTION.DELETE_ALL",
+      "key": "delete",
+      "endpoint": "/web/projects",
+      "service": "deployment",
+      "verb": "delete",
+      "tame": null,
+      "disabled": false,
+      "opaPropertyName": null
+    }
+  ],
+  "excelOptions": {
+    "rows": [
+      {
+        "id": 1,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_PROJECT_FILTERED",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 2,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_PROJECT_SELECTED",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 3,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_PROJECT_ALL",
+        "nameTranslate": true,
+        "checked": true
+      }
+    ],
+    "colums": [
+      {
+        "id": 4,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_SHOW_COLUMNS",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 5,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_ALL_COLUMNS",
+        "nameTranslate": true,
+        "checked": true
+      }
+    ]
+  },
+  "columns": [
+    {
+      "label": "PROJECT.LIST_TABLE.HEADER_COLUMN.PROJECT_NAME",
+      "flexGrow": 2,
+      "width": 100,
+      "frozenLeft": true,
+      "frozenRight": false,
+      "key": "name",
+      "refactorValue": null,
+      "sort": true,
+      "type": "link",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [
+        {
+          "name": "PROJECT.DEFAULT",
+          "key": "defaultProject",
+          "class": "bg-blue-gradient"
+        }
+      ],
+      "more": [],
+      "endPoint": "{id}"
+    },
+    {
+      "label": "PROJECT.LIST_TABLE.HEADER_COLUMN.TAG",
+      "flexGrow": 2,
+      "width": 250,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "tag",
+      "refactorValue": null,
+      "sort": true,
+      "type": "arrayToString",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "PROJECT.LIST_TABLE.HEADER_COLUMN.RESOURCE_NUMBER",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "resourceCount",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "PROJECT.LIST_TABLE.HEADER_COLUMN.CREATION_DATE",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "creationDate",
+      "refactorValue": null,
+      "sort": true,
+      "type": "date",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": null,
+      "flexGrow": 1,
+      "width": 100,
+      "frozenLeft": false,
+      "frozenRight": true,
+      "key": "",
+      "refactorValue": null,
+      "sort": false,
+      "type": "more",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [
+        {},
+        {}
+      ],
+      "endPoint": null
+    }
+  ],
+  "actions": [
+    {
+      "name": "PROJECT.LIST_TABLE.MORE_ACTION.MANAGE_PROJECT",
+      "key": "detail",
+      "opaPropertyName": "ProjectView"
+    },
+    {
+      "name": "PROJECT.LIST_TABLE.MORE_ACTION.DELETE_PROJECT",
+      "key": "delete",
+      "endpoint": "/web/projects",
+      "service": "deployment",
+      "verb": "delete",
+      "opaPropertyName": "ProjectDelete"
+    }
+  ],
+  "modal": {
+    "deleteAction": {
+      "button": [
+        {
+          "label": "PROJECT.DETAIL.MODALS.DELETE.BUTTON_DELETE",
+          "skin": "danger"
+        },
+        {
+          "label": "SHARED.MODAL.BTN_LABEL.CANCEL",
+          "skin": "primary"
+        }
+      ],
+      "title": "PROJECT.DETAIL.MODALS.DELETE.TITLE",
+      "keyword": true,
+      "widget": [
+        {
+          "layout": "paragraph",
+          "description": "PROVISIONING_FILE.PROJECT.DETAIL.MODALS.DELETE.PARAGRAPH",
+          "listStyle": "dots",
+          "list": "{{ rowSelected.name }}"
+        }
+      ]
+    },
+    "deleteMultipleAction": {
+      "button": [
+        {
+          "label": "PROJECT.DETAIL.MODALS.MULTIPLE_DELETE.BUTTON_DELETE",
+          "skin": "danger"
+        },
+        {
+          "label": "SHARED.MODAL.BTN_LABEL.CANCEL",
+          "skin": "primary"
+        }
+      ],
+      "title": "PROJECT.DETAIL.MODALS.MULTIPLE_DELETE.TITLE",
+      "keyword": true,
+      "widget": [
+        {
+          "layout": "paragraph",
+          "description": "PROVISIONING_FILE.PROJECT.DETAIL.MODALS.MULTIPLE_DELETE.PARAGRAPH",
+          "listStyle": "dots",
+          "list": "{{ rowSelected }}",
+          "filterData": "name"
+        }
+      ]
+    }
+  }
+}

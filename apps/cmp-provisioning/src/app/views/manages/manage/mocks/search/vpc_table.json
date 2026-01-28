@@ -1,0 +1,507 @@
+{
+    "_id": {
+      "$oid": "64d0bd4f862d961d62669370"
+    },
+    "entity": "vpc",
+    "api": {
+      "verb": "get",
+      "service": "deployment",
+      "endpoint": "/web/vpcs/search",
+      "parameters": {
+        "page": 0,
+        "limit": 8,
+        "filters": [],
+        "orders": [
+          {
+            "dir": "desc",
+            "prop": "default"
+          },
+          {
+            "dir": "desc",
+            "prop": "creationdate"
+          }
+        ],
+        "search": "",
+        "dataLimits": [
+          {
+            "name": "8",
+            "Value": 8
+          },
+          {
+            "name": "15",
+            "Value": 15
+          },
+          {
+            "name": "25",
+            "Value": 25
+          },
+          {
+            "name": "50",
+            "Value": 50
+          }
+        ]
+      }
+    },
+    "filters": {
+      "data": [
+        {
+          "key": "tag",
+          "name": "PROVISIONING.DEPLOYMENT_TABLE.COLUMN.TAG",
+          "path": "tag",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "in",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/vpcs/select?field=tag",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": true,
+            "clearable": true,
+            "multiple": true,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "status",
+          "name": "PROVISIONING.DEPLOYMENT_TABLE.COLUMN.STATUS",
+          "path": "state.name",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/vpcs/select?field=status",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true,
+          "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+        },
+        {
+          "key": "location.value",
+          "name": "PROVISIONING.DEPLOYMENT_TABLE.COLUMN.LOCATION",
+          "path": "location",
+          "type": "string_array",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/vpcs/select?field=location",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "project",
+          "name": "PROVISIONING.DEPLOYMENT_TABLE.COLUMN.PROJECT",
+          "path": "project._id",
+          "type": "objectId_single_value",
+          "nameTranslate": true,
+          "filter_type": "select",
+          "filter_function": "eq",
+          "filter_options": {
+            "items": {
+              "verb": "get",
+              "service": "deployment",
+              "endpoint": "/web/vpcs/select?field=project",
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.SELECT_FILTER",
+            "state": null,
+            "singleDatePicker": null,
+            "isDisabled": null
+          },
+          "readFE": true
+        },
+        {
+          "key": "creationDate",
+          "name": "PROVISIONING.DEPLOYMENT_TABLE.COLUMN.DATE",
+          "path": "creationDate",
+          "type": "datetime",
+          "nameTranslate": true,
+          "filter_type": "calendar",
+          "filter_function": "between",
+          "filter_options": {
+            "items": {
+              "endPoint": null,
+              "data": []
+            },
+            "valueSelected": null,
+            "searchable": false,
+            "clearable": false,
+            "multiple": false,
+            "placeholder": "FILTER_TABLE.CALENDAR_PLACEHOLDER",
+            "state": "default",
+            "singleDatePicker": false,
+            "isDisabled": false
+          },
+          "readFE": true
+        }
+      ],
+      "search": {
+        "keys": [
+          "name"
+        ],
+        "name": "FILTER_TABLE.SEARCH_PLACEHOLDER_VPC"
+      },
+      "manageColumns": true,
+      "selectionType": "none"
+    },
+    "multipleActions": [
+      {
+        "name": "PROVISIONING.VPC_TABLE.MULTIPLE_ACTION.XLS",
+        "key": "export",
+        "endpoint": "/api/v1/user/deployments/typology/{typologyId}/export-deployments",
+        "service": "deployment",
+        "verb": "get",
+        "tame": null,
+        "disabled": false,
+        "opaPropertyName": null
+      }
+    ],
+    "excelOptions": {
+      "rows": [
+        {
+          "id": 1,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_VPC_FILTERED",
+          "nameTranslate": true,
+          "checked": false
+        },
+        {
+          "id": 2,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_VPC_SELECTED",
+          "nameTranslate": true,
+          "checked": false
+        },
+        {
+          "id": 3,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_VPC_ALL",
+          "nameTranslate": true,
+          "checked": true
+        }
+      ],
+      "colums": [
+        {
+          "id": 4,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_SHOW_COLUMNS",
+          "nameTranslate": true,
+          "checked": false
+        },
+        {
+          "id": 5,
+          "name": "FILTER_TABLE.EXPORT_DATA.RADIO_ALL_COLUMNS",
+          "nameTranslate": true,
+          "checked": true
+        }
+      ]
+    },
+    "columns": [
+      {
+        "label": "PROVISIONING.VPC_TABLE.COLUMN.NAME",
+        "flexGrow": 2,
+        "width": 100,
+        "frozenLeft": true,
+        "frozenRight": false,
+        "key": "name",
+        "refactorValue": null,
+        "sort": true,
+        "type": "link",
+        "show": {
+          "value": true,
+          "disabled": true
+        },
+        "tags": [
+          {
+            "name": "PROVISIONING.VPC_TABLE.COLUMN.DEFAULT",
+            "key": "properties.default",
+            "class": "bg-blue-gradient"
+          }
+        ],
+        "more": [],
+        "endPoint": "{id}",
+        "optionsType": {
+          "opaKey": "detail"
+        },
+        "sortFieldKey": "name"
+      },
+      {
+        "label": "PROVISIONING.VPC_TABLE.COLUMN.TAG",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "tag",
+        "refactorValue": false,
+        "sort": true,
+        "type": "arrayToString",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null,
+        "sortFieldKey": "tag"
+      },
+      {
+        "label": "PROVISIONING.VPC_TABLE.COLUMN.STATUS",
+        "flexGrow": 2,
+        "width": 200,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "state.name",
+        "refactorValue": null,
+        "sort": true,
+        "type": "state",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null,
+        "optionsType": {
+          "crowdinBase": "PROVISIONING_FILE.PROJECT.DETAIL.RESOURCES.TABLE.REFACTOR_VALUE",
+          "state": {
+            "skin": "state.badge",
+            "text": "state.name"
+          }
+        },
+        "sortFieldKey": "status"
+      },
+      {
+        "label": "PROVISIONING.VPC_TABLE.COLUMN.LOCATION",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "region.value",
+        "refactorValue": null,
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null,
+        "optionsType": {
+          "icon": "region.flag"
+        },
+        "sortFieldKey": "location"
+      },
+      {
+        "label": "PROVISIONING.VPC_TABLE.COLUMN.PROJECT_NAME",
+        "flexGrow": 2,
+        "width": 100,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "project.name",
+        "refactorValue": null,
+        "sort": true,
+        "type": "default",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null,
+        "sortFieldKey": "project.name"
+      },
+      {
+        "label": "PROVISIONING.VPC_TABLE.COLUMN.DATE",
+        "flexGrow": 2,
+        "width": 150,
+        "frozenLeft": false,
+        "frozenRight": false,
+        "key": "creationDate",
+        "refactorValue": null,
+        "sort": true,
+        "type": "date",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [],
+        "endPoint": null,
+        "sortFieldKey": "creationDate"
+      },
+      {
+        "label": null,
+        "flexGrow": 1,
+        "width": 100,
+        "frozenLeft": false,
+        "frozenRight": true,
+        "key": "",
+        "refactorValue": null,
+        "sort": false,
+        "type": "more",
+        "show": {
+          "value": true,
+          "disabled": false
+        },
+        "tags": [],
+        "more": [
+          {},
+          {}
+        ],
+        "endPoint": null
+      }
+    ],
+    "actions": [
+      {
+        "name": "PROVISIONING.VPC_TABLE.MORE_ACTION.MANAGE",
+        "key": "detail",
+        "opaPropertyName": null
+      },
+      {
+        "name": "PROVISIONING.VPC_TABLE.MORE_ACTION.DELETE",
+        "key": "delete",
+        "endpoint": "{uri}",
+        "service": "resource",
+        "verb": "delete",
+        "opaPropertyName": null,
+        "alias": null,
+        "icon": null,
+        "toast": {
+          "button": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.ACTION_MESSAGES.GHOST_BUTTON",
+          "message": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.ACTION_MESSAGES.DELETE.MESSAGE"
+        }
+      }
+    ],
+    "emptyTemplate": {
+      "titles": [
+        {
+          "label": "PROVISIONING_FILE.PROVISIONING.EMPTY_TEMPLATE_TABLE.TITLE.VPC.ROW_1",
+          "classCustom": "fw-bold"
+        },
+        {
+          "label": "PROVISIONING_FILE.PROVISIONING.EMPTY_TEMPLATE_TABLE.TITLE.VPC.ROW_2"
+        },
+        {
+          "label": "PROVISIONING_FILE.PROVISIONING.EMPTY_TEMPLATE_TABLE.TITLE.VPC.ROW_3"
+        }
+      ],
+      "buttons": [
+        {
+          "id": "create",
+          "label": "PROVISIONING_FILE.PROVISIONING.EMPTY_TEMPLATE_TABLE.BUTTON.VPC",
+          "opaKey": "create"
+        }
+      ],
+      "icon": "web"
+    },
+    "modal": {
+      "deleteAction": {
+        "button": [
+          {
+            "label": "PROVISIONING.MANAGE.NETWORKING.VPC.DETAIL.MODAL.DELETE.BUTTON_DELETE",
+            "skin": "danger"
+          },
+          {
+            "label": "PROVISIONING.MANAGE.NETWORKING.VPC.DETAIL.MODAL.DELETE.BUTTON_CANCEL",
+            "skin": "primary"
+          }
+        ],
+        "title": "PROVISIONING.MANAGE.NETWORKING.VPC.DETAIL.MODAL.DELETE.TITLE",
+        "keyword": true,
+        "widget": [
+          {
+            "layout": "paragraph",
+            "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.DETAIL.MODAL.DELETE.PARAGRAPH",
+            "listStyle": "dots",
+            "list": "{{ rowSelected.name }}"
+          }
+        ],
+        "widgetBottom": [
+          {
+            "layout": "conditional",
+            "if": "{{ rowSelected.showDeleteSelect }}",
+            "then": [
+              {
+                "layout": "form",
+                "elements": [
+                  {
+                    "paragraph": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.DETAIL.MODAL.DELETE.DEFAULT_CHANGE_DESCRIPTION",
+                    "input": {
+                      "key": "newDefaultVpc",
+                      "type": "select",
+                      "required": true,
+                      "placeholder": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.DETAIL.MODAL.DELETE.DEFAULT_CHANGE_PLACEHOLDER",
+                      "datasource": "{{rowSelected.availableVpcs}}",
+                      "model": {
+                        "value": "{{[[uri]]}}",
+                        "label": "{{[[name]]}}"
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "deleteMultipleAction": {
+        "button": [
+          {
+            "label": "PROVISIONING.MANAGE.NETWORKING.VPC.MODAL.MULTIPLE_DELETE.BUTTON_DELETE",
+            "skin": "danger"
+          },
+          {
+            "label": "PROVISIONING.MANAGE.NETWORKING.VPC.MODAL.MULTIPLE_DELETE.BUTTON_CANCEL",
+            "skin": "primary"
+          }
+        ],
+        "title": "PROVISIONING.MANAGE.NETWORKING.VPC.MODAL.MULTIPLE_DELETE.TITLE",
+        "keyword": true,
+        "widget": [
+          {
+            "layout": "paragraph",
+            "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPC.MODAL.MULTIPLE_DELETE.PARAGRAPH",
+            "listStyle": "dots",
+            "list": "{{ rowSelected }}",
+            "filterData": "name"
+          }
+        ]
+      }
+    }
+  }

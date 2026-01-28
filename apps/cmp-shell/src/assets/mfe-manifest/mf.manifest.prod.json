@@ -1,0 +1,74 @@
+{
+  "cmpProvisioning": {
+    "remoteEntry": "http://localhost:4201/remoteEntry.js",
+    "remoteName": "provisioning",
+    "exposedModule": "./Module",
+    "displayName": "Provisioning",
+    "routePath": "provisioning",
+    "ngModuleName": "ProvisioningModule",
+    "resourceFileNames": [
+      "container",
+      "networking",
+      "security",
+      "storage",
+      "computing",
+      "database",
+      "server",
+      "bareMetalNetwork",
+      "smartStorage",
+      "folder",
+      "mci",
+      "schedule",
+      "backup",
+      "privateCloud"
+    ]
+  },
+  "cmpDashboard": {
+    "remoteEntry": "http://localhost:4202/remoteEntry.js",
+    "remoteName": "dashboard",
+    "exposedModule": "./Module",
+    "displayName": "Dashboard",
+    "routePath": "dashboard",
+    "ngModuleName": "DashboardModule"
+  },
+  "cmpMonitoring": {
+    "remoteEntry": "http://localhost:4203/remoteEntry.js",
+    "remoteName": "monitoring",
+    "exposedModule": "./Module",
+    "displayName": "Monitoring",
+    "routePath": "monitoring",
+    "ngModuleName": "MonitoringModule"
+  },
+  "cmpBilling": {
+    "remoteEntry": "http://localhost:4204/remoteEntry.js",
+    "remoteName": "billing",
+    "exposedModule": "./Module",
+    "displayName": "Billing",
+    "routePath": "billing",
+    "ngModuleName": "BillingModule"
+  },
+  "cmpAuditing": {
+    "remoteEntry": "http://localhost:4206/remoteEntry.js",
+    "remoteName": "auditing",
+    "exposedModule": "./Module",
+    "displayName": "Auditing",
+    "routePath": "auditing",
+    "ngModuleName": "AuditingModule"
+  },
+  "cmpObservability": {
+    "remoteEntry": "http://localhost:4208/remoteEntry.js",
+    "remoteName": "observability",
+    "exposedModule": "./Module",
+    "displayName": "Observability",
+    "routePath": "observability",
+    "ngModuleName": "ObservabilityModule"
+  },
+  "cmpApikeys": {
+    "remoteEntry": "http://localhost:4209/remoteEntry.js",
+    "remoteName": "apikeys",
+    "exposedModule": "./Module",
+    "displayName": "Apikeys",
+    "routePath": "apikeys",
+    "ngModuleName": "ApikeysModule"
+  }
+}

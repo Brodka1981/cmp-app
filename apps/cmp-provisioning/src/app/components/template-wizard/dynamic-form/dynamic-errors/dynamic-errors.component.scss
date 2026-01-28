@@ -1,0 +1,6 @@
+:host {
+  &.invalid-feedback {
+    color: rgba(var(--tkn-color-global-foreground-danger));
+    font-weight: var(--tkn-typo-weight-regular);
+  }
+}

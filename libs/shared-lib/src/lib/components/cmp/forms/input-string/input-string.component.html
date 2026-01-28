@@ -1,0 +1,28 @@
+<cmp-input-wrap
+  [header]="showLabel ? (localizeLabel ? (label | transloco) : label) : ''"
+  [errorMessage]="errors | translocoError"
+  [footer]="footer"
+  [state]="state">
+  <aru-input-field
+    class="mb-2"
+    [inputValue]="value"
+    [minLength]="minLength"
+    [maxLength]="maxLength"
+    [passwordType]="passwordType"
+    [placeholder]="
+      placeHolder
+        ? localizePlaceHolder
+          ? (placeHolder | transloco)
+          : placeHolder
+        : ''
+    "
+    [state]="beValidating || isDisabled ? 'default' : state"
+    [textarea]="multiline"
+    [type]="type"
+    (inputValueChange)="setValue($event)"
+    [size]="size"
+    [isDisabled]="isDisabled"
+    (input)="markAsPendingOnDigit()"
+    (blur)="onblur()">
+  </aru-input-field>
+</cmp-input-wrap>

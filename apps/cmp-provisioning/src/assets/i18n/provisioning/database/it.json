@@ -1,0 +1,1217 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "MANAGE": {
+        "DATABASE": {
+          "DBAAS": {
+            "METADATA": {
+              "TITLE": "Database as a Service",
+              "BTN": "Crea DBaaS"
+            },
+            "SPEC": {
+              "TITLE": "Crea il tuo DBaaS",
+              "TITLE_ON_EDIT": "Modifica DBaas",
+              "SECTION": {
+                "DBAAS_INFORMATION": {
+                  "TITLE": "Informazioni",
+                  "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per il tuo DBaaS.",
+                  "FORM_FIELDS": {
+                    "DBAAS_NAME": {
+                      "LABEL": "Nome DBaaS",
+                      "PLACEHOLDER": "Nome DBaaS",
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                      }
+                    },
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    },
+                    "PROJECT": {
+                      "LABEL": "Progetto di destinazione",
+                      "PLACEHOLDER": "Progetto di destinazione",
+                      "FILL_INFO": "Seleziona il progetto a cui assegnare questo DBaaS. Se non effettuerai una scelta, il DBaaS verrà assegnato al progetto di default."
+                    }
+                  }
+                },
+                "POSITION": {
+                  "TITLE": "Posizione",
+                  "INFO_MESSAGE": "Una volta scelta, la posizione del DBaaS non potrà essere modificata.",
+                  "DESCRIPTION": "Seleziona la region su cui attivare il tuo DBaaS.",
+                  "DATA_CENTER": {
+                    "LABEL": "Zone",
+                    "PARAGRAPH": "Seleziona la zona di attivazione del tuo DBaaS all'interno della region."
+                  }
+                },
+                "CONFIGURATION": {
+                  "TITLE": "Engine",
+                  "DESCRIPTION": "Seleziona l'Engine e la versione"
+                },
+                "FLAVOR": {
+                  "TITLE": "Taglia",
+                  "DESCRIPTION": "Scegli la taglia più adatta alle tue esigenze.",
+                  "FORM_FIELDS": {
+                    "FLAVOR": {
+                      "CARD": {
+                        "FROM_TO": "a partire da",
+                        "HOUR": "{{value}}/ora"
+                      }
+                    },
+                    "INSTANCE": {
+                      "CPU": "{{value}} CPU Virtuale",
+                      "RAM": "{{value}} GB di RAM"
+                    }
+                  }
+                },
+                "STORAGE": {
+                  "TITLE": "Storage",
+                  "DESCRIPTION": "Scegli la quantità di storage desiderata",
+                  "LIMIT_RANGE": {
+                    "LABEL": "Seleziona quantità storage",
+                    "FILL_INFO": "Puoi inserire un limite di storage a partire da un valore minimo di {{min}}.",
+                    "PLACEHOLDER": "Inserisci limite di storage",
+                    "ERRORS_MESSAGE": {
+                      "RANGE": "Il valore inserito non è ammesso.",
+                      "REQUIRED": "Il campo è obbligatorio."
+                    },
+                    "SUMMARY_LABEL": "{{value}} GB"
+                  },
+                  "COST_PER_GB": {
+                    "TITLE": "Consumo orario",
+                    "PARAGRAPH": "{{formattedValue}}/ora"
+                  },
+                  "AUTOSCALING": {
+                    "TOGGLE": "Crea regola Autoscaling",
+                    "DESCRIPTION": "Imposta le soglie oltre le quali lo spazio del database si espanderà in automatico",
+                    "AVAILABLESPACE": "Spazio residuo",
+                    "AVAILABLESPACEINFO": "Inserisci un valore compreso tra 1 GB e la quantità di storage indicata sopra",
+                    "STEPSIZE": "Unità di incremento",
+                    "STEPSIZEINFO": "Inserisci un valore compreso tra 1 GB e 10 GB",
+                    "WARNING": "Se lo spazio si esaurisce, il database potrebbe non funzionare più né essere recuperabile",
+                    "BACKEND_MESSAGES": {
+                      "AUTOSCALINGAVAILABLESPACENOTVALID": "Il valore deve essere inferiore alla dimensione dello storage.",
+                      "AUTOSCALINGSTEPSIZENOTVALID": "Il valore deve essere massimo di 100 GB."
+                    }
+                  }
+                },
+                "NETWORKING": {
+                  "TITLE": "Networking",
+                  "PRESET": {
+                    "TITLE_VPC": "Virtual Private Cloud",
+                    "SHOW_DETAILS": "Mostra dettagli",
+                    "ACTIVE": {
+                      "LABEL": "Configurazione automatica attiva",
+                      "VPC": {
+                        "LABEL": "Nome VPC Network",
+                        "PLACEHOLDER": "Nome VPC Network",
+                        "FILL_INFO": "Nome automatico, potrai modificarlo in seguito alla creazione."
+                      },
+                      "SUBNET": {
+                        "LABEL": "Nome Subnet",
+                        "PLACEHOLDER": "Nome Subnet",
+                        "FILL_INFO": "Nome automatico, potrai modificarlo in seguito alla creazione."
+                      },
+                      "SG": {
+                        "LABEL": "Nome Security Group",
+                        "PLACEHOLDER": "Nome Security Group",
+                        "FILL_INFO": "Nome automatico, potrai modificarlo in seguito alla creazione."
+                      },
+                      "REFACTOR_VALUE": {
+                        "DHCP": {
+                          "TRUE": "Attivo",
+                          "FALSE": "Non attivo"
+                        }
+                      }
+                    },
+                    "NOT_ACTIVE": {
+                      "LABEL": "Configurazione automatica non attiva"
+                    },
+                    "HIDDEN": {
+                      "VPC": {
+                        "LABEL": "Nome VPC Network",
+                        "PLACEHOLDER": "Nome VPC Network",
+                        "FILL_INFO": "Nome generato automaticamente. Puoi modificarlo in seguito alla creazione."
+                      },
+                      "SUBNET": {
+                        "LABEL": "Nome Subnet",
+                        "PLACEHOLDER": "Nome Subnet",
+                        "FILL_INFO": "Nome generato automaticamente. Puoi modificarlo in seguito alla creazione."
+                      },
+                      "SG": {
+                        "LABEL": "Nome Security Group",
+                        "PLACEHOLDER": "Nome Security Group",
+                        "FILL_INFO": "Nome generato automaticamente. Puoi modificarlo in seguito alla creazione."
+                      }
+                    },
+                    "VPC": {
+                      "FILL_INFO": "Puoi selezionare qui uno dei VPC Network creati in precedenza."
+                    },
+                    "SUBNET": {
+                      "FILL_INFO": "Puoi selezionare qui una delle Subnet con DHCP attivo create in precedenza"
+                    },
+                    "SG": {
+                      "FILL_INFO": "Puoi selezionare qui uno dei Security Group creati in precedenza"
+                    }
+                  },
+                  "ATTRIBUTES": {
+                    "FORM_FIELDS": {
+                      "CIDR": {
+                        "NODE": {
+                          "RETE": {
+                            "ERRORS_MESSAGE": {
+                              "REQUIRED": "Il campo è obbligatorio."
+                            }
+                          },
+                          "HOST": {
+                            "ERRORS_MESSAGE": {
+                              "REQUIRED": "Il campo è obbligatorio."
+                            }
+                          }
+                        },
+                        "NAME": {
+                          "ERRORS_MESSAGE": {
+                            "REQUIRED": "Il campo è obbligatorio.",
+                            "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                            "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                            "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                          }
+                        }
+                      },
+                      "VPC": {
+                        "TITLE": "VPC Network"
+                      },
+                      "SUBNET": {
+                        "TITLE": "Subnet"
+                      },
+                      "SG": {
+                        "TITLE": "Security Group",
+                        "FORM_FIELDS": {
+                          "NAME": {
+                            "LABEL": "Nome Security Group",
+                            "PLACEHOLDER": "Nome Security Group",
+                            "FILL_INFO": "Puoi selezionare qui uno dei Security Group creati in precedenza"
+                          }
+                        }
+                      },
+                      "ELASTIC_IP": {
+                        "TITLE": "Aggiungi Elastic IP",
+                        "OPTIONS": {
+                          "ACTIVE": {
+                            "TITLE": "Attivo",
+                            "CHOICES": {
+                              "BUY_IP": {
+                                "TITLE": "Acquista nuovo Elastic IP"
+                              },
+                              "SELECT_IP": {
+                                "TITLE": "Seleziona Elastic IP",
+                                "PLACEHOLDER": "Seleziona IP",
+                                "FILL_INFO": "Puoi selezionare qui uno degli IP creati in precedenza."
+                              }
+                            }
+                          },
+                          "NOT_ACTIVE": {
+                            "TITLE": "Non attivo"
+                          }
+                        }
+                      },
+                      "VPCPRESET": {
+                        "OPTIONS": {
+                          "ACTIVE": {
+                            "TITLE": "Configurazione automatica attiva"
+                          },
+                          "NOT_ACTIVE": {
+                            "TITLE": "Configurazione automatica non attiva"
+                          }
+                        },
+                        "TITLE": "VPC Preset"
+                      }
+                    }
+                  },
+                  "FORM_FIELDS": {
+                    "SG": {
+                      "FILL_INFO": "Puoi selezionare qui uno dei Security Group creati in precedenza"
+                    }
+                  },
+                  "BOX_INFO": {
+                    "TITLE": "Virtual Private Cloud Network",
+                    "ROW_2": "Il servizio VPC Network non ha costo.",
+                    "ROW_1": "VPC Network ti permette di connettere il tuo DBaaS ad altre macchine virtuali o ad altri servizi gestiti tramite una rete privata, configurabile con Subnet e Security Group."
+                  },
+                  "MESSAGE": {
+                    "TITLE": "Se non hai alcun VPC Network creato in precedenza saremo noi a generarlo per te in automatico, comprensivo di Subnet e Security Group. Se invece hai già a disposizione dei VPC Network, con la configurazione automatica attiva sarà utilizzato quello di default, mentre con la configurazione automatica non attiva potrai selezionarne uno a tua scelta."
+                  }
+                },
+                "PRICING_PLAN": {
+                  "TITLE": "Frequenza di tariffazione",
+                  "PRICE": {
+                    "HOUR": "{{value}}/ora",
+                    "MONTH": "{{value}}/mese"
+                  },
+                  "RATE": {
+                    "HOUR": "Tariffazione oraria",
+                    "MONTH": "Mensile",
+                    "MONTHLY_PROJECTION": "( {{value}}/mese )"
+                  }
+                }
+              },
+              "MODALS_DBAAS": {
+                "CANCEL": {
+                  "TITLE": "Annulla la creazione del DBaaS",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla creazione"
+                  }
+                },
+                "CANCEL_EDIT": {
+                  "TITLE": "Confermi di annullare la modifica al DBaaS?",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Conferma"
+                  }
+                }
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione del DBaaS {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La creazione del DBaaS {{name}} non è stata presa in carico correttamente.",
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "DUPLICATE": {
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica al DBaaS {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La modifica al DBaaS {{name}} non è stata presa in carico correttamente."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione del DBaaS {{name}} è stata presa in carico correttamente.",
+                "ERROR": "L'eliminazione del DBaaS {{name}} non è stata presa in carico correttamente."
+              }
+            },
+            "DETAIL": {
+              "TITLE": "DBaaS",
+              "INFO_LIST_LABELS": {
+                "STATE": "Stato",
+                "ID": "ID",
+                "TAG": "Tag",
+                "POSITION": "Posizione",
+                "PROJECT": "Progetto",
+                "CREATION_DATE": "Data di creazione",
+                "ENGINE": "Engine",
+                "ZONE": "Zona",
+                "VERSION": "Versione",
+                "FLAVOR": "Taglia",
+                "IP_PRIVATE": "IP Privato"
+              },
+              "COSTS": "Costo DBaaS",
+              "PRICING_LABEL": "Tariffazione",
+              "PRICING_MONTH": "Mensile",
+              "PRICING_HOUR": "Oraria",
+              "PRICING_LINK_LABEL": "Modifica tariffazione",
+              "MESSAGE_DESCRIPTION": "Il servizio DBaaS non ha costo.",
+              "ACTIONS": {
+                "TITLE": "Azioni DBaaS",
+                "BTN_LABEL": {
+                  "DELETE": "Elimina",
+                  "EDIT": "Modifica",
+                  "MANAGE": "Gestisci"
+                }
+              },
+              "TABS": {
+                "FLAVOR": {
+                  "TITLE": "Taglia"
+                },
+                "STORAGE": {
+                  "TITLE": "Storage",
+                  "STORAGE_TABLE": {
+                    "COLUMNS": {
+                      "AVAILABLESPACE": "Spazio residuo (GB)",
+                      "STEPSIZE": "Unità di incremento (GB)",
+                      "STATUS": "Stato"
+                    },
+                    "ACTIONS": {
+                      "ACTIVATE": "Attiva",
+                      "DEACTIVATE": "Disattiva",
+                      "MODALS": {
+                        "ACTIVATE": {
+                          "TITLE": "Autoscaling",
+                          "MESSAGE1": "Attiva regola",
+                          "BUTTONOK": "Attiva regola",
+                          "BUTTONCANCEL": "Annulla",
+                          "CAPTCHAKEY": "ATTIVA"
+                        },
+                        "DEACTIVATE": {
+                          "BUTTONCANCEL": "Annulla",
+                          "BUTTONOK": "Disattiva regola",
+                          "MESSAGE1": "Disattiva regola",
+                          "TITLE": "Autoscaling",
+                          "CAPTCHAKEY": "DISATTIVA"
+                        },
+                        "AUTOSCALING": {
+                          "TITLE": "Crea regola",
+                          "TITLE_ON_EDIT": "Modifica regola",
+                          "UPDATE": {
+                            "MESSAGE1": "Gestisci la configurazione della regola.",
+                            "CONFIRM": "La modifica della regola è stata presa in carico correttamente",
+                            "DISMISS": {
+                              "TITLE": "Confermi di annullare la modifica della regola?",
+                              "CONFIRMBUTTON": "Conferma",
+                              "MESSAGE1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili."
+                            }
+                          },
+                          "CREATE": {
+                            "MESSAGE1": "Imposta le soglie per adattare automaticamente lo spazio del database in base al carico",
+                            "CONFIRM": "La creazione della regola è stata presa in carico correttamente",
+                            "DISMISS": {
+                              "TITLE": "Confermi di annullare la creazione della regola?",
+                              "CONFIRMBUTTON": "Conferma",
+                              "MESSAGE1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili."
+                            }
+                          },
+                          "BUTTONOK_ON_EDIT": "Conferma",
+                          "BUTTONCANCEL": "Annulla",
+                          "BUTTONOK": "Conferma"
+                        }
+                      },
+                      "UPDATE": "Modifica"
+                    },
+                    "EMPTYTABLEROW1": "Nessuna regola configurata"
+                  }
+                },
+                "USER_DATABASE": {
+                  "TITLE": "Utenti e database"
+                },
+                "BACKUP": {
+                  "TITLE": "Backup"
+                },
+                "ACTIVITY": {
+                  "TITLE": "Registro attività"
+                },
+                "NETWORKING": {
+                  "TITLE": "Networking"
+                }
+              },
+              "FLAVOR": {
+                "BADGE": "LA TUA TAGLIA",
+                "CPU": "CPU",
+                "RAM": "RAM",
+                "COSTS": "Costo"
+              },
+              "STORAGE": {
+                "TITLE": "Storage",
+                "LIMIT": "Dimensione",
+                "AUTOSCALINGTITLE": "Autoscaling",
+                "AUTOSCALINGCREATE": "Crea regola"
+              },
+              "USER_DATABASE": {
+                "USER": {
+                  "TITLE": "Utenti",
+                  "ADD_USER": "Crea utente",
+                  "DBAAS_USER_TABLE": {
+                    "COLUMN": {
+                      "NAME": "Username",
+                      "DATE": "Data di creazione",
+                      "DATABASE": "Database"
+                    },
+                    "MORE_ACTION": {
+                      "MANAGE": "Gestisci",
+                      "DELETE": "Elimina",
+                      "MANAGE_PASSWORD": "Imposta password"
+                    },
+                    "MULTIPLE_ACTION": {},
+                    "ACTION_MESSAGES": {
+                      "DELETE": {
+                        "MESSAGE": "L'eliminazione dell'utente {{name}} è stata presa in carico correttamente.",
+                        "GHOST_BUTTON": ""
+                      }
+                    },
+                    "MODAL": {
+                      "DELETE": {
+                        "TITLE": "Elimina utente",
+                        "PARAGRAPH": "Il seguente utente verrà eliminato dal database: ",
+                        "PARAGRAPH_INFO": "Prima di poter eliminare l'utente {{username}} è necessario scollegarlo dai database",
+                        "KEYWORD": "ELIMINA",
+                        "BUTTON_DELETE": "Conferma",
+                        "BUTTON_CANCEL": "Annulla"
+                      }
+                    }
+                  },
+                  "DETAIL": {
+                    "TITLE": "Utenti",
+                    "INFO_LIST_LABELS": {
+                      "CREATION_DATE": "Data di creazione"
+                    },
+                    "PRICING_LABEL": "Tariffazione",
+                    "PRICING_MONTH": "Mensile",
+                    "PRICING_HOUR": "Oraria",
+                    "ACTIONS": {
+                      "TITLE": "Azioni utente",
+                      "SET_PASSWORD": "Imposta password",
+                      "DELETE": "Elimina"
+                    },
+                    "TABS": {
+                      "DATABASE": {
+                        "TITLE": "Database",
+                        "USER_TABLE": {
+                          "COLUMNS": {
+                            "NAME": "Nome database",
+                            "DATE": "Data di creazione",
+                            "GRANT": "Grant"
+                          },
+                          "MORE_ACTION": {
+                            "EDIT_GRANTS": "Modifica"
+                          }
+                        },
+                        "EMPTY_TEMPLATE_TABLE": {
+                          "ROW_1": "Nessun database associato",
+                          "ROW_2": "Richiedi la creazione di un nuovo database nel tuo ambiente DBaaS."
+                        },
+                        "MORE_ACTION": {
+                          "DELETE": "Elimina"
+                        },
+                        "ACTION_MESSAGES": {
+                          "DELETE": {
+                            "MESSAGE": "L'eliminazione del database {{name}} è avvenuta correttamente.",
+                            "GHOST_BUTTON": ""
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "DATABASE": {
+                  "TITLE": "Database",
+                  "ADD_USER": "Crea database",
+                  "DBAAS_DATABASE_TABLE": {
+                    "COLUMN": {
+                      "NAME": "Nome database",
+                      "DATE": "Data di creazione",
+                      "USER": "Utenti"
+                    },
+                    "MORE_ACTION": {
+                      "MANAGE": "Gestisci",
+                      "DELETE": "Elimina",
+                      "ADD_USER": "Collega utente",
+                      "EDIT_USER": "Modifica utente",
+                      "DISCONNECT_USER": "Scollega utente",
+                      "CREATE_BACKUP": "Crea backup"
+                    },
+                    "MULTIPLE_ACTION": {},
+                    "ACTION_MESSAGES": {
+                      "DELETE": {
+                        "MESSAGE": "L'eliminazione del database {{name}} è avvenuta correttamente.",
+                        "GHOST_BUTTON": ""
+                      }
+                    },
+                    "MODAL": {
+                      "DELETE": {
+                        "TITLE": "Elimina database",
+                        "PARAGRAPH": "Il seguente database verrà eliminato dal DBaaS:",
+                        "PARAGRAPH_INFO": "Prima di poter eliminare il database {{name}} è necessario scollegare gli utenti",
+                        "KEYWORD": "ELIMINA",
+                        "BUTTON_DELETE": "Conferma",
+                        "BUTTON_CANCEL": "Annulla"
+                      }
+                    }
+                  },
+                  "DETAIL": {
+                    "TITLE": "Database",
+                    "INFO_LIST_LABELS": {
+                      "CREATION_DATE": "Data di creazione"
+                    },
+                    "COSTS": "Costo database",
+                    "PRICING_LABEL": "Tariffazione",
+                    "PRICING_MONTH": "Mensile",
+                    "PRICING_HOUR": "Oraria",
+                    "ACTIONS": {
+                      "TITLE": "Azioni database",
+                      "ADD_USER": "Collega utente",
+                      "DELETE": "Elimina",
+                      "DISCONNECT_USER": "Scollega utente",
+                      "CREATE_BACKUP": "Crea backup"
+                    },
+                    "TABS": {
+                      "USER": {
+                        "TITLE": "Utenti",
+                        "USER_TABLE": {
+                          "COLUMNS": {
+                            "NAME": "Username",
+                            "DATE": "Data di creazione",
+                            "GRANT": "Grant"
+                          },
+                          "MORE_ACTION": {
+                            "EDIT_GRANTS": "Modifica",
+                            "SET_PASSWORD": "Imposta password"
+                          }
+                        },
+                        "EMPTY_TEMPLATE_TABLE": {
+                          "ROW_1": "Nessuna utenza associata",
+                          "ROW_2": "Scegli username e password e richiedi la creazione di un nuovo utente."
+                        },
+                        "MORE_ACTION": {
+                          "DELETE": "Elimina"
+                        },
+                        "ACTION_MESSAGES": {
+                          "DELETE": {
+                            "MESSAGE": "L'eliminazione dell'utente {{name}} è stata presa in carico correttamente.",
+                            "GHOST_BUTTON": ""
+                          }
+                        }
+                      },
+                      "BACKUP": {
+                        "TITLE": "Backup",
+                        "HEADER": {
+                          "TITLE": "Backup automatico"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "MODAL": {
+                "DELETE": {
+                  "TITLE": "Elimina DBaaS",
+                  "PARAGRAPH": "Il seguente DBaaS sarà eliminato definitivamente insieme a tutti i relativi backup",
+                  "KEYWORD": "ELIMINA",
+                  "BUTTON_DELETE": "Conferma",
+                  "BUTTON_CANCEL": "Annulla"
+                }
+              },
+              "BACKUP": {
+                "TITLE": "Backup",
+                "DESCRIPTION": "Vai ai database per visualizzare i backup automatici. ",
+                "BACKUP_TABLE": {
+                  "COLUMN": {
+                    "DEPLOYMENT_NAME": "Nome backup",
+                    "DBAAS": "DBaaS",
+                    "DATABASE": "Database",
+                    "STATUS": "Stato",
+                    "TAG": "Tag",
+                    "PROJECT": "Progetto",
+                    "STORAGE_LIMIT": "Dimensione",
+                    "DATE": "Data di creazione",
+                    "TARIFF_PLAN": "Frequenza di tariffazione"
+                  },
+                  "MORE_ACTION": {
+                    "DELETE": "Elimina",
+                    "DOWNLOAD": "Download",
+                    "RESTORE": "Ripristina"
+                  },
+                  "EMPTY_TEMPLATE_TABLE": {
+                    "BUTTON": {
+                      "BACKUP": "Crea Backup"
+                    },
+                    "TITLE": {
+                      "BACKUP": {
+                        "ROW_1": "Crea un backup",
+                        "ROW_2": "Imposta un nuovo backup da prevedere su uno dei tuoi database."
+                      },
+                      "BACKUP_AUTO": {
+                        "ROW_1": "Nessun backup trovato",
+                        "ROW_2": "I backup vengono impostati in automatico ogni giorno per 7 giorni. Il primo partirà stanotte."
+                      }
+                    }
+                  },
+                  "ACTION_MESSAGES": {
+                    "PENDING": {
+                      "MESSAGE": "La creazione del Backup {{name}} è stata presa in carico correttamente.",
+                      "ERROR": "La creazione del Backup {{name}} non è stata presa in carico correttamente.",
+                      "GHOST_BUTTON": "Vai al dettaglio"
+                    },
+                    "DUPLICATE": {
+                      "GHOST_BUTTON": "Vai al dettaglio"
+                    },
+                    "EDIT": {
+                      "MESSAGE": "La modifica al Backup {{name}} è stata presa in carico correttamente.",
+                      "ERROR": "La modifica al Backup {{name}} non è stata presa in carico correttamente."
+                    },
+                    "DELETE": {
+                      "MESSAGE": "L'eliminazione del Backup {{name}} è stata presa in carico correttamente.",
+                      "ERROR": "L'eliminazione del Backup {{name}} non è stata presa in carico correttamente."
+                    }
+                  },
+                  "MODAL": {
+                    "DELETE": {
+                      "TITLE": "Elimina Backup",
+                      "PARAGRAPH": "Il seguente Backup verrà eliminato, l'operazione non sarà reversibile.",
+                      "ELEMENT": "{{elementName}}",
+                      "CONFIRM_ELIMINATION": "Digita la parola chiave per confermare:",
+                      "KEYWORD": "ELIMINA",
+                      "BUTTON_DELETE": "Conferma",
+                      "BUTTON_CANCEL": "Annulla"
+                    },
+                    "RESTORE": {
+                      "TITLE": "Ripristina Backup",
+                      "PARAGRAPH": "Il DBaaS tornerà alle condizioni della data di creazione: ",
+                      "ELEMENT": "{{elementName}}",
+                      "CONFIRM_ELIMINATION": "Digita la parola chiave per confermare:",
+                      "KEYWORD": "RIPRISTINA",
+                      "BUTTON_DELETE": "Conferma",
+                      "BUTTON_CANCEL": "Annulla"
+                    }
+                  }
+                }
+              },
+              "NETWORKING": {
+                "VPC_TABLE": {
+                  "COLUMN": {
+                    "DEPLOYMENT_NAME": "Nome VPC Network",
+                    "TAG": "Tag",
+                    "PROJECT": "Progetto",
+                    "DATE": "Data di creazione"
+                  },
+                  "EMPTY_TEMPLATE_TABLE": {
+                    "TITLE": {
+                      "ROW_1": "Non hai nessun VPC Network"
+                    }
+                  }
+                },
+                "SUBNET_TABLE": {
+                  "COLUMN": {
+                    "NAME": "Nome subnet",
+                    "TAG": "Tag",
+                    "RANGE_IP": "Range IP",
+                    "CONFIGURATION": "Configurazione",
+                    "GATEWAY": "Gateway",
+                    "DHCP": "DHCP",
+                    "RANGE_START_END": "Range start",
+                    "ROUTES": "Route",
+                    "DNS": "DNS",
+                    "PROJECT": "Progetto",
+                    "DATE": "Data di creazione"
+                  },
+                  "EMPTY_TEMPLATE_TABLE": {
+                    "TITLE": {
+                      "ROW_1": "Non hai nessuna Subnet"
+                    }
+                  }
+                },
+                "SECURITY_GROUP_TABLE": {
+                  "COLUMN": {
+                    "NAME": "Nome Security Group",
+                    "TAG": "Tag",
+                    "PROJECT": "Progetto",
+                    "DATE": "Data di creazione"
+                  },
+                  "EMPTY_TEMPLATE_TABLE": {
+                    "TITLE": {
+                      "ROW_1": "Non hai nessun Security Group"
+                    }
+                  }
+                },
+                "ELASTIC_IP_TABLE": {
+                  "COLUMN": {
+                    "NAME": "Nome IP",
+                    "IP_ADDRESS": "Indirizzo IP",
+                    "TAG": "Tag",
+                    "PROJECT": "Progetto",
+                    "TARIFF_PLAN": "Frequenza di tariffazione",
+                    "DATE": "Data di creazione"
+                  },
+                  "EMPTY_TEMPLATE_TABLE": {
+                    "TITLE": {
+                      "ROW_1": "Non hai nessun Elastic IP"
+                    }
+                  },
+                  "HEADER": {
+                    "BUTTONS": {
+                      "CREATE_IP": "Acquista IP",
+                      "SELECT_IP": "Collega IP"
+                    }
+                  },
+                  "MODAL": {
+                    "SELECT_IP": {
+                      "TITLE": "Collega IP",
+                      "DESCRIPTION": "Seleziona l'indirizzo IP da collegare a questo DBaaS.",
+                      "PARAGRAPH": "Seleziona Elastic IP",
+                      "PLACEHOLDER": "Elastic IP",
+                      "BUTTON_DELETE": "Conferma",
+                      "BUTTON_CANCEL": "Annulla"
+                    },
+                    "DISCONNECT_IP": {
+                      "TITLE": "Scollega IP",
+                      "PARAGRAPH": "L'indirizzo IP sarà scollegato.",
+                      "BUTTON_DELETE": "Scollega",
+                      "BUTTON_CANCEL": "Annulla",
+                      "MESSAGE_SUCCESS": "IP scollegato",
+                      "CAPTCHAKEY": "SCOLLEGA ELASTIC IP"
+                    }
+                  },
+                  "MORE_ACTION": {
+                    "DISCONNECT": "Scollega IP"
+                  },
+                  "ACTION_MESSAGES": {
+                    "DISCONNECT": {
+                      "MESSAGE": "La modifica al DBaaS {{name}} è stata presa in carico correttamente."
+                    }
+                  }
+                }
+              }
+            },
+            "MODAL": {
+              "DELETE": {
+                "TITLE": "Elimina DBaaS",
+                "PARAGRAPH": "Il seguente DBaaS sarà eliminato definitivamente insieme a tutti i relativi backup",
+                "ELEMENT": "{{elementName}}",
+                "DISCLAIMER": "Questa operazione non è reversibile.",
+                "CONFIRM_ELIMINATION": "Digita la parola chiave per confermare:",
+                "KEYWORD": "ELIMINA",
+                "PLACEHOLDER_CONFIRM_ELIMINATION": "Inserisci testo",
+                "BUTTON_DELETE": "Conferma",
+                "BUTTON_CANCEL": "Annulla"
+              },
+              "MULTIPLE_DELETE": {
+                "DISCLAIMER": "Questa operazione non è reversibile.",
+                "BUTTON_DELETE": "Conferma"
+              }
+            },
+            "MODAL_ADD_USER": {
+              "TITLE": "Crea utente",
+              "TITLE_ON_EDIT": "Imposta password",
+              "DESCRIPTION": "Imposta una nuova password per il seguente utente: {{name}}",
+              "BTN_CONFIRM": "Conferma",
+              "BTN_CONFIRM_ON_EDIT": "Conferma",
+              "BTN_CANCEL": "Annulla",
+              "CANCEL_CREATE": {
+                "TITLE": "Annulla creazione utente",
+                "BTN_CONFIRM": "Annulla creazione",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili"
+              },
+              "FORM_FIELDS": {
+                "USERNAME": {
+                  "LABEL": "Username",
+                  "PLACEHOLDER": "Inserisci nome",
+                  "FILL_INFO": "** Puoi inserire da ..."
+                },
+                "PASSWORD": {
+                  "LABEL": "Password",
+                  "PLACEHOLDER": "Inserisci password",
+                  "FILL_INFO": "Puoi inserire da 8 a 20 caratteri, utilizza almeno un numero, una lettera maiuscola, una minuscola e un carattere speciale. Lo spazio non è consentito."
+                },
+                "CONFIRM_PASSWORD": {
+                  "LABEL": "Ripeti password",
+                  "PLACEHOLDER": "Ripeti password"
+                }
+              },
+              "MESSAGE": {
+                "INFO_MESSAGE": "** Lorem ipsum ...",
+                "BUTTONS_INFO": "Scopri di più"
+              },
+              "ACTION_MESSAGES": {
+                "PENDING": {
+                  "MESSAGE": "La creazione dell'utente {{name}} è stata presa in carico correttamente.",
+                  "ERROR_MESSAGE": "La creazione dell'utente {{name}} non è stata presa in carico correttamente.",
+                  "GHOST_BUTTON": "Vai al dettaglio"
+                },
+                "EDIT": {
+                  "MESSAGE": "La richiesta di impostazione della password è stata presa in carico correttamente.",
+                  "ERROR": "La richiesta di impostazione della password non è stata presa in carico correttamente."
+                }
+              }
+            },
+            "MODAL_ADD_DATABASE": {
+              "TITLE": "Crea database",
+              "PARAGRAPH": "Imposta un nuovo database nel DBaaS:",
+              "BTN_CONFIRM": "Conferma",
+              "BTN_CANCEL": "Annulla",
+              "CANCEL_CREATE": {
+                "TITLE": "Annulla creazione database",
+                "BTN_CONFIRM": "Annulla creazione",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili"
+              },
+              "FORM_FIELDS": {
+                "USERNAME": {
+                  "LABEL": "Nome database",
+                  "PLACEHOLDER": "Inserisci nome database",
+                  "FILL_INFO": "Per motivi di sicurezza non inserire dati personali."
+                }
+              },
+              "MESSAGE": {
+                "INFO_MESSAGE": "** Lorem ipsum ...",
+                "BUTTONS_INFO": "Scopri di più"
+              },
+              "ACTION_MESSAGES": {
+                "PENDING": {
+                  "MESSAGE": "La creazione del database {{name}} è stata presa in carico correttamente.",
+                  "ERROR_MESSAGE": "La creazione del database {{name}} non è stata presa in carico correttamente.",
+                  "GHOST_BUTTON": "Vai al dettaglio"
+                }
+              }
+            },
+            "MODAL_CONNECT_USER": {
+              "TITLE": "Collega utente",
+              "DESCRIPTION": "Collega un nuovo utente.",
+              "BTN_CONFIRM": "Conferma",
+              "BTN_CANCEL": "Annulla",
+              "CANCEL_CREATE": {
+                "TITLE": "Collega utente",
+                "BTN_CONFIRM": "Annulla ",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili"
+              },
+              "FORM_FIELDS": {
+                "NAME_DATABASE": "Nome database",
+                "NAME_DATABASE_VALUE": "{{name}}",
+                "USER": {
+                  "LABEL": "Seleziona utente",
+                  "PLACEHOLDER": "Seleziona"
+                },
+                "PERMISSIONS": {
+                  "LABEL": "Seleziona permessi",
+                  "PLACEHOLDER": "Seleziona"
+                }
+              },
+              "ACTION_MESSAGES": {
+                "PENDING": {
+                  "MESSAGE": "Il collegamento utente {{name}} è stato preso in carico correttamente.",
+                  "ERROR": "Il collegamento utente {{name}} non è stato preso in carico correttamente.",
+                  "GHOST_BUTTON": ""
+                },
+                "EDIT": {
+                  "MESSAGE": "Il collegamento utente {{name}} è stato preso in carico correttamente.",
+                  "ERROR": "Il collegamento utente {{name}} non è stato preso in carico correttamente."
+                }
+              }
+            },
+            "MODAL_DISCONNECT_USER": {
+              "TITLE": "Scollega utente",
+              "DESCRIPTION": "Scollega utente",
+              "BTN_CONFIRM": "Conferma",
+              "BTN_CANCEL": "Annulla",
+              "CANCEL_CREATE": {
+                "TITLE": "Scollega utente",
+                "BTN_CONFIRM": "Annulla",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili"
+              },
+              "FORM_FIELDS": {
+                "NAME_DATABASE": "Nome database",
+                "NAME_DATABASE_VALUE": "{{name}}",
+                "USER": {
+                  "LABEL": "Seleziona utente",
+                  "PLACEHOLDER": "Seleziona"
+                }
+              },
+              "ACTION_MESSAGES": {
+                "PENDING": {
+                  "MESSAGE": "Lo scollegamento dell'utente {{name}} è stato preso in carico correttamente.",
+                  "ERROR": "Lo scollegamento dell'utente {{name}} non è stato preso in carico correttamente.",
+                  "GHOST_BUTTON": ""
+                },
+                "EDIT": {
+                  "MESSAGE": "Lo scollegamento dell'utente {{name}} è stato preso in carico correttamente.",
+                  "ERROR": "Lo scollegamento dell'utente {{name}} non è stato preso in carico correttamente."
+                }
+              }
+            },
+            "MODAL_GRANTS_USER": {
+              "TITLE_ON_EDIT": "Modifica utente",
+              "BTN_CONFIRM_ON_EDIT": "Conferma",
+              "BTN_CANCEL": "Annulla",
+              "CANCEL_CREATE": {
+                "TITLE": "Annulla modifica utente",
+                "BTN_CONFIRM": "Annulla modifica",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili"
+              },
+              "FORM_FIELDS": {
+                "NAME_DATABASE": "Nome database",
+                "NAME_DATABASE_VALUE": "{{name}}",
+                "USER": {
+                  "LABEL": "Seleziona utente",
+                  "PLACEHOLDER": "Seleziona"
+                },
+                "PERMISSIONS": {
+                  "LABEL": "Seleziona permessi",
+                  "PLACEHOLDER": "Seleziona"
+                }
+              },
+              "ACTION_MESSAGES": {
+                "PENDING": {
+                  "MESSAGE": "La modifica all'utente {{name}} è stata presa in carico correttamente.",
+                  "ERROR": "La modifica all'utente {{name}} non è stata presa in carico correttamente.",
+                  "GHOST_BUTTON": ""
+                },
+                "EDIT": {
+                  "MESSAGE": "La modifica all'utente {{name}} è stata presa in carico correttamente.",
+                  "ERROR": "La modifica all'utente {{name}} non è stata presa in carico correttamente."
+                }
+              }
+            }
+          },
+          "BACKUP": {
+            "METADATA": {
+              "TITLE": "Backup",
+              "BTN": "Crea Backup"
+            },
+            "SPEC": {
+              "TITLE": "Crea Backup",
+              "TITLE_ON_EDIT": "Modifica Backup",
+              "SECTION": {
+                "ENGINE": {
+                  "TITLE": "Engine",
+                  "DESCRIPTION": "Seleziona l'Engine."
+                },
+                "DBAAS": {
+                  "TITLE": "Scelta DBaaS",
+                  "DESCRIPTION": "Scegli il DBaaS associato al tuo backup.",
+                  "FORM_FIELDS": {
+                    "DBAAS": {
+                      "LABEL": "DBaaS"
+                    }
+                  }
+                },
+                "DATABASE": {
+                  "TITLE": "Scelta database",
+                  "DESCRIPTION": "Scegli il database associato al tuo backup.",
+                  "FORM_FIELDS": {
+                    "DATABASE": {
+                      "LABEL": "Database"
+                    }
+                  }
+                },
+                "INFO": {
+                  "TITLE": "Informazioni",
+                  "DESCRIPTION": "Scegli tag e progetto di destinazione per il tuo Backup.",
+                  "FORM_FIELDS": {
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    },
+                    "PROJECTS": {
+                      "LABEL": "Progetto di destinazione"
+                    }
+                  }
+                },
+                "PRICING_PLAN": {
+                  "TITLE": "Frequenza di tariffazione",
+                  "PRICE": {
+                    "HOUR": "{{value}}/ora/GB",
+                    "MONTH": "{{value}}/mese/GB"
+                  },
+                  "RATE": {
+                    "HOUR": "Tariffazione oraria",
+                    "MONTH": "Mensile",
+                    "MONTHLY_PROJECTION": "( {{value}}/mese/GB )"
+                  }
+                }
+              },
+              "MODALS_BACKUP": {
+                "CANCEL": {
+                  "TITLE": "Annulla la creazione del Backup",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla creazione"
+                  }
+                },
+                "CANCEL_EDIT": {
+                  "TITLE": "Annulla la modifica al Backup",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla modifica"
+                  }
+                }
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione del Backup {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La creazione del Backup {{name}} non è stata presa in carico correttamente.",
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "DUPLICATE": {
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica al Backup {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La modifica al Backup {{name}} non è stata presa in carico correttamente."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione del Backup {{name}} è stata presa in carico correttamente.",
+                "ERROR": "L'eliminazione del Backup {{name}} non è stata presa in carico correttamente."
+              }
+            }
+          }
+        }
+      },
+      "DBAAS_TABLE": {
+        "COLUMN": {
+          "DEPLOYMENT_NAME": "Nome DBaaS",
+          "DATE": "Data di creazione",
+          "TAG": "Tag",
+          "STATUS": "Stato",
+          "LOCATION": "Posizione",
+          "VERSION": "Versione",
+          "PROJECT": "Progetto",
+          "ENGINE": "Engine",
+          "ZONE": "Zona",
+          "FLAVOR": "Taglia",
+          "STORAGE_LIMIT": "Storage",
+          "TARIFF_PLAN": "Frequenza di tariffazione",
+          "IP_PRIVATE": "IP Privato",
+          "TOOLTIP": {
+            "STATUS": {
+              "DISABLED": {
+                "SPAMMING": "Sospetto spam",
+                "NOCREDIT": "Credito insufficiente"
+              },
+              "INDISABLING": {
+                "SPAMMING": "Sospetto spam",
+                "NOCREDIT": "Credito insufficiente"
+              }
+            }
+          }
+        },
+        "MORE_ACTION": {
+          "MANAGE": "Gestisci",
+          "DELETE": "Elimina"
+        },
+        "MULTIPLE_ACTION": {},
+        "REFACTOR_VALUE": {
+          "ENGINE": {
+            "ENGINE_MYSQL": "MySQL"
+          }
+        }
+      },
+      "EMPTY_TEMPLATE_TABLE": {
+        "BUTTON": {
+          "DBAAS": "Crea DBaaS"
+        },
+        "TITLE": {
+          "DBAAS": {
+            "ROW_1": "Crea un Database as a Service.",
+            "ROW_2": "Database as a Service è un servizio PaaS che mette a tua disposizione un database o un'istanza dedicata per gestire dati sul cloud, senza doverti preoccupare della maggior parte delle attività di amministrazione dell'infrastruttura, quali provisioning di hardware, configurazione dell'engine, aggiornamenti e backup."
+          },
+          "DBAAS_USER": {
+            "ROW_1": "Crea un utente",
+            "ROW_2": "Scegli username e password e richiedi la creazione di un nuovo utente."
+          },
+          "DBAAS_DATABASE": {
+            "ROW_1": "Crea un database",
+            "ROW_2": "Richiedi la creazione di un nuovo database nel tuo ambiente DBaaS."
+          }
+        }
+      },
+      "BACKUP_TABLE": {
+        "COLUMN": {
+          "DEPLOYMENT_NAME": "Nome Backup",
+          "DBAAS": "DBaaS",
+          "DATABASE": "Database",
+          "STATUS": "Stato",
+          "TAG": "Tag",
+          "PROJECT": "Progetto",
+          "STORAGE_LIMIT": "Dimensione",
+          "DATE": "Data di creazione"
+        },
+        "MORE_ACTION": {
+          "MANAGE": "Gestisci",
+          "DELETE": "Elimina",
+          "DOWNLOAD": "Download",
+          "RESTORE": "Ripristina"
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+          "BUTTON": {
+            "BACKUP": "Crea Backup"
+          },
+          "TITLE": {
+            "BACKUP": {
+              "ROW_1": "Crea Backup",
+              "ROW_2": "Configura backup in modalità on-demand per i tuoi database e sfrutta una gestione più flessibile dello spazio in base alle tue esigenze."
+            }
+          }
+        },
+        "ACTION_MESSAGES": {
+          "PENDING": {
+            "MESSAGE": "La creazione del Backup {{name}} è stata presa in carico correttamente.",
+            "ERROR": "La creazione del Backup {{name}} non è stata presa in carico correttamente.",
+            "GHOST_BUTTON": "Vai al dettaglio"
+          },
+          "DUPLICATE": {
+            "GHOST_BUTTON": "Vai al dettaglio"
+          },
+          "EDIT": {
+            "MESSAGE": "La modifica al Backup {{name}} è stata presa in carico correttamente.",
+            "ERROR": "La modifica al Backup {{name}} non è stata presa in carico correttamente."
+          },
+          "DELETE": {
+            "MESSAGE": "L'eliminazione del Backup {{name}} è stata presa in carico correttamente.",
+            "ERROR": "L'eliminazione del Backup {{name}} non è stata presa in carico correttamente."
+          },
+          "RESTORE": {
+            "MESSAGE": "Il ripristino del backup {{name}} è stato preso in carico correttamente.",
+            "ERROR": "Il ripristino del Backup {{name}} non è stata presa in carico correttamente."
+          }
+        },
+        "MODAL": {
+          "DELETE": {
+            "TITLE": "Elimina Backup",
+            "PARAGRAPH": "Il seguente Backup verrà eliminato, l'operazione non sarà reversibile.",
+            "ELEMENT": "{{elementName}}",
+            "CONFIRM_ELIMINATION": "Digita la parola chiave per confermare:",
+            "KEYWORD": "ELIMINA",
+            "BUTTON_DELETE": "Conferma",
+            "BUTTON_CANCEL": "Annulla"
+          },
+          "RESTORE": {
+            "TITLE": "Ripristina Backup",
+            "PARAGRAPH": "Il DBaaS tornerà alle condizioni della data di creazione: ",
+            "ELEMENT": "{{elementName}}",
+            "CONFIRM_ELIMINATION": "Digita la parola chiave per confermare:",
+            "KEYWORD": "RIPRISTINA",
+            "BUTTON_DELETE": "Conferma",
+            "BUTTON_CANCEL": "Annulla"
+          }
+        }
+      }
+    },
+    "SHARED": {
+      "BACKEND_ERROR_MESSAGES": {
+        "DBAAS": {
+          "TAG": {
+            "MISSING_REQUIRED_CHARS": "Il tag che hai inserito deve contenere almeno una lettera.",
+            "PATTERN": "Il tag del DBaaS contiene un carattere non ammesso.",
+            "DUPLICATE_TAG": "Hai già inserito un tag con lo stesso nome per questo DBaaS.",
+            "MINLENGTH": "Il tag del DBaaS può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il tag del DBaaS può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "Hai inserito un numero di tag non consentito."
+          },
+          "DATABASE": {
+            "NAME": {
+              "NOT_VALID": "Nome database non valido."
+            }
+          }
+        },
+        "DBAASBACKUP": {
+          "TAG": {
+            "MISSING_REQUIRED_CHARS": "** Il tag che hai inserito deve contenere almeno una lettera.",
+            "PATTERN": "** Il tag del Backup contiene un carattere non ammesso.",
+            "DUPLICATE_TAG": "** Hai già inserito un tag con lo stesso nome per questo Backup.",
+            "MINLENGTH": "** Il tag del Backup può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il tag del Backup può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "** Hai inserito un numero di tag non consentito."
+          }
+        }
+
+      }
+    }
+  }
+}

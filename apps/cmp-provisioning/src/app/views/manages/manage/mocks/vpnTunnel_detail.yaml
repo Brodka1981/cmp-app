@@ -1,0 +1,482 @@
+kind: Template_DeploymentDetail_VPN
+metadata:
+  version: v1
+spec:
+  banners:
+    - layout: message
+      type: warning
+      description: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.BANNERS.INFO.SECURITY_GROUP
+      buttons:
+        - text: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.SPEC.BANNERS.INFO.BUTTONS.INFO
+          kind: ghost
+          href: "{{KB_SgInfoVpn}}"
+  details:
+    icon: cloud-vpn
+    name: "{{ deployment.name }}"
+    elements:
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.INFO_LIST_LABELS.STATE
+        type: state
+        value: "{{ deployment.state.name }}"
+        badge: "{{ deployment.state.badge }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.INFO_LIST_LABELS.ID
+        type: id
+        value: "{{ deployment.deploymentId }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.INFO_LIST_LABELS.TAG
+        type: tag
+        value: "{{ deployment.tag }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.INFO_LIST_LABELS.PROJECT
+        type: text
+        value: "{{ deployment.project.name }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.INFO_LIST_LABELS.SUBNET
+        type: text
+        value: "{{ deployment.subnet }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.INFO_LIST_LABELS.ELASTIC_IP
+        type: text
+        value: "{{ deployment.elasticIp }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.INFO_LIST_LABELS.PEER_CLIENT_PUBLIC_IP
+        type: text
+        value: "{{ deployment.peerClientPublicIp }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.INFO_LIST_LABELS.VPN_ROUTE_NUMBER
+        type: text
+        value: "{{ deployment.route.routeNumber }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.INFO_LIST_LABELS.CREATION_DATE
+        type: date
+        value: "{{ deployment.creationDate }}"
+      - layout: conditional
+        if: "{{ deployment.route.actives }}"
+        then:
+          - layout: message
+            description: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.INFO_LIST_LABELS.MESSAGES.VPN_ROUTE_ACTIVE.PARAGRAPH
+            type: info
+            direction: horizontal
+    costList:
+      labelCost: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.COSTS
+      valueCost: "{{deployment.totalPrice}}"
+      currency: EUR
+      labelPricing: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.PRICING_LABEL
+      valuePricing: "{{ deployment.pricing }}"
+    costSection:
+      - layout: message
+        description: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.COST_MESSAGE.MESSAGE_DESCRIPTION
+        type: info
+        direction: horizontal
+    actions:
+      sectionTitle: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.ACTIONS.TITLE
+      btn:
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.ACTIONS.BTN_LABEL.EDIT
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAjVBMVEUAAAAAVaoAgL8AZswAgKokbbYAcaocccYSbbYRd7sPeMMUgMQVc70Ucr4Tc74TdL0UdL0Uc7wTdL4TcrwTdLwUc7wUdL4Tc7wVdL0Udb0UdLwTdLwVdL0Udb0UdL0Uc70UdL0UdLwVdL0UdL0UdL4Udb0UdL0UdL0UdL0UdL0UdL0UdL0UdL0UdL3///872ZX7AAAALXRSTlMAAwQFBgcJCQ4PERpJTmpscHN5hpGZnJ2ur7C4ubzIyczO09be4+vu9Pj5+v4uVz44AAAAAWJLR0QuVNMQhwAAAGZJREFUGNNjYCAesIirCSDz2WR05HUFkeQVdUUZZTWY4XwpHRVtYS1pGJ9ZUoefQ1lXiQuJz8CjqcqNylfgwsFnENPhY+DVkuOE8Zm0RFD4DKy6EkLIfAZGdV1daU5kR7NzceDzIwBY4ghZvrJGCQAAAABJRU5ErkJggg==
+          action:
+            type: edit
+            deploymentParentId: "{{ deployment.uri }}"
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.ACTIONS.BTN_LABEL.DELETE
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAmFJREFUWEftVztsE0EQfbOXpKGABgpokEIBTWKqSICDS3QESEtSBEQBHaSPhCPRJ3RQINJAWpOEE6WxAYmKhAYKkGiggAIoaHB2h7k9O/HZ91krkSwkn2Sdbmfmzdt365k5Qp8v6nN+/H8EeLp0CFqPJyrneVtUqf7qRVVnBWziv/qxaDadmYBRwYh33ZWIOwH/3DKIbjvtjvk+Ba/uuPg6EbC7b+ifO4CMl4nghPOtdXped8JOdeJLpZPQ2wdB6hiUOQVD95rgn6FwI5GAwSNZH7U2xQsw6gPYfIU39JvWqx+TYhIJcC9yu+gc+qS8lmQCU8UtMMZcsZ38CO9po97170lTYEZkXgLTkQicfwA0LLv4I/dP2Qn5hBzWA+LTkN9h60v4DsPzcjCfdsamn4GpybIkvBsB0CJt1MqdwewXr1lzUF/psjnER9xSLs4BYH/yJogfRALRLQpqD9uh8uJbvs4EJOCJKLLaVOQqjJkVZSKFmBehVNwOzOYp2JMCkpAlYfQamMM7xQjIasyuFO03gfAs7O44Ohvpz0qFRDPPUK8KDAgMFBgo0GcFtH4r1S6whcgYX2rARKwOMMftnjexr3UgbEZ8+exRWzzWXn/ji8Vw5Fpq1vR5mYCWY/Y9N6N4gmeSoGsYlYa0YAkFtda0tNOPhGBFHq60E2xvVvnNyD9TAHnvdhFl2gVvJoF0r5HEtk3PrE9T8CYxNnNwlF2sCPicW9IUr5wJOZuA/RbYLjuP450cJDlGhspZ3whOozNfKB3HsC7I4FFwUoPkVTW8TXpR/ZLn70QgD2Qv9r4T+Afx5bUwhmrE6gAAAABJRU5ErkJggg==
+          action:
+            verb: delete
+            service: resource
+            url: "{{ deployment.uri }}"
+            type: delete
+            deploymentParentId: "{{ deployment.parentId }}"
+            modal:
+              title: >-
+                PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.MODAL.DELETE.TITLE
+              widget:
+                - layout: paragraph
+                  description: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.MODAL.DELETE.PARAGRAPH
+                  listStyle: dots
+                  list: "{{ deployment.name }}"
+                - layout: conditional
+                  if: "{{ deployment.route.routeNumber }}"
+                  then:
+                    - layout: message
+                      type: warning
+                      description: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.MODAL.DELETE.BANNER.MESSAGE
+                      direction: vertical
+              button:
+                - label: PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.MODAL.DELETE.BUTTON_DELETE
+                  skin: danger
+                - label: PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.MODAL.DELETE.BUTTON_CANCEL
+                  skin: primary
+              keyword: true
+              #captchaKey: // inserire label dedicata?
+            messages: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.ACTION_MESSAGES.DELETE.MESSAGE
+            param:
+              name: "{{ name }}"
+    widget:
+      - layout: tabs
+        tabData:
+          - tabKey: vpn_details
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.TITLE
+            widget:
+              - layout: header
+                actions:
+                  - label: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.ACTIONS.BTN_LABEL.EDIT
+                    skin: primary
+                    contentStart:
+                      symbol: edit
+                    action:
+                      type: edit
+                      # scrollTo:
+                      #   fragment: elasticIp
+                      typologyId: vpnTunnel
+                      deploymentParentId: "{{ deployment.deploymentId }}"
+              - layout: column
+                hasBackground: true
+                border: true
+                width: 1
+                columns:
+                  - widgets:
+                      # IKE GROUP
+                      - layout: text
+                        labels:
+                          - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.IKE_GROUP.TITLE
+                            weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.IKE_GROUP.KEY_EXCHANGE.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.keyExchange.name }}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.IKE_GROUP.LIFETIME.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.ike.lifetime }}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.IKE_GROUP.ENCRYPTION.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.ike.encryption.name}}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.IKE_GROUP.HASH.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.ike.hash.name }}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.IKE_GROUP.DH_GROUP.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.ike.dhGroup.name }}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.IKE_GROUP.DPD_ACTION.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.ike.dpdAction.name }}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.IKE_GROUP.DPD_INTERVAL.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.ike.dpdInterval }}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.IKE_GROUP.DPD_TIMEOUT.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.ike.dpdTimeout }}"
+                                    weight: bold
+                      - layout: divider
+                      # PSK GROUP
+                      - layout: text
+                        labels:
+                          - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.AUTHENTICATION.TITLE
+                            weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.AUTHENTICATION.PSKID_ARUBA.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.psk.idAruba }}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.AUTHENTICATION.PSKID_CUSTOMER.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.psk.idCustomer }}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.AUTHENTICATION.PSKSECRET.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "*************"
+                                    weight: bold
+                      - layout: divider
+                      # ESP GROUP
+                      - layout: text
+                        labels:
+                          - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.ESP_GROUP.TITLE
+                            weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.ESP_GROUP.LIFETIME.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.esp.lifetime }}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.ESP_GROUP.PFS.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.esp.pfs.name }}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.ESP_GROUP.ENCRYPTION.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.esp.encryption.name }}"
+                                    weight: bold
+                      - layout: column
+                        noPadding: true
+                        width: 2
+                        columns:
+                          - noPadding: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.VPN_DETAIL.ESP_GROUP.HASH.LABEL
+                                    noPaddingBottom: true
+                          - noPadding: true
+                            toRight: true
+                            widgets:
+                              - layout: text
+                                labels:
+                                  - text: "{{ deployment.esp.hash.name }}"
+                                    weight: bold
+                                    noPaddingBottom: true
+          - tabKey: route
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.TITLE
+            widget:
+              - layout: message
+                description: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.MESSAGE.DESCRIPTION
+                type: info
+                buttons:
+                  - text: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.BUTTONS.INFO
+                    kind: ghost
+                    href: "{{KB_VpnRoute}}"
+              - layout: header
+                actions:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPN_ROUTE.BUTTONS.CREATE
+                    skin: primary
+                    contentStart:
+                      symbol: add
+                    action:
+                      type: create
+                      alias: addRoute
+                      typologyId: vpnRoute
+                      deploymentParentId: "{{ deployment.deploymentId }}"
+              - layout: table
+                tableTemplateId: vpnRoute
+                parentId: "{{ deployment.deploymentId }}"
+                uri: "{{ deployment.uri }}"
+                vpcUri: "{{ deployment.vpcUri }}"
+          - tabKey: monitoring
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.MONITORING.TITLE
+            widget:
+              - layout: message
+                description: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.MONITORING.BANNERS.MAX_DAYS.PARAGRAPH
+                type: info
+                buttons:
+                  - text: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.MONITORING.BANNERS.MAX_DAYS.BUTTON.MORE_INFO
+                    id: minotoring-vpn-more-info
+                    href: "{{KB_vpnMonitoringInfo}}"
+                    kind: ghost
+              - layout: mfe
+                app: cmpObservability
+                module: Component
+                component: Observability
+                data:
+                  dataSection: "vpnTunnels"
+                  deploymentId: "{{ deployment.parentId }}"
+          - tabKey: vpn_activity_log
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.VPNTUNNEL.DETAIL.TABS.ACTIVITY_LOG.TITLE
+            widget:
+              - layout: mfe
+                app: cmpAuditing
+                module: Component
+                component: Auditing
+                data:
+                  dataSection: "VPNTunnel"
+                  deploymentId: "{{ deployment.deploymentId }}"

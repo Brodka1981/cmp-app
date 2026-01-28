@@ -1,0 +1,44 @@
+<ng-container *transloco="let t; read: 'OBSERVABILITY_FILE'">
+  <nav>
+    <div class="nav nav-tabs" id="nav-tab" role="tablist">
+      <button
+        class="nav-link active"
+        id="nav-resources-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#nav-resources"
+        type="button"
+        role="tab"
+        aria-controls="nav-resources"
+        aria-selected="true"
+        (click)="tabChange('resources')">
+        {{ t(fileName + '.TAB.RESOURCES') }}
+      </button>
+      <button
+        class="nav-link"
+        id="nav-alerts-tab"
+        data-bs-toggle="tab"
+        data-bs-target="#nav-alerts"
+        type="button"
+        role="tab"
+        aria-controls="nav-alerts"
+        aria-selected="false"
+        (click)="tabChange('alerts')">
+        {{ t(fileName + '.TAB.ALERTS') }}
+      </button>
+    </div>
+  </nav>
+
+  @if (tabSelected === 'resources') {
+    <aru-observability-manage-resources
+      [fileName]="fileName"
+      [observabilityTab]="tabSelected"
+      [dataSource]="dataSource"
+      [vpcSelected]="vpcSelected">
+    </aru-observability-manage-resources>
+  }
+  @if (tabSelected === 'alerts') {
+    <aru-observability-alerts
+      [tabSelected]="tabSelected"
+      [tmpResourceTypology]="tmpResourceTypology"></aru-observability-alerts>
+  }
+</ng-container>

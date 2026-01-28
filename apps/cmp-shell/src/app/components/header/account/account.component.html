@@ -1,0 +1,55 @@
+<ng-container *transloco="let t; read: 'SHELL_FILE'">
+  @if (this.user) {
+    <li class="aru-header__nav-item nav-item dropdown">
+      <a
+        tourAnchor="profile"
+        id="profile-login"
+        class="nav-link dropdown-toggle"
+        data-bs-toggle="dropdown"
+        href="#"
+        role="button"
+        aria-haspopup="true"
+        aria-expanded="false">
+        <div class="aru-icon me-1">
+          <aru-symbol-custom [symbol]="'user'"> </aru-symbol-custom>
+        </div>
+        <span class="aru-text">{{ user.userName.toUpperCase() }}</span>
+      </a>
+      <div class="dropdown-menu dropdown-menu-end py-0">
+        <div class="aru-header__container">
+          <div>
+            <aru-button-custom
+              [morningstar]="true"
+              [kind]="'ghost'"
+              [skin]="'secondary'"
+              [text]="t('HEADER.ACCOUNT.MENU.TECHNICAL_PANEL.TEXT')"
+              [subText]="t('HEADER.ACCOUNT.MENU.TECHNICAL_PANEL.SUB_TEXT')"
+              [subTextColor]="'neutral'"
+              [contentStart]="{symbol: 'transfer'}"
+              (handleClickSubmitEvent)="goToTechnicalPanel()">
+            </aru-button-custom>
+          </div>
+          <hr class="divider" />
+          <ng-container *ngTemplateOutlet="logoutBtn" />
+        </div>
+      </div>
+    </li>
+  } @else {
+    <li class="aru-header__nav-item nav-item dropdown">
+      <ng-container *ngTemplateOutlet="logoutBtn" />
+    </li>
+  }
+
+  <ng-template #logoutBtn>
+    <div>
+      <aru-button-custom
+        [morningstar]="true"
+        [kind]="'ghost'"
+        [skin]="'secondary'"
+        [text]="t('HEADER.ACCOUNT.MENU.LOGOUT')"
+        [contentStart]="{symbol: 'exit'}"
+        (handleClickSubmitEvent)="logout()">
+      </aru-button-custom>
+    </div>
+  </ng-template>
+</ng-container>

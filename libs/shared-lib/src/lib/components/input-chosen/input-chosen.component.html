@@ -1,0 +1,20 @@
+<ng-container>
+  <ng-container>
+    <div class="input-chosen">
+      <aru-input-chosen
+        [options]="options"
+        [chosenChoiceType]="choise"
+        [placeholder]="placeholder"
+        [isDisabled]="isDisabled"
+        [multiple]="multiple"
+        [selectAll]="!multiple ? false : selectAll"
+        [selectAllLabel]="selectAllLabel"
+        [state]="state"
+        [chosenFieldType]="chosenFieldType"
+        [clearInput]="clearInput"
+        [selected]="selected"
+        (aru-change)="emitchange($event)">
+      </aru-input-chosen>
+    </div>
+  </ng-container>
+</ng-container>

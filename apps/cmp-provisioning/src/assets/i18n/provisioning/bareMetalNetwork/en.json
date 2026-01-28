@@ -1,0 +1,1010 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "BAREMETAL": {
+        "ACCESS_ERROR": "An error occurred. Please try again later."
+      },
+      "SWITCH": {
+        "LIST": {
+          "EMPTY_TEMPLATE_TABLE": {
+            "ROW_1": "Configure new physical switch",
+            "ROW_2": "Add a physical switch to your servers to interconnect components of your infrastructure and manage all aspects of internal traffic.",
+            "BTN": "Add physical switch"
+          },
+          "TEMPLATE_TABLE": {
+            "COLUMN": {
+              "NAME": "Switch name",
+              "MODEL": "Model",
+              "FOLDER": "Folders",
+              "STATUS": "Status",
+              "DUE_DATE": "Expiry date"
+            },
+            "MORE_ACTION": {
+              "MANAGE": "Manage switch"
+            }
+          },
+          "CARDS": {
+            "TITLE": "You might like"
+          }
+        },
+        "ACTION_MESSAGES": {
+          "PENDING": {
+            "MESSAGE": "The name of switch {{name}} has been edited.",
+            "ERROR": "Switch {{name}} could not be edited.",
+            "GHOST_BUTTON": ""
+          },
+          "EDIT": {
+            "MESSAGE": "The name of switch {{name}} has been edited.",
+            "ERROR": "The name of switch {{name}} could not be changed."
+          },
+          "DELETE": {
+            "MESSAGE": "Switch {{name}} is in the process of being deleted.",
+            "ERROR": "Switch {{name}} could not be deleted."
+          }
+        },
+        "DETAIL": {
+          "TITLE": "SWITCH",
+          "INFO_LIST_LABELS": {
+            "STATE": "Status",
+            "ADMIN": "Admin",
+            "MODEL": "Model",
+            "FOLDER": "Folders",
+            "GUIDE": "See the guide"
+          },
+          "MANAGE_PAYMENT": "Manage payment",
+          "TOGGLE": {
+            "TRUE": "Automatic renewal enabled",
+            "FALSE": "Automatic renewal disabled",
+            "DESCRIPTION": "When the service expires, it will be automatically renewed for the period selected."
+          },
+          "COSTS": "Cost per month",
+          "EXPIRATION_DATE": "Expiry",
+          "PRICING_LABEL": "Price plan",
+          "PRICING_MONTH": "Monthly",
+          "PRICING_HOUR": "Hourly",
+          "PRICING_LINK_LABEL": "Change price plan",
+          "ACTIONS": {
+            "TITLE": "Actions",
+            "BTN_LABEL": {
+              "RENEW_NOW": "Renew now",
+              "EDIT_NAME": "Edit name"
+            }
+          },
+          "MODAL": {
+            "RENEW": {
+              "TITLE": "Enable automatic renewal",
+              "PARAGRAPH": "Choose the renewal frequency and payment method.",
+              "CONFIRM_BTN": "Renew",
+              "CANCEL_BTN": "Cancel",
+              "RENEWAL_DURATION_DESCRIPTION": "Renewal frequency",
+              "PAYMENT_METHOD_DESCRIPTION": "Payment method",
+              "SELECT_PLACEHOLDER": "Select",
+              "BANNER": {
+                "TITLE": "You are enabling automatic renewal.",
+                "DESCRIPTION": "You can change your payment method and billing frequency preferences at any time from the management tabs of each individual service."
+              },
+              "SUCCESS_MESSAGE": "Automatic renewal enabled"
+            },
+            "DISABLE_RENEW": {
+              "TITLE_DISABLE": "Disable automatic renewal",
+              "PARAGRAPH_DISABLE_1": "Do you want to disable automatic renewal?",
+              "TITLE": "Disable automatic renewal",
+              "PARAGRAPH_1": "Automatic renewal is enabled on this service and linked to the following payment method: <b>{{value}}</b>",
+              "TITLE_BANNER": "You are disabling automatic renewal.",
+              "INFO_BANNER": "The payment service provider returns tokens to Aruba containing the payment data in encrypted form, allowing credit card and PayPal transactions to be handled in complete security, as the tokens would be unusable by third parties. \n All communication between Aruba and the payment service providers takes place on an HTTPS encrypted channel.",
+              "PARAGRAPH_3": "<b>Do you want to disable automatic renewal?</b>",
+              "PARAGRAPH_4": "Please note that on the next renewal date, {{date}}, the service will NOT be renewed automatically.",
+              "CONFIRM_BUTTON": "Disable renewal",
+              "CANCEL_BUTTON": "Cancel",
+              "SUCCESS_MESSAGE": "Automatic renewal disabled",
+              "PARAGRAPH_2": "With automatic renewals of services, payments are made using the selected method. We remind you that, details of your credit card or PayPal account <b> are not saved </b> by Aruba, but rather by the payment service: <b>Banca Sella</b> (when using credit card) or <b> PayPal</b>.",
+              "PARAGRAPH_DISABLE_2": "After {{date}} the service will no longer be automatically renewed."
+            },
+            "CHANGE_NAME": {
+              "TITLE_ON_EDIT": "Edit switch name",
+              "PARAGRAPH": "Edit the name of your switch",
+              "PATTERN_INFO": "Enter a name containing at least 50 characters.",
+              "INPUT": {
+                "TITLE": "Switch name",
+                "PLACEHOLDER": "Switch name",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "This field is required.",
+                  "PATTERN": "Forbidden character entered. </br>The following special characters are permitted: .,;:?!@#$%^&*\\_~'()-/+",
+                  "STARTENDWITH": "The \"{{character}}\" symbol cannot be used at the beginning or end of the name.",
+                  "LOWERCASELETTER": "The name entered must contain at least one lower case letter.",
+                  "MINLENGTH": "Enter a name with at least {{minLength}} characters.",
+                  "ALREADY_EXIST": "The name you entered already exists. Please use a different one."
+                }
+              },
+              "BTN_CONFIRM_ON_EDIT": "Edit switch name",
+              "BTN_CANCEL": "Cancel",
+              "CANCEL_EDIT": {
+                "TITLE": "Cancel editing name",
+                "PARAGRAPHS_1": "Data entered will be deleted and can no longer be recovered.",
+                "BTN_CONFIRM": "Cancel changes"
+              }
+            }
+          },
+          "TABS": {
+            "MONITORING": {
+              "TITLE": "Activity log"
+            }
+          }
+        },
+        "LEGACY": {
+          "INPUT": {
+            "ERRORS_MESSAGE": {
+              "ERR_CLOUDDCS_SETCUSTOMNAME_INVALID_LENGTH": "Must contain between 4 and 50 characters",
+              "ERR_CLOUDDCS_SERVER_REBOOT_MANAGED": "A managed server cannot be restarted. Please contact support.",
+              "ERR_CLOUDDCS_SERVER_REBOOT_WEBMATRIX": "A webmatrix server cannot be restarted. Please contact support.",
+              "ERR_CLOUDDCS_SERVER_REBOOT_OFFLINE": "An offline server cannot be restarted. Please contact support",
+              "ERR_CLOUDDCS_SERVER_REBOOT_REBOOT_IN_PROGRESS": "Server restarting",
+              "ERR_CLOUDDCS_SERVER_REBOOT_SERVICE_EXPIRED": "An error has occurred",
+              "ERR_CLOUDDCS_INVALID_AUTORENEW_INPUT_DATA": "An error has occurred",
+              "VLD_PAYMENT_PUTAUTOMATICRENEWAL_EXPIRE_DATE_OUT_OF_RANGE": "An error occurred. Service about to expire",
+              "ERR_PAYMENT_PUTAUTOMATICRENEWAL_FAILED": "An error has occurred"
+            }
+          }
+        },
+        "VALIDATION_ERROR_MESSAGES": {
+          "PAYMENT_METHOD": {
+            "REQUIRED": "Payment method required."
+          },
+          "MONTHS": {
+            "REQUIRED": "Number of months is required.",
+            "PATTERN": "[[ MismatchCharacterResolver(e, The character {{character}} is not allowed., Characters {{characters}} are not allowed., </br>You can use lower case alphanumeric characters and the \"-\" symbol.) ]]"
+          }
+        },
+        "ASYNC_BE_ERROR_MESSAGES": {
+          "FRAUD_RISK": "An error has occurred",
+          "SDD_NOT_ALLOWED": "An error occurred. Forbidden payment method"
+        },
+        "SPEC": {
+          "TITLE": "Add physical switch"
+        }
+      },
+      "SWAAS": {
+        "LEGACY": {
+          "INPUT": {
+            "ERRORS_MESSAGE": {
+              "ERR_CLOUDDCS_SETCUSTOMNAME_INVALID_LENGTH": "Must contain between 4 and 50 characters",
+              "ERR_CLOUDDCS_SERVER_REBOOT_MANAGED": "A managed server cannot be restarted. Please contact support.",
+              "ERR_CLOUDDCS_SERVER_REBOOT_WEBMATRIX": "A webmatrix server cannot be restarted. Please contact support.",
+              "ERR_CLOUDDCS_SERVER_REBOOT_OFFLINE": "An offline server cannot be restarted. Please contact support.",
+              "ERR_CLOUDDCS_SERVER_REBOOT_REBOOT_IN_PROGRESS": "Server restarting",
+              "ERR_CLOUDDCS_SERVER_REBOOT_SERVICE_EXPIRED": "An error has occurred",
+              "ERR_CLOUDDCS_INVALID_AUTORENEW_INPUT_DATA": "An error has occurred",
+              "VLD_PAYMENT_PUTAUTOMATICRENEWAL_EXPIRE_DATE_OUT_OF_RANGE": "An error occurred. Service about to expire",
+              "ERR_PAYMENT_PUTAUTOMATICRENEWAL_FAILED": "An error has occurred",
+              "ERR_CLOUDDCS_SERVICE_INACTIVE": "Swaas not active or not found",
+              "ERR_CLOUDDCS_SWAAS_MAXAVAILABILITYREACHED": "Maximum availability reached",
+              "ERR_CLOUDDCS_SWAAS_FRIENDLYNAME_ALREADYUSED": "Name already in use",
+              "ERR_CLOUDDCS_SWAAS_AVAILABILITY_LT0": "No availability ",
+              "ERR_CLOUDDCS_INVALID_PARAMETERS": "Parameters not valid"
+            }
+          }
+        },
+        "DETAIL": {
+          "MODAL": {
+            "CHANGE_NAME": {
+              "INPUT": {
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "This field is required.",
+                  "PATTERN": "Forbidden character entered. </br>The following special characters are permitted: .,;:?!@#$%^&*\\_~'()-/+",
+                  "MAXLENGTH": "Enter a name containing a maximum of {{maxLength}} characters.",
+                  "MINLENGTH": "Enter a name with at least {{minLength}} characters.",
+                  "ERR_CLOUDDCS_SWAAS_MAXAVAILABILITYREACHED": "Maximum availability reached.",
+                  "ERR_CLOUDDCS_SWAAS_FRIENDLYNAME_ALREADYUSED": "Custom name already in use.",
+                  "ERR_CLOUDDCS_SWAAS_AVAILABILITY_LT0": "No availability or less than zero availability "
+                }
+              }
+            },
+            "CREATE_LINK": {
+              "INPUT": {
+                "ERRORS_MESSAGE": {
+                  "SERVICE_TO_CONNECT_ID_REQUIRED": "This field is required.",
+                  "SERVICE_TO_CONNECT_TYPOLOGY_REQUIRED": "Forbidden character entered. </br>The following special characters are permitted: .,;:?!@#$%^&*\\_~'()-/+",
+                  "SERVICE_TO_CONNECT_NOT_FOUND": "Enter a name containing a maximum of {{maxLength}} characters.",
+                  "SERVICE_TO_CONNECT_INVALID_REGION": "Enter a name with at least {{minLength}} characters."
+                }
+              }
+            }
+          }
+        }
+      },
+      "SWITCHAS": {
+        "SPEC": {
+          "TITLE": "Add Switch as a Service"
+        },
+        "LIST": {
+          "EMPTY_TEMPLATE_TABLE": {
+            "ROW_1": "Add new Switch as a Service",
+            "ROW_2": "Add a virtual switch to take advantage of a private network and maximize performance, flexibility, and cost control.",
+            "BTN": "Add Switch as a Service"
+          },
+          "TEMPLATE_TABLE": {
+            "COLUMN": {
+              "NAME": "Switch name",
+              "MODEL": "Model",
+              "FOLDER": "Folders",
+              "STATUS": "Status",
+              "PACKAGE": "Package",
+              "REPLY": "Replica",
+              "DUE_DATE": "Expiry date"
+            },
+            "REPLY": {
+              "TRUE": "Yes",
+              "FALSE": "No"
+            },
+            "MORE_ACTION": {
+              "MANAGE": "Manage switch"
+            }
+          }
+        },
+        "DETAIL": {
+          "TITLE": "SWITCH",
+          "GUIDE_BANNER": {
+            "TITLE": "Read the guide"
+          },
+          "MANAGE_PAYMENT": "Manage payment",
+          "INFO_LIST_LABELS": {
+            "STATE": "Status",
+            "ADMIN": "Admin",
+            "PACKAGE": "Package",
+            "MODEL": "Model",
+            "FOLDER": "Folders",
+            "GUIDE": "Read the guide"
+          },
+          "TOGGLE": {
+            "TRUE": "Automatic renewal enabled",
+            "FALSE": "Automatic renewal disabled",
+            "DESCRIPTION": "When the service expires, it will be automatically renewed for the period selected."
+          },
+          "COSTS": "Cost per month",
+          "EXPIRATION_DATE": "Expiry",
+          "PRICING_LABEL": "Price plan",
+          "PRICING_MONTH": "Monthly",
+          "PRICING_HOUR": "Hourly",
+          "PRICING_LINK_LABEL": "Change price plan",
+          "ACTIONS": {
+            "TITLE": "Switch as a service Actions",
+            "BTN_LABEL": {
+              "RENEW_NOW": "Renew now",
+              "UPGRADE": "Upgrade",
+              "EDIT_NAME": "Edit switch name",
+              "UPGRADE_RENEW": "Renew and upgrade now"
+            }
+          },
+          "MODAL": {
+            "CHANGE_NAME": {
+              "TITLE_ON_EDIT": "Edit switch name",
+              "PATTERN_INFO": "Enter a name containing at least 50 characters.",
+              "INPUT": {
+                "TITLE": "Switch name",
+                "PLACEHOLDER": "Switch name",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "This field is required.",
+                  "PATTERN": "Forbidden character entered. </br>The following special characters are permitted: .,;:?!@#$%^&*\\_~'()-/+",
+                  "STARTENDWITH": "The \"{{character}}\" symbol cannot be used at the beginning or end of the name.",
+                  "LOWERCASELETTER": "The name entered must contain at least one lower case letter.",
+                  "NOONLYSPACE": "The name must contain at least one character.",
+                  "MINLENGTH": "Enter a name with at least {{minLength}} characters.",
+                  "ALREADY_EXIST": "The name you entered already exists. Please use a different one."
+                }
+              },
+              "BTN_CONFIRM_ON_EDIT": "Edit switch name",
+              "BTN_CANCEL": "Cancel",
+              "CANCEL_EDIT": {
+                "TITLE": "Cancel editing name",
+                "PARAGRAPHS_1": "Data entered will be deleted and can no longer be recovered.",
+                "BTN_CONFIRM": "Cancel changes"
+              }
+            },
+            "DISABLE_RENEW": {
+              "TITLE_DISABLE": "Disable automatic renewal",
+              "PARAGRAPH_DISABLE_1": "Do you really want to disable automatic renewal?",
+              "PARAGRAPH_DISABLE_2": "When it expires on {{date}}, the service will not be automatically renewed.",
+              "TITLE": "Disable automatic renewal",
+              "PARAGRAPH_1": "Automatic renewal is enabled on this service and linked to the following payment method: <b>{{value}}</b>",
+              "PARAGRAPH_2": "With automatic renewals of services, payments are made using the selected method. We remind you that, details of your credit card or PayPal account <b> are not saved </b> by Aruba, but rather by the payment service: <b>Banca Sella</b> (when using credit card) or <b> PayPal</b>.",
+              "TITLE_BANNER": "You are disabling automatic renewal.",
+              "INFO_BANNER": "The payment service provider returns tokens to Aruba with the payment data in encrypted form, allowing credit card and PayPal transactions to be handled in complete security, as the tokens would be unusable by third parties. \n All communication between Aruba and the payment service providers takes place on an HTTPS encrypted channel.",
+              "PARAGRAPH_3": " <b>Do you really want to disable automatic renewal?</b>",
+              "PARAGRAPH_4": "Please note that on the next renewal date, {{date}}, the service will not be renewed automatically.",
+              "CONFIRM_BUTTON": "Disable renewal",
+              "CANCEL_BUTTON": "Cancel"
+            },
+            "UPGRADE_VS": {
+              "TITLE": "Upgrade",
+              "PARAGRAPH": "It is not possible to upgrade because you have reached the maximum number of available Virtual Switches."
+            },
+            "CANNOT_CREATE_VS": {
+              "TITLE": "You have reached the Virtual Switch limit",
+              "PARAGRAPH": "You have reached the Virtual Switch limit for your plan.\nYou cannot create more: to add new ones, you must first delete one or more existing Virtual Switches."
+            },
+            "CREATE_VS": {
+              "TITLE": "Create Virtual Switch",
+              "TITLE_ON_EDIT": "Edit Virtual Switch name",
+              "PARAGRAPH": "Create a Virtual Switch to connect your services.",
+              "PATTERN_INFO": "Enter a name containing at least 40 characters.",
+              "INPUT": {
+                "NAME": {
+                  "TITLE": "Virtual Switch name",
+                  "PLACEHOLDER": "Virtual Switch name",
+                  "PATTERN_INFO": "Enter a name containing at least 40 characters.",
+                  "ERRORS_MESSAGE": {
+                    "MINLENGTH": "Enter a name with at least {{minLength}} characters."
+                  }
+                },
+                "LOCATION": {
+                  "TITLE": "Location",
+                  "PLACEHOLDER": "Location"
+                }
+              },
+              "CONFIRM_BUTTON": "Create Virtual Switch",
+              "CONFIRM_BUTTON_ON_EDIT": "Edit Virtual Switch name",
+              "CANCEL_BUTTON": "Cancel",
+              "LIMIT_EXCEDEED": {
+                "TITLE": "Edit Virtual Switch size",
+                "PARAGRAPH": "You have reached the Virtual Switch limit for your plan; to increase the number, you need to upgrade it.",
+                "CONFIRM_BUTTON": "Edit size",
+                "CANCEL_BUTTON": "Cancel"
+              },
+              "ACTION_MESSAGES": {
+                "PENDING": {
+                  "MESSAGE": "Virtual switch {{name}} is in the process of being created.",
+                  "ERROR": "Creation request for Virtual switch {{name}} failed.",
+                  "GHOST_BUTTON": ""
+                },
+                "EDIT": {
+                  "MESSAGE": "The change to the virtual switch {{name}} was successful.",
+                  "ERROR": "The change to the virtual switch {{name}} was not successful."
+                }
+              }
+            }
+          },
+          "TAB": {
+            "INFO_TITLE": "General info",
+            "HEADER": {
+              "VIRTUALSWITCHES": {
+                "HEADER": "Virtual Switch",
+                "CREATE_BTN": "Create new Virtual Switch"
+              },
+              "CONNECTION": {
+                "HEADER": "Links",
+                "CREATE_BTN": "Create link"
+              }
+            },
+            "BANNER": "To interconnect your services, you need to create a Virtual Switch to associate with a link.",
+            "TABLE": {
+              "VIRTUALSWITCHES": {
+                "SEARCH_PLACEHOLDER": "Search by Virtual Switch name",
+                "COLUMN": {
+                  "ID": "VS ID",
+                  "NAME": "VS name",
+                  "LOCATION": "Location",
+                  "STATUS": "Status"
+                },
+                "MORE_ACTION": {
+                  "EDIT_NAME": "Edit name",
+                  "DELETE": "Delete Virtual Switch"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "ROW_1": "No Virtual Switches have been created.",
+                  "ROW_2": "Virtual Switches you can activate: {{maxAvailability}} of {{maxAvailability}}. Create a Virtual Switch to connect your services.",
+                  "BTN": "Create new Virtual Switch"
+                },
+                "MODALS": {
+                  "CREATE": {
+                    "TITLE": "Create Virtual Switch",
+                    "TITLE_ON_EDIT": "Create Virtual Switch",
+                    "DESCRIPTION": "Create a Virtual Switch to connect your services.",
+                    "INPUT": {
+                      "TITLE": "Virtual Switch name",
+                      "PLACEHOLDER": "Virtual Switch name",
+                      "DESCRIPTION": "Enter a name containing at least 40 characters."
+                    },
+                    "LOCATION": {
+                      "TITLE": "Location",
+                      "PLACEHOLDER": "Location"
+                    },
+                    "BUTTONS": {
+                      "BTN_CONFIRM": "Create Virtual Switch",
+                      "BTN_CONFIRM_ON_EDIT": "Create Virtual Switch",
+                      "CANCEL": "Cancel"
+                    },
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "This field is required.",
+                      "PATTERN": "[[ MismatchCharacterResolver(e, the character {{character}} is not allowed., Characters {{characters}} are not allowed., </br>you can use lower case alphanumeric characters and the \"-\" symbol.) ]]",
+                      "MINLENGTH": "Enter a name with at least {{minLength}} characters.",
+                      "ALREADY_EXIST": "The name you entered already exists. Please use a different one."
+                    }
+                  },
+                  "CHANGE_SIZE": {
+                    "TITLE": "Edit Virtual Switch size",
+                    "DESCRIPTION": "You have reached the Virtual Switch limit for your plan; to increase the number, you need to upgrade it.",
+                    "BUTTONS": {
+                      "BTN_CONFIRM": "Edit size",
+                      "CANCEL": "Cancel"
+                    }
+                  },
+                  "DELETE": {
+                    "TITLE": "Delete Virtual Switch",
+                    "PARAGRAPH": "Before proceeding, you must manually delete the links associated with this Virtual Switch, in the dedicated section.",
+                    "PARAGRAPH_1": "Virtual Switch is being deleted.",
+                    "PARAGRAPH_2": "This action cannot be undone.",
+                    "WARNING": "Before proceeding, you must manually delete the links associated with this Virtual Switch, in the dedicated section.",
+                    "BUTTON": {
+                      "DELETE": "Delete Virtual Switch",
+                      "CANCEL": "Cancel"
+                    },
+                    "TOAST": {
+                      "MESSAGE": "The virtual switch {{name}} was deleted successfully.",
+                      "ERROR": "The deletion of the virtual switch {{name}} was not successful."
+                    }
+                  }
+                }
+              },
+              "CONNECTION": {
+                "COLUMN": {
+                  "NAME": "VS name",
+                  "SERVICE_TYPE": "Service type",
+                  "SERVICE_NAME": "Service name",
+                  "STATUS": "Status",
+                  "VLAN_ID": "VLAN Id"
+                },
+                "MORE_ACTION": {
+                  "DISSASOCIATE": "Disconnect",
+                  "RETRY": "Try link again",
+                  "DELETE": "Delete link",
+                  "GUIDE": "Read the guide"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "ROW_1": "No link created",
+                  "ROW_2": "Create a link between the Virtual Switches and your services.",
+                  "CREATE_BTN": "Create link"
+                },
+                "MODAL": {
+                  "GHOST_BUTTON": "",
+                  "CREATE_CONNECTION": {
+                    "TITLE": "Create link",
+                    "DESCRIPTION": "Select the Virtual Switch and the service to link.",
+                    "BANNER": "Please note that the 2 items must have the same location.",
+                    "SELECT_VS": "Choose the Virtual Switch",
+                    "SELECT_VS_PLACEHOLDER": "Select the Virtual Switch",
+                    "SELECT_SERVICE": "Choose the service",
+                    "SELECT_SERVICE_PLACEHOLDER": "Select the service",
+                    "SELECT_TYPOLOGY": "Choose the type",
+                    "SELECT_TYPOLOGY_PLACEHOLDER": "Select the type",
+                    "BUTTONS": {
+                      "CONFIRM": "Create link",
+                      "CANCEL": "Cancel"
+                    },
+                    "ACTION_MESSAGES": {
+                      "PENDING": {
+                        "MESSAGE": "Link {{name}} is in the process of being created.",
+                        "ERROR": "Link {{name}} could not be created.",
+                        "GHOST_BUTTON": ""
+                      },
+                      "EDIT": {
+                        "MESSAGE": "Link {{name}} has been changed.",
+                        "ERROR": "Link {{name}} could not be changed."
+                      },
+                      "DELETE": {
+                        "MESSAGE": "Link {{name}} is in the process of being deleted.",
+                        "ERROR": "Link {{name}} could not be deleted."
+                      }
+                    },
+                    "INFO_BANNER": "Please note that the 2 items must have the same location."
+                  },
+                  "DISASSOCIATE_CONNECTION": {
+                    "TITLE": "Remove link",
+                    "PARAGRAPH": "Proceed to confirm the removal of the link.",
+                    "BUTTONS": {
+                      "DELETE": "Remove link",
+                      "CANCEL": "Cancel"
+                    },
+                    "TOAST": {
+                      "MESSAGE": "Link {} was removed successfully.",
+                      "ERROR": "Link {} could not be removed."
+                    }
+                  },
+                  "RETRY_CONNECTION": {
+                    "TITLE": "Try link again",
+                    "PARAGRAPH": "The link between Virtual Switch \"{{switchName}}\" and service \"{{serviceName}}\" was not successful; please try again.",
+                    "BUTTONS": {
+                      "DELETE": "Try link again",
+                      "CANCEL": "Cancel"
+                    },
+                    "TOAST": {
+                      "MESSAGE": "Link {} has been associated.",
+                      "ERROR": "Link attempt failed."
+                    }
+                  },
+                  "DELETE_CONNECTION": {
+                    "BUTTONS": {
+                      "DELETE": "Delete link",
+                      "CANCEL": "Cancel"
+                    },
+                    "TITLE": "Delete link",
+                    "PARAGRAPH": "Link is being deleted.",
+                    "PARAGRAPH1": "This action cannot be undone.",
+                    "TOAST": {
+                      "MESSAGE": "Link {} was deleted successfully.",
+                      "ERROR": "The link could not be deleted."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ACTION_MESSAGES": {
+          "PENDING": {
+            "MESSAGE": "Switch as a service {{name}} is in the process of being edited.",
+            "ERROR": "Switch {{name}} could not be edited.",
+            "GHOST_BUTTON": ""
+          },
+          "EDIT": {
+            "MESSAGE": "Switch as a service {{name}} has been changed.",
+            "ERROR": "Switch as a service {{name}} could not be changed."
+          },
+          "DELETE": {
+            "MESSAGE": "Switch as a service {{name}} is in the process of being deleted.",
+            "ERROR": "Switch as service {{name}} could not be deleted."
+          }
+        },
+        "LEGACY": {
+          "INPUT": {
+            "ERRORS_MESSAGE": {
+              "ERR_MYDC_SWAAS_RESOURCEFRIENDLYNAME_ALREADYUSED": "Link already exists",
+              "ERR_CLOUDDCS_SETCUSTOMNAME_INVALID_LENGTH": "Must contain between 4 and 50 characters",
+              "ERR_CLOUDDCS_SERVER_REBOOT_MANAGED": "A managed server cannot be restarted. Please contact support",
+              "ERR_CLOUDDCS_SERVER_REBOOT_WEBMATRIX": "A webmatrix server cannot be restarted. Please contact support",
+              "ERR_CLOUDDCS_SERVER_REBOOT_OFFLINE": "An offline server cannot be restarted. Please contact support",
+              "ERR_CLOUDDCS_SERVER_REBOOT_REBOOT_IN_PROGRESS": "Server restarting",
+              "ERR_CLOUDDCS_SERVER_REBOOT_SERVICE_EXPIRED": "An error has occurred",
+              "ERR_CLOUDDCS_INVALID_AUTORENEW_INPUT_DATA": "An error has occurred",
+              "VLD_PAYMENT_PUTAUTOMATICRENEWAL_EXPIRE_DATE_OUT_OF_RANGE": "An error occurred. Service about to expire",
+              "ERR_PAYMENT_PUTAUTOMATICRENEWAL_FAILED": "An error has occurred"
+            }
+          }
+        },
+        "VALIDATION_ERROR_MESSAGES": {
+          "PAYMENT_METHOD": {
+            "REQUIRED": "Payment method required."
+          },
+          "MONTHS": {
+            "REQUIRED": "Number of months is required.",
+            "PATTERN": "[[ MismatchCharacterResolver(e, The character {{character}} is not allowed., Characters {{characters}} are not allowed., </br>You can use lower case alphanumeric characters and the \"-\" symbol.) ]]"
+          }
+        },
+        "ASYNC_BE_ERROR_MESSAGES": {
+          "FRAUD_RISK": "An error has occurred",
+          "SDD_NOT_ALLOWED": "An error occurred. Forbidden payment method"
+        }
+      },
+      "SWAAS_FAMILIES": {
+        "HEADER": {
+          "TITLE": "Switch as a Service"
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+          "ROW_1": "No switch as service found to configure"
+        },
+        "TABLE": {
+          "SEARCH_PLACEHOLDER": "SWaaS model",
+          "COLUMN": {
+            "MODEL": "Model",
+            "NETWORKS_COUNT": "N. of networks",
+            "LINKED_DEVICES_COUNT": "N. of devices to link",
+            "PRICE": "Price / month"
+          },
+          "REFACTOR_VALUE": {
+            "PRICE_VALUE": "€ {{price}}",
+            "PRICE_VALUE_FROM": "from €{{price}}",
+            "SETUP_PRICE_VALUE": "Setup: €{{setupFeePrice}} + VAT"
+          },
+          "MORE_ACTION": {
+            "CONFIGURE": "Configure",
+            "CONFIGURE_TOOLTIP": "This product is currently out of stock. Explore our other solutions or contact us for a customized solution."
+          }
+        }
+      },
+      "FIREWALL": {
+        "SPEC": {
+          "TITLE": "Add firewall"
+        },
+        "LIST": {
+          "EMPTY_TEMPLATE_TABLE": {
+            "ROW_1": "Configure firewall",
+            "ROW_2": "Create your first firewall and customize it with the services offered.",
+            "BTN": "Add firewall"
+          },
+          "TEMPLATE_TABLE": {
+            "COLUMN": {
+              "NAME": "Firewall name",
+              "MODEL": "Model",
+              "MODE": "Mode",
+              "FOLDER": "Folders",
+              "STATUS": "Status",
+              "DUE_DATE": "Expiry date"
+            },
+            "MORE_ACTION": {
+              "MANAGE": "Manage firewall"
+            }
+          },
+          "CARDS": {
+            "TITLE": "You might like"
+          }
+        },
+        "ACTION_MESSAGES": {
+          "PENDING": {
+            "MESSAGE": "The name of firewall {{name}} has been edited.",
+            "ERROR": "Firewall {{name}} could not be edited.",
+            "GHOST_BUTTON": ""
+          },
+          "EDIT": {
+            "MESSAGE": "The name of firewall {{name}} has been edited.",
+            "ERROR": "The name of firewall {{name}} could not be changed."
+          },
+          "DELETE": {
+            "MESSAGE": "Firewall {{name}} is in the process of being deleted.",
+            "ERROR": "Firewall {{name}} could not be deleted."
+          }
+        },
+        "DETAIL": {
+          "TITLE": "FIREWALL",
+          "INFO_LIST_LABELS": {
+            "STATE": "Status",
+            "IP": "IP",
+            "ADMIN": "Admin",
+            "MODEL": "Model",
+            "CONFIRUTATION_MODE": "Configuration mode",
+            "FOLDER": "Folders",
+            "GUIDE": "See the guide",
+            "PRESENT_IN": "Found in"
+          },
+          "MANAGE_PAYMENT": "Manage payment",
+          "TOGGLE": {
+            "TRUE": "Automatic renewal enabled",
+            "FALSE": "Automatic renewal disabled",
+            "DESCRIPTION": "When the service expires, it will be automatically renewed for the period selected."
+          },
+          "COSTS": "Cost per month",
+          "EXPIRATION_DATE": "Expiry",
+          "PRICING_LABEL": "Price plan",
+          "PRICING_MONTH": "Monthly",
+          "PRICING_HOUR": "Hourly",
+          "PRICING_LINK_LABEL": "Change price plan",
+          "ACTIONS": {
+            "TITLE": "Actions",
+            "BTN_LABEL": {
+              "RENEW_NOW": "Renew now",
+              "EDIT_NAME": "Edit firewall name"
+            }
+          },
+          "MODAL": {
+            "RENEW": {
+              "TITLE": "Enable automatic renewal",
+              "PARAGRAPH": "Choose the renewal frequency and payment method.",
+              "CONFIRM_BTN": "Renew",
+              "CANCEL_BTN": "Cancel",
+              "RENEWAL_DURATION_DESCRIPTION": "Renewal frequency",
+              "PAYMENT_METHOD_DESCRIPTION": "Payment method",
+              "SELECT_PLACEHOLDER": "Select",
+              "SUCCESS_MESSAGE": "Automatic renewal enabled",
+              "BANNER": {
+                "TITLE": "You are enabling automatic renewal.",
+                "DESCRIPTION": "You can change your payment method and billing frequency preferences at any time from the management tabs of each individual service."
+              }
+            },
+            "INFO_RENEW": {
+              "TITLE": "Automatic renewal",
+              "PARAGRAPH_1": "Automatic renewal of services can be managed in the customer area.",
+              "PARAGRAPH_2": "Sign in to your customer area to enable or disable the automatic renewal of your services.",
+              "CANCEL_BTN": "Close"
+            },
+            "DISABLE_RENEW": {
+              "TITLE_DISABLE": "Disable automatic renewal",
+              "PARAGRAPH_DISABLE_1": "Do you want to disable automatic renewal?",
+              "TITLE": "Disable automatic renewal",
+              "PARAGRAPH_1": "Automatic renewal is enabled on this service and linked to the following payment method: <b>{{value}}</b>",
+              "TITLE_BANNER": "You are disabling automatic renewal.",
+              "INFO_BANNER": "The payment service provider returns tokens to Aruba containing the payment data in encrypted form, allowing credit card and PayPal transactions to be handled in complete security, as the tokens would be unusable by third parties. \n All communication between Aruba and the payment service providers takes place on an HTTPS encrypted channel.",
+              "PARAGRAPH_3": "<b>Do you want to disable automatic renewal?</b>",
+              "PARAGRAPH_4": "Please note that on the next renewal date, {{date}}, the service will NOT be renewed automatically.",
+              "CONFIRM_BUTTON": "Disable renewal",
+              "CANCEL_BUTTON": "Cancel",
+              "SUCCESS_MESSAGE": "Automatic renewal disabled",
+              "PARAGRAPH_2": "With automatic renewals of services, payments are made using the selected method. We remind you that, details of your credit card or PayPal account <b> are not saved </b> by Aruba, but rather by the payment service: <b>Banca Sella</b> (when using credit card) or <b> PayPal</b>.",
+              "PARAGRAPH_DISABLE_2": "On the expiry date {{date}} an automatic renewal of the service will not be made."
+            },
+            "CHANGE_NAME": {
+              "TITLE_ON_EDIT": "Edit firewall name",
+              "PARAGRAPH": "Edit the name of your firewall",
+              "PATTERN_INFO": "Enter a name containing at least 50 characters.",
+              "INPUT": {
+                "TITLE": "Firewall name",
+                "PLACEHOLDER": "Firewall name",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "This field is required.",
+                  "PATTERN": "Forbidden character entered. </br>The following special characters are permitted: .,;:?!@#$%^&*\\_~'()-/+",
+                  "STARTENDWITH": "The \"{{character}}\" symbol cannot be used at the beginning or end of the name.",
+                  "LOWERCASELETTER": "The name entered must contain at least one lower case letter.",
+                  "MINLENGTH": "Enter a name with at least {{minLength}} characters.",
+                  "ALREADY_EXIST": "The name you entered already exists. Please use a different one."
+                }
+              },
+              "BTN_CONFIRM_ON_EDIT": "Edit firewall name",
+              "BTN_CANCEL": "Cancel",
+              "CANCEL_EDIT": {
+                "TITLE": "Cancel editing name",
+                "PARAGRAPHS_1": "Data entered will be deleted and can no longer be recovered.",
+                "BTN_CONFIRM": "Cancel changes"
+              }
+            }
+          },
+          "TABS": {
+            "IP_LIST": {
+              "EMPTY_TEMPLATE_TABLE": {
+                "ROW_1": "No IP address"
+              },
+              "TITLE": "List of associated IPs",
+              "TEMPLATE_TABLE": {
+                "MORE_ACTION": {
+                  "MANAGE": "Manage IP"
+                },
+                "COLUMN": {
+                  "IP": "IP",
+                  "TYPE": "Type",
+                  "DESCRIPTION": "Description",
+                  "REVERSE_DNS": "Reverse DNS",
+                  "DOMAIN": "Domain"
+                },
+                "TYPOLOGY_VALUE": {
+                  "PRIMARY": "Main IP",
+                  "MANAGEMENT": "IP management interface",
+                  "ADDITIONAL": "Additional IP"
+                },
+                "MODAL_IP": {
+                  "VALIDATION": {
+                    "HOSTNAME": {
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "This field is required.",
+                        "PATTERN": "Invalid hostname entered. Enter a valid hostname such as .example.com",
+                        "MINLENGTH": "Enter a name with at least {{minLength}} characters."
+                      }
+                    },
+                    "DESCRIPTION": {
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "This field is required.",
+                        "PATTERN": "Forbidden character entered. </br>The following special characters are permitted: .,;:?!@#$%^&*\\_~'()-/+",
+                        "LOWERCASELETTER": "Enter a name with at least {{minLength}} characters.",
+                        "MINLENGTH": "Enter a name with at least {{minLength}} characters."
+                      }
+                    }
+                  },
+                  "OPTIONAL_LABEL": "(optional)",
+                  "TITLE_ON_EDIT": "Manage IP {{value}}",
+                  "BANNER": "Changes will be applied within 48 hours.",
+                  "HEADER_DESCRIPTION": "Edit description for this IP",
+                  "PLACEHOLDER_DESCRIPTION": "Enter description.",
+                  "TEXT_HOST": "Add new host to the Reverse DNS table.",
+                  "HEADER_HOSTNAME": "Hostname",
+                  "PLACEHOLDER_HOSTNAME": "New hostname",
+                  "DELETE_BTN": "Delete",
+                  "ADD_BTN": "Add hostname",
+                  "BTN_CONFIRM_ON_EDIT": "Confirm",
+                  "CANCEL_BTN": "Cancel",
+                  "CANCEL_CONFIRM": "Cancel adding IP address"
+                }
+              }
+            },
+            "IP_ADDRESS": {
+              "TAB_TITLE": "IP addresses",
+              "BTN_CREATE": "Add IP address",
+              "TABLE": {
+                "COLUMN": {
+                  "IP": "IP",
+                  "TYPE": "Type",
+                  "DESCRIPTION": "Description",
+                  "DNS": "Reverse DNS",
+                  "DOMAIN": "Domain"
+                },
+                "STATUS": {
+                  "INCREATION": "Not active",
+                  "FAILED": "Failed ",
+                  "ACTIVE": "Active",
+                  "DELETING": "Deleting",
+                  "DELETED": "Deleted",
+                  "UPDATING": "Activating"
+                },
+                "MORE_ACTION": {
+                  "MANAGE": "Manage IP"
+                }
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "ROW_1": "No IP address"
+              },
+              "SEARCH_PLACEHOLDER": "Search...",
+              "MULTIPLE_ACTION": {
+                "MOVE_RESOURCE": "Move resources ({{length}} items)",
+                "XLS": "Export XLS ({{length}} items)"
+              },
+              "MODAL": {
+                "IP": "<strong>IP</strong>: {{ipAddress}}",
+                "OPTIONAL_LABEL": "(optional)",
+                "TITLE_ON_EDIT": "Manage IP {{value}}",
+                "BANNER": "Changes will be applied within 48 hours.",
+                "HEADER_DESCRIPTION": "Edit description for this IP",
+                "PLACEHOLDER_DESCRIPTION": "Enter description.",
+                "TEXT_HOST": "Add new host to the Reverse DNS table.",
+                "HEADER_HOSTNAME": "Hostname",
+                "PLACEHOLDER_HOSTNAME": "New hostname",
+                "DELETE_BTN": "Delete",
+                "ADD_BTN": "Add hostname",
+                "BTN_CONFIRM_ON_EDIT": "Confirm",
+                "CANCEL_BTN": "Cancel",
+                "CANCEL_CONFIRM": "Cancel adding IP address",
+                "ACTION_MESSAGES": {
+                  "PENDING": {
+                    "MESSAGE": "IP {{name}} is in the process of being edited.",
+                    "ERROR": "IP {{name}} could not be edited."
+                  },
+                  "EDIT": {
+                    "MESSAGE": "IP {{name}} is in the process of being edited.",
+                    "ERROR": "IP {{name}} could not be edited.",
+                    "ERR_REVERSE_DNS_IP_EDITING_IN_PROGRESS": "The requested changes could not be made as changes are already in progress."
+                  },
+                  "DELETE": {
+                    "MESSAGE": "IP {{name}} is in the process of being deleted.",
+                    "ERROR": "IP {{name}} could not be deleted."
+                  }
+                }
+              }
+            },
+            "FOLDER": {
+              "TITLE": "Folders"
+            },
+            "VLAN": {
+              "TITLE": "VLAN",
+              "VLAN_LIST": {
+                "TEMPLATE_TABLE": {
+                  "COLUMN": {
+                    "VLANID": "VLAN list"
+                  }
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "ROW_1": "No VLANs found"
+                }
+              }
+            }
+          }
+        },
+        "LEGACY": {
+          "INPUT": {
+            "ERRORS_MESSAGE": {
+              "ERR_CLOUDDCS_SETCUSTOMNAME_INVALID_LENGTH": "Must contain between 4 and 50 characters",
+              "ERR_CLOUDDCS_SERVER_REBOOT_MANAGED": "A managed server cannot be restarted. Please contact support",
+              "ERR_CLOUDDCS_SERVER_REBOOT_WEBMATRIX": "A webmatrix server cannot be restarted. Please contact support",
+              "ERR_CLOUDDCS_SERVER_REBOOT_OFFLINE": "An offline server cannot be restarted. Please contact support",
+              "ERR_CLOUDDCS_SERVER_REBOOT_REBOOT_IN_PROGRESS": "Server restarting",
+              "ERR_CLOUDDCS_SERVER_REBOOT_SERVICE_EXPIRED": "An error has occurred",
+              "ERR_CLOUDDCS_INVALID_AUTORENEW_INPUT_DATA": "An error has occurred",
+              "VLD_PAYMENT_PUTAUTOMATICRENEWAL_EXPIRE_DATE_OUT_OF_RANGE": "An error occurred. Service about to expire",
+              "ERR_PAYMENT_PUTAUTOMATICRENEWAL_FAILED": "An error has occurred"
+            }
+          }
+        },
+        "VALIDATION_ERROR_MESSAGES": {
+          "PAYMENT_METHOD": {
+            "REQUIRED": "Payment method required."
+          },
+          "MONTHS": {
+            "REQUIRED": "Number of months is required.",
+            "PATTERN": "[[ MismatchCharacterResolver(e, The character {{character}} is not allowed., Characters {{characters}} are not allowed., </br>You can use lower case alphanumeric characters and the \"-\" symbol.) ]]"
+          }
+        },
+        "ASYNC_BE_ERROR_MESSAGES": {
+          "FRAUD_RISK": "An error has occurred",
+          "SDD_NOT_ALLOWED": "An error occurred. Forbidden payment method"
+        }
+      },
+      "FIREWALL_FAMILIES": {
+        "EMPTY_TEMPLATE_TABLE": {
+          "ROW_1": "No firewalls found"
+        },
+        "TABLE": {
+          "COLUMN": {
+            "FIREWALL_NAME": "Model",
+            "MODE": "Mode",
+            "PRICE": "Price / month"
+          },
+          "REFACTOR_VALUE": {
+            "PRICE_VALUE": "€{{price}}",
+            "PRICE_VALUE_FROM": "from €{{price}}",
+            "SETUP_PRICE_VALUE": "Setup: €{{setupFeePrice}}"
+          },
+          "MORE_ACTION": {
+            "CONFIGURE": "Configure",
+            "CONFIGURE_TOOLTIP": "This product is currently out of stock. Explore our other solutions or contact us for a customized solution."
+          },
+          "SEARCH_PLACEHOLDER": "Model"
+        },
+        "HEADER": {
+          "TITLE": "Add Firewall"
+        }
+      },
+      "SWITCH_FAMILIES": {
+        "EMPTY_TEMPLATE_TABLE": {
+          "ROW_1": "No switches found"
+        },
+        "TABLE": {
+          "COLUMN": {
+            "SWITCH_NAME": "Model",
+            "PORTS": "Port features",
+            "PRICE": "Price / month"
+          },
+          "REFACTOR_VALUE": {
+            "PRICE_VALUE": "€{{price}}",
+            "PRICE_VALUE_FROM": "from €{{price}}",
+            "SETUP_PRICE_VALUE": "Setup: €{{setupFeePrice}}"
+          },
+          "MORE_ACTION": {
+            "CONFIGURE": "Select",
+            "CONFIGURE_TOOLTIP": "This product is currently out of stock. Explore our other solutions or contact us for a customized solution."
+          },
+          "SEARCH_PLACEHOLDER": "Model"
+        },
+        "HEADER": {
+          "TITLE": "Add Switch"
+        }
+      },
+      "LAYOUT": {
+        "HEADER": {
+          "TITLE": {
+            "SWITCH": "Physical switches",
+            "SWITCHAS": "Switch as a Service",
+            "FIREWALL": "Firewalls"
+          }
+        }
+      },
+      "PAYMENT_METHOD_OPTIONS": {
+        "1": "1 month",
+        "2": "2 months",
+        "3": "3 months",
+        "4": "4 months",
+        "5": "5 months",
+        "6": "6 months",
+        "7": "7 months",
+        "8": "8 months",
+        "9": "9 months",
+        "10": "10 months",
+        "11": "11 months",
+        "12": "12 months",
+        "13": "13 months",
+        "14": "14 months",
+        "15": "15 months",
+        "16": "16 months",
+        "17": "17 months",
+        "18": "18 months",
+        "19": "19 months",
+        "20": "20 months",
+        "21": "21 months",
+        "22": "22 months",
+        "23": "23 months",
+        "24": "24 months",
+        "25": "25 months",
+        "26": "26 months",
+        "27": "27 months",
+        "28": "28 months",
+        "29": "29 months",
+        "30": "30 months"
+      },
+      "NO_PAYMENT_METHOD": "<b>No method selected</b></br>You can add a payment method from your <a href={{text1}} target='blank'>customer area</a>",
+      "RENEW_15_DAY_TIMEOUT": "You can enable automatic renewal with direct debit from your bank account via SDD only within 15 days before the service expiry date.",
+      "GHOST_BUTTON": ""
+    }
+  }
+}
+

@@ -1,0 +1,62 @@
+<ng-container *transloco="let t">
+  @if (template) {
+    <section class="mb-4">
+      <aru-section-header [title]="t(template?.title)"></aru-section-header>
+      @for (widget of template?.banners; track widget; let i = $index) {
+        <div>
+          <div aruWidgetHost [sectionIndex]="i" [widgetParams]="widget"></div>
+        </div>
+      }
+      <div class="wizard__accordions" id="accordionStepContainerDynamic">
+        <form
+          #wizardForm="ngForm"
+          [formGroup]="formData"
+          (ngSubmit)="onSubmit(formData)">
+          @for (item of template.steps; track item; let i = $index) {
+            <aru-accordion-custom
+              #accordions
+              [index]="i"
+              [stepData]="item"
+              [stepLength]="stepLength"
+              [currentStep]="currentStep"
+              [accordionData]="formValue"
+              [externalButtonSubmit]="externalButtonSubmit"
+              (handleUpdateCurrent)="updateCurrentStep($event)"
+              (handleOpenNext)="openNext($event)"
+              (handleStepChanges)="checkStepConfirm($event)"
+              (handleWaitToConfirm)="updateWizardState($event)"
+              [allCollapsed]="onDuplicate || onEdit"
+              [showSummary]="onDuplicate || onEdit"
+              [mode]="mode"
+              [typologyId]="typologyId">
+            </aru-accordion-custom>
+          }
+          @if (!externalButtonSubmit) {
+            <div class="wizard__btn d-flex">
+              <aru-button-custom
+                [id]="'btn-create-confirm'"
+                [morningstar]="true"
+                [disabled]="!(formValid && allStepOnceOpened)"
+                [text]="
+                  t(
+                    onEdit
+                      ? template.recap.editbuttonlabel
+                      : template.recap.savebuttonlabel
+                  )
+                "
+                (handleClickSubmitEvent)="submitWizardForm()">
+              </aru-button-custom>
+              <aru-button-custom
+                [id]="'btn-create-cancel'"
+                [morningstar]="true"
+                [kind]="'ghost'"
+                [text]="t(cancelButtonLabel)"
+                (handleClickSubmitEvent)="goBackToProvisioningPage()">
+              </aru-button-custom>
+            </div>
+          }
+        </form>
+      </div>
+    </section>
+  }
+</ng-container>

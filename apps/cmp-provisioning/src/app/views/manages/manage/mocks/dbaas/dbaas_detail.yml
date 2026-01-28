@@ -1,0 +1,476 @@
+kind: Template_DeploymentDetail_DBaaS
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.TITLE
+  details:
+    icon: >-
+      database
+    name: "{{ deployment.name }}"
+    elements:
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.INFO_LIST_LABELS.STATE
+        type: state
+        value: "{{ deployment.state.name }}"
+        badge: "{{ deployment.state.badge }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.INFO_LIST_LABELS.ID
+        type: id
+        value: "{{ deployment.deploymentId }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.INFO_LIST_LABELS.TAG
+        value: "{{ deployment.tag }}"
+        type: tag
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.INFO_LIST_LABELS.POSITION
+        type: location
+        attributes:
+          value: "{{ deployment.region.name }}"
+          icon: "{{ deployment.region.flag }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.INFO_LIST_LABELS.ZONE
+        type: text
+        value: "{{ deployment.properties.dataCenter }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.INFO_LIST_LABELS.ENGINE
+        type: text
+        value: "{{ deployment.properties.engine.productName }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.INFO_LIST_LABELS.VERSION
+        type: text
+        value: "{{ deployment.properties.engine.version }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.INFO_LIST_LABELS.FLAVOR
+        type: text
+        value: "{{ deployment.properties.flavor.name }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.INFO_LIST_LABELS.PROJECT
+        type: text
+        value: "{{ deployment.project.name }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.INFO_LIST_LABELS.IP_PRIVATE
+        type: text
+        value: "{{ deployment.properties.privateIpAddress }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.INFO_LIST_LABELS.CREATION_DATE
+        type: date
+        value: "{{ deployment.creationDate }}"
+    info: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.INFO
+    actions:
+      sectionTitle: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.ACTIONS.TITLE
+      btn:
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.ACTIONS.BTN_LABEL.EDIT
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAjVBMVEUAAAAAVaoAgL8AZswAgKokbbYAcaocccYSbbYRd7sPeMMUgMQVc70Ucr4Tc74TdL0UdL0Uc7wTdL4TcrwTdLwUc7wUdL4Tc7wVdL0Udb0UdLwTdLwVdL0Udb0UdL0Uc70UdL0UdLwVdL0UdL0UdL4Udb0UdL0UdL0UdL0UdL0UdL0UdL0UdL0UdL3///872ZX7AAAALXRSTlMAAwQFBgcJCQ4PERpJTmpscHN5hpGZnJ2ur7C4ubzIyczO09be4+vu9Pj5+v4uVz44AAAAAWJLR0QuVNMQhwAAAGZJREFUGNNjYCAesIirCSDz2WR05HUFkeQVdUUZZTWY4XwpHRVtYS1pGJ9ZUoefQ1lXiQuJz8CjqcqNylfgwsFnENPhY+DVkuOE8Zm0RFD4DKy6EkLIfAZGdV1daU5kR7NzceDzIwBY4ghZvrJGCQAAAABJRU5ErkJggg==
+          action:
+            type: edit
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.ACTIONS.BTN_LABEL.DELETE
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAmFJREFUWEftVztsE0EQfbOXpKGABgpokEIBTWKqSICDS3QESEtSBEQBHaSPhCPRJ3RQINJAWpOEE6WxAYmKhAYKkGiggAIoaHB2h7k9O/HZ91krkSwkn2Sdbmfmzdt365k5Qp8v6nN+/H8EeLp0CFqPJyrneVtUqf7qRVVnBWziv/qxaDadmYBRwYh33ZWIOwH/3DKIbjvtjvk+Ba/uuPg6EbC7b+ifO4CMl4nghPOtdXped8JOdeJLpZPQ2wdB6hiUOQVD95rgn6FwI5GAwSNZH7U2xQsw6gPYfIU39JvWqx+TYhIJcC9yu+gc+qS8lmQCU8UtMMZcsZ38CO9po97170lTYEZkXgLTkQicfwA0LLv4I/dP2Qn5hBzWA+LTkN9h60v4DsPzcjCfdsamn4GpybIkvBsB0CJt1MqdwewXr1lzUF/psjnER9xSLs4BYH/yJogfRALRLQpqD9uh8uJbvs4EJOCJKLLaVOQqjJkVZSKFmBehVNwOzOYp2JMCkpAlYfQamMM7xQjIasyuFO03gfAs7O44Ohvpz0qFRDPPUK8KDAgMFBgo0GcFtH4r1S6whcgYX2rARKwOMMftnjexr3UgbEZ8+exRWzzWXn/ji8Vw5Fpq1vR5mYCWY/Y9N6N4gmeSoGsYlYa0YAkFtda0tNOPhGBFHq60E2xvVvnNyD9TAHnvdhFl2gVvJoF0r5HEtk3PrE9T8CYxNnNwlF2sCPicW9IUr5wJOZuA/RbYLjuP450cJDlGhspZ3whOozNfKB3HsC7I4FFwUoPkVTW8TXpR/ZLn70QgD2Qv9r4T+Afx5bUwhmrE6gAAAABJRU5ErkJggg==
+          action:
+            verb: delete
+            service: deployment
+            url: /web/dbaas/projects/{{ deployment.project.id }}/dbaas/{{ deployment.deploymentId }}
+            #            queryParams:
+            #              - deleteOnCascade
+            type: delete
+            modal:
+              button:
+                - label: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL.DELETE.BUTTON_DELETE
+                  skin: danger
+                - label: SHARED.MODAL.BTN_LABEL.CANCEL
+                  skin: primary
+              title: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL.DELETE.TITLE
+              keyword: true
+              widget:
+                - layout: paragraph
+                  description: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL.DELETE.PARAGRAPH
+                  listStyle: dots
+                  list: "{{ deployment.name }}"
+            #                  info:
+            #                    text: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL.DELETE.PARAGRAPH
+            #                - layout: conditional
+            #                  if: "{{ deployment.nestedResources }}"
+            #                  then:
+            #                    - layout: message
+            #                      type: warning
+            #                      description: PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.BANNER.MESSAGE
+            #                      direction: vertical
+            #                    - layout: form
+            #                      elements:
+            #                        - paragraph: PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.RADIO_LABEL
+            #                          input:
+            #                            key: deleteOnCascade
+            #                            type: radio
+            #                            required: true
+            #                            selected: true
+            #                            radioList:
+            #                              - label: >-
+            #                                  PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.OPTION_1
+            #                                value: true
+            #                                actionValue:
+            #                                  captchaKey: >-
+            #                                    PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.MULTIPLE_DELETE.KEYWORD_OPTION_1
+            #                              - label: >-
+            #                                  PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.DELETE.OPTION_2
+            #                                value: false
+            #                                actionValue:
+            #                                  captchaKey: >-
+            #                                    PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_MODAL.MULTIPLE_DELETE.KEYWORD_OPTION_2
+            messages: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.ACTION_MESSAGES.DELETE.MESSAGE
+            messagesNested: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.ACTION_MESSAGES.DELETE_NESTED.MESSAGE
+            param:
+              name: "{{ deployment.name }}"
+    costList:
+      labelCost: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.COSTS
+      valueCost: "{{ deployment.subscriptionServices.totalPrice }}"
+      currency: "{{ deployment.subscriptionServices.currency }}"
+      labelPricing: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.PRICING_LABEL
+      valuePricing:
+        "{{ deployment.subscriptionServices.billingPeriod }}"
+    widget:
+      - layout: tabs
+        tabData:
+          - tabKey: flavor
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.TABS.FLAVOR.TITLE
+            widget:
+              - layout: keyValue
+                title: "{{ deployment.properties.flavor.name }}"
+                #                badge: >-
+                #                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.FLAVOR.BADGE
+                labels:
+                  - text: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.FLAVOR.CPU
+                    info: "{{ deployment.properties.flavor.cpu }} vCPU"
+                  - text: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.FLAVOR.RAM
+                    info: "{{ deployment.properties.flavor.ram }} GB"
+          #                  - text: >-
+          #                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.FLAVOR.COSTS
+          #                    info: '--'
+          - tabKey: storage
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.TABS.STORAGE.TITLE
+            widget:
+              - layout: keyValue
+                title: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.STORAGE.TITLE
+                labels:
+                  - text: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.STORAGE.LIMIT
+                    info: "{{ deployment.properties.storage.sizeGb }} GB"
+              - layout: space
+                padding: '10px'
+              - layout: header
+                title: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.STORAGE.AUTOSCALINGTITLE
+                styles:
+                  fontSize: '18px'
+                actions:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.STORAGE.AUTOSCALINGCREATE
+                    skin: primary
+                    action:
+                      type: manageContent
+                      alias: dbaasRuleCreate
+                      manageParams:
+                        manageMode: create
+                        typologyId: modalAutoscaling
+                        deploymentParentId: "{{ deployment.deploymentId }}"
+                        projectParentId: "{{ deployment.project.id }}"
+              - layout: table
+                tableTemplateId: dbaasAutoscaling
+                deploymentId: "{{ deployment.deploymentId }}"
+                projectId: "{{ deployment.project.id }}"
+                data: "{{ deployment.properties.autoscaling.autoscalingList }}"
+          - tabKey: userDatabase
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.TABS.USER_DATABASE.TITLE
+            widget:
+              - layout: header
+                title: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.TITLE
+                styles:
+                  fontSize: '18px'
+                actions:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.USER.ADD_USER
+                    skin: primary
+                    contentStart:
+                      symbol: add
+                    action:
+                      type: manageContent
+                      alias: addUser
+                      manageParams:
+                        manageMode: create
+                        typologyId: userDbaas
+                        deploymentParentId: "{{ deployment.deploymentId }}"
+                        projectParentId: "{{ deployment.project.id }}"
+              - layout: table
+                tableTemplateId: dbaasUser
+                deploymentId: "{{ deployment.deploymentId }}"
+                uri: "{{ deployment.uri }}"
+                projectId: "{{ deployment.project.id }}"
+              - layout: space
+                padding: '10px'
+              - layout: header
+                title: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.TITLE
+                styles:
+                  fontSize: '18px'
+                actions:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.USER_DATABASE.DATABASE.ADD_USER
+                    skin: primary
+                    contentStart:
+                      symbol: add
+                    action:
+                      #                      type: manageContent
+                      #                      alias: addDatabase
+                      #                      manageParams:
+                      #                        manageMode: create
+                      #                        typologyId: databaseDbaas
+                      #                        #controllerName: servers
+                      #                        deploymentParentId: "{{ id }}"
+                      #                        payload:
+                      #                          deploymentParentName:
+                      #                            - "{{ deployment.name }}"
+                      type: undo
+                      alias: addDatabase
+                      verb: post
+                      service: deployment
+                      url: "/web/dbaas/projects/{{deployment.project.id}}/dbaas/{{ deployment.deploymentId }}/databases"
+                      modal:
+                        title: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.TITLE
+                        widget:
+                          #                          - layout: message
+                          #                            type: info
+                          #                            description: >-
+                          #                              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.MESSAGE.INFO_MESSAGE
+                          #                            buttons:
+                          #                              - text: >-
+                          #                                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.MESSAGE.BUTTONS_INFO
+                          #                                kind: ghost
+                          #                                href: "{{KB_databaseDbaas}}"
+                          - layout: paragraph
+                            description: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.PARAGRAPH
+                            listStyle: dots
+                            list: "{{ deployment.name }}"
+                          - layout: form
+                            elements:
+                              - summaryType: inputValue
+                                label: >-
+                                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.FORM_FIELDS.USERNAME.LABEL
+                                input:
+                                  key: name
+                                  type: text
+                                  required: true
+                                  placeholder: >-
+                                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.FORM_FIELDS.USERNAME.PLACEHOLDER
+                                  minLength: 1
+                                  maxLength: 50
+                                  #                                  pattern:
+                                  #                                    - pattern: '^[a-z\d-]{0,50}$'
+                                  #                                    - startEndWith: "^(?!-).*[^-]$"
+                                  #                                    - lowerCaseLetter: "[a-z]"
+                                  patternInfo: >-
+                                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.FORM_FIELDS.USERNAME.FILL_INFO
+                                  markAsCopyOnDuplicate: true
+                                  #            validationBE:
+                                  #              verb: post
+                                  #              service: deployment
+                                  #              url: /web/kaas/validate?id={{ deploymentId }}
+                                  #              body: provisioning
+                                  #              filterErrorByKey: Name
+                                  errors:
+                                    required: >-
+                                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.REQUIRED
+                                    pattern: >-
+                                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.PATTERN
+                                    startEndWith: >-
+                                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.STARTENDWITH
+                                    lowerCaseLetter: >-
+                                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.LOWERCASELETTER
+                                    minlength: >-
+                                      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.SPEC.SECTION.INFORMATION_CLUSTER.FORM_FIELDS.NAME_CLUSTER.ERRORS_MESSAGE.MINLENGTH
+                        button:
+                          - label: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.BTN_CONFIRM
+                            skin: "primary"
+                          - label: PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.BTN_CANCEL
+                            skin: "primary"
+                      messages: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.ACTION_MESSAGES.PENDING.MESSAGE
+              #                        dismissGuardModal:
+              #                          create:
+              #                            title: >-
+              #                              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.CANCEL_CREATE.TITLE
+              #                            confirmButton: >-
+              #                              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.CANCEL_CREATE.BTN_CONFIRM
+              #                            paragraph1: >-
+              #                              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.MODAL_ADD_DATABASE.CANCEL_CREATE.PARAGRAPHS_1
+              - layout: table
+                tableTemplateId: dbaasDatabase
+                deploymentId: "{{ deployment.deploymentId }}"
+                uri: "{{ deployment.uri }}"
+                projectId: "{{ deployment.project.id }}"
+          - tabKey: networking
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.TABS.NETWORKING.TITLE
+            widget:
+              - layout: table
+                tableTemplateId: dbaasDetailNetVPC
+                deploymentId: "{{ deployment.deploymentId }}"
+                uri: "{{ deployment.uri }}"
+              - layout: space
+                padding: '10px'
+              - layout: table
+                tableTemplateId: dbaasDetailNetSubnet
+                deploymentId: "{{ deployment.deploymentId }}"
+                uri: "{{ deployment.uri }}"
+              - layout: space
+                padding: '10px'
+              - layout: table
+                tableTemplateId: dbaasDetailNetSecurityGroup
+                deploymentId: "{{ deployment.deploymentId }}"
+                uri: "{{ deployment.uri }}"
+              - layout: space
+                padding: '10px'
+              - layout: header
+                actions:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.NETWORKING.ELASTIC_IP_TABLE.HEADER.BUTTONS.SELECT_IP
+                    skin: secondary
+                    contentStart:
+                      symbol: add
+                    action:
+                      type: associate
+                      param:
+                        name: "{{ deployment.name }}"
+                      alias: bindElasticIp
+                      verb: post
+                      service: deployment
+                      url: /web/dbaas/projects/{{ deployment.project.id }}/dbaas/{{ deployment.deploymentId }}/elasticIp
+                      modal:
+                        button:
+                          - label: PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.NETWORKING.ELASTIC_IP_TABLE.MODAL.SELECT_IP.BUTTON_DELETE
+                            skin: danger
+                          - label: PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.NETWORKING.ELASTIC_IP_TABLE.MODAL.SELECT_IP.BUTTON_CANCEL
+                            skin: primary
+                        title: PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.NETWORKING.ELASTIC_IP_TABLE.MODAL.SELECT_IP.TITLE
+                        enableOnInit: true
+                        widget:
+                          - layout: paragraph
+                            description: >-
+                              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.NETWORKING.ELASTIC_IP_TABLE.MODAL.SELECT_IP.DESCRIPTION
+                          - layout: form
+                            elements:
+                              - label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.NETWORKING.ELASTIC_IP_TABLE.MODAL.SELECT_IP.PARAGRAPH
+                                input:
+                                  key: uri
+                                  type: select
+                                  required: true
+                                  placeholder: >-
+                                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.NETWORKING.ELASTIC_IP_TABLE.MODAL.SELECT_IP.PLACEHOLDER
+                                  api:
+                                    verb: get
+                                    service: deployment
+                                    url: "/web/elasticIps/select?field=name&Location={{ deployment.region.value }}&ProjectId={{ deployment.project.id }}&Status=NotUsed"
+                                  model:
+                                    value: "{{[[ key ]]}}"
+                                    label: "{{[[ name ]]}}"
+                      messages: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.ACTION_MESSAGES.EDIT.MESSAGE
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.NETWORKING.ELASTIC_IP_TABLE.HEADER.BUTTONS.CREATE_IP
+                    skin: primary
+                    contentStart:
+                      symbol: add
+                    action:
+                      type: targetBlankCreate
+                      alias: createElasticIp
+                      typologyId: elasticIp
+                      categoryId: "628e41b1f174da4517e20629"
+                      manageParams:
+                        initValues:
+                          - property: typologies
+                            value: "Networking"
+                          - property: nameTypology
+                            value: "PROVISIONING_FILE.PROVISIONING.LAYOUT.HEADER.TITLE.IP"
+              - layout: table
+                tableTemplateId: dbaasDetailNetElasticIp
+                deploymentId: "{{ deployment.deploymentId }}"
+                projectId: "{{ deployment.project.id }}"
+                uri: "{{ deployment.uri }}"
+          - tabKey: backup
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.TABS.BACKUP.TITLE
+            widget:
+              - layout: message
+                type: info
+                description: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.BACKUP.DESCRIPTION
+              - layout: header
+                title: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.BACKUP.TITLE
+                styles:
+                  fontSize: '18px'
+              - layout: table
+                tableTemplateId: dbaasDetailBackup
+                deploymentId: "{{ deployment.deploymentId }}"
+                uri: "{{ deployment.uri }}"
+                projectId: "{{ deployment.project.id }}"
+                nameDbaas: "{{ deployment.name }}"
+              - layout: space
+                padding: '10px'
+          - tabKey: monitoring
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.COMPUTING.DETAIL.TABS.MONITORING.TITLE
+            widget:
+              - layout: mfe
+                app: cmpObservability
+                module: Component
+                component: Observability
+                data:
+                  dataSection: 'dbaas'
+                  deploymentId: "{{ deployment.deploymentId }}"
+          - tabKey: activity
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.DBAAS.DETAIL.TABS.ACTIVITY.TITLE
+            widget:
+              - layout: mfe
+                app: cmpAuditing
+                module: Component
+                component: Auditing
+                data:
+                  dataSection: "dbaas"
+                  deploymentId: "{{ deployment.deploymentId }}"
+          - tabKey: folders
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.FOLDER.EXTERNAL_TAB.TAB_TITLE
+            widget:
+              - layout: header
+                actions:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.FOLDER.EXTERNAL_TAB.CREATE_BTN
+                    kind: outline
+                    skin: primary
+                    action:
+                      type: customFolderModal
+                      alias: createFolder
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.FOLDER.EXTERNAL_TAB.CONNECT_BTN
+                    skin: primary
+                    action:
+                      type: customFolderModal
+                      alias: connectFolder
+
+              - layout: table
+                tableTemplateId: connectedFolders
+                deploymentId: "{{ deployment.deploymentId }}"
+                typologyId: '{{ deployment.typology.id }}'

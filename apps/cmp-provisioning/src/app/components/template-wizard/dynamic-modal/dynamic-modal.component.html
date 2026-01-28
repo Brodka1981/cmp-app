@@ -1,0 +1,64 @@
+<aru-custom-modal
+  *transloco="let t; read: 'PROVISIONING_FILE'"
+  #customModal
+  [title]="t(fieldset?.title)"
+  [btnStylePosition]="'d-flex justify-content-start'"
+  [showButtons]="fieldset?.button ? true : false"
+  [btnDismissSkin]="fieldset?.button ? fieldset?.button[0].skin : null"
+  [btnDismissLabel]="fieldset?.button ? t(fieldset?.button[0].label) : null"
+  [btnDismissCallBack]="dismiss.bind(this)"
+  [preventDefaultModalDismiss]="
+    fieldset?.button ? fieldset?.button[0].preventDefaultModalDismiss : false
+  "
+  [btnCloseLabel]="
+    fieldset?.button && fieldset?.button[1]
+      ? t(fieldset?.button[1].label)
+      : null
+  "
+  [btnCloseSkin]="
+    fieldset?.button && fieldset?.button[1] ? fieldset?.button[1].skin : null
+  "
+  [showBtnClose]="fieldset?.showBtnClose"
+  [btnCloseCallBack]="close.bind(this)"
+  [btnCloseCustom]="btnCloseCustom"
+  [childTemplate]="dynamicModalBody"
+  [childTemplateBottom]="dynamicModalBodyBottom"
+  [deleteConfirmKeyword]="fieldset?.keyword"
+  [deleteConfirmKeywordValue]="fieldset?.captchaKey"
+  [hasModalInputValid]="
+    isForm
+      ? (dynamicForm.valid && !!fieldset?.keyword) ||
+        (dynamicForm.valid &&
+          !fieldset?.keyword &&
+          !fieldset?.enableOnInit &&
+          dynamicForm.dirty) ||
+        (dynamicForm.valid && !fieldset?.keyword && fieldset?.enableOnInit)
+      : true
+  ">
+  <ng-template #dynamicModalBody>
+    <form [formGroup]="dynamicForm">
+      @for (widget of cloneFieldset?.widget; track widget; let i = $index) {
+        <div>
+          <div aruWidgetHost [sectionIndex]="i" [widgetParams]="widget"></div>
+        </div>
+      }
+    </form>
+  </ng-template>
+  <ng-template #dynamicModalBodyBottom>
+    <form [formGroup]="dynamicForm">
+      @for (
+        widget of cloneFieldset?.widgetBottom;
+        track widget;
+        let i = $index
+      ) {
+        <div>
+          <div
+            class="p-1"
+            aruWidgetHost
+            [sectionIndex]="i"
+            [widgetParams]="widget"></div>
+        </div>
+      }
+    </form>
+  </ng-template>
+</aru-custom-modal>

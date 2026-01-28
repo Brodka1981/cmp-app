@@ -1,0 +1,63 @@
+<header
+  class="aru-header navbar navbar-expand-lg navbar-light bg-white fixed-top"
+  *transloco="let t; read: 'SHELL_FILE'">
+  <nav class="container-fluid ps-0">
+    <a
+      class="aru-brand navbar-brand"
+      [ngStyle]="webPageInfo?.headerColor ? getStyleBrand() : {}">
+      <img
+        class="aru-brand__image"
+        [src]="
+          webPageInfo.logo ? webPageInfo.logo : '/assets/icons/logo-cloud.png'
+        " />
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="offcanvas"
+      data-bs-target="#offcanvasResponsive"
+      aria-controls="offcanvasResponsive"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div
+      class="collapse navbar-collapse justify-content-between"
+      id="navTrigger">
+      <ul class="aru-navbar__nav-links navbar-nav me-auto"></ul>
+      <ul class="aru-navbar__nav-buttons navbar-nav align-items-baseline">
+        @if (user) {
+          <aru-notification-menu
+            [notifications]="notifications"
+            class="aru-header__notification-menu" />
+        }
+        <li class="aru-header__nav-item nav-item dropdown">
+          <a
+            id="languages"
+            class="nav-link dropdown-toggle"
+            data-bs-toggle="dropdown"
+            href="#"
+            role="button"
+            aria-haspopup="true"
+            aria-expanded="false">
+            <div class="aru-icon me-1">
+              <aru-symbol-custom [symbol]="'web'"> </aru-symbol-custom>
+            </div>
+            <span class="aru-text">{{ currentLang | uppercase }}</span>
+          </a>
+          <div class="dropdown-menu">
+            @for (lang of languages; track lang) {
+              <button
+                class="dropdown-item"
+                (click)="changeLanguage(lang.initial)"
+                [attr.id]="lang.initial | lowercase">
+                {{ lang.label | transloco }}
+              </button>
+            }
+          </div>
+        </li>
+        <aru-account [user]="user" [listUser]="listUser" />
+      </ul>
+    </div>
+  </nav>
+</header>

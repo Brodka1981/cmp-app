@@ -1,0 +1,37 @@
+<div *transloco="let t">
+  <div class="input-container position-relative" [class.is-invalid]="isInvalid">
+     <div [formGroup]="formGroupRef" class="calendar-form-group">
+      @if (beValidationPending) {
+        <aru-spinner-custom
+          class="valid-spinner"
+          [width]="'1rem'"
+          [height]="'1rem'" />
+      }
+
+      <aru-input-wrap 
+        id="{{inputWrapId}}" 
+        inputId="{{id}}" >
+        <cmp-input-calendar
+            #aruInputDate
+            [aruId]="id"
+            [placeholder]="placeholder"
+            [isDisabled]="isDisabled"
+            [state]="state"
+            [size]="'md'"
+            [maxDate]="maxDate"
+            [minDate]="minDate"
+            [startDate]="startDate"
+            [singleDatePicker]="singleDatePicker"
+            [format]="format"
+            [showApply]="showApply"
+            (input)="input($event)"
+            (keydown)="keydown($event)"
+            (keyup)="keyup($event)"
+            (blur)="blur($event)"
+            (clickDate)="clickDate($event)"
+            (inputValueChange)="inputValueChange($event)">
+        </cmp-input-calendar>
+      </aru-input-wrap>
+    </div>
+  </div>
+</div>

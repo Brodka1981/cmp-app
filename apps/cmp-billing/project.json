@@ -1,0 +1,195 @@
+{
+  "name": "cmp-billing",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/cmp-billing/src",
+  "prefix": "aru-billing",
+  "targets": {
+    "build": {
+      "executor": "@nx/angular:webpack-browser",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/apps/cmp-billing",
+        "index": "apps/cmp-billing/src/index.html",
+        "main": "apps/cmp-billing/src/main.ts",
+        "polyfills": "apps/cmp-billing/src/polyfills.ts",
+        "tsConfig": "apps/cmp-billing/tsconfig.app.json",
+        "inlineStyleLanguage": "scss",
+        "assets": [
+          "apps/cmp-billing/src/favicon.ico",
+          "apps/cmp-billing/src/assets"
+        ],
+        "styles": [
+          "apps/cmp-billing/src/styles.scss",
+          "node_modules/ngx-bootstrap/datepicker/bs-datepicker.css"
+        ],
+        "scripts": ["node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"],
+        "customWebpackConfig": {
+          "path": "apps/cmp-billing/webpack.config.js"
+        },
+        "commonChunk": false,
+        "buildLibsFromSource": false
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "8mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-billing/webpack.prod.config.js"
+          }
+        },
+        "development": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        },
+        "stage": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "8mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-billing/webpack.prod.config.js"
+          }
+        },
+        "dev": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "2mb",
+              "maximumError": "8mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "8kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-billing/webpack.prod.config.js"
+          }
+        },
+        "local": {
+          "buildOptimizer": false,
+          "optimization": false,
+          "vendorChunk": true,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true,
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1mb",
+              "maximumError": "4mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "2kb",
+              "maximumError": "5kb"
+            }
+          ],
+          "outputHashing": "all",
+          "customWebpackConfig": {
+            "path": "apps/cmp-billing/webpack.prod.config.js"
+          }
+        }
+      },
+      "defaultConfiguration": "production"
+    },
+    "serve": {
+      "executor": "@nx/angular:dev-server",
+      "configurations": {
+        "production": {
+          "buildTarget": "cmp-billing:build:production"
+        },
+        "development": {
+          "buildTarget": "cmp-billing:build:development"
+        },
+        "stage": {
+          "buildTarget": "cmp-billing:build:stage"
+        },
+        "dev": {
+          "buildTarget": "cmp-billing:build:dev"
+        },
+        "local": {
+          "buildTarget": "cmp-billing:build:local"
+        }
+      },
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4204,
+        "publicHost": "http://localhost:4204",
+        "host": "0.0.0.0",
+        "disableHostCheck": true,
+        "liveReload": true,
+        "hmr": false,
+        "forceEsbuild": false
+      }
+    },
+    "extract-i18n": {
+      "executor": "ngx-build-plus:extract-i18n",
+      "options": {
+        "buildTarget": "cmp-billing:build",
+        "extraWebpackConfig": "apps/cmp-billing/webpack.config.js"
+      }
+    },
+    "lint": {
+      "executor": "@nx/linter:eslint",
+      "options": {
+        "lintFilePatterns": [
+          "apps/cmp-billing/src/**/*.ts",
+          "apps/cmp-billing/src/**/*.html"
+        ]
+      }
+    },
+    "test": {
+      "executor": "@nx/jest:jest",
+      "outputs": ["{workspaceRoot}/coverage/apps/cmp-billing"],
+      "options": {
+        "jestConfig": "apps/cmp-billing/jest.config.ts",
+        "passWithNoTests": true
+      }
+    },
+    "serve-static": {
+      "executor": "@nx/angular:file-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "cmp-billing:build",
+        "port": 4204
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "cmp-billing:build:development"
+        },
+        "production": {
+          "buildTarget": "cmp-billing:build:production"
+        }
+      }
+    }
+  },
+  "tags": []
+}

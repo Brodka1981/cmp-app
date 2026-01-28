@@ -1,0 +1,27 @@
+@if (template) {
+  <aru-template-wizard
+    [template]="template"
+    [cancelButtonLabel]="
+      'PROVISIONING_FILE.PROJECT.CREATE.ACCORDIONS.BTN.CANCEL'
+    "
+    [typologyId]="'project'"
+    (hasChanges)="hasChanges($event)"
+    (wizardData)="submitData($event)"
+    (backCancel)="goBackToProvisioningPage()">
+  </aru-template-wizard>
+}
+
+<ng-container *transloco="let t; read: 'PROVISIONING_FILE'">
+  <aru-custom-modal
+    #cancelCreationModal
+    [title]="t('PROJECT.CREATE.MODALS.CANCEL.TITLE')"
+    [btnStylePosition]="'d-flex justify-content-start'"
+    [btnDismissSkin]="'danger'"
+    [btnDismissLabel]="t('PROJECT.CREATE.MODALS.CANCEL.BTN_LABEL.CONFIRM')"
+    [btnDismissCallBack]="dismissCallbackCancel.bind(this)"
+    [btnCloseLabel]="t('SHARED.MODAL.BTN_LABEL.CLOSE')">
+    <div
+      class="pb-2"
+      [innerHtml]="t('PROJECT.CREATE.MODALS.CANCEL.PARAGRAPHS_1')"></div>
+  </aru-custom-modal>
+</ng-container>

@@ -1,0 +1,47 @@
+<aru-modal
+  #customModal
+  [hasHeader]="hasHeader"
+  [hasClosableOverlay]="false"
+  [header]="title | transloco"
+  [trapFocus]="true"
+  [hasFooter]="showButtons"
+  [buttons]="buttons">
+  @if (isOpen) {
+    <div class="cmp-modal">
+      <ng-container
+        *ngTemplateOutlet="childTemplate; context: childTemplateData">
+      </ng-container>
+      <ng-content></ng-content>
+      <ng-container *ngTemplateOutlet="deleteKeywordContainer"></ng-container>
+      <ng-container
+        *ngTemplateOutlet="childTemplateBottom; context: childTemplateData">
+      </ng-container>
+    </div>
+  }
+</aru-modal>
+
+<!-- TO DO: Creare un i18n asset nella shared-lib e aggiornare i path label crowdin -->
+<ng-template #deleteKeywordContainer>
+  @if (deleteConfirmKeyword) {
+    <ng-container *transloco="let t">
+      @if (deleteConfirmKeyword) {
+        <div class="pb-3">
+          {{ t('PROVISIONING_FILE.SHARED.DELETE.KEYWORD_INFO') }}
+          <strong>{{ t(confirmKeyword).toUpperCase() }}</strong
+          >.
+        </div>
+      }
+      <label class="d-flex flex-column">
+        <span class="fw-bold">{{
+          t('PROVISIONING_FILE.SHARED.DELETE.KEYWORD_LABEL')
+        }}</span>
+        <input
+          #deleteInput
+          (input)="checkDismissDisabled()"
+          ngModel
+          class="p-1"
+          [placeholder]="t(confirmKeyword).toUpperCase()" />
+      </label>
+    </ng-container>
+  }
+</ng-template>

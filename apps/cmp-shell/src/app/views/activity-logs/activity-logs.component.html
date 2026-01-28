@@ -1,0 +1,22 @@
+<ng-container *transloco="let t; read: 'SHELL_FILE'" class="activity-logs">
+  <aru-section-header
+    [title]="'SHELL_FILE.ACTIVITY_LOGS.HEADER.TITLE'"
+    [badge]="{
+      text: t('ACTIVITY_LOGS.HEADER.BADGE'),
+      bgColor: 'bg-blue-gradient text-uppercase'
+    }">
+  </aru-section-header>
+  <aru-alert [description]="t('ACTIVITY_LOGS.BANNER.DESCRIPTION')"> </aru-alert>
+  <aru-card-custom [hasFooter]="false" [childTemplate]="childTemplate">
+    <ng-template #childTemplate>
+      <div class="activity-logs__card__body">
+        <div class="title">
+          {{ t('ACTIVITY_LOGS.CARD.TITLE') }}
+        </div>
+        <div class="description">
+          {{ t('ACTIVITY_LOGS.CARD.BODY.DESCRIPTION') }}
+        </div>
+      </div>
+    </ng-template>
+  </aru-card-custom>
+</ng-container>

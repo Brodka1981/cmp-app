@@ -1,0 +1,61 @@
+---
+image:
+  repository: nexusrepo.aruba.it:5027/devspa/cloud/new-cmp/pilot/frontend/build/cmp-app-modules/cmp-provisioning
+  pullPolicy: Always
+  tag: develop-unstable
+  
+service:
+  name: cmp-provisioning-service
+  
+ports:
+  - name: http
+    containerPort: 80
+    servicePort: 80
+
+readinessProbe:
+  exec:
+    command:
+    - touch
+    - /tmp/healthy
+
+livenessProbe:
+  exec:
+    command:
+    - touch
+    - /tmp/healthy
+
+    
+serviceMonitor:
+  enabled: false
+  namespace: cmp-fe
+  endpoints:
+    - interval: 15s
+      port: metrics
+      path: /metrics
+
+resources:
+  requests:
+    memory: 50Mi
+    cpu: 50m
+  limits:
+    memory: 120Mi
+    cpu: 120m
+
+istio:
+  enabled: false
+  host: provisioning-service
+  domain: "{{ $.Values.ServiceName }}-cmp.{{ $.Values.domain }}"
+  port: 80
+  gateway: istio-system/istio-gw-priv
+
+envs: []
+
+podAnnotations:
+  co.elastic.logs/enabled: "true"
+  co.elastic.logs/multiline.pattern: '^['
+  co.elastic.logs/multiline.negate: "true"
+  co.elastic.logs/multiline.match: "after"
+
+
+
+

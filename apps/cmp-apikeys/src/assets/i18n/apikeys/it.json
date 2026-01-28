@@ -1,0 +1,178 @@
+{
+  "APIKEYS_FILE": {
+    "LOADING": "Caricamento...",
+    "APIKEYS": {
+      "TITLE": "API",
+      "HEADER_TITLE": "Chiavi API",
+      "PREVIOUS_PAGE_HEADER_TITLE": "API",
+      "CARD": {
+        "MORE_INFO": "Maggiori informazioni",
+        "MORE_INFO_LINK": "https://kb.cloud.it/cmp/utilities/chiavi-api.aspx",
+        "GO_TO": "Vai a servizio",
+        "TITLE": "Chiavi API",
+        "DESCRIPTION": "Utilizza una chiave API per identificare  e autenticare l'accesso di un'applicazione o di un'utente ai tuoi servizi."
+      },
+      "TABLE": {
+        "LIST_TABLE": {
+          "HEADER_COLUMN": {
+            "ID": "ID chiave",
+            "NAME": "Nome chiave",
+            "TAG": "Tag",
+            "STATUS": "Stato",
+            "CREATION_DATE": "Data di creazione"
+          },
+          "MORE_ACTION": {
+            "DELETE": "Elimina",
+            "DEACTIVE": "** Disattiva",
+            "ACTIVE": "** Riattiva"
+          },
+          "ENABLED": "** Attiva",
+          "DISABLED": "** Inattiva",
+          "API_SECA": "** API SECA"
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+          "TITLE": {
+            "ROW_1": "Crea chiave API",
+            "ROW_2": "Una chiave API ti permette di controllare l'accesso di un'applicazione o di un'utente ai tuoi servizi."
+          },
+          "BUTTON": {
+            "CREATE": "Crea chiave API"
+          }
+        }
+      }
+    },
+    "API": {
+      "CARD": {
+        "MORE_INFO": "**Vai alla Knowledge Base",
+        "MORE_INFO_LINK": "https://kb.cloud.it/cmp/api/api.aspx",
+        "TITLE": "**Documentazione API",
+        "DESCRIPTION": "**Per la documentazione delle API puoi consultare la nostra Knowledge Base"
+      }
+    },
+    "CREATE_APIKEY": {
+      "TITLE": "Crea nuova chiave API",
+      "TIMELINE": {
+        "STEP_1": "Informazioni chiave API",
+        "STEP_2": "Recupero chiave API"
+      },
+      "STEP_1": {
+        "CARD_TITLE": "1. Informazioni chiave API",
+        "CARD_BODY": "Scegli nome e tag per la tua chiave.",
+        "LABEL_KEY_SECA": "** Crea clientId-secret per SECA",
+        "LABEL_KEY_NAME": "Nome chiave",
+        "LABEL_TAG": "Tag",
+        "OPTIONAL_LABEL": "** (opzionale)",
+        "DESC_KEY_NAME": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+        "DESC_TAG": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+        "SUBMIT": "Prosegui",
+        "CANCEL": "Annulla"
+      },
+      "STEP_2": {
+        "CARD_TITLE": "2. Recupero chiave API",
+        "ALERT": "In caso di smarrimento non sarà possibile recuperare la chiave API segreta, sarà necessario crearne una nuova.",
+        "MORE_INFO": "Maggiori informazioni",
+        "DOWNLOAD_CSV": "Scarica file .csv",
+        "CARD_BODY_CARD_COPY": "Copia",
+        "CARD_BODY_CARD_SHOW": "Mostra",
+        "CARD_BODY_CARD_HIDE": "Nascondi",
+        "CARD_BODY_CARD_TITLE_1": "Chiave API",
+        "CARD_BODY_CARD_TITLE_2": "Chiave API segreta",
+        "CARD_BODY_PART_1": "Consigli per la conservazione delle chiavi",
+        "CARD_BODY_LI_1": "Evita di archiviare le  chiavi in un testo normale, in un repository di codice o nel codice;",
+        "CARD_BODY_LI_2": "Disattiva o elimina le chiavi quando non più necessarie;",
+        "CARD_BODY_LI_3": "Abilitare le autorizzazioni con privilegi minimi;",
+        "CARD_BODY_LI_4": "Applica una rotazione temporale delle chiavi",
+        "CARD_BODY_PART_2": "Per maggiori informazioni sulla gestione delle chiavi",
+        "CARD_BODY_LINK": "consulta le nostre guide",
+        "SUBMIT": "Conferma",
+        "CANCEL": "Torna indietro",
+        "MODAL_HEADER": "Hai preso visione della chiave API segreta?",
+        "MODAL_BODY": "Prima di proseguire visualizza o scarica la chiave API segreta. Tieni presente che, in seguito, non potrai recuperarla, ma solo crearne una nuova",
+        "SUCCESS_MESSAGE": "La chiave API {{name}} è stata creata correttamente.",
+        "ERROR_MESSAGE": "La creazione della chiave API {{name}} è fallita."
+      },
+      "CSV_PUBLIC": "Chiave API",
+      "CSV_PRIVATE": "Chiave API segreta",
+      "MODAL_HEADER_CANCEL": "Annulla creazione chiave",
+      "MODAL_BODY_CANCEL": "Confermando questa azione, annullerai la creazione della chiave API. Le informazioni inserite verranno eliminate e non saranno recuperabili. Confermi di voler annullare la creazione della chiave API?",
+      "SUBMIT_CANCEL": "Annulla creazione",
+      "CANCEL_CANCEL": "Chiudi",
+      "PLACEHOLDER_KEY_NAME": "Nome chiave"
+    },
+    "SHARED": {
+      "TABLE": {
+        "LENGTHMENU": "Elementi per pagina:",
+        "INFO": "{{startPage}} - {{endPage}} di {{maxPage}} elementi",
+        "PAGE_INFO": "Pagina {{curPage}} di {{maxPage}}",
+        "FILTER_NO_DATA_TO_DISPLAY_TITLE": "La tua ricerca non ha prodotto risultati.",
+        "FILTER_NO_DATA_TO_DISPLAY_SUBTITLE": "Rimuovi i filtri inseriti o prova di nuovo con una diversa impostazione.",
+        "CLEAR_FILTER": "Rimuovi filtri",
+        "SELECT_ALL": "Seleziona tutti ({{length}})",
+        "SELECTED_ITEMS": "Elementi selezionati"
+      },
+      "MODAL": {
+        "BTN_LABEL": {
+          "CANCEL": "Annulla"
+        },
+        "DELETE_MODAL": {
+          "HEADER": "Elimina chiave API",
+          "TEXT_1": "Le seguenti chiavi API saranno eliminate, l'operazione non sarà reversibile.",
+          "TEXT_INSERT_KEYWORD": "Digita la parola chiave per confermare: ",
+          "KEYWORD": "ELIMINA",
+          "HEADER_KEYWORD_INPUT": "Parola chiave",
+          "PLACEHOLDER_KEYWORD": "ELIMINA",
+          "BTN_CONFIRM": "Elimina chiavi API",
+          "BTN_CANCEL": "Annulla",
+          "SUCCESS_MESSAGE": "La chiave API {{name}} è stata eliminata correttamente.",
+          "ERROR_MESSAGE": "L'eliminazione della chiave API {{name}} è fallita."
+        },
+        "DISABLE_MODAL": {
+          "HEADER": "Disattiva chiavi API",
+          "TEXT_1": "Le seguenti chiavi di accesso saranno disattivate.",
+          "TEXT_2": "Una volta disattivata, una chiave non potrà fare chiamate API. Potrai comunque riattivarla in seguito.",
+          "BTN_CONFIRM": "Disattiva",
+          "BTN_CANCEL": "Annulla",
+          "SUCCESS_MESSAGE": "La chiave API {{name}} è stata disattivata correttamente.",
+          "ERROR_MESSAGE": "La disattivazione della chiave API {{name}} è fallita."
+        },
+        "ENABLE_MODAL": {
+          "HEADER": "Riattiva chiavi API",
+          "TEXT_1": "Le seguenti chiavi di accesso saranno riattivate.",
+          "BTN_CONFIRM": "Riattiva",
+          "BTN_CANCEL": "Annulla",
+          "SUCCESS_MESSAGE": "La chiave API {{name}} è stata riattivata correttamente.",
+          "ERROR_MESSAGE": "La riattivazione della chiave API {{name}} è fallita."
+        }
+      }
+    },
+    "FILTER_TABLE": {
+      "NO_ITEMS_FOUND": "** Nessun risultato",
+      "FILTERS": "Filtri",
+      "SHOW_SELECT_ELEMENTS": "Mostra elementi con:",
+      "SELECT_FILTER": "Seleziona filtro",
+      "EXPORT_XLS": "Esporta XLS",
+      "REMOVE_ALL_FILTERS": "Cancella tutti i filtri",
+      "MANAGE_COLUMNS": "Vista colonne",
+      "SEARCH_PLACEHOLDER": "Cerca...",
+      "CALENDAR_PLACEHOLDER": "gg/mm/anno - gg/mm/anno",
+      "FILTER_STATUS_ENABLE": "Attiva",
+      "FILTER_STATUS_DISABLE": "Inattiva",
+      "EXPORT_DATA": {
+        "TITLE": "Esporta dati",
+        "EXPORT": "Esporta",
+        "CLOSE": "Annulla",
+        "BODY_TITLE": "Quale selezione di dati vuoi esportare?",
+        "BODY_TITLE_ROW": "Righe",
+        "BODY_TITLE_COLUMNS": "Colonne",
+        "RADIO_ALL_COLUMNS": "Tutte le colonne",
+        "RADIO_SHOW_COLUMNS": "Solo le colonne visibili",
+        "RADIO_CHARGE_FILTERED": "Solo le operazioni filtrate",
+        "RADIO_CHARGE_SELECTED": "Solo le operazioni selezionate",
+        "RADIO_ROW_ALL": "Tutte le operazioni"
+      },
+      "CONFIRM_FILTER": "Applica",
+      "KEYWORD": "Parola chiave",
+      "RESET_COLUMNS_FILTER": "Ripristina vista originale"
+    }
+  }
+}

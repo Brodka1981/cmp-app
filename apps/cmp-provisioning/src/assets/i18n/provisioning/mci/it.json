@@ -1,0 +1,274 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "MCI": {
+        "LIST": {
+           "HEADER": {
+            "TITLE": "Metal Cloud Infrastructure",
+            "BTN": "Configura Metal Cloud Infrastructure",
+            "CARDS": {
+              "TITLE": "Ti potrebbero interessare"
+            }
+           },
+           "EMPTY_TEMPLATE_TABLE": {
+            "ROW_1": "Configura nuovo Metal Cloud Infrastructure",
+            "BTN": "Configura Metal Cloud Infrastructure",
+            "ROW_2": "Crea il tuo primo Metal Cloud Infrastructure e personalizzalo con i servizi disponibili."
+           },
+           "TEMPLATE_TABLE": {
+            "COLUMN": {
+              "NAME": "Nome",
+              "SERVICES_NUMBER": "Numero servizi",
+              "STATUS": "Stato",
+              "CREATION_DATE": "Data di attivazione",
+              "DUE_DATE": "Data di scadenza"
+            },
+            "MORE_ACTION": {
+              "DELETE": "Elimina",
+              "MANAGE": "Gestisci MCI",
+              "MODIFY_NAME": "Modifica nome"
+            },
+            "TOOLTIP": "Credito insufficiente"
+           },
+           "CARDS": {
+            "TITLE": "Ti potrebbero interessare"
+           },
+           "MODALS": {
+            "DELETE": {
+              "TITLE": "Elimina MCI",
+              "PARAGRAPH": "La seguente MCI sarà eliminata definitivamente:",
+              "ELEMENT": "{{elementName}}",
+              "DISCLAIMER": "Questa operazione non è reversibile.",
+              "CONFIRM_ELIMINATION": "Digita la parola chiave per confermare: ",
+              "KEYWORD": "ELIMINA",
+              "PLACEHOLDER_CONFIRM_ELIMINATION": "Inserisci testo",
+              "BUTTON_DELETE": "Elimina MCI",
+              "BANNER": "Con l'eliminazione della MCI saranno cancellate anche le chiavi di crittografia salvate al suo interno. Tieni presente che non facciamo alcun controllo sulle chiavi attive, che smetteranno di funzionare con l'eliminazione."
+            },
+            "MULTIPLE_DELETE": {
+              "TITLE": "Elimina MCI",
+              "ELEMENT": "{{elementName}}",
+              "DISCLAIMER": "Questa operazione non è reversibile.",
+              "KEYWORD": "ELIMINA MCI",
+              "PLACEHOLDER_CONFIRM_ELIMINATION": "Inserisci testo",
+              "BUTTON_DELETE": "Elimina MCI"
+            }
+           },
+           "ACTION_MESSAGES": {
+            "PENDING": {
+              "MESSAGE": "La creazione della MCI {{name}} è stata presa in carico correttamente.",
+              "ERROR": "La creazione della MCI {{name}} non è stata presa in carico correttamente."
+            },
+            "EDIT": {
+              "MESSAGE": "La modifica alla MCI {{name}} è stata presa in carico correttamente.",
+              "ERROR": "La modifica alla MCI {{name}} non è stata presa in carico correttamente."
+            },
+            "DELETE": {
+              "MESSAGE": "L'eliminazione della MCI {{name}} è stata presa in carico correttamente.",
+              "ERROR": "L'eliminazione della MCI {{name}} non è stata presa in carico correttamente."
+            }
+           }
+        },
+        "DETAILS": {
+           "TITLE": "Dettagli MCI",
+           "STATE": "Stato",
+           "SERVICES_NUMBER": "Numero di servizi",
+           "LOCATION": "Location",
+           "CREATION_DATE": "Data di attivazione",
+           "ACTIONS": {
+            "TITLE": "Azioni",
+            "BTN": {
+              "RENEW": "Rinnova ora",
+              "UPGRADE": "Upgrade",
+              "RENAME": "Modifica nome MCI"
+            }
+           },
+           "COSTS": "Costo mensile",
+           "EXPIRATION_DATE": "Scadenza",
+           "TOGGLE": {
+            "TRUE": "Rinnovo automatico attivo",
+            "FALSE": "Rinnovo automatico non attivo",
+            "DESCRIPTION": "** Con il rinnovo automatico attivo, alla scadenza il servizio verrà rinnovato automaticamente per il periodo desiderato."
+           },
+           "TABS": {
+            "SERVICES": {
+              "TITLE": "Servizi"
+            }
+           },
+           "TEMPLATE_TABLE": {
+            "COLUMN": {
+              "NAME": "Nome servizio",
+              "TYPE": "Tipologia",
+              "STATUS": "Stato"
+            },
+            "MORE_ACTION": {
+              "DELETE": "Elimina",
+              "MANAGE": "Gestisci servizio",
+              "MODIFY_NAME": "Modifica nome"
+            }
+           },
+           "MODALS": {
+            "RENEW": {
+              "TITLE": "Attiva rinnovo automatico",
+              "PARAGRAPH": "Scegli la frequenza di rinnovo e il metodo di pagamento da utilizzare",
+              "CONFIRM_BTN": "Rinnova",
+              "CANCEL_BTN": "Annulla",
+              "RENEWAL_DURATION_DESCRIPTION": "Frequenza di rinnovo",
+              "PAYMENT_METHOD_DESCRIPTION": "Metodo di pagamento",
+              "NO_PAYMENT_METHOD": "<b>Nessun metodo di pagamento associato</b></br>Per aggiungere un metodo di pagamento puoi andare in <a href={{text1}} target='blank'>area clienti</a>",
+              "SELECT_PLACEHOLDER": "Seleziona",
+              "SUCCESS_MESSAGE": "Rinnovo automatico attivato con successo",
+              "BANNER": {
+                "TITLE": "Stai attivando il rinnovo automatico.",
+                "DESCRIPTION": "Potrai modificare le tue scelte su frequenza e metodo di pagamento in qualsiasi momento attraverso le schede di gestione di ogni singolo servizio."
+              }
+            },
+            "INFO_RENEW": {
+              "TITLE": "Rinnovo automatico",
+              "PARAGRAPH_1": "Il rinnovo automatico dei servizi viene gestito nell'area clienti.",
+              "PARAGRAPH_2": "Accedi alla tua area clienti per attivare o disattivare il rinnovo automatico dei tuoi servizi.",
+              "CANCEL_BTN": "Chiudi"
+            },
+            "UPGRADE": {
+              "TITLE": "Upgrade",
+              "PARAGRAPH_1": "Per procedere con l'upgrade dell'infrastruttura, è necessario aprire un ticket presso l'Assistenza Aruba, indicando in dettaglio le necessità.",
+              "INFO_BTN": "Vai al portale dedicato"
+            },
+            "DISABLE_RENEW": {
+              "TITLE_DISABLE": "Disattiva rinnovo automatico",
+              "PARAGRAPH_DISABLE_1": "Vuoi disattivare il rinnovo automatico?",
+              "PARAGRAPH_DISABLE_2": "Alla scadenza del {{date}} non verrà effettuato il rinnovo automatico del servizio.",
+              "TITLE": "Disattiva rinnovo automatico",
+              "PARAGRAPH_1": "Rinnovo automatico è attivo su questo servizio ed è associato a questo metodo di pagamento: <b> {{value}} </b>",
+              "PARAGRAPH_2": "Con il rinnovo automatico viene addebitato direttamente sul metodo di pagamento selezionato il costo di rinnovo del tuo servizio. Ti ricordiamo inoltre, che i dati della tua carta di credito o del tuo account PayPal <b> non vengono memorizzati </b> da Aruba, ma dal fornitore del servizio di pagamento scelto: <b>Banca Sella</b> (nel caso di pagamento con carta di credito) o <b> PayPal</b>.",
+              "TITLE_BANNER": "Stai disattivando il rinnovo automatico.",
+              "INFO_BANNER": "Il fornitore del servizio di pagamento restituisce ad Aruba dei token contenenti i dati di pagamento in forma criptata, consentendo di gestire le transizioni con carta di credito e PayPal in totale sicurezza, in quanto i token sarebbero inutilizzabili da terze parti. Tutte le comunicazioni tra Aruba e i fornitori dei servizi di pagamento avvengono su canale cifrato HTTPS.",
+              "PARAGRAPH_3": "<b>Vuoi davvero disattivare il rinnovo automatico? </b>",
+              "PARAGRAPH_4": "Tieni presente che al prossimo rinnovo, previsto per il {{date}}, il servizio NON sarà rinnovato automaticamente.",
+              "CONFIRM_BUTTON": "Disattiva rinnovo",
+              "CANCEL_BUTTON": "Annulla",
+              "SUCCESS_MESSAGE": "Rinnovo automatico disattivato con successo"
+            },
+            "CHANGE_NAME": {
+              "TITLE": "Modifica nome",
+              "TITLE_ON_EDIT": "Modifica nome",
+              "PARAGRAPH": "Inserisci nome",
+              "PATTERN_INFO": "Il nome del servizio deve avere almeno uno e al massimo 50 caratteri alfanumerici. I caratteri speciali ammissibili sono: .,;:?!@#$%^&*\\_~'()-/+",
+              "INPUT": {
+                "TITLE": "Inserisci nome",
+                "PLACEHOLDER": "Nome_MCI",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "Il campo è obbligatorio.",
+                  "PATTERN": "È stato inserito un carattere non valido. </br> I caratteri speciali ammissibili sono: .,;:?!@#$%^&*\\_~'()-/+",
+                  "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                  "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                  "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                  "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                }
+              },
+              "BTN_CONFIRM_ON_EDIT": "Modifica nome",
+              "BTN_CANCEL": "Annulla",
+              "CANCEL_EDIT": {
+                "TITLE": "Annulla la modifica del nome",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "BTN_CONFIRM": "Annulla modifica"
+              },
+              "ACTION_MESSAGES": {
+                "EDIT": {
+                  "MESSAGE": "La modifica al nome della MCI è stata presa in carico correttamente."
+                },
+                "DUPLICATE": {
+                  "GHOST_BUTTON": "Vai al dettaglio"
+                },
+                "PENDING": {
+                  "MESSAGE": "La modifica al nome della MCI è stata presa in carico correttamente.",
+                  "ERROR_MESSAGE": "La modifica al nome della MCI non è stata presa in carico correttamente.",
+                  "GHOST_BUTTON": "Vai al dettaglio"
+                }
+              }
+            }
+           },
+           "BANNER_GUIDE": {
+            "TITLE": "** Come funziona il Metal Cloud Infrastructure?",
+            "DESCRIPTION": "** Leggi la guida per capire come utilizzarlo",
+            "BTN": "Leggi la guida"
+           }
+        },
+        "UP_SELLING": {
+           "DESCRIPTION": {
+            "USECASE": "Nella sezione guide del nostro sito troverai istruzioni e informazioni utili per aiutarti a utilizzare efficacemente il sito e i nostri servizi. Ti offriamo informazioni organizzate e accessibili su vari argomenti, fornendoti una risorsa di supporto self-service per migliorare la tua esperienza d'uso."
+           },
+           "TITLE": {
+            "USECASE": "Guida"
+           },
+           "BTN": {
+            "CONFIG": {
+              "USECASE": "Vai alla guida"
+            }
+           }
+        }
+      },
+      "MCI_FAMILIES": {
+        "HEADER": {
+           "TITLE": "Aggiungi Metal Cloud Infrastructure"
+        },
+        "MESSAGE": {
+           "DESCRIPTION": "Tutti i server hanno una connettività di <b>1Gb/sec traffico illimitato</b> e sono posizionati nella stessa location di <b>Bergamo</b>"
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+           "ROW_1": "Nessun elemento presente"
+        },
+        "TABLE": {
+           "SEARCH_PLACEHOLDER": "Cerca",
+           "COLUMN": {
+            "SERVER_NAME": "Modello server",
+            "NODENUMBER": "N. Nodi",
+            "PROCESSOR": "CPU/GPU",
+            "RAM": "RAM",
+            "HDD": "Dischi",
+            "FIREWALL_NAME": "Modello Firewall",
+            "PRICE": "Prezzo",
+            "PACK": "Pacchetto"
+           },
+           "REFACTOR_VALUE": {
+            "RAM_VALUE": "{{ram}} GB",
+            "RAM_VALUE_FROM": "da {{ramFrom}} GB",
+            "RAM_VALUE_TO": "da {{ramFrom}} GB a {{ramTo}} GB",
+            "HDD_VALUE": "{{hdd}} GB",
+            "HDD_VALUE_FROM": "da {{hddFrom}} GB",
+            "HDD_VALUE_TO": "da {{hddFrom}} GB a {{hddTo}} GB",
+            "PRICE_VALUE": "{{price}} €",
+            "PRICE_VALUE_FROM": "Da {{price}} €",
+            "SETUP_PRICE_VALUE": "Setup: {{setupFeePrice}} €"
+           },
+           "MORE_ACTION": {
+            "CONFIGURE": "Configura"
+           }
+        },
+        "MULTIPLE_ACTION": {
+           "MOVE_RESOURCE": "Sposta risorse ({{length}} elementi)",
+           "XLS": "Esporta XLS ({{length}} elementi)"
+        }
+      },
+      "LAYOUT": {
+        "CATEGORIES": {
+           "METALCLOUDINFRASTRUCTURE": "Metal Cloud Infrastructure"
+        },
+        "CARD": {
+           "TITLE": {
+            "MCI": "** Proxmox"
+           },
+           "DESCRIPTION": {
+            "MCI": "** Crea e gestisci in autonomia il tuo cloud dedicato, basato su cluster da 3 a 5 nodi, storage iperconvergente e virtualizzazione open source con Proxmox VE preinstallato. Ideale per mantenere il controllo totale sulla tua infrastruttura."
+           },
+           "BUTTONS": {
+            "FIRST": {
+              "MCI": "** Vai al servizio"
+            }
+           }
+        }
+      }
+    }
+  }
+}
+

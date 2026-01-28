@@ -1,0 +1,243 @@
+<ng-container *transloco="let t; read: 'AUDITING_FILE'">
+  @if (showCard) {
+    <aru-card-custom
+      class="col-sm-6 col-xs-12 pb-4"
+      [hasFooter]="false"
+      [childTemplate]="info">
+      <ng-template #info>
+        <div class="text-center">
+          <!-- gestione stile provvisorio per bug morningstar -->
+          <aru-symbol
+            style="justify-content: center; margin: 10px"
+            [symbol]="'cloud-s3-storage'"></aru-symbol>
+          <aru-title
+            [text]="t('AUDITING.PUSH.CARD_TITLE_NO_CONFIGURATION')"
+            [titleTag]="4"></aru-title>
+          <p>{{ t('AUDITING.PUSH.TEXT') }}</p>
+          <aru-button-custom
+            [id]="'button-filter-remove'"
+            [morningstar]="true"
+            [kind]="'outline'"
+            [size]="'md'"
+            [text]="t('AUDITING.PUSH.CONFIG_BUTTON')"
+            (handleClickSubmitEvent)="navigate()">
+          </aru-button-custom>
+        </div>
+      </ng-template>
+    </aru-card-custom>
+  }
+  @if (!showCard) {
+    <div class="deployment-detail-container bg-white b-gray rounded-3">
+      <div class="m-2">
+        <aru-title
+          [text]="t('AUDITING.PUSH.CARD_TITLE')"
+          [titleTag]="4"></aru-title>
+      </div>
+      <div class="info-container">
+        <div class="info-container__left">
+          <div class="info-list">
+            <ul class="info-list info-list-left">
+              <li>
+                <span class="info-list__name">
+                  {{ t('AUDITING.PUSH.CONFIG_CARD.STATE') + ': ' }}
+                </span>
+                <span class="info-list__value">
+                  {{
+                    exportConfigCard?.state
+                      ? exportConfigCard?.state.toUpperCase() === 'FAILED'
+                        ? t('AUDITING.PUSH.CONFIG_CARD.FAILED')
+                        : exportConfigCard?.state.toUpperCase() === 'ACTIVE'
+                          ? t('AUDITING.PUSH.CONFIG_CARD.ACTIVE')
+                          : exportConfigCard?.state.toUpperCase() === 'INACTIVE'
+                            ? t('AUDITING.PUSH.CONFIG_CARD.INACTIVE')
+                            : exportConfigCard?.state.toUpperCase() === 'INUSE'
+                              ? t('AUDITING.PUSH.CONFIG_CARD.INUSE')
+                              : ''
+                      : ''
+                  }}
+                </span>
+              </li>
+              <li>
+                <span class="info-list__name">{{
+                  t('AUDITING.PUSH.CONFIG_CARD.STORAGE') + ': '
+                }}</span>
+                <span class="info-list__value">
+                  {{
+                    exportConfigCard?.storage?.name
+                      ? exportConfigCard?.storage?.name
+                      : ''
+                  }}
+                </span>
+              </li>
+              <li>
+                <span class="info-list__name">{{
+                  t('AUDITING.PUSH.CONFIG_CARD.REGION') + ': '
+                }}</span>
+                <span class="info-list__value">
+                  {{
+                    exportConfigCard?.storage?.region
+                      ? exportConfigCard?.storage?.region
+                      : ''
+                  }}
+                </span>
+              </li>
+              <li>
+                <span class="info-list__name">{{
+                  t('AUDITING.PUSH.CONFIG_CARD.PLAN') + ': '
+                }}</span>
+                <span class="info-list__value">
+                  {{
+                    exportConfigCard?.storage?.plan
+                      ? exportConfigCard?.storage?.plan
+                      : ''
+                  }}
+                </span>
+              </li>
+              <li>
+                <span class="info-list__name">{{
+                  t('AUDITING.PUSH.CONFIG_CARD.URL') + ': '
+                }}</span>
+                <span class="info-list__value">
+                  {{
+                    exportConfigCard?.storage?.url
+                      ? exportConfigCard?.storage?.url
+                      : ''
+                  }}
+                </span>
+              </li>
+              <li>
+                <span class="info-list__name">{{
+                  t('AUDITING.PUSH.CONFIG_CARD.USERNAME') + ': '
+                }}</span>
+                <span class="info-list__value">
+                  {{
+                    exportConfigCard?.storage?.username
+                      ? exportConfigCard?.storage?.username
+                      : ''
+                  }}
+                </span>
+              </li>
+              <li>
+                <span class="info-list__name">{{
+                  t('AUDITING.PUSH.CONFIG_CARD.PSW') + ': '
+                }}</span>
+                <span class="info-list__value">
+                  {{ exportConfigCard?.storage ? '****' : '' }}
+                </span>
+              </li>
+              <li>
+                <span class="info-list__name">{{
+                  t('AUDITING.PUSH.CONFIG_CARD.LABEL') + ': '
+                }}</span>
+                <span class="info-list__value">
+                  {{
+                    exportConfigCard?.exportLabel
+                      ? exportConfigCard?.exportLabel
+                      : ''
+                  }}
+                </span>
+              </li>
+              <li>
+                <span class="info-list__name">{{
+                  t('AUDITING.PUSH.CONFIG_CARD.CONFIG_DATA') + ': '
+                }}</span>
+                <span class="info-list__value">
+                  {{
+                    exportConfigCard?.configDate
+                      ? (exportConfigCard?.configDate | date: 'dd/MM/YYYY')
+                      : ''
+                  }}
+                </span>
+              </li>
+              @if (
+                exportConfigCard?.typologies &&
+                exportConfigCard.typologies.length === 0
+              ) {
+                <li>
+                  <span class="info-list__name">{{
+                    t('AUDITING.PUSH.CONFIG_CARD.ACTIVITY') + ': '
+                  }}</span>
+                  <span class="info-list__value">
+                    {{ t('AUDITING.PUSH.CONFIG_CARD.ALL_ACTIVITY') }}
+                  </span>
+                  <br />
+                </li>
+              }
+              @if (vpcList && vpcList.length) {
+                <div>
+                  <span class="text-muted aru-fs-xs ng-star-inserted">
+                    {{ t('AUDITING.PUSH.FORM.ACTIVITY.TEXT1') }}
+                  </span>
+                  <br />
+                  @for (item of vpcList; track item) {
+                    <span class="text-muted aru-fs-xs ng-star-inserted">
+                      {{
+                        t('AUDITING.PUSH.FORM.ACTIVITY.TEXT2', {vpcList: item})
+                      }}
+                    </span>
+                    <br />
+                  }
+                  <span class="text-muted aru-fs-xs ng-star-inserted">
+                    {{ t('AUDITING.PUSH.FORM.ACTIVITY.TEXT4') }}
+                  </span>
+                </div>
+              }
+            </ul>
+          </div>
+        </div>
+        <div class="info-container__right">
+          <div class="row mt-2">
+            <aru-title
+              class="pb-1"
+              [titleTag]="4"
+              [text]="t('AUDITING.PUSH.CONFIG_CARD.SERVICE_COST')"></aru-title>
+            <aru-title
+              class="pb-1"
+              [titleTag]="2"
+              [text]="'0.00 €'"></aru-title>
+            <aru-title
+              class="pb-1"
+              [titleTag]="4"
+              [text]="t('AUDITING.PUSH.CONFIG_CARD.PRICING')"></aru-title>
+            <aru-title class="pb-1" [titleTag]="4" [text]="'-'"></aru-title>
+            <aru-dropdown
+              class="col-6"
+              [data]="dropdownData"
+              (handleAction)="handleAction($event)"></aru-dropdown>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+  @if (showTable) {
+    <div class="row p-2">
+      <div class="dataTables_wrapper mt-3 mb-4">
+        <aru-title
+          [text]="t('AUDITING.PUSH.EXPORT_LIST.EXPORT_LIST_TITLE')"
+          [titleTag]="3"></aru-title>
+        <div class="dataTables_wrapper mt-3 mb-4">
+          <aru-table-master
+            [id]="'table-master-auditing-' + tableData.tableTemplateId"
+            [readTransloco]="readTransloco"
+            [tableData]="tableData">
+          </aru-table-master>
+        </div>
+      </div>
+    </div>
+  }
+  <ng-container>
+    <aru-custom-modal
+      #deleteConfirmModal
+      [title]="t('AUDITING.PUSH.MODAL.DELETE.TITLE')"
+      [btnStylePosition]="'d-flex justify-content-start'"
+      [btnDismissSkin]="'danger'"
+      [btnDismissLabel]="t('AUDITING.PUSH.MODAL.DELETE.BTN_CONFIRM')"
+      [btnCloseLabel]="t('AUDITING.PUSH.MODAL.DELETE.BTN_CLOSE')"
+      [btnDismissCallBack]="deleteConfig.bind(this)"
+      [deleteConfirmKeyword]="true">
+      <div class="pb-3">
+        {{ t('AUDITING.PUSH.MODAL.DELETE.TEXT') }}
+      </div>
+    </aru-custom-modal>
+  </ng-container>
+</ng-container>

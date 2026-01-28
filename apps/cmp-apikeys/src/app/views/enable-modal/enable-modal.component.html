@@ -1,0 +1,22 @@
+<ng-container *transloco="let t; read: 'APIKEYS_FILE'">
+  <cmp-modal
+    [buttons]="buttons | translocoObject: 'text'"
+    (onClose)="close()"
+    [header]="'APIKEYS_FILE.SHARED.MODAL.ENABLE_MODAL.HEADER' | transloco">
+    <aru-text
+      class="textSpace"
+      [text]="
+        'APIKEYS_FILE.SHARED.MODAL.ENABLE_MODAL.TEXT_1' | transloco
+      "></aru-text>
+
+    @if (keyNames.length) {
+      <ul class="my-2">
+        @for (name of keyNames; track name) {
+          <li>
+            {{ name }}
+          </li>
+        }
+      </ul>
+    }
+  </cmp-modal>
+</ng-container>

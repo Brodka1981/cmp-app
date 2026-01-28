@@ -1,0 +1,15 @@
+<cmp-input-wrap
+  [header]="showLabel ? (localizeLabel ? (label | transloco) : label) : ''"
+  [errorMessage]="errors | translocoError">
+  <aru-input-choice
+    [id]="id"
+    [type]="'switch'"
+    [disabled]="isDisabled"
+    [text]="text"
+    [textPlacement]="textPlacement"
+    [symbol]=""
+    [checked]="value ?? checked"
+    [status]=""
+    (aru-change)="updateChecked($event)">
+  </aru-input-choice>
+</cmp-input-wrap>

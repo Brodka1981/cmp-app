@@ -1,0 +1,14 @@
+<aru-carousel
+  [slideCount]="slideCount"
+  [loop]="loop"
+  [slidesPerView]="slidesPerView"
+  [skin]="skin"
+  [navigationOutside]="navigationOutside"
+  [autoplay]="autoplay"
+  [spaceBetween]="spaceBetween"
+  [hideNavigation]="hideNavigation"
+  [hidePagination]="hidePagination"
+  [paginationOutside]="paginationOutside"
+  [breakpoints]="breakpoints">
+  <ng-container *ngTemplateOutlet="childTemplate"> </ng-container>
+</aru-carousel>

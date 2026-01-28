@@ -1,0 +1,27 @@
+<cmp-input-wrap
+  [header]="showLabel ? (localizeLabel ? (label | transloco) : label) : ''"
+  [errorMessage]="errors | translocoError"
+  [footer]="footer"
+  [state]="state">
+  <aru-input-field
+    [inputValue]="value"
+    [autocomplete]="autocomplete"
+    [step]="step"
+    [min]="min"
+    [max]="max"
+    [isDisabled]="isDisabled"
+    [placeholder]="
+      placeHolder
+        ? localizePlaceHolder
+          ? (placeHolder | transloco)
+          : placeHolder
+        : ''
+    "
+    [state]="isDisabled ? 'default' : state"
+    [type]="type === 'int' ? 'number' : ''"
+    [size]="size"
+    (inputValueChange)="setValue($event)"
+    (input)="markAsPendingOnDigit()"
+    (blur)="onblur()">
+  </aru-input-field>
+</cmp-input-wrap>

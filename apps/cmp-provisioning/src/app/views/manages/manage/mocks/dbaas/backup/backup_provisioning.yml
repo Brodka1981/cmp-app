@@ -1,0 +1,233 @@
+kind: Template
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.TITLE
+  onDuplicate:
+    title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.DUPLICATE.TITLE
+    concatLabel: PROVISIONING_FILE.SHARED.PROVISIONING.DUPLICATE.CONCAT_LABEL
+  steps:
+    # Engine
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.ENGINE.TITLE
+      widget:
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.ENGINE.DESCRIPTION
+        - layout: tiles
+          datasource: engines
+          model:
+            summaryType: label
+            label: "{{ name }}"
+            style:
+              width: 80px
+            input:
+              checked: false
+              value: "{{ type }}"
+              key: engine
+              required: true
+              icon: "{{ icon }}"
+              disabled: "{{ unavailable }}"
+              disabledOnEdit: true
+    # DBaaS
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.DBAAS.TITLE
+      widget:
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.DBAAS.DESCRIPTION
+        - layout: form
+          elements:
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.DBAAS.FORM_FIELDS.DBAAS.LABEL
+              summaryType: optionLabel
+              input:
+                api:
+                  verb: get
+                  service: deployment
+                  url: /web/dbaas/search?filter=status:eq("Active")&filter=engineType:eq("{{ engine }}")
+                model:
+                  value: "{{ deploymentId }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                selected: default
+                #                placeholder: >-
+                #                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.DBAAS.FORM_FIELDS.DBAAS.PLACEHOLDER
+                #                infoLabel: >-
+                #                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.DBAAS.FORM_FIELDS.DBAAS.FILL_INFO
+                observe:
+                  - observeKey: engine
+                #                observeCallback:
+                #                  if: valued
+                #                  then:
+                #                    actions:
+                #                      - show
+                #                      - enable
+                #                  else:
+                #                    actions:
+                #                      - hide
+                #                      - disable
+                onInit: true
+                disabledOnEdit: true
+                key: dbaasId
+                type: select
+                required: true
+    #                disabled: true
+    # Database
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.DATABASE.TITLE
+      widget:
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.DATABASE.DESCRIPTION
+        - layout: form
+          elements:
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.DATABASE.FORM_FIELDS.DATABASE.LABEL
+              summaryType: optionLabel
+              input:
+                api:
+                  verb: get
+                  service: deployment
+                  url: /web/backups/dbaas/{{ dbaasId }}/databases
+                model:
+                  value: "{{ name }}"
+                  label: "{{ name }}"
+                  default: "{{ default }}"
+                selected: default
+                #                placeholder: >-
+                #                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.DATABASE.FORM_FIELDS.DATABASE.PLACEHOLDER
+                #                infoLabel: >-
+                #                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.DATABASE.FORM_FIELDS.DATABASE.FILL_INFO
+                observe:
+                  - observeKey: dbaasId
+                onInit: false
+                disabledOnEdit: true
+                key: database
+                type: select
+                required: true
+    # Informazioni
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.INFO.TITLE
+      widget:
+        - layout: form
+          description: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.INFO.DESCRIPTION
+          elements:
+            - summaryType: lengthWithLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.INFO.FORM_FIELDS.TAG.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.INFO.FORM_FIELDS.TAG.OPTIONAL_LABEL
+              input:
+                key: tag
+                type: tag
+                required: false
+                maxItems: 5
+                minLength: 4
+                maxLength: 20
+                separatorKeysCode:
+                  - 32
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.INFO.FORM_FIELDS.TAG.PLACEHOLDER
+                secondaryPlaceholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.INFO.FORM_FIELDS.TAG.PLACEHOLDER_2
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.INFO.FORM_FIELDS.TAG.FILL_INFO
+                pattern: '^[A-Za-z\d-]+$'
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/backups/validate
+                  body: provisioning
+                  filterErrorByKey: Tags
+                errors:
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.INFO.FORM_FIELDS.TAG.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.INFO.FORM_FIELDS.TAG.ERRORS_MESSAGE.MINLENGTH
+            - label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.INFO.FORM_FIELDS.PROJECTS.LABEL
+              summaryType: optionLabel
+              input:
+                api:
+                  verb: get
+                  service: deployment
+                  url: /web/backups/dbaas/{{ dbaasId }}/project
+                model:
+                  value: "{{ id }}"
+                  label: "{{ name }}"
+                  default: true
+                selected: default
+                #                placeholder: >-
+                #                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.DATABASE.FORM_FIELDS.DATABASE.PLACEHOLDER
+                #                infoLabel: >-
+                #                  PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.DATABASE.FORM_FIELDS.DATABASE.FILL_INFO
+                observe:
+                  - observeKey: dbaasId
+                onInit: false
+                disabledOnEdit: true
+                key: project
+                type: select
+                required: true
+                disabled: true
+    # Pricing plan
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.PRICING_PLAN.TITLE
+      widget:
+        - layout: cards
+          observe: dbaasId
+          onInit: true
+          onCart: true
+          updateOnItemChange:
+            - database
+          api:
+            verb: get
+            service: deployment
+            url: /web/backups/ecommerce/plans?resource={{ provisioning }}
+            model:
+              summaryType: label
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.PRICING_PLAN.RATE.{{ name }}
+              price:
+                current:
+                  label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.PRICING_PLAN.PRICE.{{ name }}
+                  value: "{{ price }}"
+                  currency: "{{ currency }}"
+                oldValue:
+                  label: PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.SECTION.PRICING_PLAN.RATE.MONTHLY_PROJECTION
+                  value: "{{ monthlyProjection }}"
+                  currency: "{{ currency }}"
+              input:
+                value: "{{ name }}"
+                key: billingPeriod
+                required: true
+                checked: "{{ default }}"
+
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.MODALS_BACKUP.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.MODALS_BACKUP.CANCEL.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.MODALS_BACKUP.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.MODALS_BACKUP.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.MODALS_BACKUP.CANCEL_EDIT.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.MODALS_BACKUP.CANCEL_EDIT.PARAGRAPHS_1
+    duplicate:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.MODALS_BACKUP.CANCEL_DUPLICATION.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.MODALS_BACKUP.CANCEL_DUPLICATION.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.SPEC.MODALS_BACKUP.CANCEL_DUPLICATION.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.ACTION_MESSAGES.PENDING.MESSAGE
+      duplicate: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.ACTION_MESSAGES.DUPLICATE.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.ACTION_MESSAGES.EDIT.MESSAGE
+#    buttons: >-
+#      PROVISIONING_FILE.PROVISIONING.MANAGE.DATABASE.BACKUP.ACTION_MESSAGES.PENDING.GHOST_BUTTON

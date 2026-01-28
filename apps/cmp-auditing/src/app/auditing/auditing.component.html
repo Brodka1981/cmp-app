@@ -1,0 +1,25 @@
+<ng-container *transloco="let t; read: 'AUDITING_FILE'">
+  <aru-alert
+    class="info-alert"
+    [description]="t('AUDITING.MFE_ALERT')"
+    [type]="'info'"
+    [buttons]="[
+      {
+        text: t('AUDITING.MORE_INFO'),
+        kind: 'ghost',
+        payload: {href: creditManagementLink}
+      }
+    ]">
+  </aru-alert>
+
+  <ng-container>
+    <aru-table-master
+      [id]="'auditingTableTab'"
+      [readTransloco]="'AUDITING_FILE'"
+      [parameters]="parameters"
+      [tableData]="tableDataTab"
+      (handleTableActions)="gotoDetail($event)"
+      (handleTableColumnActions)="goToResource($event)">
+    </aru-table-master>
+  </ng-container>
+</ng-container>

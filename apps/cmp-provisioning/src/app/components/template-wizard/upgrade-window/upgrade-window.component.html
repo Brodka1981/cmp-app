@@ -1,0 +1,18 @@
+<aru-custom-modal
+  *transloco="let t; read: 'PROVISIONING_FILE'"
+  #upgradeModal
+  [title]="fieldset?.upgradeData?.title"
+  [btnStylePosition]="'d-flex justify-content-start'"
+  [btnDismissLabel]="t('SHARED.MODAL.BTN_LABEL.CONFIRM')"
+  [btnDismissCallBack]="dismissCallbackEdit.bind(this)"
+  [btnCloseCallBack]="closeCallbackEdit.bind(this)"
+  [btnCloseLabel]="t('SHARED.MODAL.BTN_LABEL.CANCEL')"
+  [btnDismissDisabled]="true">
+  <form [formGroup]="formUpgrade">
+    @for (widget of fieldset.upgradeData.widget; track widget; let i = $index) {
+      <div>
+        <div aruWidgetHost [sectionIndex]="i" [widgetParams]="widget"></div>
+      </div>
+    }
+  </form>
+</aru-custom-modal>

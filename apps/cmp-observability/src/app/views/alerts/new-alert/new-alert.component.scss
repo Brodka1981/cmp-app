@@ -1,0 +1,38 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.section {
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.spacing {
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.p-custom {
+  & div {
+    padding-right: 0.25rem;
+  }
+  & span {
+    padding-left: 0.25rem;
+  }
+}
+
+a {
+  cursor: pointer;
+  color: rgb(var(--tkn-color-primary-500)) !important;
+}
+
+.form-label {
+  margin-bottom: 0;
+  font-weight: bold;
+  .optional_label {
+    font-weight: normal;
+    font-style: italic;
+    color: rgb(var(--tkn-color-gray-iron));
+  }
+}

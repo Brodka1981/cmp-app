@@ -1,0 +1,44 @@
+.dashboard {
+  &__content {
+    display: inline-flex;
+    flex-direction: column;
+  }
+
+  &__btnList {
+    gap: 0rem 1rem;
+  }
+
+  &__label {
+    font-weight: normal;
+    color: rgb(var(--tkn-color-gray-500));
+  }
+
+  .btn {
+    display: flex;
+    flex-direction: row;
+    justify-content: left;
+    gap: 1rem;
+
+    img {
+      width: 1rem;
+      display: unset;
+    }
+  }
+  button {
+    min-width: 13rem;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 1rem;
+    width: 100%;
+
+    &:last-of-type {
+      margin-bottom: 0;
+    }
+  }
+
+  .btn-disabled {
+    filter: grayscale(1);
+    img {
+      opacity: 0.5;
+    }
+  }
+}

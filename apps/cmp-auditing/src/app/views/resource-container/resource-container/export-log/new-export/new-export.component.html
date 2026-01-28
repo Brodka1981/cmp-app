@@ -1,0 +1,430 @@
+<ng-container *transloco="let t; read: 'AUDITING_FILE'">
+  <div class="section__header d-flex">
+    <div>
+      <aru-section-header
+        [title]="
+          editMode ? t('AUDITING.PUSH.EDIT_TITLE') : t('AUDITING.PUSH.TITLE')
+        "></aru-section-header>
+    </div>
+
+    <div>
+      <aru-button
+        [kind]="'ghost'"
+        [isLink]="true"
+        [text]="t('AUDITING.MORE_INFO')"
+        (click)="navigateToKB()">
+      </aru-button>
+    </div>
+  </div>
+
+  <ng-template #activity>
+    <form [formGroup]="activityForm">
+      <div class="row">
+        <div>
+          <div>
+            <cmp-input-checkbox
+              [marginBottom]="2"
+              [label]="t('AUDITING.PUSH.FORM.ACTIVITY.ALL_ACTIVITY')"
+              [formControlName]="'exportAll'"
+              [checked]="activityForm.get('exportAll')?.value"
+              [placeHolder]="
+                t('AUDITING.PUSH.FORM.ACTIVITY.EXPORT_ALL_ACTIVITY')
+              "
+              [text]="t('AUDITING.PUSH.FORM.ACTIVITY.EXPORT_ALL_ACTIVITY')"
+              [textPlacement]="'right'"
+              (ngModelChange)="changeExportAll($event)">
+            </cmp-input-checkbox>
+          </div>
+          @if (
+            activityForm.get('exportAll')?.value && vpcList && vpcList.length
+          ) {
+            <div class="spacing mb-2">
+              <span class="text-muted aru-fs-xs ng-star-inserted">
+                {{ t('AUDITING.PUSH.FORM.ACTIVITY.TEXT1') }}
+              </span>
+              <br />
+              @for (item of vpcList; track item) {
+                <span class="text-muted aru-fs-xs ng-star-inserted">
+                  {{ t('AUDITING.PUSH.FORM.ACTIVITY.TEXT2', {vpcList: item}) }}
+                </span>
+                <br />
+              }
+              <span class="text-muted aru-fs-xs ng-star-inserted">
+                {{ t('AUDITING.PUSH.FORM.ACTIVITY.TEXT3') }}
+              </span>
+            </div>
+          }
+
+          <div class="row">
+            <div class="mb-3 col-md-4">
+              <cmp-input-lookup
+                [label]="
+                  t('AUDITING.PUSH.FORM.ACTIVITY.EXPORT_SELECTED_ACTIVITY')
+                "
+                [items]="activityTypologyOptions"
+                [inputSearchIsDisabled]="activityForm.get('exportAll')?.value"
+                [selectAllText]="t('AUDITING.PUSH.CONFIG_CARD.ALL_ACTIVITY')"
+                [inputSearchPlaceholder]="
+                  activityNameSelected.length > 35
+                    ? (activityNameSelected | slice: 0 : 35) + '...'
+                    : activityNameSelected
+                "
+                [selectAll]="activityTypologyOptions.length > 1"
+                [noResultText]="t('AUDITING.PUSH.NO_ITEMS')"
+                formControlName="activityTypology"
+                [chosenChoiceType]="'checkbox'"
+                [multiple]="true"
+                [positionPanel]="'fixed'"
+                [id]="'activityTypology'"
+                (ngModelChange)="changeActivityTypology($event)">
+              </cmp-input-lookup>
+            </div>
+          </div>
+          @if (activityForm.get('activityTypology')?.value) {
+            <div class="row">
+              @if (showTypologyLabel) {
+                <aru-cmp-text
+                  [text]="
+                    t(
+                      'AUDITING.PUSH.FORM.ACTIVITY.EXPORT_SELECTED_SERVICES_ACTIVITY'
+                    )
+                  "
+                  [weight]="'bold'"></aru-cmp-text>
+                <aru-cmp-text
+                  class="mb-2"
+                  [text]="
+                    t(
+                      'AUDITING.PUSH.FORM.ACTIVITY.EXPORT_SELECTED_SERVICES_ACTIVITY_TEXT'
+                    )
+                  ">
+                </aru-cmp-text>
+              }
+              @for (
+                item of activityForm.get('activityTypology')?.value;
+                track item;
+                let i = $index
+              ) {
+                @if (showSelectChoice(item)) {
+                  <div class="col-md-4 mb-3">
+                    <cmp-input-lookup
+                      [label]="
+                        t('AUDITING.PUSH.FORM.VALUES.' + setLabelValue(item))
+                      "
+                      [items]="servicesTypologyOptions[item]"
+                      [inputSearchIsDisabled]="
+                        activityForm.get('exportAll')?.value
+                      "
+                      [selectAllText]="t('AUDITING.PUSH.ALL')"
+                      [inputSearchPlaceholder]="
+                        servicesNameSelected[item] &&
+                        servicesNameSelected[item].length > 35
+                          ? (servicesNameSelected[item] | slice: 0 : 35) + '...'
+                          : servicesNameSelected[item]
+                      "
+                      [selectAll]="
+                        item != 'Virtual Private Cloud (VMware)' &&
+                        servicesTypologyOptions[item].length > 1
+                      "
+                      [noResultText]="t('AUDITING.PUSH.NO_ITEMS')"
+                      formControlName="{{ item }}"
+                      [chosenChoiceType]="'checkbox'"
+                      [multiple]="true"
+                      [id]="item"
+                      (ngModelChange)="changeServicesTypology($event, item, i)">
+                    </cmp-input-lookup>
+                  </div>
+                }
+              }
+            </div>
+          }
+        </div>
+        <hr />
+        @if (!editMode) {
+          <aru-button-custom
+            type="submit"
+            class="pb-2"
+            [id]="'btn-create-new-alert'"
+            [morningstar]="true"
+            [kind]="'outline'"
+            [disabled]="activityForm && !activityForm.valid"
+            [text]="t('AUDITING.PUSH.FORM.BTN')"
+            (handleClickSubmitEvent)="handleClickSubmitEvent(0, activityForm)">
+          </aru-button-custom>
+        }
+        @if (editMode) {
+          <div class="d-flex">
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'outline'"
+              [disabled]="getModifyDisabled(activityForm, 0)"
+              [text]="t('AUDITING.PUSH.FORM.BTN_CONFIRM')"
+              (handleClickSubmitEvent)="confirmEditEvent(0, activityForm)">
+            </aru-button-custom>
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'ghost'"
+              [disabled]="getModifyDisabled(activityForm, 0)"
+              [text]="t('AUDITING.PUSH.FORM.BTN_CLOSE')"
+              (handleClickSubmitEvent)="cancelEditEvent(0, activityForm)">
+            </aru-button-custom>
+          </div>
+        }
+      </div>
+    </form>
+  </ng-template>
+
+  <ng-template #destinationType>
+    <form [formGroup]="destinationTypeForm">
+      <div class="row">
+        <aru-cmp-text
+          class="mb-2"
+          [text]="t('AUDITING.PUSH.FORM.DESTINATION_ACTIVITY.TEXT')">
+        </aru-cmp-text>
+        <div class="justify-content-between d-flex mb-2">
+          <aru-input-card-group
+            name="destinationTypeCard"
+            [inputData]="destinationTypeOption"
+            [type]="'radio'"
+            (aru-input-card-group)="destinationTypeValue($event)"
+            [inputCardGroupDirection]="'horizontal'"
+            [inputCardDirection]="'vertical'"
+            [inputCardSpace]="'md'">
+          </aru-input-card-group>
+        </div>
+        <hr />
+        @if (!editMode) {
+          <aru-button-custom
+            type="submit"
+            class="pb-2"
+            [id]="'btn-create-new-alert'"
+            [morningstar]="true"
+            [kind]="'outline'"
+            [disabled]="destinationTypeForm && !destinationTypeForm.valid"
+            [text]="t('AUDITING.PUSH.FORM.BTN')"
+            (handleClickSubmitEvent)="
+              handleClickSubmitEvent(1, destinationTypeForm)
+            ">
+          </aru-button-custom>
+        }
+        @if (editMode) {
+          <div class="d-flex">
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'outline'"
+              [disabled]="getModifyDisabled(destinationTypeForm, 1)"
+              [text]="t('AUDITING.PUSH.FORM.BTN_CONFIRM')"
+              (handleClickSubmitEvent)="
+                confirmEditEvent(1, destinationTypeForm)
+              ">
+            </aru-button-custom>
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'ghost'"
+              [disabled]="getModifyDisabled(destinationTypeForm, 1)"
+              [text]="t('AUDITING.PUSH.FORM.BTN_CLOSE')"
+              (handleClickSubmitEvent)="
+                cancelEditEvent(1, destinationTypeForm)
+              ">
+            </aru-button-custom>
+          </div>
+        }
+      </div>
+    </form>
+  </ng-template>
+
+  <ng-template #destination>
+    <form [formGroup]="destinationForm">
+      <div>
+        <aru-cmp-text
+          class="mb-2"
+          [text]="t('AUDITING.PUSH.FORM.DESTINATION.TEXT')">
+        </aru-cmp-text>
+        <div class="row pb-2">
+          <div class="d-flex align-items-center">
+            <a (click)="newObjStorage()">{{
+              t('AUDITING.PUSH.FORM.DESTINATION.NEW_STORAGE')
+            }}</a>
+            <aru-button-custom
+              [class]="
+                'btn btn-link button__remove__decoration button__hover__primary'
+              "
+              [type]="'button'"
+              [label]="t('REFRESH')"
+              [srcIcon]="'/assets/icons/update.svg'"
+              [style]="'font-weight: normal; color: #444444;'"
+              (click)="getStorages(true)">
+            </aru-button-custom>
+          </div>
+        </div>
+        @if (destinationOption && destinationOption.length > 0) {
+          <div class="d-flex" style="overflow-x: auto">
+            <aru-input-card-group
+              name="destinationCard"
+              [inputData]="destinationOption"
+              [type]="'radio'"
+              (aru-input-card-group)="destinationValue($event)"
+              [inputCardGroupDirection]="'horizontal'"
+              [inputCardDirection]="'vertical'"
+              [inputCardSpace]="'md'">
+            </aru-input-card-group>
+          </div>
+        }
+        @if (destinationOption && destinationOption.length > 0) {
+          <div class="row mt-2 col-4">
+            <cmp-input-string
+              formControlName="url"
+              [label]="t('AUDITING.PUSH.FORM.DESTINATION.URL_TITLE')"
+              [footer]="t('AUDITING.PUSH.FORM.DESTINATION.URL_TEXT')"
+              [isDisabled]="true"
+              [placeHolder]="t('AUDITING.PUSH.FORM.DESTINATION.URL_TITLE')">
+            </cmp-input-string>
+          </div>
+        }
+        @if (destinationOption && destinationOption.length > 0) {
+          <div class="row mt-2 col-4">
+            <cmp-input-string
+              [label]="t('AUDITING.PUSH.FORM.DESTINATION.USERNAME_TITLE')"
+              [footer]="t('AUDITING.PUSH.FORM.DESTINATION.USERNAME_TEXT')"
+              formControlName="username"
+              [isDisabled]="true"
+              [placeHolder]="
+                t('AUDITING.PUSH.FORM.DESTINATION.USERNAME_TITLE')
+              ">
+            </cmp-input-string>
+          </div>
+        }
+        @if (destinationOption && destinationOption.length > 0) {
+          <div class="row mt-2 col-4">
+            <cmp-input-string
+              [label]="t('AUDITING.PUSH.FORM.DESTINATION.PASSWORD_TITLE')"
+              [footer]="t('AUDITING.PUSH.FORM.DESTINATION.PASSWORD_TEXT')"
+              formControlName="password"
+              [type]="'password'"
+              [passwordType]="true"
+              [placeHolder]="
+                t('AUDITING.PUSH.FORM.DESTINATION.PASSWORD_TITLE')
+              ">
+            </cmp-input-string>
+          </div>
+        }
+        @if (destinationOption && destinationOption.length > 0) {
+          <div class="row mt-2 col-4">
+            <div class="d-flex align-items-center">
+              <cmp-input-string
+                [label]="
+                  t('AUDITING.PUSH.FORM.DESTINATION.LABEL') +
+                  ' ' +
+                  t('AUDITING.PUSH.FORM.DESTINATION.OPTIONAL')
+                "
+                [footer]="t('AUDITING.PUSH.FORM.DESTINATION.LABEL_TEXT')"
+                formControlName="label"
+                [maxLength]="24"
+                [type]="'text'"
+                [placeHolder]="
+                  t('AUDITING.PUSH.FORM.DESTINATION.LABEL_PLACEHOLDER')
+                ">
+              </cmp-input-string>
+            </div>
+          </div>
+        }
+        <hr />
+        @if (!editMode) {
+          <aru-button-custom
+            type="submit"
+            class="pb-2"
+            [id]="'btn-create-new-alert'"
+            [morningstar]="true"
+            [kind]="'outline'"
+            [disabled]="destinationForm && !destinationForm.valid"
+            [text]="t('AUDITING.PUSH.FORM.BTN')"
+            (handleClickSubmitEvent)="
+              handleClickSubmitEvent(2, destinationForm)
+            ">
+          </aru-button-custom>
+        }
+        @if (editMode) {
+          <div class="d-flex">
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'outline'"
+              [disabled]="getModifyDisabled(destinationForm, 2)"
+              [text]="t('AUDITING.PUSH.FORM.BTN_CONFIRM')"
+              (handleClickSubmitEvent)="confirmEditEvent(2, destinationForm)">
+            </aru-button-custom>
+            <aru-button-custom
+              type="submit"
+              [id]="'btn-create-new-alert'"
+              [morningstar]="true"
+              [kind]="'ghost'"
+              [disabled]="getModifyDisabled(destinationForm, 2)"
+              [text]="t('AUDITING.PUSH.FORM.BTN_CLOSE')"
+              (handleClickSubmitEvent)="cancelEditEvent(2, destinationForm)">
+            </aru-button-custom>
+          </div>
+        }
+      </div>
+    </form>
+  </ng-template>
+
+  @for (item of exportAccordions; track item; let i = $index) {
+    <div>
+      <cmp-accordion
+        [isOpen]="item.isOpen"
+        [isCardCollapse]="true"
+        [disabled]="this.editMode ? false : item.disabled"
+        [hasContentEnd]="true"
+        (onAccordionOpen)="onAccordionClick(i)">
+        <div class="summary">{{ item.title }}</div>
+        <div class="hasContentEnd">{{ getAccordionSummary(i) }}</div>
+        <div class="details">
+          <div>
+            <ng-container
+              [ngTemplateOutlet]="item?.formTemplate"></ng-container>
+          </div>
+        </div>
+      </cmp-accordion>
+    </div>
+  }
+</ng-container>
+
+<aru-stickybar-custom [childTemplate]="cartTemplate">
+  <ng-template #cartTemplate>
+    <cmp-cart
+      [data]="cartData"
+      [defaultSummaryProvisioning]="true"
+      [defaultTableProvisioning]="true"
+      [parsingMode]="editMode ? 'EDIT' : 'CREATE'"
+      [unpay]="true"
+      [enable]="enableSubmit"
+      [show]="true"
+      [typologyId]="'ACTIVITY_EXPORT'"
+      [readTransloco]="'PROVISIONING_FILE'"
+      (cartCancel)="cartCancel()"
+      (cartConfirm)="cartConfirm()">
+    </cmp-cart>
+  </ng-template>
+</aru-stickybar-custom>
+
+<ng-container *transloco="let t; read: 'AUDITING_FILE'">
+  <aru-custom-modal
+    #cancelCreationModal
+    [title]="t('AUDITING.PUSH.MODAL.CREATE.TITLE')"
+    [btnStylePosition]="'d-flex justify-content-start'"
+    [btnDismissSkin]="'danger'"
+    [btnDismissLabel]="t('AUDITING.PUSH.MODAL.CREATE.BTN_CONFIRM')"
+    [btnDismissCallBack]="dismissCallbackCancel.bind(this)"
+    [btnCloseCallBack]="closeCallbackCancel.bind(this)"
+    [btnCloseLabel]="t('AUDITING.PUSH.MODAL.CREATE.BTN_CLOSE')">
+    <div class="pb-2" [innerHtml]="t('AUDITING.PUSH.MODAL.CREATE.TEXT')"></div>
+  </aru-custom-modal>
+</ng-container>

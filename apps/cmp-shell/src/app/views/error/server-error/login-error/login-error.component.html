@@ -1,0 +1,13 @@
+<div *transloco="let t; read: 'SHELL_FILE'" class="login-error-wrapper">
+  <div class="login-error-wrapper__title">{{ t('ERRORS.LOGIN.TITLE') }}</div>
+  <div class="login-error-wrapper__description">
+    {{ t('ERRORS.LOGIN.DESCRIPTION') }}
+  </div>
+  <div>
+    <aru-button-custom
+      [morningstar]="true"
+      [kind]="'outline'"
+      [text]="t('ERRORS.LOGIN.BACK_LOGIN')"
+      (handleClickSubmitEvent)="goToLogin()" />
+  </div>
+</div>

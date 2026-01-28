@@ -1,0 +1,137 @@
+@if (defaultSummaryProvisioning) {
+  <ng-container *transloco="let t; read: 'PROVISIONING_FILE'">
+    @if (unpay) {
+      <div class="d-flex flex-column">
+        <span class="font-custom">
+          {{
+            t('PROVISIONING.CART.' + (onEdit ? 'CURRENT_COST' : 'COST_HOUR'))
+          }}
+        </span>
+        <span class="text-bold">
+          {{
+            t('PROVISIONING.CART.HOUR', {
+              value: 0 | currencyFormat: data?.currency
+            })
+          }}
+        </span>
+      </div>
+      <div class="d-flex flex-column">
+        <span class="font-custom">
+          {{
+            t(
+              'PROVISIONING.CART.' +
+                (onEdit ? 'MODIFIED_PROJECTION' : 'MONTHLY_PROJECTION')
+            )
+          }}
+        </span>
+        <span class="text-bold text-gray">
+          {{
+            t('PROVISIONING.CART.MONTH', {
+              value: 0 | currencyFormat: data?.currency
+            })
+          }}
+        </span>
+      </div>
+    } @else {
+      @if (data && data.total && show) {
+        @if (!onEdit) {
+          <div class="d-flex flex-column">
+            <span class="font-custom">
+              {{ t('PROVISIONING.CART.COST_' + data?.pricing.toUpperCase()) }}
+            </span>
+            <span class="text-bold text-blue">
+              {{
+                t('PROVISIONING.CART.' + data?.pricing.toUpperCase(), {
+                  value: data?.total ?? 0 | currencyFormat: data?.currency
+                })
+              }}
+            </span>
+          </div>
+          @if (data?.pricing.toLowerCase() !== pricingOrder.MONTH) {
+            <div class="d-flex flex-column">
+              <span class="font-custom">
+                {{ t('PROVISIONING.CART.MONTHLY_PROJECTION') }}
+              </span>
+              <span class="text-bold text-gray">
+                {{
+                  t('PROVISIONING.CART.MONTH', {
+                    value:
+                      data?.monthlyTotal ?? 0 | currencyFormat: data?.currency
+                  })
+                }}
+              </span>
+            </div>
+          }
+        } @else {
+          <div class="d-flex flex-column">
+            <span class="font-custom">
+              {{ t('PROVISIONING.CART.CURRENT_COST') }}
+            </span>
+            <span class="text-bold text-blue">
+              {{
+                t('PROVISIONING.CART.' + data?.pricing.toUpperCase(), {
+                  value: data?.total ?? 0 | currencyFormat: data?.currency
+                })
+              }}
+            </span>
+          </div>
+          <div class="d-flex flex-column">
+            <span class="font-custom">
+              {{ t('PROVISIONING.CART.MODIFIED_PROJECTION') }}
+            </span>
+            <span class="text-bold text-gray">
+              {{
+                t('PROVISIONING.CART.MONTH', {
+                  value: data?.editTotal ?? 0 | currencyFormat: data?.currency
+                })
+              }}
+            </span>
+          </div>
+        }
+      }
+      @if (data?.total) {
+        <div
+          class="d-flex flex-column"
+          [ngClass]="data?.total ? 'vertical-separator' : ''">
+          <span class="font-custom">
+            {{ t('PROVISIONING.CART.PRICING') }}
+          </span>
+          <span class="text-bold">
+            {{
+              data?.pricing
+                ? t(
+                    'PROVISIONING.CART.PRICING_' + data?.pricing.toUpperCase(),
+                    {
+                      currency: data.currency
+                    }
+                  )
+                : '-'
+            }}
+          </span>
+        </div>
+      } @else {
+        <div class="d-flex flex-column">
+          <span class="font-custom">
+            {{ t('PROVISIONING.CART.PRICING') }}
+          </span>
+          <span class="text-bold"> - </span>
+        </div>
+      }
+    }
+    <!-- HEADER PAY CART SECTION -->
+    <!-- HEADER PAY CART SECTION ON EDIT -->
+  </ng-container>
+} @else {
+  <ng-container *transloco="let t">
+    @for (obj of data.summaries; track obj) {
+      <div class="d-flex flex-column">
+        <span class="font-custom">
+          {{ t(obj.label) }}
+        </span>
+        <span class="text-bold">
+          {{ t(obj.value) }}
+        </span>
+      </div>
+    }
+  </ng-container>
+}

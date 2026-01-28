@@ -1,0 +1,7 @@
+<cmp-modal
+  [buttons]="buttons | translocoObject: 'text'"
+  (onClose)="close()"
+  header="MONITORING_FILE.MONITORING.CHART.CPU">
+  <p>questo è il contenuto passatto dall'esterno</p>
+  <h3>{{ data }}</h3>
+</cmp-modal>

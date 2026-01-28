@@ -1,0 +1,106 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.filter {
+  &__content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 40px;
+    height: auto;
+    padding-bottom: 16px;
+  }
+
+  &__span {
+    height: 24px;
+    width: fit-content;
+    display: flex;
+    align-items: center;
+    background-color: #f2f2f1;
+    border: 1px solid #dddddd;
+    border-radius: 2px;
+    opacity: 1;
+    padding: 5px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-right: 8px;
+  }
+
+  &__button {
+    margin-left: 8px;
+  }
+}
+
+.dropdown__icon {
+  img {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.dropdown {
+  font-family: Lato;
+  .dropdown-toggle {
+    color: #3d4d59;
+    font-size: var(--tkn-typo-size-text-md-above);
+    font-weight: 700;
+    line-height: var(--tkn-typo-leading-text);
+    &:hover {
+      color: #2a352e;
+    }
+  }
+  .show {
+    color: #2a352e;
+  }
+}
+
+.dropdown-menu {
+  min-width: 285px;
+
+  select {
+    height: 40px;
+    padding: 0 10px;
+  }
+  p {
+    font-weight: bold;
+  }
+}
+
+.input-group {
+  input {
+    min-width: 250px;
+  }
+}
+
+.content-sortable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  .form-check-input {
+    margin-right: 10px;
+  }
+}
+
+.icon-sortable {
+  img {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+.invalid-feedback-custom {
+  font-size: 0.875em;
+  color: #d0021b;
+  font-weight: bold;
+}
+
+.managed-footer {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 10px 0 0;
+  .hr-divider {
+    width: 100%;
+    width: -webkit-fill-available;
+  }
+}

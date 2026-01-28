@@ -1,0 +1,1402 @@
+{
+  "SHELL_FILE": {
+    "LOADING": "crwdns1173455:0crwdne1173455:0",
+    "HEADER": {
+      "ACCOUNT": {
+        "MENU": {
+          "LOGOUT": "crwdns1173463:0crwdne1173463:0",
+          "TECHNICAL_PANEL": {
+            "TEXT": "crwdns1238874:0crwdne1238874:0",
+            "SUB_TEXT": "crwdns1238876:0crwdne1238876:0"
+          }
+        }
+      }
+    },
+    "SLIDER": {
+      "DASHBOARD": "crwdns1173467:0crwdne1173467:0",
+      "PROJECTS": "crwdns1173469:0crwdne1173469:0",
+      "MANAGE": "crwdns1173471:0crwdne1173471:0",
+      "CONTAINER": "crwdns1173475:0crwdne1173475:0",
+      "UTILITIES": "crwdns1173477:0crwdne1173477:0",
+      "BILLING": "crwdns1173481:0crwdne1173481:0",
+      "ACTIVITY_LOGS": "crwdns1173483:0crwdne1173483:0",
+      "MONITORING": "crwdns1238878:0crwdne1238878:0",
+      "AVAILABILITY": "crwdns1885617:0crwdne1885617:0",
+      "PERFORMANCE": "crwdns1885619:0crwdne1885619:0",
+      "CONSUMPTION": "crwdns1226412:0crwdne1226412:0",
+      "API": "crwdns1585456:0crwdne1585456:0",
+      "ALERT": "crwdns1662860:0crwdne1662860:0",
+      "VPC": "crwdns1348880:0crwdne1348880:0",
+      "CLOUD_PRO": "crwdns1348882:0crwdne1348882:0",
+      "STORAGE": "crwdns1589568:0crwdne1589568:0",
+      "NETWORKING": "crwdns1589570:0crwdne1589570:0",
+      "SECURITY": "crwdns1589574:0crwdne1589574:0",
+      "GOVERNANCE": "crwdns1589576:0crwdne1589576:0",
+      "VPS": "crwdns1589578:0crwdne1589578:0",
+      "VIRTUALPRIVATECLOUD": "crwdns1589580:0crwdne1589580:0",
+      "BACKUP": "crwdns1589582:0crwdne1589582:0",
+      "DOMAINDNS": "crwdns1589584:0crwdne1589584:0",
+      "NEWS": "crwdns1618950:0crwdne1618950:0",
+      "BAREMETALNETWORK": "crwdns1758535:0crwdne1758535:0",
+      "BAREMETALSERVER": "crwdns1758533:0crwdne1758533:0",
+      "BAREMETALSMARTSTORAGE": "crwdns1770597:0crwdne1770597:0",
+      "DATABASE-LEGACY": "crwdns1758569:0crwdne1758569:0",
+      "DATABASE": "crwdns1759893:0crwdne1759893:0",
+      "SERVICES": "crwdns1764481:0crwdne1764481:0",
+      "FOLDERS": "crwdns1841063:0crwdne1841063:0",
+      "SCHEDULE": "crwdns1854549:0crwdne1854549:0",
+      "COMPUTELEGACY": "crwdns1830361:0crwdne1830361:0",
+      "METALCLOUDINFRASTRUCTURE": "crwdns1854551:0crwdne1854551:0",
+      "BAREMETAL": "crwdns1830467:0crwdne1830467:0",
+      "COMPUTING": "crwdns1850121:0crwdne1850121:0",
+      "AUTHORIZATION": "crwdns1878839:0crwdne1878839:0"
+    },
+    "NOTIFICATIONS": {
+      "TITLE": "crwdns1173485:0crwdne1173485:0",
+      "MORE_INFO": "crwdns1183715:0crwdne1183715:0",
+      "NOTIFICATION_TABLE": {
+        "SELECT_ALL": "crwdns1175749:0crwdne1175749:0",
+        "FILTER": {
+          "CATEGORY": "crwdns1174893:0crwdne1174893:0",
+          "DATE": "crwdns1176431:0crwdne1176431:0",
+          "TYPOLOGY": "crwdns1174897:0crwdne1174897:0"
+        }
+      },
+      "REFACTOR_VALUE": {
+        "TRUE": "crwdns1183717:0crwdne1183717:0",
+        "FALSE": "crwdns1174989:0crwdne1174989:0"
+      },
+      "EMPTY_TEMPLATE_TABLE": {
+        "TITLE": {
+          "NOTIFICATIONS": {
+            "ROW_1": "crwdns1173487:0crwdne1173487:0"
+          }
+        }
+      },
+      "MESSAGE": {
+        "DESCRIPTION": {
+          "SERVICENOTIFICATIONS": "crwdns1173489:0crwdne1173489:0",
+          "DEFAULT": "crwdns1173493:0crwdne1173493:0"
+        },
+        "BUTTONS": {
+          "DETAILS": "crwdns1173495:0crwdne1173495:0",
+          "AUDITING": "crwdns1589586:0crwdne1589586:0"
+        }
+      },
+      "MORE_NOTIFICATIONS": "crwdns1181801:0crwdne1181801:0",
+      "NO_MORE_NOTIFICATIONS": "crwdns1181803:0crwdne1181803:0",
+      "VIEW_ALL": "crwdns1174417:0crwdne1174417:0",
+      "BUTTONS_FILTER": {
+        "READ_ALL": "crwdns1175751:0crwdne1175751:0"
+      }
+    },
+    "SHARED": {
+      "ALL": "crwdns1712644:0crwdne1712644:0",
+      "CALENDAR_PLACEHOLDER": "crwdns1188373:0crwdne1188373:0",
+      "CALENDAR_PLACEHOLDER_START": "crwdns1647816:0crwdne1647816:0",
+      "CALENDAR_PLACEHOLDER_END": "crwdns1647818:0crwdne1647818:0",
+      "CALENDAR": {
+        "FREQUENCY": {
+          "CUSTOM": "crwdns1878841:0crwdne1878841:0",
+          "HOURLY": "crwdns1878843:0crwdne1878843:0",
+          "DAILY": "crwdns1878845:0crwdne1878845:0",
+          "WEEKLY": "crwdns1878847:0crwdne1878847:0",
+          "MONTHLY": "crwdns1878849:0crwdne1878849:0"
+        },
+        "MONTHS": {
+          "JANUARY": "crwdns1878851:0crwdne1878851:0",
+          "FEBRUARY": "crwdns1878853:0crwdne1878853:0",
+          "MARCH": "crwdns1878855:0crwdne1878855:0",
+          "APRIL": "crwdns1878857:0crwdne1878857:0",
+          "MAY": "crwdns1878859:0crwdne1878859:0",
+          "JUNE": "crwdns1878861:0crwdne1878861:0",
+          "JULY": "crwdns1878863:0crwdne1878863:0",
+          "AUGUST": "crwdns1878865:0crwdne1878865:0",
+          "SEPTEMBER": "crwdns1878867:0crwdne1878867:0",
+          "OCTOBER": "crwdns1878869:0crwdne1878869:0",
+          "NOVEMBER": "crwdns1878871:0crwdne1878871:0",
+          "DECEMBER": "crwdns1878873:0crwdne1878873:0"
+        },
+        "DAYS": {
+          "0": "crwdns1884559:0crwdne1884559:0",
+          "1": "crwdns1884561:0crwdne1884561:0",
+          "2": "crwdns1884563:0crwdne1884563:0",
+          "3": "crwdns1884565:0crwdne1884565:0",
+          "4": "crwdns1884567:0crwdne1884567:0",
+          "5": "crwdns1884569:0crwdne1884569:0",
+          "6": "crwdns1884571:0crwdne1884571:0",
+          "SUNDAY": "crwdns1878875:0crwdne1878875:0",
+          "MONDAY": "crwdns1878877:0crwdne1878877:0",
+          "TUESDAY": "crwdns1878879:0crwdne1878879:0",
+          "WEDNESDAY": "crwdns1878881:0crwdne1878881:0",
+          "THURSDAY": "crwdns1878883:0crwdne1878883:0",
+          "FRIDAY": "crwdns1878885:0crwdne1878885:0",
+          "SATURDAY": "crwdns1878887:0crwdne1878887:0"
+        }
+      },
+      "DEFAULT": "crwdns1618952:0crwdne1618952:0",
+      "CURRENCY": {
+        "EUR": "crwdns1238880:0crwdne1238880:0",
+        "EUR_SYMBOL": "crwdns1577270:0crwdne1577270:0",
+        "CZK": "crwdns1712646:0crwdne1712646:0",
+        "PLN": "crwdns1712648:0crwdne1712648:0",
+        "HUF": "crwdns1712650:0crwdne1712650:0",
+        "USD": "crwdns1712652:0crwdne1712652:0"
+      },
+      "NO_RESULTS": "crwdns1712654:0crwdne1712654:0",
+      "SEARCH": "crwdns1878889:0crwdne1878889:0",
+      "SELECT_ALL": "crwdns1878891:0crwdne1878891:0",
+      "NOTIFICATION_MESSAGES": {
+        "BACKUPPOLICY": {
+          "CREATE": {
+            "SUCCESS": "crwdns1885621:0{{deploymentName}}crwdne1885621:0"
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1885623:0{{deploymentName}}crwdne1885623:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1885635:0{{deploymentName}}crwdne1885635:0"
+          }
+        },
+        "BACKUPPOLICYASSIGNMENT": {
+          "CREATE": {
+            "SUCCESS": "crwdns1885625:0{{policyName}}crwdnd1885625:0{{deploymentName}}crwdnd1885625:0{{volumeName}}crwdne1885625:0"
+          }
+        },
+        "BLOCKSTORAGEBACKUP": {
+          "CREATE": {
+            "SUCCESS": "crwdns1871847:0{{deploymentName}}crwdne1871847:0",
+            "DANGER": {
+              "OPERATOR": "crwdns1871849:0{{deploymentName}}crwdne1871849:0",
+              "PAYMENTREQUIRED": "crwdns1871851:0{{deploymentName}}crwdne1871851:0",
+              "ECOMMERCEINTEGRATION": "crwdns1871853:0{{deploymentName}}crwdne1871853:0"
+            }
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1871855:0{{deploymentName}}crwdne1871855:0",
+            "DANGER": "crwdns1871857:0{{deploymentName}}crwdne1871857:0"
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1871859:0{{deploymentName}}crwdne1871859:0",
+            "DANGER": "crwdns1871861:0{{deploymentName}}crwdne1871861:0"
+          },
+          "PREDELETE": {
+            "FIRST": "crwdns1871863:0{{deploymentName}}crwdnd1871863:0{{remainingDays}}crwdne1871863:0",
+            "SECOND": "crwdns1871865:0{{deploymentName}}crwdnd1871865:0{{remainingDays}}crwdne1871865:0"
+          },
+          "NOCREDIT": "crwdns1871867:0{{deploymentName}}crwdnd1871867:0{{deploymentName}}crwdne1871867:0",
+          "ENABLE": {
+            "SUCCESS": "crwdns1871869:0{{deploymentName}}crwdne1871869:0"
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "crwdns1878893:0{{deploymentName}}crwdne1878893:0"
+            }
+          }
+        },
+        "BLOCKSTORAGERESTORE": {
+          "CREATE": {
+            "SUCCESS": "crwdns1871873:0{{backupName}}crwdnd1871873:0{{volumeName}}crwdne1871873:0",
+            "DANGER": {
+              "OPERATOR": "crwdns1871875:0{{backupName}}crwdnd1871875:0{{volumeName}}crwdne1871875:0"
+            }
+          }
+        },
+        "CONTAINERREGISTRY": {
+          "CREATE": {
+            "SUCCESS": "crwdns1841297:0{{deploymentName}}crwdne1841297:0",
+            "DANGER": {
+              "OPERATOR": "crwdns1841299:0{{deploymentName}}crwdne1841299:0",
+              "ECOMMERCEINTEGRATION": "crwdns1841301:0{{deploymentName}}crwdne1841301:0",
+              "PAYMENTREQUIRED": "crwdns1841303:0{{deploymentName}}crwdne1841303:0",
+              "ECOMMERCE": "crwdns1868317:0{{deploymentName}}crwdne1868317:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1841305:0{{deploymentName}}crwdne1841305:0",
+            "DANGER": "crwdns1841307:0{{deploymentName}}crwdne1841307:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1841309:0{{deploymentName}}crwdne1841309:0",
+            "DANGER": {
+              "OPERATOR": "crwdns1841311:0{{deploymentName}}crwdne1841311:0",
+              "ECOMMERCEINTEGRATION": "crwdns1841313:0{{deploymentName}}crwdne1841313:0",
+              "PAYMENTREQUIRED": "crwdns1841315:0{{deploymentName}}crwdne1841315:0"
+            }
+          },
+          "NOCREDIT": "crwdns1841317:0{{deploymentName}}crwdnd1841317:0{{deploymentName}}crwdne1841317:0",
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "crwdns1841319:0{{deploymentName}}crwdne1841319:0"
+            }
+          },
+          "ENABLE": {
+            "SUCCESS": "crwdns1841321:0{{deploymentName}}crwdne1841321:0"
+          },
+          "PRESHUTDOWN": "crwdns1841323:0{{deploymentName}}crwdnd1841323:0{{remainingDays}}crwdne1841323:0",
+          "SHUTDOWN": {
+            "SUCCESS": "crwdns1841325:0{{deploymentName}}crwdne1841325:0"
+          },
+          "POWERON": {
+            "SUCCESS": "crwdns1841327:0{{deploymentName}}crwdne1841327:0"
+          },
+          "PREDELETE": "crwdns1841329:0{{deploymentName}}crwdnd1841329:0{{remainingDays}}crwdne1841329:0"
+        },
+        "IP": {
+          "CREATE": {
+            "SUCCESS": "crwdns1183719:0{{deploymentName}}crwdne1183719:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1284752:0{{deploymentName}}crwdne1284752:0",
+              "KUBERNETESOPERATOR": "crwdns1183721:0{{deploymentName}}crwdne1183721:0",
+              "PAYMENTREQUIRED": "crwdns1284754:0{{deploymentName}}crwdne1284754:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1183723:0{{deploymentName}}crwdne1183723:0",
+            "DANGER": "crwdns1221182:0{{deploymentName}}crwdne1221182:0"
+          },
+          "PREDELETE": {
+            "FIRST": "crwdns1662866:0{{deploymentName}}crwdnd1662866:0{{remainingDays}}crwdne1662866:0",
+            "FIRST_VPNTUNNEL": "crwdns1825303:0{{deploymentName}}crwdnd1825303:0{{remainingDays}}crwdne1825303:0",
+            "SECOND": "crwdns1662868:0{{deploymentName}}crwdnd1662868:0{{remainingDays}}crwdne1662868:0",
+            "SECOND_VPNTUNNEL": "crwdns1825305:0{{deploymentName}}crwdnd1825305:0{{remainingDays}}crwdne1825305:0"
+          },
+          "NOCREDIT": "crwdns1618954:0{{deploymentName}}crwdnd1618954:0{{deploymentName}}crwdne1618954:0",
+          "NOCREDIT_VPNTUNNEL": "crwdns1825307:0{{deploymentName}}crwdnd1825307:0{{deploymentName}}crwdne1825307:0",
+          "UPDATE": {
+            "SUCCESS": "crwdns1183727:0{{deploymentName}}crwdne1183727:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1284756:0{{deploymentName}}crwdne1284756:0",
+              "KUBERNETESOPERATOR": "crwdns1284758:0{{deploymentName}}crwdne1284758:0",
+              "PAYMENTREQUIRED": "crwdns1284760:0{{deploymentName}}crwdne1284760:0"
+            }
+          }
+        },
+        "K8S": {
+          "CREATE": {
+            "SUCCESS": "crwdns1183729:0{{deploymentName}}crwdne1183729:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1284762:0{{deploymentName}}crwdne1284762:0",
+              "KUBERNETESOPERATOR": "crwdns1183731:0{{deploymentName}}crwdne1183731:0",
+              "PAYMENTREQUIRED": "crwdns1284764:0{{deploymentName}}crwdne1284764:0",
+              "ECOMMERCE": "crwdns1621830:0{{deploymentName}}crwdne1621830:0",
+              "OPERATOR": "crwdns1621832:0{{deploymentName}}crwdne1621832:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1183733:0{{deploymentName}}crwdne1183733:0",
+            "DANGER": "crwdns1221186:0{{deploymentName}}crwdne1221186:0"
+          },
+          "ENABLE": {
+            "SUCCESS": "crwdns1618956:0{{deploymentName}}crwdne1618956:0"
+          },
+          "NOCREDIT": "crwdns1618958:0{{deploymentName}}crwdnd1618958:0{{deploymentName}}crwdne1618958:0",
+          "POWERON": {
+            "SUCCESS": "crwdns1618960:0{{deploymentName}}crwdne1618960:0"
+          },
+          "PREDELETE": "crwdns1618962:0{{deploymentName}}crwdnd1618962:0{{remainingDays}}crwdne1618962:0",
+          "PRESHUTDOWN": "crwdns1618964:0{{deploymentName}}crwdnd1618964:0{{remainingDays}}crwdne1618964:0",
+          "SHUTDOWN": {
+            "SUCCESS": "crwdns1618968:0{{deploymentName}}crwdne1618968:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1183737:0{{deploymentName}}crwdne1183737:0",
+            "PARTIALSUCCESS": "crwdns1882213:0{{deploymentName}}crwdnd1882213:0{{failedOperations}}crwdne1882213:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1284766:0{{deploymentName}}crwdne1284766:0",
+              "KUBERNETESOPERATOR": "crwdns1284768:0{{deploymentName}}crwdne1284768:0",
+              "PAYMENTREQUIRED": "crwdns1284770:0{{deploymentName}}crwdne1284770:0",
+              "ECOMMERCE": "crwdns1621834:0{{deploymentName}}crwdne1621834:0",
+              "OPERATOR": "crwdns1621836:0{{deploymentName}}crwdne1621836:0"
+            }
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "SPAMMING": "crwdns1647908:0{{deploymentName}}crwdne1647908:0",
+              "NOCREDIT": "crwdns1658760:0{{deploymentName}}crwdne1658760:0"
+            }
+          },
+          "NEW_VERSION_AVAILABLE": "crwdns1233024:0crwdne1233024:0",
+          "SPAMMING": "crwdns1647906:0{{deploymentName}}crwdne1647906:0"
+        },
+        "PROJECT": {
+          "CREATE": {
+            "SUCCESS": "crwdns1183739:0{{name}}crwdne1183739:0"
+          }
+        },
+        "VPC": {
+          "CREATE": {
+            "SUCCESS": "crwdns1221742:0{{deploymentName}}crwdne1221742:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1221744:0crwdne1221744:0",
+              "KUBERNETESOPERATOR": "crwdns1221746:0{{deploymentName}}crwdne1221746:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1221748:0{{deploymentName}}crwdne1221748:0",
+            "DANGER": "crwdns1221750:0{{deploymentName}}crwdne1221750:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1221752:0{{deploymentName}}crwdne1221752:0",
+            "DANGER": "crwdns1221754:0{{deploymentName}}crwdne1221754:0"
+          }
+        },
+        "VPCPEERING": {
+          "CREATE": {
+            "SUCCESS": "crwdns1647820:0{{deploymentName}}crwdne1647820:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1647822:0{{deploymentName}}crwdne1647822:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1647824:0{{deploymentName}}crwdne1647824:0",
+            "DANGER": "crwdns1647826:0{{deploymentName}}crwdne1647826:0"
+          }
+        },
+        "VPCPEERINGROUTE": {
+          "CREATE": {
+            "SUCCESS": "crwdns1712656:0{{deploymentName}}crwdne1712656:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1682738:0{{deploymentName}}crwdne1682738:0",
+              "ECOMMERCEINTEGRATION": "crwdns1682740:0{{deploymentName}}crwdne1682740:0",
+              "PAYMENTREQUIRED": "crwdns1682742:0{{deploymentName}}crwdne1682742:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1682744:0{{deploymentName}}crwdne1682744:0",
+            "DANGER": "crwdns1682746:0{{deploymentName}}crwdne1682746:0"
+          },
+          "UPDATE": {
+            "ECOMMERCEINTEGRATION": "crwdns1682752:0{{deploymentName}}crwdne1682752:0",
+            "PAYMENTREQUIRED": "crwdns1682754:0{{deploymentName}}crwdne1682754:0",
+            "FAILEDRENEWAL": "crwdns1682756:0{{deploymentName}}crwdnd1682756:0{{deploymentName}}crwdne1682756:0"
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "crwdns1682758:0{{deploymentName}}crwdne1682758:0"
+            }
+          },
+          "ENABLE": {
+            "SUCCESS": "crwdns1682760:0{{deploymentName}}crwdne1682760:0"
+          },
+          "PREDELETE": {
+            "FIRST": "crwdns1712658:0{{deploymentName}}crwdne1712658:0",
+            "SECOND": "crwdns1712660:0{{deploymentName}}crwdne1712660:0"
+          },
+          "NOCREDIT": "crwdns1732533:0{{deploymentName}}crwdnd1732533:0{{deploymentName}}crwdne1732533:0"
+        },
+        "SUBNET": {
+          "CREATE": {
+            "SUCCESS": "crwdns1198780:0{{deploymentName}}crwdne1198780:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1221544:0crwdne1221544:0",
+              "KUBERNETESOPERATOR": "crwdns1198782:0{{deploymentName}}crwdne1198782:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1198784:0{{deploymentName}}crwdne1198784:0",
+            "DANGER": "crwdns1219944:0{{deploymentName}}crwdne1219944:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1220160:0{{deploymentName}}crwdne1220160:0",
+            "DANGER": "crwdns1220162:0{{deploymentName}}crwdne1220162:0"
+          }
+        },
+        "SG_EXIT_RULES": {
+          "CREATE": {
+            "SUCCESS": "crwdns1217334:0{{deploymentName}}crwdne1217334:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1221546:0crwdne1221546:0",
+              "KUBERNETESOPERATOR": "crwdns1221196:0{{deploymentName}}crwdne1221196:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1217336:0{{deploymentName}}crwdne1217336:0",
+            "DANGER": "crwdns1221198:0{{deploymentName}}crwdne1221198:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1217342:0{{deploymentName}}crwdne1217342:0",
+            "DANGER": "crwdns1221200:0{{deploymentName}}crwdne1221200:0"
+          }
+        },
+        "SG_ENTRY_RULES": {
+          "CREATE": {
+            "SUCCESS": "crwdns1217344:0{{deploymentName}}crwdne1217344:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1221548:0crwdne1221548:0",
+              "KUBERNETESOPERATOR": "crwdns1221202:0{{deploymentName}}crwdne1221202:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1217346:0{{deploymentName}}crwdne1217346:0",
+            "DANGER": "crwdns1221204:0{{deploymentName}}crwdne1221204:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1217352:0{{deploymentName}}crwdne1217352:0",
+            "DANGER": "crwdns1221206:0{{deploymentName}}crwdne1221206:0"
+          }
+        },
+        "SG": {
+          "CREATE": {
+            "SUCCESS": "crwdns1217354:0{{deploymentName}}crwdne1217354:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1221550:0crwdne1221550:0",
+              "KUBERNETESOPERATOR": "crwdns1221208:0{{deploymentName}}crwdne1221208:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1217356:0{{deploymentName}}crwdne1217356:0",
+            "DANGER": "crwdns1221210:0{{deploymentName}}crwdne1221210:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1228638:0{{deploymentName}}crwdne1228638:0",
+            "DANGER": "crwdns1222906:0{{deploymentName}}crwdne1222906:0"
+          }
+        },
+        "SNAPSHOTS": {
+          "CREATE": {
+            "SUCCESS": "crwdns1618970:0{{deploymentName}}crwdne1618970:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1618972:0{{deploymentName}}crwdne1618972:0",
+              "KUBERNETESOPERATOR": "crwdns1618974:0{{deploymentName}}crwdne1618974:0",
+              "PAYMENTREQUIRED": "crwdns1618976:0{{deploymentName}}crwdne1618976:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1618978:0{{deploymentName}}crwdne1618978:0",
+            "DANGER": "crwdns1618980:0{{deploymentName}}crwdne1618980:0"
+          },
+          "PREDELETE": {
+            "FIRST": "crwdns1682764:0{{deploymentName}}crwdne1682764:0",
+            "SECOND": "crwdns1682766:0{{deploymentName}}crwdne1682766:0"
+          },
+          "UPDATE": {
+            "DANGER": {
+              "FAILEDRENEWAL": "crwdns1618982:0{{deploymentName}}crwdnd1618982:0{{deploymentName}}crwdne1618982:0",
+              "DAYSOFNOTRENEWAL": "crwdns1618984:0{{deploymentName}}crwdne1618984:0",
+              "LASTDAYOFNOTRENEWAL": "crwdns1618986:0{{deploymentName}}crwdne1618986:0"
+            }
+          }
+        },
+        "KMS": {
+          "CREATE": {
+            "SUCCESS": "crwdns1222860:0{{deploymentName}}crwdne1222860:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1284772:0{{deploymentName}}crwdne1284772:0",
+              "KUBERNETESOPERATOR": "crwdns1222864:0{{deploymentName}}crwdne1222864:0",
+              "PAYMENTREQUIRED": "crwdns1284774:0{{deploymentName}}crwdne1284774:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1222868:0{{deploymentName}}crwdne1222868:0",
+            "DANGER": "crwdns1222870:0{{deploymentName}}crwdne1222870:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1284776:0{{deploymentName}}crwdne1284776:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1576898:0{{deploymentName}}crwdne1576898:0",
+              "KUBERNETESOPERATOR": "crwdns1647860:0{{deploymentName}}crwdne1647860:0",
+              "PAYMENTREQUIRED": "crwdns1589588:0{{deploymentName}}crwdne1589588:0"
+            }
+          },
+          "PASSWORDCHANGE": {
+            "SUCCESS": "crwdns1574824:0crwdne1574824:0",
+            "DANGER": {
+              "MAXLENGTH": "crwdns1577240:0{{maxLength}}crwdne1577240:0",
+              "MINLENGTH": "crwdns1577242:0{{minLength}}crwdne1577242:0",
+              "INVALID": "crwdns1577244:0crwdne1577244:0",
+              "REQUIRED": "crwdns1577246:0crwdne1577246:0",
+              "PATTERN": "crwdns1577248:0crwdne1577248:0",
+              "DEFAULT": "crwdns1577250:0crwdne1577250:0"
+            }
+          },
+          "LINKED_SERVICE": {
+            "CREATE": {
+              "DANGER": {
+                "ECOMMERCEINTEGRATION": "crwdns1658734:0{{serviceName}}crwdne1658734:0",
+                "PAYMENTREQUIRED": "crwdns1658736:0{{serviceName}}crwdne1658736:0",
+                "DEFAULT": "crwdns1658732:0{{serviceName}}crwdne1658732:0"
+              },
+              "SUCCESS": "crwdns1658730:0{{serviceName}}crwdne1658730:0"
+            },
+            "UPDATE": {
+              "DANGER": {
+                "ECOMMERCEINTEGRATION": "crwdns1658738:0{{serviceName}}crwdne1658738:0",
+                "PAYMENTREQUIRED": "crwdns1658740:0{{serviceName}}crwdne1658740:0"
+              }
+            },
+            "DELETE": {
+              "SUCCESS": "crwdns1658742:0{{serviceName}}crwdne1658742:0",
+              "DANGER": "crwdns1658744:0{{serviceName}}crwdne1658744:0"
+            }
+          },
+          "KEY": {
+            "CREATE": {
+              "SUCCESS": "crwdns1658746:0{{keyName}}crwdne1658746:0",
+              "DANGER": "crwdns1658748:0{{keyName}}crwdne1658748:0"
+            },
+            "DELETE": {
+              "SUCCESS": "crwdns1658750:0{{keyName}}crwdne1658750:0",
+              "DANGER": "crwdns1658752:0{{keyName}}crwdne1658752:0"
+            }
+          }
+        },
+        "VOLUMES": {
+          "CREATE": {
+            "SUCCESS": "crwdns1562654:0{{deploymentName}}crwdne1562654:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1562656:0{{deploymentName}}crwdne1562656:0",
+              "KUBERNETESOPERATOR": "crwdns1577572:0{{volumeName}}crwdne1577572:0",
+              "STORAGESIZEEXCEED": "crwdns1562662:0{{deploymentName}}crwdne1562662:0",
+              "KAASVOLUMESIZEEXCEED": "crwdns1562772:0{{deploymentName}}crwdnd1562772:0{{deploymentName}}crwdne1562772:0",
+              "VOLUMESALREADYINCREATION": "crwdns1562666:0{{deploymentName}}crwdne1562666:0",
+              "VOLUMESALREADYINUPDATE": "crwdns1562668:0{{deploymentName}}crwdne1562668:0",
+              "VOLUMEININVALIDSTATUS": "crwdns1562768:0{{volumeName}}crwdne1562768:0",
+              "STORAGESIZEKAASVOLUMEEXCEED": "crwdns1562770:0{{deploymentName}}crwdnd1562770:0{{deploymentName}}crwdne1562770:0",
+              "PAYMENTREQUIRED": "crwdns1562676:0{{deploymentName}}crwdne1562676:0",
+              "DUPLICATENAME": "crwdns1726464:0crwdne1726464:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1284796:0{{deploymentName}}crwdne1284796:0",
+            "DANGER": "crwdns1275596:0{{deploymentName}}crwdne1275596:0"
+          },
+          "PREDELETE": {
+            "FIRST": "crwdns1682768:0{{deploymentName}}crwdne1682768:0",
+            "SECOND": "crwdns1682770:0{{deploymentName}}crwdne1682770:0",
+            "FIRST_CONTAINERREGISTRY": "crwdns1875673:0{{deploymentName}}crwdnd1875673:0{{containerRegistryName}}crwdne1875673:0",
+            "SECOND_CONTAINERREGISTRY": "crwdns1875675:0{{deploymentName}}crwdnd1875675:0{{containerRegistryName}}crwdne1875675:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1562678:0{{deploymentName}}crwdne1562678:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1726238:0{{deploymentName}}crwdne1726238:0",
+              "DUPLICATENAME": "crwdns1770601:0crwdne1770601:0",
+              "KAASVOLUMESIZEEXCEED": "crwdns1726404:0{{deploymentName}}crwdnd1726404:0{{deploymentName}}crwdne1726404:0",
+              "STORAGESIZEEXCEED": "crwdns1726406:0{{deploymentName}}crwdne1726406:0",
+              "VOLUMENOTFOUND": "crwdns1726410:0{{volumeName}}crwdne1726410:0",
+              "VOLUMEININVALIDSTATUS": "crwdns1726412:0{{volumeName}}crwdne1726412:0",
+              "STORAGESIZEKAASVOLUMEEXCEED": "crwdns1770603:0{{volumeName}}crwdne1770603:0",
+              "PAYMENTREQUIRED": "crwdns1726416:0{{deploymentName}}crwdne1726416:0",
+              "FAILEDRENEWAL": "crwdns1726418:0{{deploymentName}}crwdnd1726418:0{{deploymentName}}crwdne1726418:0",
+              "DAYSOFNOTRENEWAL": "crwdns1726420:0{{deploymentName}}crwdnd1726420:0{{days}}crwdne1726420:0",
+              "FAILEDRENEWAL_CONTAINERREGISTRY": "crwdns1877613:0{{deploymentName}}crwdnd1877613:0{{containerRegistryName}}crwdne1877613:0"
+            }
+          }
+        },
+        "CLOUDSERVER": {
+          "CREATE": {
+            "SUCCESS": "crwdns1348884:0{{deploymentName}}crwdne1348884:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1348886:0crwdne1348886:0",
+              "KUBERNETESOPERATOR": "crwdns1348888:0{{deploymentName}}crwdne1348888:0",
+              "PAYMENTREQUIRED": "crwdns1571916:0{{deploymentName}}crwdne1571916:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1348890:0{{deploymentName}}crwdne1348890:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1348892:0{{deploymentName}}crwdne1348892:0"
+            }
+          },
+          "EDIT": {
+            "SUCCESS": "crwdns1348894:0{{deploymentName}}crwdne1348894:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1348896:0{{deploymentName}}crwdne1348896:0"
+            }
+          },
+          "START": {
+            "SUCCESS": "crwdns1348898:0{{deploymentName}}crwdne1348898:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1348900:0{{deploymentName}}crwdne1348900:0"
+            }
+          },
+          "SHUTDOWN": {
+            "SUCCESS": "crwdns1348902:0{{deploymentName}}crwdne1348902:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1348904:0{{deploymentName}}crwdne1348904:0"
+            }
+          },
+          "REBOOT": {
+            "SUCCESS": "crwdns1348906:0{{deploymentName}}crwdne1348906:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1348908:0{{deploymentName}}crwdne1348908:0"
+            }
+          },
+          "REINIT": {
+            "SUCCESS": "crwdns1348910:0{{deploymentName}}crwdne1348910:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1348912:0{{deploymentName}}crwdne1348912:0"
+            }
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "crwdns1600600:0{{deploymentName}}crwdne1600600:0",
+              "SPAMMING": "crwdns1571920:0{{deploymentName}}crwdne1571920:0"
+            },
+            "WARNING": "crwdns1577260:0{{deploymentName}}crwdne1577260:0"
+          },
+          "DISABLING": {
+            "SUCCESS": {
+              "NOCREDIT": "crwdns1600602:0{{deploymentName}}crwdnd1600602:0{{deploymentName}}crwdne1600602:0"
+            }
+          },
+          "SETPASSWORD": {
+            "SUCCESS": "crwdns1596962:0{{deploymentName}}crwdne1596962:0",
+            "DANGER": "crwdns1596964:0{{deploymentName}}crwdne1596964:0"
+          },
+          "ENABLE": {
+            "DANGER": "crwdns1600618:0{{deploymentName}}crwdne1600618:0",
+            "SUCCESS": "crwdns1885101:0{{deploymentName}}crwdne1885101:0"
+          }
+        },
+        "CLOUDSERVERSNAPSHOT": {
+          "CREATE": {
+            "SUCCESS": "crwdns1348914:0{{deploymentName}}crwdne1348914:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1348916:0crwdne1348916:0",
+              "KUBERNETESOPERATOR": "crwdns1348918:0{{deploymentName}}crwdne1348918:0"
+            },
+            "CREDIT": {
+              "DANGER": {
+                "KUBERNETESOPERATOR": "crwdns1348920:0{{deploymentName}}crwdne1348920:0"
+              }
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1348922:0{{deploymentName}}crwdne1348922:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1348924:0{{deploymentName}}crwdne1348924:0"
+            }
+          },
+          "EDIT": {
+            "SUCCESS": "crwdns1348926:0{{deploymentName}}crwdne1348926:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1348928:0{{deploymentName}}crwdne1348928:0"
+            }
+          },
+          "RECOVERY": {
+            "SUCCESS": "crwdns1348930:0{{serverName}}crwdnd1348930:0{{deploymentName}}crwdne1348930:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1348932:0{{serverName}}crwdnd1348932:0{{deploymentName}}crwdne1348932:0"
+            }
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "crwdns1577574:0{{deploymentName}}crwdnd1577574:0{{deploymentName}}crwdne1577574:0",
+              "SPAMMING": "crwdns1577576:0{{deploymentName}}crwdne1577576:0"
+            },
+            "WARNING": "crwdns1577578:0{{deploymentName}}crwdne1577578:0"
+          }
+        },
+        "KEYPAIR": {
+          "CREATE": {
+            "SUCCESS": "crwdns1348934:0{{deploymentName}}crwdne1348934:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1348936:0crwdne1348936:0",
+              "KUBERNETESOPERATOR": "crwdns1348938:0{{deploymentName}}crwdne1348938:0",
+              "MANUALINTERRUPTION": "crwdns1722960:0{{deploymentName}}crwdne1722960:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1348940:0{{deploymentName}}crwdne1348940:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1348942:0{{deploymentName}}crwdne1348942:0"
+            }
+          },
+          "LINK": {
+            "SUCCESS": "crwdns1348944:0{{deploymentName}}crwdnd1348944:0{{serverName}}crwdne1348944:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1348946:0{{deploymentName}}crwdnd1348946:0{{serverName}}crwdne1348946:0"
+            }
+          },
+          "EDIT": {
+            "SUCCESS": "crwdns1348948:0{{deploymentName}}crwdne1348948:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1348950:0{{deploymentName}}crwdne1348950:0"
+            }
+          }
+        },
+        "ALERTS": {
+          "RECEIVED": {
+            "SUCCESS": "crwdns1619354:0{{serviceName}}crwdne1619354:0",
+            "NAME_MAX_LENGTH": "crwdns1562706:0crwdne1562706:0",
+            "NAME_MIN_LENGTH": "crwdns1562708:0crwdne1562708:0",
+            "NAME_CHARACTER": "crwdns1562710:0crwdne1562710:0",
+            "NAME_REQUIRED": "crwdns1562712:0crwdne1562712:0",
+            "TAG_MAX_LENGTH": "crwdns1562714:0crwdne1562714:0",
+            "TAG_MIN_LENGTH": "crwdns1562716:0crwdne1562716:0",
+            "TAG_DUPLICATE": "crwdns1562718:0crwdne1562718:0",
+            "TAG_CHARACTER": "crwdns1562720:0crwdne1562720:0",
+            "NOTES_MIN_LENGTH": "crwdns1562722:0crwdne1562722:0",
+            "TAG_NUMBER": "crwdns1562724:0crwdne1562724:0",
+            "NAME_LOWERCASE": "crwdns1562726:0crwdne1562726:0",
+            "TAG": "crwdns1562728:0crwdne1562728:0",
+            "THESHOLD": "crwdns1562730:0crwdne1562730:0",
+            "THESHOLD_CHARACTER": "crwdns1562732:0crwdne1562732:0"
+          }
+        },
+        "EXPORT": {
+          "CONFIGURATION": {
+            "CREATE_REQUEST": "crwdns1589590:0crwdne1589590:0",
+            "CREATE_REQUEST_FAILED": "crwdns1589592:0crwdne1589592:0",
+            "UPDATE_REQUEST": "crwdns1589594:0crwdne1589594:0",
+            "UPDATE_REQUEST_FAILED": "crwdns1589596:0crwdne1589596:0",
+            "DELETE_REQUEST": "crwdns1589598:0crwdne1589598:0",
+            "DELETE_REQUEST_FAILED": "crwdns1589600:0crwdne1589600:0",
+            "REQUIRED": "crwdns1619132:0crwdne1619132:0",
+            "LABEL_MAX_LENGTH": "crwdns1619134:0{{num}}crwdne1619134:0",
+            "LABEL_MIN_LENGTH": "crwdns1619136:0{{num}}crwdne1619136:0",
+            "LABEL_CHARACTER": "crwdns1619138:0crwdne1619138:0",
+            "LABEL": "crwdns1619140:0crwdne1619140:0"
+          }
+        },
+        "LB": {
+          "CREATE": {
+            "SUCCESS": "crwdns1418562:0{{deploymentName}}crwdne1418562:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1418570:0{{deploymentName}}crwdne1418570:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1418566:0{{deploymentName}}crwdne1418566:0",
+            "DANGER": "crwdns1418568:0{{deploymentName}}crwdne1418568:0"
+          }
+        },
+        "VOLUME": {
+          "CREATE": {
+            "DANGER": {
+              "KAASVOLUMESIZEEXCEED": "crwdns1682772:0{{deploymentName}}crwdnd1682772:0{{deploymentName}}crwdne1682772:0"
+            }
+          },
+          "PREDELETE": {
+            "FIRST": "crwdns1682774:0{{volumeName}}crwdne1682774:0",
+            "SECOND": "crwdns1682776:0{{volumeName}}crwdne1682776:0"
+          },
+          "UPDATE": {
+            "DANGER": {
+              "FAILEDRENEWAL": "crwdns1561276:0{{volumeName}}crwdnd1561276:0{{volumeName}}crwdne1561276:0",
+              "DAYSOFNOTRENEWAL": "crwdns1561278:0{{volumeName}}crwdnd1561278:0{{days}}crwdne1561278:0",
+              "FAILEDRENEWAL_CONTAINERREGISTRY": "crwdns1875671:0{{containerRegistryName}}crwdne1875671:0"
+            }
+          }
+        },
+        "DBAAS": {
+          "CREATE": {
+            "SUCCESS": "crwdns1589602:0{{deploymentName}}crwdne1589602:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1618996:0crwdne1618996:0",
+              "KUBERNETESOPERATOR": "crwdns1618998:0{{deploymentName}}crwdne1618998:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1619000:0{{deploymentName}}crwdne1619000:0",
+            "DANGER": "crwdns1619002:0{{deploymentName}}crwdne1619002:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1869121:0{{deploymentName}}crwdne1869121:0",
+            "DANGER": "crwdns1869123:0crwdne1869123:0"
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "crwdns1878895:0{{deploymentName}}crwdne1878895:0"
+            }
+          },
+          "ENABLE": {
+            "SUCCESS": "crwdns1840465:0{{deploymentName}}crwdne1840465:0"
+          },
+          "NOCREDIT": "crwdns1878897:0{{deploymentName}}crwdnd1878897:0{{deploymentName}}crwdne1878897:0",
+          "ADVICE": {
+            "DELETING": {
+              "NOCREDIT": "crwdns1878899:0{{deploymentName}}crwdne1878899:0"
+            }
+          },
+          "RESTORE_FROM_SCHEDULED": {
+            "SUCCESS": "crwdns1882873:0{{deploymentName}}crwdne1882873:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1882875:0{{deploymentName}}crwdne1882875:0"
+            }
+          }
+        },
+        "DBAASBACKUP": {
+          "CREATE": {
+            "SUCCESS": "crwdns1770617:0{{deploymentName}}crwdne1770617:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1770619:0crwdne1770619:0",
+              "KUBERNETESOPERATOR": "crwdns1770621:0{{deploymentName}}crwdne1770621:0",
+              "PAYMENTREQUIRED": "crwdns1885103:0{{deploymentName}}crwdne1885103:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1770623:0{{deploymentName}}crwdne1770623:0",
+            "DANGER": "crwdns1770625:0{{deploymentName}}crwdne1770625:0"
+          },
+          "RESTORE": {
+            "SUCCESS": "crwdns1830371:0{{deploymentName}}crwdne1830371:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1830373:0{{deploymentName}}crwdne1830373:0"
+            }
+          },
+          "RESTORE_FROM_SCHEDULED": {
+            "SUCCESS": "crwdns1884579:0{{deploymentName}}crwdne1884579:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1884581:0{{deploymentName}}crwdne1884581:0"
+            }
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "crwdns1885105:0{{deploymentName}}crwdne1885105:0"
+            }
+          },
+          "ADVICE": {
+            "DELETING": {
+              "NOCREDIT": "crwdns1885109:0{{deploymentName}}crwdne1885109:0"
+            }
+          },
+          "ENABLE": {
+            "SUCCESS": "crwdns1885111:0{{deploymentName}}crwdne1885111:0"
+          }
+        },
+        "VPNGATEWAY": {
+          "REINIT": {
+            "WARNING": "crwdns1830375:0{{deploymentName}}crwdne1830375:0",
+            "SUCCESS": "crwdns1830377:0{{deploymentName}}crwdne1830377:0"
+          },
+          "UPGRADE": {
+            "WARNING": "crwdns1850061:0{{deploymentName}}crwdne1850061:0",
+            "SUCCESS": "crwdns1850405:0{{deploymentName}}crwdne1850405:0"
+          }
+        },
+        "VPNTUNNEL": {
+          "CREATE": {
+            "SUCCESS": "crwdns1770605:0{{deploymentName}}crwdne1770605:0",
+            "DANGER": {
+              "OPERATOR": "crwdns1772197:0{{deploymentName}}crwdne1772197:0",
+              "ECOMMERCEINTEGRATION": "crwdns1772199:0{{deploymentName}}crwdne1772199:0",
+              "PAYMENTREQUIRED": "crwdns1772201:0{{deploymentName}}crwdne1772201:0",
+              "MANUALINTERRUPTION": "crwdns1772203:0{{deploymentName}}crwdne1772203:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1770607:0{{deploymentName}}crwdne1770607:0",
+            "DANGER": {
+              "OPERATOR": "crwdns1772205:0{{deploymentName}}crwdne1772205:0"
+            }
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1770609:0{{deploymentName}}crwdne1770609:0",
+            "DANGER": {
+              "OPERATOR": "crwdns1772207:0{{deploymentName}}crwdne1772207:0",
+              "ECOMMERCEINTEGRATION": "crwdns1772209:0{{deploymentName}}crwdne1772209:0",
+              "PAYMENTREQUIRED": "crwdns1772211:0{{deploymentName}}crwdne1772211:0"
+            }
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "crwdns1772213:0{{deploymentName}}crwdne1772213:0"
+            }
+          },
+          "ENABLE": {
+            "SUCCESS": "crwdns1772215:0{{deploymentName}}crwdne1772215:0"
+          },
+          "PREDELETE": {
+            "FIRST": "crwdns1772229:0{{deploymentName}}crwdnd1772229:0{{remainingDays}}crwdne1772229:0",
+            "FIRST_VPNTUNNEL": "crwdns1825271:0{{deploymentName}}crwdnd1825271:0{{remainingDays}}crwdne1825271:0",
+            "SECOND": "crwdns1772231:0{{deploymentName}}crwdnd1772231:0{{remainingDays}}crwdne1772231:0",
+            "SECOND_VPNTUNNEL": "crwdns1825273:0{{deploymentName}}crwdnd1825273:0{{remainingDays}}crwdne1825273:0"
+          },
+          "NOCREDIT": "crwdns1772221:0{{deploymentName}}crwdnd1772221:0{{deploymentName}}crwdne1772221:0",
+          "NOCREDIT_VPNTUNNEL": "crwdns1825275:0{{deploymentName}}crwdnd1825275:0{{deploymentName}}crwdne1825275:0"
+        },
+        "VPNROUTE": {
+          "CREATE": {
+            "SUCCESS": "crwdns1770611:0{{deploymentName}}crwdne1770611:0",
+            "DANGER": "crwdns1772223:0{{deploymentName}}crwdne1772223:0"
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1770613:0{{deploymentName}}crwdne1770613:0",
+            "DANGER": "crwdns1772225:0{{deploymentName}}crwdne1772225:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1770615:0{{deploymentName}}crwdne1770615:0"
+          }
+        },
+        "JOB": {
+          "CREATE": {
+            "SUCCESS": "crwdns1854145:0{{deploymentName}}crwdne1854145:0"
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1854147:0{{deploymentName}}crwdne1854147:0"
+          },
+          "UPDATE": {
+            "SUCCESS": "crwdns1854149:0{{deploymentName}}crwdne1854149:0"
+          }
+        },
+        "KAASBACKUP": {
+          "CREATE": {
+            "SUCCESS": "crwdns1882215:0{{deploymentName}}crwdne1882215:0",
+            "DANGER": {
+              "ECOMMERCEINTEGRATION": "crwdns1882217:0{{deploymentName}}crwdne1882217:0",
+              "KUBERNETESOPERATOR": "crwdns1882219:0{{deploymentName}}crwdne1882219:0",
+              "PAYMENTREQUIRED": "crwdns1882221:0{{deploymentName}}crwdne1882221:0",
+              "OPERATOR": "crwdns1882745:0{{deploymentName}}crwdne1882745:0"
+            }
+          },
+          "DELETE": {
+            "SUCCESS": "crwdns1882223:0{{deploymentName}}crwdne1882223:0",
+            "DANGER": "crwdns1882225:0{{deploymentName}}crwdne1882225:0"
+          },
+          "DISABLE": {
+            "SUCCESS": {
+              "NOCREDIT": "crwdns1882227:0{{deploymentName}}crwdne1882227:0"
+            }
+          },
+          "RESTORE": {
+            "SUCCESS": "crwdns1882229:0{{deploymentName}}crwdne1882229:0",
+            "DANGER": {
+              "KUBERNETESOPERATOR": "crwdns1882231:0{{deploymentName}}crwdnd1882231:0{{clusterName}}crwdne1882231:0"
+            }
+          },
+          "NOCREDIT": "crwdns1882737:0{{deploymentName}}crwdnd1882737:0{{deploymentName}}crwdne1882737:0",
+          "ENABLE": {
+            "SUCCESS": "crwdns1882739:0{{deploymentName}}crwdne1882739:0"
+          },
+          "PREDELETE": {
+            "FIRST": "crwdns1882741:0{{deploymentName}}crwdnd1882741:0{{remainingDays}}crwdne1882741:0",
+            "SECOND": "crwdns1882743:0{{deploymentName}}crwdnd1882743:0{{remainingDays}}crwdne1882743:0"
+          }
+        },
+        "KAASBACKUPRESTORE": {
+          "CREATE": {
+            "SUCCESS": "crwdns1882759:0{{deploymentName}}crwdnd1882759:0{{clusterName}}crwdne1882759:0",
+            "DANGER": {
+              "OPERATOR": "crwdns1882761:0{{deploymentName}}crwdnd1882761:0{{clusterName}}crwdne1882761:0"
+            }
+          }
+        }
+      },
+      "RESOURCE": {
+        "STATE": {
+          "INCREATION": "crwdns1228640:0crwdne1228640:0",
+          "ACTIVE": "crwdns1183741:0crwdne1183741:0",
+          "FAILED": "crwdns1173521:0crwdne1173521:0",
+          "CONNECTED": "crwdns1647862:0crwdne1647862:0",
+          "DELETING": "crwdns1228642:0crwdne1228642:0",
+          "UPDATING": "crwdns1228644:0crwdne1228644:0",
+          "NOTUSED": "crwdns1562736:0crwdne1562736:0",
+          "USED": "crwdns1561882:0crwdne1561882:0",
+          "INUSE": "crwdns1772227:0crwdne1772227:0",
+          "DELETED": "crwdns1562738:0crwdne1562738:0",
+          "INDISABLING": "crwdns1233014:0crwdne1233014:0",
+          "DISABLING": "crwdns1562740:0crwdne1562740:0",
+          "DISABLED": "crwdns1226414:0crwdne1226414:0",
+          "ENABLING": "crwdns1562742:0crwdne1562742:0",
+          "INSHUTDOWN": "crwdns1562744:0crwdne1562744:0",
+          "SHUTDOWN": "crwdns1366232:0crwdne1366232:0",
+          "ACTIVATING": "crwdns1562746:0crwdne1562746:0",
+          "PASSWORDCHANGING": "crwdns1578048:0crwdne1578048:0",
+          "RESTARTING": "crwdns1647864:0crwdne1647864:0",
+          "INACTIVE": "crwdns1647866:0crwdne1647866:0",
+          "INMAINTENANCE": "crwdns1770627:0crwdne1770627:0",
+          "TOBEACTIVATED": "crwdns1825277:0crwdne1825277:0",
+          "UNAVAILABLE": "crwdns1770629:0crwdne1770629:0",
+          "BAREMETALNETWORK": {
+            "ACTIVE": "crwdns1841801:0crwdne1841801:0",
+            "SUSPENDED": "crwdns1841803:0crwdne1841803:0",
+            "ACTIVATING": "crwdns1841805:0crwdne1841805:0"
+          },
+          "SWAAS": {
+            "VIRTUAL_SWITCH": {
+              "ACTIVATING": "crwdns1840765:0crwdne1840765:0",
+              "ACTIVE": "crwdns1840469:0crwdne1840469:0",
+              "ACTIVATIONFAILED": "crwdns1840767:0crwdne1840767:0",
+              "DEACTIVATING": "crwdns1840473:0crwdne1840473:0",
+              "DEACTIVATED": "crwdns1840475:0crwdne1840475:0",
+              "SUSPENDED": "crwdns1840477:0crwdne1840477:0",
+              "SUSPENDING": "crwdns1840479:0crwdne1840479:0",
+              "DESUSPENDING": "crwdns1840481:0crwdne1840481:0"
+            },
+            "VIRTUAL_SWITCH_LINK": {
+              "ACTIVATING": "crwdns1840769:0crwdne1840769:0",
+              "ACTIVE": "crwdns1840771:0crwdne1840771:0",
+              "ACTIVATIONFAILED": "crwdns1840487:0crwdne1840487:0",
+              "DEACTIVATING": "crwdns1840773:0crwdne1840773:0",
+              "DEACTIVATED": "crwdns1840775:0crwdne1840775:0",
+              "SUSPENDED": "crwdns1840777:0crwdne1840777:0",
+              "SUSPENDING": "crwdns1840779:0crwdne1840779:0"
+            }
+          },
+          "ACCOUNT": {
+            "ACTIVE": "crwdns1669950:0crwdne1669950:0",
+            "NOT_ACTIVE": "crwdns1669952:0crwdne1669952:0",
+            "VERIFIED": "crwdns1669954:0crwdne1669954:0",
+            "NOT_VERIFIED": "crwdns1669956:0crwdne1669956:0",
+            "INFO": "crwdns1669958:0crwdne1669958:0"
+          },
+          "BLOCKING": "crwdns1681430:0crwdne1681430:0",
+          "BLOCKED": "crwdns1681432:0crwdne1681432:0",
+          "RESERVED": "crwdns1712630:0crwdne1712630:0",
+          "SUSPENDED": "crwdns1733739:0crwdne1733739:0",
+          "ATTIVO": "crwdns1765537:0crwdne1765537:0",
+          "NONATTIVO": "crwdns1765539:0crwdne1765539:0",
+          "RUNNING": "crwdns1840499:0crwdne1840499:0",
+          "RESTORING": "crwdns1840501:0crwdne1840501:0",
+          "RESTORINGKAASBACKUP": "crwdns1884551:0crwdne1884551:0",
+          "UPGRADING": "crwdns1850117:0crwdne1850117:0",
+          "JOBSCHEDULE": {
+            "ACTIVE": "crwdns1854555:0crwdne1854555:0",
+            "DISABLED": "crwdns1854557:0crwdne1854557:0",
+            "COMPLETED": "crwdns1854559:0crwdne1854559:0",
+            "INACTIVE": "crwdns1869125:0crwdne1869125:0",
+            "NOTACTIVE": "crwdns1871877:0crwdne1871877:0"
+          },
+          "NOTACTIVE": "crwdns1871879:0crwdne1871879:0",
+          "REQUESTED": "crwdns1882877:0crwdne1882877:0"
+        }
+      },
+      "TABLE": {
+        "LENGTHMENU": "crwdns1233016:0crwdne1233016:0",
+        "INFO": "crwdns1233018:0{{startPage}}crwdnd1233018:0{{endPage}}crwdnd1233018:0{{maxPage}}crwdne1233018:0",
+        "PAGE_INFO": "crwdns1173535:0{{curPage}}crwdnd1173535:0{{maxPage}}crwdne1173535:0",
+        "NO_DATA_TO_DISPLAY": "crwdns1185021:0crwdne1185021:0",
+        "FILTER_NO_DATA_TO_DISPLAY_TITLE": "crwdns1183743:0crwdne1183743:0",
+        "FILTER_NO_DATA_TO_DISPLAY_SUBTITLE": "crwdns1183745:0crwdne1183745:0",
+        "CLEAR_FILTER": "crwdns1183747:0crwdne1183747:0",
+        "SELECT_ALL": "crwdns1173549:0{{length}}crwdne1173549:0",
+        "SELECT_ACTIONS": "crwdns1173551:0crwdne1173551:0",
+        "SELECTED_ITEMS": "crwdns1173553:0crwdne1173553:0"
+      },
+      "LIMIT": {
+        "CREATE": {
+          "MODAL": {
+            "TITLE": "crwdns1619004:0crwdne1619004:0",
+            "DESCRIPTION": "crwdns1619006:0crwdne1619006:0",
+            "BUTTON": "crwdns1619008:0crwdne1619008:0"
+          }
+        }
+      }
+    },
+    "FILTER_TABLE": {
+      "FILTERS": "crwdns1173555:0crwdne1173555:0",
+      "SHOW_SELECT_ELEMENTS": "crwdns1173557:0crwdne1173557:0",
+      "SELECT_FILTER": "crwdns1173559:0crwdne1173559:0",
+      "EXPORT_XLS": "crwdns1173561:0crwdne1173561:0",
+      "REMOVE_ALL_FILTERS": "crwdns1173563:0crwdne1173563:0",
+      "MANAGE_COLUMNS": "crwdns1185023:0crwdne1185023:0",
+      "SEARCH_PLACEHOLDER_NOTIFICATIONS": "crwdns1173567:0crwdne1173567:0",
+      "CALENDAR_PLACEHOLDER": "crwdns1188375:0crwdne1188375:0",
+      "EXPORT_DATA": {},
+      "CONFIRM_FILTER": "crwdns1174485:0crwdne1174485:0",
+      "KEYWORD": "crwdns1173571:0crwdne1173571:0",
+      "RESET_COLUMNS_FILTER": "crwdns1173573:0crwdne1173573:0",
+      "ERROR_FROM_TO_NUMBER": "crwdns1233020:0{{number}}crwdne1233020:0",
+      "FROM": "crwdns1228648:0crwdne1228648:0",
+      "TO": "crwdns1228650:0crwdne1228650:0",
+      "NO_ITEMS_FOUND": "crwdns1619010:0crwdne1619010:0",
+      "INVALID_FILTER_INPUT": "crwdns1647868:0crwdne1647868:0"
+    },
+    "ON_BOARDING": {
+      "CREATING": {
+        "TITLE": "crwdns1770631:0crwdne1770631:0",
+        "PARAGRAPH": "crwdns1770633:0crwdne1770633:0",
+        "RETRY": "crwdns1770635:0crwdne1770635:0"
+      },
+      "HEADER": {
+        "TITLE": "crwdns1173577:0crwdne1173577:0",
+        "BADGE_TEXT": "crwdns1174251:0crwdne1174251:0",
+        "DESCRIPTION": "crwdns1173579:0crwdne1173579:0"
+      },
+      "LOADING": {
+        "TITLE": "crwdns1770637:0crwdne1770637:0",
+        "PARAGRAPH": "crwdns1770639:0crwdne1770639:0"
+      },
+      "PANEL": {
+        "BUTTON": "crwdns1183751:0crwdne1183751:0",
+        "TITLE": "crwdns1750900:0crwdne1750900:0"
+      },
+      "WIDGET": {
+        "TITLE": "crwdns1183753:0crwdne1183753:0",
+        "DESCRIPTION": "crwdns1183755:0crwdne1183755:0",
+        "CARDS": {
+          "DASHBOARD": {
+            "TITLE": "crwdns1173589:0crwdne1173589:0",
+            "DESCRIPTION": "crwdns1173591:0crwdne1173591:0",
+            "BUTTONS": {
+              "FIRST": "crwdns1173593:0crwdne1173593:0"
+            }
+          },
+          "PROJECT": {
+            "TITLE": "crwdns1173595:0crwdne1173595:0",
+            "DESCRIPTION": "crwdns1183757:0crwdne1183757:0",
+            "BUTTONS": {
+              "FIRST": "crwdns1173599:0crwdne1173599:0"
+            }
+          },
+          "MANAGE": {
+            "TITLE": "crwdns1173601:0crwdne1173601:0",
+            "DESCRIPTION": "crwdns1183759:0crwdne1183759:0",
+            "BUTTONS": {
+              "FIRST": "crwdns1173605:0crwdne1173605:0"
+            }
+          },
+          "UTILITIES": {
+            "TITLE": "crwdns1173607:0crwdne1173607:0",
+            "DESCRIPTION": "crwdns1173609:0crwdne1173609:0",
+            "BUTTONS": {
+              "FIRST": "crwdns1173611:0crwdne1173611:0"
+            }
+          }
+        }
+      },
+      "DETAIL": {
+        "HEADER": {
+          "TITLE": {
+            "DASHBOARD": "crwdns1173613:0crwdne1173613:0",
+            "PROJECT": "crwdns1173615:0crwdne1173615:0",
+            "MANAGE": "crwdns1173617:0crwdne1173617:0",
+            "UTILITIES": "crwdns1173619:0crwdne1173619:0"
+          },
+          "BUTTON": "crwdns1183761:0crwdne1183761:0"
+        },
+        "CARDS": {
+          "DASHBOARD": {
+            "TITLE": "crwdns1173623:0crwdne1173623:0",
+            "DESCRIPTION": {
+              "ROW_1": "crwdns1173625:0crwdne1173625:0"
+            }
+          },
+          "PROJECT": {
+            "TITLE": "crwdns1183763:0crwdne1183763:0",
+            "DESCRIPTION": {
+              "ROW_1": "crwdns1183765:0crwdne1183765:0"
+            }
+          },
+          "MANAGE": {
+            "TITLE": "crwdns1750902:0crwdne1750902:0",
+            "DESCRIPTION": {
+              "ROW_1": "crwdns1750904:0crwdne1750904:0"
+            }
+          },
+          "UTILITIES": {
+            "TITLE": "crwdns1183767:0crwdne1183767:0",
+            "DESCRIPTION": {
+              "ROW_1": "crwdns1173639:0crwdne1173639:0",
+              "ROW_2": "crwdns1173641:0crwdne1173641:0",
+              "ROW_3": "crwdns1173643:0crwdne1173643:0"
+            }
+          },
+          "OF": "crwdns1173645:0{{selected}}crwdnd1173645:0{{length}}crwdne1173645:0",
+          "FOOTER": {
+            "PREVIOUS": "crwdns1173647:0crwdne1173647:0",
+            "FOLLOWING": "crwdns1173649:0crwdne1173649:0"
+          }
+        }
+      },
+      "TOUR": {
+        "STEP_COUNTER": "crwdns1173651:0{{step}}crwdnd1173651:0{{total}}crwdne1173651:0",
+        "SKIP_SELECT": {
+          "PLACEHOLDER": "crwdns1173653:0crwdne1173653:0",
+          "SKIP": "crwdns1173655:0crwdne1173655:0",
+          "HIDE": "crwdns1173657:0crwdne1173657:0"
+        },
+        "END_BUTTON": "crwdns1174419:0crwdne1174419:0",
+        "STEPS": {
+          "DASHBOARD": {
+            "TITLE": "crwdns1173659:0crwdne1173659:0",
+            "CONTENT": "crwdns1173661:0crwdne1173661:0"
+          },
+          "PROJECTS": {
+            "TITLE": "crwdns1174421:0crwdne1174421:0",
+            "CONTENT": "crwdns1173665:0crwdne1173665:0"
+          },
+          "MANAGE": {
+            "TITLE": "crwdns1173667:0crwdne1173667:0",
+            "CONTENT": "crwdns1750906:0crwdne1750906:0"
+          },
+          "UTILITIES": {
+            "TITLE": "crwdns1173671:0crwdne1173671:0",
+            "CONTENT": "crwdns1186443:0crwdne1186443:0"
+          },
+          "PROFILE": {
+            "TITLE": "crwdns1173675:0crwdne1173675:0",
+            "CONTENT": "crwdns1173677:0crwdne1173677:0"
+          },
+          "NOTIFICATIONS": {
+            "TITLE": "crwdns1173679:0crwdne1173679:0",
+            "CONTENT": "crwdns1173681:0crwdne1173681:0"
+          }
+        }
+      },
+      "MODAL": {
+        "TITLE": "crwdns1174253:0crwdne1174253:0",
+        "TEXT": "crwdns1174255:0crwdne1174255:0",
+        "CHECKBOX": "crwdns1174257:0crwdne1174257:0",
+        "CONFIRM": "crwdns1174259:0crwdne1174259:0"
+      }
+    },
+    "ACTIVITY_LOGS": {
+      "HEADER": {
+        "TITLE": "crwdns1173683:0crwdne1173683:0",
+        "BADGE": "crwdns1173685:0crwdne1173685:0"
+      },
+      "BANNER": {
+        "DESCRIPTION": "crwdns1173687:0crwdne1173687:0"
+      },
+      "CARD": {
+        "TITLE": "crwdns1228652:0crwdne1228652:0",
+        "BODY": {
+          "DESCRIPTION": "crwdns1228654:0crwdne1228654:0"
+        }
+      }
+    },
+    "BILLING": {
+      "HEADER": {
+        "TITLE": "crwdns1173693:0crwdne1173693:0",
+        "BADGE": "crwdns1173695:0crwdne1173695:0"
+      },
+      "BANNER": {
+        "DESCRIPTION": "crwdns1173697:0crwdne1173697:0"
+      },
+      "CARD": {
+        "TITLE": "crwdns1173699:0crwdne1173699:0",
+        "BODY": {
+          "DESCRIPTION": "crwdns1173701:0crwdne1173701:0"
+        }
+      }
+    },
+    "FEEDBACK": "crwdns1221156:0crwdne1221156:0",
+    "CHAT_BOT": "crwdns1854553:0crwdne1854553:0",
+    "WALLET": "crwdns1669960:0crwdne1669960:0",
+    "WHITE_LIST": {
+      "TITLE": "crwdns1173705:0crwdne1173705:0",
+      "DESCRIPTION": "crwdns1173707:0crwdne1173707:0",
+      "CLOSED": "crwdns1173709:0crwdne1173709:0"
+    },
+    "NOT_AVAILABLE": {
+      "TITLE": "crwdns1198788:0crwdne1198788:0",
+      "DESCRIPTION": "crwdns1198790:0crwdne1198790:0",
+      "GO_TO_DASHBOARD": "crwdns1198792:0crwdne1198792:0"
+    },
+    "LANGUAGES": {
+      "it": "crwdns1219120:0crwdne1219120:0",
+      "en": "crwdns1219122:0crwdne1219122:0",
+      "zu_it": "crwdns1219124:0crwdne1219124:0"
+    },
+    "COMPONENTS": {
+      "NO_ITEM_FOUND": "crwdns1647870:0crwdne1647870:0",
+      "DATE": {
+        "RANGE": "crwdns1221214:0crwdne1221214:0",
+        "APPLY": "crwdns1221216:0crwdne1221216:0"
+      },
+      "SELECT_ALL": "crwdns1221218:0crwdne1221218:0",
+      "SELECT": "crwdns1221220:0crwdne1221220:0",
+      "VALIDATIONS": {
+        "REQUIRED": "crwdns1217378:0{{fieldName}}crwdne1217378:0",
+        "INTEGER": "crwdns1869127:0{{fieldName}}crwdne1869127:0",
+        "DECIMAL": "crwdns1869129:0{{fieldName}}crwdne1869129:0",
+        "DATE": "crwdns1869131:0{{fieldName}}crwdne1869131:0",
+        "HOURS": "crwdns1869133:0{{fieldName}}crwdne1869133:0",
+        "MINUTES": "crwdns1869135:0{{fieldName}}crwdne1869135:0",
+        "SECONDS": "crwdns1869137:0{{fieldName}}crwdne1869137:0",
+        "DECIMALINVALIDDIGITS": "crwdns1869139:0{{fieldName}}crwdnd1869139:0{{digits}}crwdne1869139:0",
+        "REGEX": "crwdns1869141:0{{fieldName}}crwdne1869141:0",
+        "MUSTBETRUE": "crwdns1869143:0{{fieldName}}crwdne1869143:0",
+        "MAXIMUM": "crwdns1869145:0{{fieldName}}crwdnd1869145:0{{value}}crwdne1869145:0",
+        "EXCLUSIVEMAXIMUM": "crwdns1869147:0{{fieldName}}crwdnd1869147:0{{value}}crwdne1869147:0",
+        "MINIMUM": "crwdns1869149:0{{fieldName}}crwdnd1869149:0{{value}}crwdne1869149:0",
+        "EXCLUSIVEMINIMUM": "crwdns1869151:0{{fieldName}}crwdnd1869151:0{{value}}crwdne1869151:0",
+        "LENGTHSTRING": "crwdns1869153:0{{fieldName}}crwdnd1869153:0{{num}}crwdne1869153:0",
+        "MINLENGTHSTRING": "crwdns1217408:0{{fieldName}}crwdnd1217408:0{{num}}crwdne1217408:0",
+        "MAXLENGTHSTRING": "crwdns1217410:0{{fieldName}}crwdnd1217410:0{{num}}crwdne1217410:0",
+        "MINLENGTHARRAY": "crwdns1217412:0{{fieldName}}crwdnd1217412:0{{num}}crwdne1217412:0",
+        "MAXLENGTHARRAY": "crwdns1217414:0{{fieldName}}crwdnd1217414:0{{num}}crwdne1217414:0",
+        "PATTERN": "crwdns1576878:0{{character}}crwdnd1576878:0{{characters}}crwdne1576878:0",
+        "STARTENDWITH": "crwdns1348960:0{{character}}crwdne1348960:0",
+        "LOWERCASELETTER": "crwdns1348962:0crwdne1348962:0",
+        "PATTERNTAG": "crwdns1576880:0{{character}}crwdnd1576880:0{{characters}}crwdne1576880:0",
+        "ATLEASTONELETTER": "crwdns1366856:0{{fieldName}}crwdne1366856:0",
+        "NAMEMINLENGTH": "crwdns1562748:0crwdne1562748:0",
+        "NAMEMAXLENGTH": "crwdns1562750:0crwdne1562750:0",
+        "NOTEMAXLENGTH": "crwdns1562752:0crwdne1562752:0",
+        "TAGMAXLENGTH": "crwdns1576882:0{{text}}crwdnd1576882:0{{num}}crwdne1576882:0",
+        "INVALIDTAG": "crwdns1589604:0crwdne1589604:0",
+        "MIN": "crwdns1589606:0crwdne1589606:0",
+        "MAX": "crwdns1589608:0crwdne1589608:0",
+        "INVALIDNAME": "crwdns1595372:0crwdne1595372:0",
+        "NAMETAKEN": "crwdns1664348:0crwdne1664348:0"
+      },
+      "MODAL": {
+        "SAVE": "crwdns1235048:0crwdne1235048:0",
+        "UNDO": "crwdns1235050:0crwdne1235050:0"
+      },
+      "CHART": {
+        "ACTIONS": {
+          "FULLSCREEN": "crwdns1235052:0crwdne1235052:0",
+          "EXPORT": "crwdns1235054:0crwdne1235054:0",
+          "DOWNLOAD": "crwdns1235056:0crwdne1235056:0",
+          "SIZE": {
+            "SMALL": "crwdns1235058:0crwdne1235058:0",
+            "MEDIUM": "crwdns1235060:0crwdne1235060:0",
+            "LARGE": "crwdns1235062:0crwdne1235062:0"
+          }
+        },
+        "DOWNLOAD": {
+          "HEADERMODAL": "crwdns1589610:0crwdne1589610:0",
+          "HEADER": "crwdns1235064:0crwdne1235064:0",
+          "HEADER1": "crwdns1238882:0crwdne1238882:0",
+          "TEXT": "crwdns1235068:0crwdne1235068:0",
+          "SUBTEXT": "crwdns1562778:0crwdne1562778:0",
+          "TEXT1": "crwdns1238884:0crwdne1238884:0",
+          "BTN_LABEL": {
+            "CANCEL": "crwdns1235072:0crwdne1235072:0",
+            "EXPORT": "crwdns1235074:0crwdne1235074:0"
+          },
+          "JPG": "crwdns1235076:0crwdne1235076:0",
+          "PNG": "crwdns1235078:0crwdne1235078:0"
+        },
+        "EXPORT": {
+          "HEADER": "crwdns1235080:0crwdne1235080:0",
+          "TEXT": "crwdns1235082:0crwdne1235082:0",
+          "SUBTEXT": "crwdns1562780:0crwdne1562780:0",
+          "BTN_LABEL": {
+            "CANCEL": "crwdns1235084:0crwdne1235084:0",
+            "EXPORT": "crwdns1235086:0crwdne1235086:0"
+          },
+          "XLS": "crwdns1235088:0crwdne1235088:0",
+          "CSV": "crwdns1235090:0crwdne1235090:0"
+        }
+      }
+    },
+    "ERRORS": {
+      "LOGIN": {
+        "TITLE": "crwdns1238886:0crwdne1238886:0",
+        "DESCRIPTION": "crwdns1238888:0crwdne1238888:0",
+        "BACK_LOGIN": "crwdns1238890:0crwdne1238890:0"
+      }
+    },
+    "CART": {
+      "SUMMARY_COST": "crwdns1589612:0crwdne1589612:0",
+      "MORE_INFO": "crwdns1589614:0crwdne1589614:0",
+      "LESS_INFO": "crwdns1589616:0crwdne1589616:0",
+      "COST_MONTH": "crwdns1589618:0crwdne1589618:0",
+      "COST_HOUR": "crwdns1589620:0crwdne1589620:0",
+      "CURRENT_COST": "crwdns1589622:0crwdne1589622:0",
+      "MONTHLY_PROJECTION": "crwdns1589624:0crwdne1589624:0",
+      "MODIFIED_PROJECTION": "crwdns1589626:0crwdne1589626:0",
+      "BTN_CONFIRM": "crwdns1589628:0crwdne1589628:0",
+      "BTN_CANCEL": "crwdns1589630:0crwdne1589630:0",
+      "PRICING": "crwdns1589632:0crwdne1589632:0",
+      "PRICING_MONTH": "crwdns1589634:0crwdne1589634:0",
+      "PRICING_HOUR": "crwdns1589636:0crwdne1589636:0",
+      "PRICING_VALUE": {
+        "MONTH": "crwdns1589638:0crwdne1589638:0",
+        "HOUR": "crwdns1589640:0crwdne1589640:0",
+        "NOT_PRICING": "crwdns1589642:0crwdne1589642:0"
+      },
+      "DETAILS": "crwdns1589644:0crwdne1589644:0"
+    },
+    "FOOTER": {
+      "CONSIP": "crwdns1885637:0crwdne1885637:0"
+    }
+  }
+}

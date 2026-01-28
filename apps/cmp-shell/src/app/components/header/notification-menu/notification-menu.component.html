@@ -1,0 +1,144 @@
+<ng-container *transloco="let t; read: 'SHELL_FILE'">
+  <li class="aru-header__nav-item notification-item-nav nav-item dropdown">
+    <a
+      tourAnchor="notifications"
+      id="notifications"
+      class="nav-link dropdown-toggle"
+      data-bs-toggle="dropdown"
+      href="#"
+      role="button"
+      aria-haspopup="true"
+      aria-expanded="false">
+      <div class="aru-icon">
+        <aru-symbol-custom [symbol]="'bell'"> </aru-symbol-custom>
+      </div>
+      @if (notificatioNumberToRead && notificatioNumberToRead > 0) {
+        <span
+          class="position-absolute translate-middle badge rounded-pill border border-light aru-icon-notification-badge">
+          {{ notificatioNumberToRead }}
+        </span>
+      }
+    </a>
+    <div class="dropdown-menu">
+      <div class="notification-header">
+        <div class="">
+          {{ t('NOTIFICATIONS.TITLE') }}
+        </div>
+        <div>
+          <!--<button/>-->
+        </div>
+      </div>
+      @if (loader) {
+        <div class="notification-skeleton">
+          <cmp-skeleton-group
+            [type]="'text'"
+            [hasIcon]="false"
+            [hasTitle]="false"
+            [items]="5" />
+        </div>
+      }
+      @if (!loader) {
+        <div class="notification-wrapper" *transloco="let tn">
+          @for (row of notifications | slice: 0 : 10; track row) {
+            <div class="notification-wrapper__item">
+              <div
+                [className]="
+                  row?.readStatus
+                    ? 'notification-custom'
+                    : 'notification-custom notification-custom__toRead'
+                "
+                (click)="handleNotification(row)">
+                <div class="col-12">
+                  <div class="notification-custom__type mb-1">
+                    {{
+                      tn(
+                        'SHELL_FILE.NOTIFICATIONS.MESSAGE.DESCRIPTION.' +
+                          row?.category?.toUpperCase()
+                      )
+                    }}
+                  </div>
+                  <div class="d-flex flex-wrap align-items-center mb-1">
+                    <div class="notification-custom__label">
+                      {{ tn(row?.label, row?.params) }}
+                    </div>
+                    @if (row?.url) {
+                      <aru-button-custom
+                        [id]="'btn-notifications-header-row'"
+                        [morningstar]="true"
+                        [size]="'sm'"
+                        [disabled]="true"
+                        [isLink]="true"
+                        [isLinkUnderline]="true"
+                        [text]="
+                          row?.params?.btnLabel
+                            ? tn(
+                                'SHELL_FILE.NOTIFICATIONS.MESSAGE.BUTTONS.' +
+                                  row?.params?.btnLabel.toUpperCase()
+                              )
+                            : tn(
+                                'SHELL_FILE.NOTIFICATIONS.MESSAGE.BUTTONS.DETAILS'
+                              )
+                        "
+                        (handleClickSubmitEvent)="
+                          handleActionNotification(row)
+                        "></aru-button-custom>
+                    }
+                  </div>
+                  <div class="notification-custom__data">
+                    {{ row?.deliveryDate | localizedDate: 'short' }}
+                  </div>
+                </div>
+                @if (!row?.readStatus) {
+                  <div>
+                    <span class="notification-custom__badge__value"> </span>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+          @if (notifications?.length === 0) {
+            <div>
+              <div
+                class="d-flex justify-content-center align-items-center empty-custom-template__title flex-column mb-3 mt-3">
+                <div>
+                  <aru-symbol-custom [symbol]="'bell'"> </aru-symbol-custom>
+                </div>
+                <div class="mt-1">
+                  {{
+                    t(
+                      'NOTIFICATIONS.EMPTY_TEMPLATE_TABLE.TITLE.NOTIFICATIONS.ROW_1'
+                    )
+                  }}
+                </div>
+              </div>
+            </div>
+          }
+          <div class="notification-footer">
+            <div class="more-notifications">
+              {{
+                notifications && notifications.length > 0
+                  ? notifications.length <= 10
+                    ? t('NOTIFICATIONS.NO_MORE_NOTIFICATIONS')
+                    : notifications.length > 10
+                      ? t('NOTIFICATIONS.MORE_NOTIFICATIONS')
+                      : ''
+                  : ''
+              }}
+            </div>
+            <aru-button-custom
+              [morningstar]="true"
+              [type]="'button'"
+              [text]="tn('SHELL_FILE.NOTIFICATIONS.VIEW_ALL')"
+              [kind]="'ghost'"
+              [contentEnd]="{
+                symbol: 'arrow-right',
+                color: 'neutral'
+              }"
+              (handleClickSubmitEvent)="openNotifications($event)">
+            </aru-button-custom>
+          </div>
+        </div>
+      }
+    </div>
+  </li>
+</ng-container>

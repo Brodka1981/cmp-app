@@ -1,0 +1,40 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.font-custom {
+  font-family: var(--tkn-typo-family-primary);
+}
+
+.text-bold {
+  font-family: var(--tkn-typo-family-primary);
+  font-weight: bold;
+}
+
+.vertical-separator {
+  display: inline-block;
+  border-left: 1px solid rgb(var(--tkn-color-gray-200));
+  height: 40px;
+  padding-left: 1rem;
+}
+
+.text-red {
+  color: red;
+}
+
+.text-blue {
+  color: rgb(var(--tkn-color-primary-500));
+}
+
+.text-gray {
+  color: rgb(var(--tkn-color-gray-700));
+}
+
+.text-sliced {
+  text-decoration: line-through;
+  color: rgb(var(--tkn-color-gray-700));
+  font-weight: bold;
+}
+
+.font-weight-custom {
+  font-weight: 100;
+  cursor: pointer;
+}

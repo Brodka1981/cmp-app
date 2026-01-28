@@ -1,0 +1,21 @@
+<aru-accordion
+  [slot]="slot"
+  [isOpen]="isOpen"
+  [isCardCollapse]="isCardCollapse"
+  [isCollapse]="isCollapse"
+  [disabled]="disabled"
+  [hasContentEnd]="hasContentEnd"
+  [triggerPosition]="triggerPosition"
+  (aru-accordion-open)="onOpen()"
+  (aru-accordion-close)="onClose()"
+  class="w-100 pb-2">
+  <div class="p-1" slot="summary">
+    <ng-content select=".summary"></ng-content>
+  </div>
+  <div class="p-2" slot="hasContentEnd">
+    <ng-content select=".hasContentEnd"></ng-content>
+  </div>
+  <div class="p-1" slot="details">
+    <ng-content select=".details"></ng-content>
+  </div>
+</aru-accordion>

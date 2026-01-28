@@ -1,0 +1,474 @@
+kind: Template
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.TITLE
+  onDuplicate:
+    title: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.DUPLICATE.TITLE
+    concatLabel: PROVISIONING_FILE.SHARED.PROVISIONING.DUPLICATE.CONCAT_LABEL
+  steps:
+    #Info volume
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.TITLE
+      widget:
+        - layout: form
+          description: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.DESCRIPTION
+          elements:
+            - input:
+                key: snapshot
+                datasource: "context"
+                model:
+                  value: "{{ snapshot }}"
+                type: text
+                value: null
+                disabledOnEdit: true
+                disabled: true
+                hidden: true
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.VOLUMES_NAME.LABEL
+              onInit: true
+              onCart: true
+              input:
+                key: name
+                type: text
+                observe: sizevolume
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.VOLUMES_NAME.PLACEHOLDER
+                minLength: 4
+                maxLength: 50
+                pattern:
+                  - pattern: '^[a-z\d-]{0,50}$'
+                  - startEndWith: "^(?!-).*[^-]$"
+                  - lowerCaseLetter: "[a-z]"
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.VOLUMES_NAME.FILL_INFO
+                markAsCopyOnDuplicate: true
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/blockStorages/validate?id={{ deploymentId }}
+                  body: provisioning
+                  filterErrorByKey: Name
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.VOLUMES_NAME.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.VOLUMES_NAME.ERRORS_MESSAGE.PATTERN
+                  startEndWith: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.VOLUMES_NAME.ERRORS_MESSAGE.STARTENDWITH
+                  lowerCaseLetter: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.VOLUMES_NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.VOLUMES_NAME.ERRORS_MESSAGE.MINLENGTH
+                  alreadyExist: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.VOLUMES_NAME.ERRORS_MESSAGE.ALREADY_EXIST
+            - summaryType: lengthWithLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.TAG.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.TAG.OPTIONAL_LABEL
+              input:
+                key: tag
+                type: tag
+                required: false
+                maxItems: 5
+                minLength: 4
+                maxLength: 20
+                separatorKeysCode:
+                  - 32
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER
+                secondaryPlaceholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER_2
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.TAG.FILL_INFO
+                pattern: '^[A-Za-z\d-]+$'
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/blockStorages/validate?id={{ deploymentId }}
+                  body: provisioning
+                  filterErrorByKey: Tags
+                errors:
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.MINLENGTH
+        - layout: conditional
+          onInit: true
+          datasource: context
+          model:
+            if: "{{ snapshot }}"
+          then:
+            - layout: form
+              elements:
+                - summaryType: optionLabel
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.PROJECT.LABEL
+                  input:
+                    key: project
+                    type: select
+                    required: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.PROJECT.PLACEHOLDER
+                    options:
+                      - value: ""
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.PROJECT.PLACEHOLDER
+                    selected: default
+                    infoLabel: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.PROJECT.FILL_INFO
+                    datasource: projects
+                    disabled: true
+                    disabledOnEdit: true
+                    model:
+                      value: "{{ id }}"
+                      label: "{{ name }}"
+          else:
+            - layout: form
+              elements:
+                - summaryType: optionLabel
+                  label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.PROJECT.LABEL
+                  input:
+                    key: project
+                    type: select
+                    required: true
+                    placeholder: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.PROJECT.PLACEHOLDER
+                    options:
+                      - value: ""
+                        label: >-
+                          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.PROJECT.PLACEHOLDER
+                    selected: default
+                    infoLabel: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.VOLUMES_INFORMATION.FORM_FIELDS.PROJECT.FILL_INFO
+                    datasource: projects
+                    disabledOnEdit: true
+                    model:
+                      value: "{{ id }}"
+                      label: "{{ name }}"
+    #Volume position
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.TITLE
+      widget:
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.INFO_MESSAGE
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.DESCRIPTION_1
+        # - layout: paragraph
+        #   description: >-
+        #     PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.DESCRIPTION_2
+        - layout: conditional
+          onInit: true
+          datasource: context
+          model:
+            if: "{{ snapshot }}"
+          then: # location disabled
+            - layout: tiles
+              onInit: true
+              onCart: true
+              datasource: regions
+              model:
+                summaryType: customLabel
+                customLabel: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SUMMARY_LABEL
+                shortLabel: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SHORT_LABEL
+                label: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.LABEL
+                input:
+                  checked: "{{ active }}"
+                  value: "{{ value }}"
+                  key: location
+                  required: true
+                  icon: "{{ flag }}"
+                  disabled: true
+                  disabledOnEdit: true
+                  checkedIfUnique: true
+          else: # location enabled
+            - layout: tiles
+              onInit: true
+              onCart: true
+              datasource: regions
+              model:
+                summaryType: customLabel
+                customLabel: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SUMMARY_LABEL
+                shortLabel: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SHORT_LABEL
+                label: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.LABEL
+                input:
+                  checked: false
+                  value: "{{ value }}"
+                  key: location
+                  required: true
+                  icon: "{{ flag }}"
+                  # disabled: "{{ unavailable }}"
+                  disabledOnEdit: true
+                  checkedIfUnique: true
+        - layout: form
+          elements:
+            - input:
+                key: multiZone
+                type: toggle
+                options:
+                  - value: "true"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.FORM_FIELDS.ENTIRE_REGION.LABEL
+                  - value: "false"
+                    label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.FORM_FIELDS.ENTIRE_REGION.LABEL
+                observe: location
+                datasource: "regions[value={{location}}].multiZone"
+                model:
+                  value: "{{ value }}"
+                  disabled: "{{ blocked }}"
+                  disabledOnEdit: "{{ blocked }}"
+        # MultiZone on CREATE
+        - layout: conditional
+          initializeOn:
+            - create
+          onInit: true
+          observe: multiZone
+          observeCallback:
+            if: true
+            then:
+              - enable
+            else:
+              - disable
+          then: # ENTIRE-REGION
+            - layout: form
+              elements:
+                - input:
+                    key: dataCenter
+                    type: text
+                    value: null
+                    disabledOnEdit: true
+                    disabled: true
+                    hidden: true
+          else: # SPECIFIC-ZONA
+            - layout: conditional
+              onInit: true
+              datasource: context
+              model:
+                if: "{{ snapshot }}"
+              then: # location disabled
+                - layout: form
+                  elements:
+                    - label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.FORM_FIELDS.DATA_CENTER.LABEL
+                      paragraph: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.FORM_FIELDS.DATA_CENTER.PARAGRAPH
+                      input:
+                        key: dataCenter
+                        type: radio
+                        required: true
+                        disabledOnEdit: true
+                        disabled: true
+                        datasource: "regions[value={{location}}].datacenters"
+                        observe: location
+                        observeValuePath: value
+                        randomsort: true
+                        hidden: true
+                        model:
+                          label: "{{ name }}"
+                          value: "{{ name }}"
+                          checked: "{{ active }}"
+              else: # location enabled
+                - layout: form
+                  elements:
+                    - label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.FORM_FIELDS.DATA_CENTER.LABEL
+                      paragraph: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.FORM_FIELDS.DATA_CENTER.PARAGRAPH
+                      input:
+                        key: dataCenter
+                        type: radio
+                        required: true
+                        disabledOnEdit: true
+                        datasource: "regions[value={{location}}].datacenters"
+                        observe: location
+                        observeValuePath: value
+                        randomsort: true
+                        hidden: true
+                        model:
+                          label: "{{ name }}"
+                          value: "{{ name }}"
+        # MultiZone on EDIT
+        - layout: conditional
+          initializeOn:
+            - edit
+          onInit: true
+          observe: location
+          datasource: "regions[value={{location}}].multiZone"
+          model:
+            if: "{{ value }}"
+          then: # ENTIRE-REGION
+            - layout: form
+              elements:
+                - input:
+                    key: dataCenter
+                    type: text
+                    value: null
+                    disabledOnEdit: true
+                    disabled: true
+                    hidden: true
+                    prefillRules:
+                      excludeOnEdit: true
+          else: # SPECIFIC-ZONA
+            - layout: conditional
+              initializeOn:
+                - edit
+              onInit: true
+              observe: location
+              datasource: "regions[value={{location}}].multiZone"
+              model:
+                if: "{{ zoneBlocked }}"
+              then: # DATA-CENTER-BLOCKED
+                - layout: form
+                  elements:
+                    - label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.FORM_FIELDS.DATA_CENTER.LABEL
+                      paragraph: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.FORM_FIELDS.DATA_CENTER.PARAGRAPH
+                      input:
+                        key: dataCenter
+                        type: radio
+                        required: true
+                        datasource: "regions[value={{location}}].datacenters"
+                        observe: location
+                        observeValuePath: value
+                        disabled: true
+                        randomsort: true
+                        hidden: true
+                        model:
+                          label: "{{ name }}"
+                          value: "{{ name }}"
+                          checked: "{{ active }}"
+              else: # DATA-CENTER-NO-BLOCKED
+                - layout: form
+                  elements:
+                    - label: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.FORM_FIELDS.DATA_CENTER.LABEL
+                      paragraph: >-
+                        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.POSITION.FORM_FIELDS.DATA_CENTER.PARAGRAPH
+                      input:
+                        key: dataCenter
+                        type: radio
+                        required: true
+                        datasource: "regions[value={{location}}].datacenters"
+                        observe: location
+                        observeValuePath: value
+                        randomsort: true
+                        hidden: true
+                        model:
+                          label: "{{ name }}"
+                          value: "{{ name }}"
+                          checked: "{{ active }}"
+    #Configuration volume
+    - title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.TITLE
+      widget:
+        - layout: message
+          type: info
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.MESSAGE.DESCRIPTION
+          buttons:
+            - text: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.MESSAGE.BUTTONS.INFO
+              kind: ghost
+              href: "https://kb.cloud.it/cmp/storage/block-storage.aspx"
+        - layout: cards
+          onCart: true
+          updateOnItemChange:
+            - multiZone
+            - dataCenter
+          api:
+            verb: get
+            service: deployment
+            url: /web/blockStorages/ecommerce/plans?resource={{ provisioning }}
+            model:
+              summaryType: label
+              label: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.TYPOLOGIES.{{ name }}.LABEL
+              paragraph: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.TYPOLOGIES.PRICE.FROM_TO
+              description: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.TYPOLOGIES.{{ name }}.PARAGRAPH
+              subLabel:
+                type: currency
+                params:
+                  value: "{{ price }}"
+                  currency: "{{ currency }}"
+                  label: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.TYPOLOGIES.PRICE.LABEL
+              input:
+                value: "{{ id }}"
+                key: type
+                required: true
+                checked: "{{ recommended }}"
+                recommended: "{{ recommended }}"
+                disabled: "{{ disabled }}"
+                disabledOnEdit: true
+
+        - layout: paragraph
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.BLOCK_STORAGE.DESCRIPTION
+          title:
+            label: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.BLOCK_STORAGE.TITLE
+        - layout: form
+          onInit: true
+          onCart: true
+          elements:
+            - summaryType: customLabel
+              customLabel: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.LIMIT_RANGE.SUMMARY_LABEL
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.LIMIT_RANGE.LABEL
+              input:
+                type: number
+                key: sizevolume
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.LIMIT_RANGE.PLACEHOLDER
+                required: true
+                datasource: context
+                observe: location
+                observeValuePath: value
+                minValueAsDefault: false
+                onCart: true
+                step: 10
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/blockStorages/validate?id={{ deploymentId }}
+                  body: provisioning
+                  filterErrorByKey: Size
+                model:
+                  min: "{{minVolumeSize}}"
+                  max: "{{maxVolumeSize}}"
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.LIMIT_RANGE.FILL_INFO
+                errors:
+                  range: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.LIMIT_RANGE.ERRORS_MESSAGE.RANGE
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.SPEC.SECTION.CONFIGURATION.LIMIT_RANGE.ERRORS_MESSAGE.REQUIRED
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.MODALS_VOLUME.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.MODALS_VOLUME.CANCEL.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.MODALS_VOLUME.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.MODALS_VOLUME.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.MODALS_VOLUME.CANCEL_EDIT.BTN_LABEL.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.MODALS_VOLUME.CANCEL_EDIT.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.ACTION_MESSAGES.PENDING.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.ACTION_MESSAGES.EDIT.MESSAGE
+    buttons: >-
+      PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.ACTION_MESSAGES.PENDING.GHOST_BUTTON

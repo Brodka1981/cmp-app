@@ -1,0 +1,87 @@
+@if (!loader) {
+  <div *transloco="let t">
+    <div class="row">
+      @for (obj of fieldset.data; track obj) {
+        <div
+          [ngClass]="
+            fieldset?.classData
+              ? fieldset?.classData + 'col-md-6 col-sm-12 mb-2'
+              : ' col-md-6 col-sm-12 mb-2'
+          ">
+          <aru-card-custom
+            [id]="obj.id"
+            [hasSymbol]="obj.icon"
+            [hasInfo]="obj?.hasInfo || ''"
+            [hasFooter]="obj?.hasFooter ?? obj?.footerButtons?.length"
+            [hasSeparator]="obj?.hasSeparator ?? true"
+            [header]="t(obj.title)"
+            [childTemplate]="bodyCustom"
+            [buttons]="obj?.footerButtons || []"
+            (handleSubmitButton)="handleSubmitButton($event, obj)"
+            (handleInfoClick)="handleInfoClick($event, obj)">
+          </aru-card-custom>
+          <ng-template #bodyCustom>
+            <p>{{ t(obj.bodyCustom?.description) }}</p>
+            @for (desc of obj.bodyCustom?.rowsDescription; track desc) {
+              <div [ngClass]="desc?.class">{{ t(desc?.label) }}</div>
+            }
+            @for (
+              widget of obj.bodyCustom?.widget;
+              track widget;
+              let i = $index
+            ) {
+              <div
+                aruWidgetHost
+                [sectionIndex]="i"
+                [widgetParams]="widget"></div>
+            }
+
+            @if (obj.bodyCustom?.bodyButtons) {
+              <div
+                [ngClass]="
+                  obj?.bodyCustom?.footerClass
+                    ? obj?.bodyCustom?.footerClass
+                    : 'pt-1'
+                ">
+                @for (btn of obj.bodyCustom?.bodyButtons; track btn) {
+                  @if (btn && !btn?.hidden) {
+                    <aru-button-custom
+                      [id]="
+                        'dynamic-btn-' +
+                        (btn.id ?? btn.action?.alias ?? btn.action?.type)
+                      "
+                      [morningstar]="true"
+                      [skin]="btn?.skin"
+                      [kind]="btn?.kind"
+                      [disabled]="btn?.disabled"
+                      [contentEnd]="btn?.contentEnd"
+                      [contentStart]="btn?.contentStart"
+                      [text]="t(btn.text)"
+                      [href]="btn.href"
+                      [isLink]="btn.isLink"
+                      (handleClickSubmitEvent)="emitAction(btn)">
+                    </aru-button-custom>
+                  }
+                }
+              </div>
+            }
+          </ng-template>
+        </div>
+        @if (widgetToShow.length) {
+          @for (widget of widgetToShow; track widget; let index = $index) {
+            <ng-container
+              aruWidgetHost
+              [sectionIndex]="index"
+              [widgetParams]="widget">
+            </ng-container>
+          }
+        }
+      }
+    </div>
+  </div>
+} @else {
+<aru-spinner-custom
+class="d-flex justify-content-center mb-3"
+[width]="'1.3rem'"
+[height]="'1.3rem'"></aru-spinner-custom>
+}

@@ -1,0 +1,31 @@
+<ng-container *transloco="let t; read: readTransloco">
+  <ng-container *transloco="let tn">
+    <ng-select
+      [id]="id"
+      appearance="outline"
+      [searchable]="searchable || false"
+      [clearable]="clearable || false"
+      [multiple]="multiple"
+      [placeholder]="placeholder"
+      [appendTo]="appendTo"
+      [notFoundText]="t(notFoundText)"
+      [(ngModel)]="valueSelected"
+      (change)="change($event)">
+      @for (item of options; track item) {
+        <ng-option
+          [value]="
+            item.key !== undefined && item.key !== null ? item.key : item.value
+          "
+          [disabled]="item.disabled ? item.disabled : false">
+          {{
+            crowdinBase
+              ? tn(getValueCrowdin(item))
+              : item.nameTranslate
+                ? t(item.name)
+                : item.name
+          }}
+        </ng-option>
+      }
+    </ng-select>
+  </ng-container>
+</ng-container>

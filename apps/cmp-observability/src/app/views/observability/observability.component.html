@@ -1,0 +1,53 @@
+@if (dataSource || data) {
+  <ng-container *transloco="let t; read: 'OBSERVABILITY_FILE'">
+    <!-- <aru-breadcrumb-custom [items]="breadcrumbItems"></aru-breadcrumb-custom> -->
+    <div class="section__header d-flex">
+      <div>
+        <aru-section-header
+          [title]="
+            showTitle ? t(fileName + '.TITLE') : showTitleName
+          "></aru-section-header>
+      </div>
+      <div>
+        <aru-button
+          [kind]="'ghost'"
+          [isLink]="true"
+          [text]="t('MORE_INFO')"
+          (click)="navigateToKB()">
+        </aru-button>
+        @if (btnCreateAlert && btnCreateAlert['key']) {
+          <aru-button-custom
+            class="pb-2 more-info"
+            [id]="'btn-create-new-alert'"
+            [morningstar]="true"
+            [disabled]="btnCreateAlert && btnCreateAlert['disabled']"
+            [contentStart]="{symbol: 'add'}"
+            [text]="t('ALERTS.BTN.CREATE')"
+            (handleClickSubmitEvent)="navigateToNewAlert()">
+          </aru-button-custom>
+        }
+      </div>
+    </div>
+    @if (showAlert) {
+      <aru-alert
+        class="info-alert"
+        [description]="t(fileName + '.ALERT')"
+        [type]="'info'"
+        (handleSubmit)="submit($event)"
+        [buttons]="[
+          {
+            text: t(fileName + '.MORE_INFO'),
+            kind: 'ghost',
+            payload: {action: dataSource.dataSource}
+          }
+        ]">
+      </aru-alert>
+    }
+    <aru-observability-resource-container
+      [dataSource]="dataSource.dataSource"
+      [vpcSelected]="vpcSelected"
+      [tmpResourceTypology]="
+        tmpResourceTypology
+      "></aru-observability-resource-container>
+  </ng-container>
+}

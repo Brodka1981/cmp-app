@@ -1,0 +1,324 @@
+{
+  "DASHBOARD_FILE": {
+    "LANG": "crwdns1171959:0crwdne1171959:0",
+    "DASHBOARD": "crwdns1171961:0crwdne1171961:0",
+    "MANAGE_WIDGET": {
+      "TECHNICALPANEL": "crwdns1174471:0crwdne1174471:0",
+      "MANAGEDVPC": "crwdns1222876:0crwdne1222876:0",
+      "NOTIFICATIONS": "crwdns1174475:0crwdne1174475:0",
+      "PROJECTS": "crwdns1174477:0crwdne1174477:0",
+      "RESIDUALPORTFOLIO": "crwdns1219978:0crwdne1219978:0",
+      "SERVICES": "crwdns1669712:0crwdne1669712:0",
+      "CONFIGSERVICES": "crwdns1669714:0crwdne1669714:0",
+      "ACCOUNT": "crwdns1669716:0crwdne1669716:0",
+      "SUPPORT": "crwdns1669718:0crwdne1669718:0",
+      "MANAGEDKUBERNETES": "crwdns1744980:0{{prefixProduct}}crwdne1744980:0",
+      "CLOUDSERVER": "crwdns1750874:0{{prefixProduct}}crwdne1750874:0"
+    },
+    "HEADER": {
+      "DATA_UPDATED_TO": "crwdns1172045:0crwdne1172045:0",
+      "UPDATE": "crwdns1172047:0crwdne1172047:0"
+    },
+    "RESOURCE_CONSUMPTION": {
+      "RESOURCE_AND_CONSUMPTION": "crwdns1172049:0crwdne1172049:0",
+      "CONSUMPTION": "crwdns1172051:0crwdne1172051:0",
+      "RESOURCE": "crwdns1172053:0crwdne1172053:0"
+    },
+    "TECHNICAL_PANEL": {
+      "CARD": {
+        "TITLE": "crwdns1172057:0crwdne1172057:0",
+        "DESCRIPTION": "crwdns1185031:0crwdne1185031:0",
+        "BUTTONS": {
+          "FIRST": "crwdns1172061:0crwdne1172061:0"
+        }
+      }
+    },
+    "BANNER": {
+      "DESCRIPTION": "crwdns1185033:0crwdne1185033:0",
+      "WARNING": "crwdns1174229:0crwdne1174229:0",
+      "TERMS_CONDITION": "crwdns1174231:0crwdne1174231:0"
+    },
+    "MENU": {
+      "TITLE": "crwdns1172065:0crwdne1172065:0",
+      "APPLY": "crwdns1172067:0crwdne1172067:0",
+      "RESET": "crwdns1174479:0crwdne1174479:0"
+    },
+    "MANAGED_KUBERNETES": {
+      "CARD": {
+        "DESCRIPTION": "crwdns1172073:0crwdne1172073:0",
+        "BUTTONS": {
+          "FIRST": "crwdns1172075:0crwdne1172075:0"
+        },
+        "TITLE": "crwdns1750868:0{{prefixProduct}}crwdne1750868:0"
+      }
+    },
+    "MANAGED_VPC": {
+      "CARD": {
+        "TITLE": "crwdns1222878:0crwdne1222878:0",
+        "DESCRIPTION": "crwdns1222880:0crwdne1222880:0",
+        "BUTTONS": {
+          "FIRST": "crwdns1219984:0crwdne1219984:0"
+        }
+      }
+    },
+    "RESIDUAL_PORTFOLIO": {
+      "CARD": {
+        "TITLE": "crwdns1669720:0crwdne1669720:0",
+        "BUTTONS": {
+          "FIRST": "crwdns1219988:0crwdne1219988:0",
+          "WALLET": "crwdns1669722:0crwdne1669722:0"
+        },
+        "ELEMENTS": {
+          "CREDIT": "crwdns1669724:0crwdne1669724:0",
+          "CREDIT_COMMERCIAL": "crwdns1669726:0crwdne1669726:0",
+          "CREDIT_GG": "crwdns1669728:0{{num}}crwdne1669728:0",
+          "CONSUMPTION_PRE": "crwdns1669730:0crwdne1669730:0",
+          "CONSUMPTION_POST": "crwdns1669732:0crwdne1669732:0",
+          "PLAFOND": "crwdns1669734:0crwdne1669734:0",
+          "FIDO": "crwdns1712678:0crwdne1712678:0"
+        }
+      }
+    },
+    "PROJECTS": {
+      "CARD": {
+        "TITLE": "crwdns1172079:0crwdne1172079:0",
+        "BUTTONS": {
+          "FIRST": "crwdns1172083:0crwdne1172083:0",
+          "OPEN_PROJECT": "crwdns1174481:0crwdne1174481:0"
+        }
+      }
+    },
+    "NOTIFICATIONS": {
+      "CARD": {
+        "TITLE": "crwdns1172087:0crwdne1172087:0",
+        "BUTTONS": {
+          "FIRST": "crwdns1172089:0crwdne1172089:0"
+        },
+        "EMPTY": "crwdns1172091:0crwdne1172091:0"
+      }
+    },
+    "WIDGETS": {
+      "CLOUD_SERVER": {
+        "CARD": {
+          "DESCRIPTION": "crwdns1590050:0crwdne1590050:0",
+          "BUTTONS": {
+            "FIRST": "crwdns1590052:0crwdne1590052:0"
+          },
+          "TITLE": "crwdns1750876:0{{prefixProduct}}crwdne1750876:0"
+        }
+      }
+    },
+    "SERVICES": {
+      "CARD": {
+        "TITLE": "crwdns1669736:0crwdne1669736:0",
+        "TABS": {
+          "ALL": "crwdns1669738:0crwdne1669738:0",
+          "ELEMENTS": {
+            "TITLE": {
+              "DBAAS": "crwdns1669740:0crwdne1669740:0",
+              "DBAASLEGACY": "crwdns1669742:0crwdne1669742:0",
+              "KEYPAIR": "crwdns1669744:0crwdne1669744:0",
+              "VPCPEERINGROUTE": "crwdns1669746:0crwdne1669746:0",
+              "VPCPEERING": "crwdns1669748:0crwdne1669748:0",
+              "VPC": "crwdns1669750:0crwdne1669750:0",
+              "VPCLEGACY": "crwdns1669752:0crwdne1669752:0",
+              "VOLUME": "crwdns1669754:0crwdne1669754:0",
+              "SUBNET": "crwdns1669756:0crwdne1669756:0",
+              "ELASTICIP": "crwdns1669758:0crwdne1669758:0",
+              "SECURITYGROUP": "crwdns1669760:0crwdne1669760:0",
+              "CLOUDSERVERPRO": "crwdns1669764:0crwdne1669764:0",
+              "CLOUDSERVERVPS": "crwdns1669766:0crwdne1669766:0",
+              "CLOUDSERVERSNAPSHOT": "crwdns1669768:0crwdne1669768:0",
+              "VPS": "crwdns1669772:0crwdne1669772:0",
+              "SNAPSHOT": "crwdns1669774:0crwdne1669774:0",
+              "SWITCH": "crwdns1669776:0crwdne1669776:0",
+              "KMS": "crwdns1669778:0crwdne1669778:0",
+              "SWAAS": "crwdns1669780:0crwdne1669780:0",
+              "FIREWALL": "crwdns1669782:0crwdne1669782:0",
+              "BLOCKSTORAGE": "crwdns1669784:0crwdne1669784:0",
+              "DOMAIN": "crwdns1669786:0crwdne1669786:0",
+              "BACKUPCLOUD": "crwdns1669788:0crwdne1669788:0",
+              "BACKUP": "crwdns1669790:0crwdne1669790:0",
+              "DNS": "crwdns1669792:0crwdne1669792:0",
+              "UNIFIEDSTORAGE": "crwdns1669794:0crwdne1669794:0",
+              "HYBRIDLINK": "crwdns1669796:0crwdne1669796:0",
+              "LOADBALANCER": "crwdns1669798:0crwdne1669798:0",
+              "STORAGE": "crwdns1669802:0crwdne1669802:0",
+              "PAAS": "crwdns1669804:0crwdne1669804:0",
+              "VIRTUALPRIVATECLOUD": "crwdns1669806:0crwdne1669806:0",
+              "BAASM365": "crwdns1712640:0crwdne1712640:0",
+              "KAAS": "crwdns1750870:0{{prefixProduct}}crwdne1750870:0",
+              "CLOUDSERVER": "crwdns1750878:0{{prefixProduct}}crwdne1750878:0",
+              "SERVER": "crwdns1764277:0crwdne1764277:0",
+              "VPNTUNNEL": "crwdns1825279:0crwdne1825279:0",
+              "VPNROUTE": "crwdns1827767:0crwdne1827767:0",
+              "OTHERSERVICESCOMPUTE": "crwdns1827979:0crwdne1827979:0",
+              "CONTAINERREGISTRY": "crwdns1855019:0crwdne1855019:0",
+              "BLOCKSTORAGEBACKUP": "crwdns1882763:0crwdne1882763:0",
+              "KAASBACKUP": "crwdns1885451:0crwdne1885451:0"
+            },
+            "RESOURCES": "crwdns1669810:0{{resources}}crwdne1669810:0",
+            "DATACENTER": {
+              "ALL": "crwdns1669812:0{{ first }}crwdnd1669812:0{{ num }}crwdne1669812:0",
+              "FIRST": "crwdns1669814:0{{ first }}crwdne1669814:0",
+              "SECOND": "crwdns1669816:0{{ first }}crwdnd1669816:0{{ second}}crwdne1669816:0"
+            },
+            "BTN": "crwdns1669818:0crwdne1669818:0",
+            "ERROR": "crwdns1669820:0crwdne1669820:0"
+          },
+          "EMPTY": {
+            "TITLES": {
+              "ROW_1": "crwdns1669822:0crwdne1669822:0",
+              "ALL": "crwdns1669824:0crwdne1669824:0"
+            },
+            "BUTTONS": {
+              "START_NOW": "crwdns1669826:0crwdne1669826:0"
+            }
+          }
+        },
+        "MODAL": {
+          "TITLE": "crwdns1669828:0crwdne1669828:0",
+          "DESCRIPTION": "crwdns1669830:0crwdne1669830:0",
+          "BTN_LABEL": {
+            "CANCEL": "crwdns1669832:0crwdne1669832:0",
+            "CONFIRM": "crwdns1669834:0crwdne1669834:0"
+          }
+        },
+        "TOAST": {
+          "TITLE": "crwdns1669836:0{{name}}crwdne1669836:0"
+        }
+      }
+    },
+    "CONFIG_SERVICES": {
+      "CARD": {
+        "TITLE": "crwdns1669838:0crwdne1669838:0",
+        "ELEMENTS": {
+          "TITLE": {
+            "VPS": "crwdns1669844:0crwdne1669844:0",
+            "OBJECTSTORAGE": "crwdns1669846:0crwdne1669846:0",
+            "VIRTUALPRIVATECLOUD": "crwdns1669848:0crwdne1669848:0",
+            "BACKUPCLOUD": "crwdns1669850:0crwdne1669850:0",
+            "KAAS": "crwdns1744982:0{{prefixProduct}}crwdne1744982:0",
+            "CLOUDSERVER": "crwdns1750880:0{{prefixProduct}}crwdne1750880:0"
+          },
+          "DESCRIPTION": {
+            "CLOUDSERVER": "crwdns1669852:0crwdne1669852:0",
+            "KAAS": "crwdns1669854:0crwdne1669854:0",
+            "VPS": "crwdns1669856:0crwdne1669856:0",
+            "OBJECTSTORAGE": "crwdns1669858:0crwdne1669858:0",
+            "VIRTUALPRIVATECLOUD": "crwdns1669860:0crwdne1669860:0",
+            "BACKUPCLOUD": "crwdns1669862:0crwdne1669862:0"
+          },
+          "BTN": "crwdns1669864:0crwdne1669864:0"
+        }
+      }
+    },
+    "ACCOUNT": {
+      "CARD": {
+        "TITLE": "crwdns1669866:0crwdne1669866:0",
+        "ELEMENTS": {
+          "TITLE": {
+            "OTP": {
+              "ACTIVE": "crwdns1669868:0crwdne1669868:0",
+              "NOT_ACTIVE": "crwdns1669870:0crwdne1669870:0",
+              "INFO": "crwdns1669872:0crwdne1669872:0"
+            },
+            "EMAIL_CELL": {
+              "VERIFIED": "crwdns1669874:0crwdne1669874:0",
+              "NOT_VERIFIED": "crwdns1669876:0crwdne1669876:0",
+              "INFO": "crwdns1669878:0crwdne1669878:0"
+            }
+          },
+          "DESCRIPTION": {
+            "OTP": {
+              "ACTIVE": "crwdns1669880:0crwdne1669880:0",
+              "NOT_ACTIVE": "crwdns1669882:0crwdne1669882:0",
+              "INFO": "crwdns1669884:0crwdne1669884:0"
+            },
+            "EMAIL_CELL": {
+              "VERIFIED": "crwdns1669886:0crwdne1669886:0",
+              "NOT_VERIFIED": "crwdns1669888:0crwdne1669888:0",
+              "INFO": "crwdns1669890:0crwdne1669890:0"
+            }
+          },
+          "BTN_DETAIL": {
+            "EMAIL_CELL": {
+              "VERIFIED": "crwdns1669892:0crwdne1669892:0",
+              "NOT_VERIFIED": "crwdns1669894:0crwdne1669894:0",
+              "INFO": "crwdns1669896:0crwdne1669896:0"
+            },
+            "OTP": {
+              "ACTIVE": "crwdns1669898:0crwdne1669898:0",
+              "NOT_ACTIVE": "crwdns1669900:0crwdne1669900:0",
+              "INFO": "crwdns1669902:0crwdne1669902:0"
+            }
+          }
+        }
+      }
+    },
+    "SUPPORT": {
+      "CARD": {
+        "TITLE": "crwdns1669904:0crwdne1669904:0",
+        "ELEMENTS": {
+          "TITLE": "crwdns1669906:0crwdne1669906:0",
+          "DESCRIPTION_ROW1": "crwdns1669908:0crwdne1669908:0",
+          "BTN_ASSISTANCE": "crwdns1669912:0crwdne1669912:0",
+          "BTN_GUIDE": "crwdns1669914:0crwdne1669914:0",
+          "BTN_TEL": "crwdns1669916:0crwdne1669916:0",
+          "KNOW_BASE": "crwdns1712642:0crwdne1712642:0",
+          "DESCRIPTION_ROW2": "crwdns1750928:0crwdne1750928:0"
+        }
+      }
+    },
+    "SECTION_CONSIP": {
+      "CARD": {
+        "TITLE": "crwdns1885639:0crwdne1885639:0",
+        "DESCRIPTION": "crwdns1885641:0crwdne1885641:0",
+        "BTN": "crwdns1885643:0crwdne1885643:0"
+      }
+    },
+    "CAROUSEL": {
+      "CARD_0": {
+        "TITLE": "crwdns1872039:0crwdne1872039:0",
+        "DESCRIPTION": "crwdns1872041:0crwdne1872041:0",
+        "BTN": "crwdns1868387:0crwdne1868387:0"
+      },
+      "CARD_1": {
+        "TITLE": "crwdns1669918:0crwdne1669918:0",
+        "DESCRIPTION": "crwdns1669920:0crwdne1669920:0",
+        "BTN": "crwdns1669922:0crwdne1669922:0"
+      },
+      "CARD_2": {
+        "TITLE": "crwdns1681120:0crwdne1681120:0",
+        "DESCRIPTION": "crwdns1681122:0crwdne1681122:0",
+        "BTN": "crwdns1681124:0crwdne1681124:0"
+      },
+      "CARD_3": {
+        "BTN": "crwdns1669934:0crwdne1669934:0",
+        "TITLE": "crwdns1681126:0crwdne1681126:0",
+        "DESCRIPTION": "crwdns1681128:0crwdne1681128:0"
+      },
+      "CARD_4": {
+        "BTN": "crwdns1868389:0crwdne1868389:0",
+        "TITLE": "crwdns1868391:0crwdne1868391:0",
+        "DESCRIPTION": "crwdns1868393:0crwdne1868393:0"
+      },
+      "CARD_5": {
+        "BTN": "crwdns1868395:0crwdne1868395:0",
+        "TITLE": "crwdns1872043:0crwdne1872043:0",
+        "DESCRIPTION": "crwdns1868399:0crwdne1868399:0"
+      },
+      "CARD_6": {
+        "BTN": "crwdns1868401:0crwdne1868401:0",
+        "TITLE": "crwdns1868403:0crwdne1868403:0",
+        "DESCRIPTION": "crwdns1872045:0crwdne1872045:0"
+      },
+      "CARD_7": {
+        "BTN": "crwdns1878833:0crwdne1878833:0",
+        "TITLE": "crwdns1878835:0crwdne1878835:0",
+        "DESCRIPTION": "crwdns1878837:0crwdne1878837:0"
+      },
+      "TITLE": "crwdns1669948:0crwdne1669948:0"
+    }
+  }
+}

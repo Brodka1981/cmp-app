@@ -1,0 +1,29 @@
+.empty-custom-template {
+  &__icon {
+    width: var(--tkn-layout-size-48);
+    margin: auto;
+  }
+
+  &__title {
+    margin: 0 20%;
+    text-align: var(--tkn-layout-align-order-center);
+  }
+}
+
+.card-flex-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: var(--tkn-layout-align-order-center);
+}
+
+.textSpace {
+  margin: var(--tkn-layout-spacing-md);
+}
+
+.charge-title {
+  margin-bottom: var(--tkn-layout-spacing-sm);
+}
+
+.card-content {
+  color: #0397D6;
+}

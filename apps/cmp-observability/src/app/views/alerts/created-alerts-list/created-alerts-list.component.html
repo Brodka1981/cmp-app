@@ -1,0 +1,69 @@
+<ng-container *transloco="let t; read: readTransloco">
+  <div class="dataTables_wrapper mt-3 mb-4">
+    <aru-title
+      [text]="t('ALERTS.ALERT_LIST.CREATED_ALERTS_TITLE')"
+      [titleTag]="3"></aru-title>
+
+    <aru-table-master
+      #tableAlertCreated
+      [id]="tableData.tableTemplateId"
+      [readTransloco]="'OBSERVABILITY_FILE'"
+      [parameters]="parametersTab"
+      [tableData]="tableData"
+      (handleTableActions)="handleTableActions($event)"
+      (handleTableColumnActions)="handleTableColumnActions($event)"
+      (handleTableMultipleActions)="handleTableMultipleActions($event)">
+    </aru-table-master>
+  </div>
+
+  <ng-template #emptyCustomTemplate>
+    @if (
+      filterData.filters.length === 0 &&
+      filterData.search === '' &&
+      page.totalElements === 0
+    ) {
+      <div>
+        <div>
+          <div>
+            <aru-symbol
+              class="empty-custom-template__icon mb-3"
+              [symbol]="'statistics'"></aru-symbol>
+          </div>
+          @for (
+            title of configTemplateTable?.emptyTemplate?.titles;
+            track title
+          ) {
+            <div
+              class="d-flex justify-content-center empty-custom-template__title">
+              <p [ngClass]="title?.classCustom">{{ t(title.label) }}</p>
+            </div>
+          }
+        </div>
+      </div>
+    }
+  </ng-template>
+
+  <ng-container>
+    <aru-custom-modal
+      #deleteConfirmModal
+      [title]="t('ALERTS.MODAL.DELETE')"
+      [btnStylePosition]="'d-flex justify-content-start'"
+      [btnDismissSkin]="'danger'"
+      [btnDismissLabel]="t('ALERTS.MODAL.DELETE')"
+      [btnCloseLabel]="t('ALERTS.MODAL.CANCEL')"
+      [btnDismissCallBack]="deleteCreatedAlert.bind(this)"
+      [btnCloseCallBack]="resetSelectedRowToDelete.bind(this)"
+      [deleteConfirmKeyword]="true">
+      <div class="pb-3">
+        {{ t('ALERTS.MODAL.TEXT') }}
+      </div>
+      <ul>
+        @for (item of selectedRowToDelete; track item) {
+          <li>
+            {{ item.request.name }}
+          </li>
+        }
+      </ul>
+    </aru-custom-modal>
+  </ng-container>
+</ng-container>

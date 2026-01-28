@@ -1,0 +1,98 @@
+.tourStep {
+  background: #000;
+  border-radius: 0.25rem;
+  z-index: 101;
+  position: absolute;
+  margin-right: 0 !important;
+  padding: 0.5rem;
+
+  .popover-header {
+    display: none;
+  }
+  .popover-body {
+    color: #fff;
+
+    .tour-step-content {
+      &__header {
+        display: flex;
+      }
+      &__body {
+        font-size: 0.8rem;
+      }
+      &__select {
+        &--skip {
+          .ng-select-container.ng-appearance-outline {
+            background: none;
+            border: none;
+            cursor: pointer;
+          }
+          .ng-select .ng-select-container .ng-value-container .ng-placeholder {
+            color: #fff;
+          }
+          .ng-dropdown-panel.ng-select-bottom {
+            width: auto;
+          }
+          .ng-select .ng-arrow-wrapper .ng-arrow {
+            border-color: #fff;
+            border-style: solid;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            padding: 3px;
+            margin-bottom: 3px;
+            margin-left: 13px;
+          }
+
+          .ng-select.ng-select-opened > .ng-select-container .ng-arrow {
+            border-color: #fff;
+            border-style: solid;
+            border-width: 0 2px 2px 0;
+            transform: rotate(-135deg);
+            padding: 3px;
+            margin-bottom: -3px;
+            margin-left: 13px;
+          }
+        }
+      }
+    }
+  }
+  .popover-arrow.arrow {
+    position: absolute;
+  }
+
+  &.bs-popover-bottom > .popover-arrow::after,
+  &.bs-popover-bottom > .popover-arrow::before,
+  &.bs-popover-auto[data-popper-placement^='bottom'] > .popover-arrow::after {
+    border-bottom-color: #000;
+  }
+
+  &.bottom.bs-popover-bottom > .popover-arrow::after,
+  &.bottom.bs-popover-bottom > .popover-arrow::before,
+  &.bottom.bs-popover-auto[data-popper-placement^='bottom'] > .popover-arrow::after {
+    border-bottom-color: #000;
+    left: 20px;
+  }
+
+  &.bs-popover-end {
+    margin-left: 10px;
+  }
+  &.bs-popover-end > .popover-arrow::after,
+  &.bs-popover-end > .popover-arrow::before,
+  &.bs-popover-auto[data-popper-placement^='right'] > .popover-arrow::after {
+    border-right-color: #000;
+    top: 7px;
+  }
+}
+
+.touranchor--is-active::before {
+  content: '';
+  outline: 1px solid #1474bd;
+  outline-offset: -1px;
+  box-shadow: 0 0 0 0.17em #accfeb;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, 0);
+  border-radius: 0.25rem;
+}

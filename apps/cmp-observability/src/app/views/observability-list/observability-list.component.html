@@ -1,0 +1,21 @@
+<ng-container *transloco="let t; read: 'OBSERVABILITY_FILE'">
+  <aru-section-header
+    [title]="t('OBSERVABILITY.CARDS_PAGE')"></aru-section-header>
+  <div class="container-fluid">
+    <div class="row">
+      @for (item of observabilityList; track item) {
+        <div class="col-md-6 col-sm-12 mb-2">
+          <aru-card-custom
+            class="col-sm-6 col-xs-12 pb-4"
+            [header]="t(item.title)"
+            [hasSymbol]="item.icon"
+            [bodyDescription]="t(item.description)"
+            [hasFooter]="true"
+            [buttons]="item.buttons | translocoObject: 'text'"
+            (handleSubmitButton)="goToObservability(item.id)">
+          </aru-card-custom>
+        </div>
+      }
+    </div>
+  </div>
+</ng-container>

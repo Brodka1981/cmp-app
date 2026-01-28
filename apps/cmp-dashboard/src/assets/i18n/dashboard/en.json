@@ -1,0 +1,68 @@
+{
+  "DASHBOARD_FILE": {
+    "LANG": "en",
+    "DASHBOARD": "Dashboard test",
+    "MANAGE_WIDGET": {
+      "TECHNICALPANEL": "New Cloud Management Platform",
+      "MANAGEDKUBERNETES": "Managed Kubernetes",
+      "NOTIFICATIONS": "My notifications",
+      "PROJECTS": "Recent projects"
+    },
+    "HEADER": {
+      "DATA_UPDATED_TO": "Updated to",
+      "UPDATE": "Update"
+    },
+    "RESOURCE_CONSUMPTION": {
+      "RESOURCE_AND_CONSUMPTION": "Resources and usage",
+      "CONSUMPTION": "Usage",
+      "RESOURCE": "Elenco risorse"
+    },
+    "TECHNICAL_PANEL": {
+      "CARD": {
+        "TITLE": "New Cloud Management Platform test",
+        "DESCRIPTION": "Take a look at the overview and learn more about how the sections of the New Cloud Management Platform work.",
+        "BUTTONS": {
+          "FIRST": "Go to section"
+        }
+      }
+    },
+    "BANNER": {
+      "DESCRIPTION": "New dashboard features will be available soon.",
+      "WARNING": "You are using the beta version of the new Cloud Management Platform. For more details, see Terms and Conditions.",
+      "TERMS_CONDITION": "See terms and conditions"
+    },
+    "MENU": {
+      "TITLE": "Manage Dashboard",
+      "APPLY": "Apply",
+      "RESET": "Restore original view"
+    },
+    "MANAGED_KUBERNETES": {
+      "CARD": {
+        "TITLE": "Managed Kubernetes",
+        "DESCRIPTION": "Simplicity, security and scalability for your containers.",
+        "BUTTONS": {
+          "FIRST": "Go to section"
+        }
+      }
+    },
+    "PROJECTS": {
+      "CARD": {
+        "TITLE": "Recent projects",
+        "DESCRIPTION": "...",
+        "BUTTONS": {
+          "FIRST": "Go to section",
+          "OPEN_PROJECT": "Go to project"
+        }
+      }
+    },
+    "NOTIFICATIONS": {
+      "CARD": {
+        "TITLE": "My notifications",
+        "BUTTONS": {
+          "FIRST": "Go to section"
+        },
+        "EMPTY": "No new notifications"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+@if (!loader) {
+  @if (fieldControl && this.attributes.radioList) {
+    <div>
+      <fieldset class="dynamic-radio mb-3" *transloco="let t">
+        <div [formGroup]="formGroupRef">
+          @for (radio of attributes.radioList; track radio; let f = $index) {
+            <div>
+              <cmp-input-radio
+                [attr.w-readOnly]="
+                  attributes.disabled || radio.disabled || false
+                "
+                [id]="setId(attributes.key, f, radio.value)"
+                [type]="'radio'"
+                [formControl]="fieldControl"
+                [formControlName]="attributes.key"
+                [checked]="radio.checked || radio.value === fieldControl.value"
+                [isDisabled]="attributes.disabled || radio.disabled"
+                [value]="radio.value"
+                [slotName]="'label'"
+                (onCheckChange)="onRadioSelected($event, radio)">
+                <aru-text
+                  aruDateFormatter
+                  [value]="radio.label"
+                  [formatter]="attributes.labelFormatter">
+                  {{ radio.label | translocoTrimUppercase: radio.params }}
+                </aru-text>
+              </cmp-input-radio>
+            </div>
+          }
+        </div>
+      </fieldset>
+    </div>
+  }
+} @else {
+  <aru-spinner-custom
+    class="d-flex justify-content-center mb-3"
+    [width]="'1.3rem'"
+    [height]="'1.3rem'">
+  </aru-spinner-custom>
+}

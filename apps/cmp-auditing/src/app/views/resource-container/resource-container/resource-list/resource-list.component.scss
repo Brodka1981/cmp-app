@@ -1,0 +1,10 @@
+.empty-custom-template {
+  &__icon{
+    width: 3rem;
+    margin: auto;
+  }
+  &__title{
+    margin: 0 20%;
+    text-align: var(--tkn-layout-align-order-center);
+  }
+}

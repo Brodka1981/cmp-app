@@ -1,0 +1,46 @@
+<ng-container *transloco="let t; read: 'OBSERVABILITY_FILE'">
+  <aru-section-header
+    [title]="t(fileName + '.TITLE', {detailName: ''})"></aru-section-header>
+
+  @if (entries && entries.length && !entries[0]?.childs) {
+    <div class="row">
+      @for (entrie of entries; track entrie) {
+        <div class="col-sm-6 col-xs-12 pb-4">
+          @if (entries && entries.length > 0) {
+            <aru-observability-summary-card
+              [entrie]="entrie"></aru-observability-summary-card>
+          }
+        </div>
+      }
+    </div>
+  }
+  @if (!entries || entries.length === 0 || entries[0]?.childs) {
+    <aru-card-custom
+      class="col-sm-6 col-xs-12 pb-4"
+      [header]="t(fileName + '.INFO_CARD.TITLE')"
+      [hasSymbol]="'web'"
+      [hasFooter]="false"
+      [childTemplate]="info">
+      <ng-template #info>
+        <div class="text-center">
+          <!-- gestione stile provvisorio per bug morningstar -->
+          <aru-symbol
+            style="justify-content: center; margin: 10px"
+            [symbol]="'web'"></aru-symbol>
+          <aru-title
+            [text]="t(fileName + '.INFO_CARD.SUBTITLE')"
+            [titleTag]="4"></aru-title>
+          <p>{{ t(fileName + '.INFO_CARD.TEXT') }}</p>
+          <aru-button-custom
+            [id]="'button-filter-remove'"
+            [morningstar]="true"
+            [kind]="'outline'"
+            [size]="'md'"
+            [text]="t(fileName + '.LEGACY')"
+            (handleClickSubmitEvent)="navigate()">
+          </aru-button-custom>
+        </div>
+      </ng-template>
+    </aru-card-custom>
+  }
+</ng-container>

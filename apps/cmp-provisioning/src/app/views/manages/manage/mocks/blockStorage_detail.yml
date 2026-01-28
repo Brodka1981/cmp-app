@@ -1,0 +1,150 @@
+kind: Template_DeploymentDetail_BlockStorage
+metadata:
+  version: v1
+spec:
+  #banners:
+  #  - layout: message
+  #    paragraph:
+  #      text: >-
+  #        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.HEADER.BANNERS.LIMIT_STORAGE
+  #    type: info
+  #    isClosable: false
+
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.METADATA.TITLE
+  details:
+    icon: database
+    name: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TITLE
+    elements:
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.INFO_LIST_LABELS.USED_STORAGE
+        type: text
+        value: "{{ totalSize }} {{ measure }}"
+        extraWidgets:
+          - type: "progress-bar"
+            data:
+              progress: "{{ usedSizePerc }}"
+              hasLabel: true
+              condition: ">= 80"
+      # - label: >-
+      #    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.INFO_LIST_LABELS.FREE_STORAGE
+      #   type: text
+      #   value: '{{ available.size }} {{ available.measure }}'
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.INFO_LIST_LABELS.VOLUMES
+        type: text
+        value: "{{ volumeCount }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.INFO_LIST_LABELS.SNAPSHOTS
+        type: text
+        value: "{{ snapshotCount }}"
+    costList:
+      labelCost: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.COSTS
+      valueCost: "{{ totalPrice }}"
+      currency: "{{ currency }}"
+      labelPricing: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.PRICING_LABEL
+      valuePricing: "{{ billingPeriod }}"
+    costSection:
+      - layout: message
+        description: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.COSTS_INFO
+        type: info
+        direction: horizontal
+    widget:
+      - layout: tabs
+        tabData:
+          - tabKey: volumes
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.VOLUMES.TITLE
+            widget:
+              - layout: message
+                description: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.VOLUMES.MESSAGE.DESCRIPTION
+                #    maxCreateCount: '{{ deployment.limitChildren.subnet }}'
+                type: info
+
+              - layout: header
+                title:
+                actions:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.VOLUMES.HEADER.ACTIONS.CREATE
+                    skin: primary
+                    contentStart:
+                      symbol: add
+                    action:
+                      type: create
+                      alias: createVolume
+                      typologyId: volume
+                      deploymentParentId: "{{ id }}"
+              - layout: table
+                tableTemplateId: volume
+                parentId: "{{ id }}"
+                location: "{{ location }}"
+          - tabKey: blockStorageSnapshot
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.SNAPSHOT.TITLE
+            widget:
+              - layout: header
+                title:
+                actions:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.SNAPSHOT.HEADER.ACTIONS.CREATE
+                    skin: primary
+                    contentStart:
+                      symbol: add
+                    action:
+                      type: create
+                      alias: createSnapshot
+                      typologyId: snapshot
+                      deploymentParentId: "{{ id }}"
+              - layout: table
+                tableTemplateId: blockStorageSnapshot
+                parentId: "{{ id }}"
+                location: "{{ location }}"
+          #          - tabKey: monitoring
+          #            tabTitle: >-
+          #              PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.MONITORING.TITLE
+          #            badge:
+          #              title: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.MONITORING.SOON.BADGE
+          #              class: bg-blue-gradient text-uppercase
+          #            widget:
+          #              - layout: soon
+          #                badge: >-
+          #                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.MONITORING.SOON.BADGE
+          #                description: >-
+          #                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.MONITORING.SOON.DESCRIPTION
+          #                bodyTitle: >-
+          #                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.MONITORING.SOON.BODY.TITLE
+          #                bodyDescription: >-
+          #                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.MONITORING.SOON.BODY.DESCRIPTION
+          #                badgeClass: bg-blue-gradient text-uppercase
+          - tabKey: backup
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.BACKUP.TITLE
+            widget:
+              - layout: header
+                actions:
+                  - label: >-
+                      PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.BACKUP.ACTIONS.CREATE
+                    skin: primary
+                    contentStart:
+                      symbol: add
+                    action:
+                      type: create
+                      alias: createBackup
+                      typologyId: blockStorageBackup
+                      deploymentParentId: "{{id}}"
+              - layout: table
+                tableTemplateId: blockStorageBackups
+                parentId: "{{ id }}"
+                location: "{{ location }}"
+          - tabKey: activity_log
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.TABS.ACTIVITY_LOG.TITLE
+            widget:
+              - layout: mfe
+                app: cmpAuditing
+                module: Component
+                component: Auditing
+                data:
+                  dataSection: "blockStorage"
+                  deploymentId: "{{ id }}"

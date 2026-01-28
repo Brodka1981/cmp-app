@@ -1,0 +1,151 @@
+<div class="col-lg-12 mx-md-auto" *transloco="let t; read: readTransloco">
+  <div class="dataTables_wrapper mb-4" *inView>
+    @if (loaderFilter) {
+      <cmp-skeleton [width]="'10%'" />
+      <div class="pt-2">
+        <cmp-skeleton [width]="'20%'" />
+      </div>
+    }
+
+    @if (!loaderFilter) {
+      @if (
+        filterData.filters.length !== 0 ||
+        filterData.search !== '' ||
+        page.totalElements > 0
+      ) {
+        <aru-filters-table-custom
+          [id]="'table-master-filter-' + tableData.tableTemplateId"
+          [templateId]="tableData.tableTemplateId"
+          [configTemplateTable]="configTemplateTable"
+          [filters]="filtersComponent"
+          [filterColumns]="columnsTemp"
+          [filterData]="filterData"
+          [resetFilter]="resetFilter"
+          [rows]="rows"
+          [page]="page"
+          [rowsCheckboxSelected]="rowsCheckboxSelected"
+          [readTransloco]="readTransloco"
+          [placeholderSearch]="filtersComponent?.search?.name"
+          [dataMultipleAction]="dataMultipleAction"
+          [modalExcelOptions]="excelDownloadOptions"
+          [modalExcelColumnOptions]="excelDownloadColumnsOptions"
+          [downloadExcelMultipleActions]="downloadExcelMultipleActions"
+          (handleDownloadExcel)="handleDownloadExcel($event)"
+          (handleFilterSelected)="handleFilterSelected($event)"
+          (handleFilterColumns)="handleFilterColumns($event)"
+          (handleFilterSearch)="handleFilterSearch($event)"
+          (handleFilterButtons)="handleFilterBtn($event)"
+          (handleRefreshFilterSearch)="handleRefreshFilterSearch($event)">
+        </aru-filters-table-custom>
+      }
+    }
+
+    @if (loader) {
+      <div class="pt-2">
+        <cmp-skeleton-group [type]="'table'" [hasToolbar]="false" />
+      </div>
+    }
+
+    @if (!loader) {
+      <aru-table-custom
+        #baseTable
+        [id]="'table-master-' + tableData.tableTemplateId"
+        [rows]="rows"
+        [columns]="columns"
+        [columnMode]="'force'"
+        [scrollbarH]="true"
+        [scrollbarV]="filterData.scrollbarV || false"
+        [footerHeight]="60"
+        [headerHeight]="filterData.headerHeight"
+        [page]="page"
+        [externalPaging]="filterData.externalPaging"
+        [externalSorting]="filterData.externalSorting"
+        [pageLimitOptions]="filterData.pageLimitOptions"
+        [selected]="selected"
+        [selectionType]="filterData.selectionType"
+        [classCustom]="'table-projects-custom datatable-scroll-custom'"
+        [readTransloco]="readTransloco"
+        [sortType]="'single'"
+        [sorts]="filterData.sorts"
+        [rowsCheckboxSelected]="rowsCheckboxSelected"
+        [optionsMultipleAction]="filterMultipleOptions(dataMultipleAction)"
+        [emptyCustomTemplate]="emptyCustomTemplate"
+        [filterData]="filterData"
+        (handlePageSize)="handlePageSize($event)"
+        (handleSort)="handleSort($event)"
+        (handlePage)="handlePage($event)"
+        (handleSelected)="handleSelected($event)"
+        (handleSelectedAll)="handleSelectedAll()"
+        (handleActionMore)="handleTableBaseMoreActions($event)"
+        (handleChangeMultipleAction)="handleChangeMultipleAction($event)"
+        (handleColumnAction)="handleColumnAction($event)"
+        (handleResetFilter)="handleResetFilter()">
+      </aru-table-custom>
+    }
+  </div>
+  <!--emptyCustomTemplate-->
+  <ng-template #emptyCustomTemplate>
+    @if (
+      filterData.filters.length === 0 &&
+      filterData.search === '' &&
+      page.totalElements === 0
+    ) {
+      <div>
+        <div>
+          <div class="empty-custom-template__icon mb-3">
+            @if (configTemplateTable?.emptyTemplate?.icon) {
+              <aru-symbol-custom
+                [symbol]="configTemplateTable?.emptyTemplate?.icon"
+                [size]="'xl'">
+              </aru-symbol-custom>
+            }
+            @if (configTemplateTable?.emptyTemplate?.iconsvg) {
+              <img [src]="configTemplateTable?.emptyTemplate?.iconsvg" />
+            }
+          </div>
+          @if (this.emptyCondition) {
+            <div>
+              @for (
+                title of configTemplateTable?.emptyTemplate?.condition?.text;
+                track title
+              ) {
+                <div
+                  class="d-flex justify-content-center empty-custom-template__title">
+                  <p [ngClass]="title?.classCustom">{{ t(title.label) }}</p>
+                </div>
+              }
+            </div>
+          } @else {
+            @for (
+              title of configTemplateTable?.emptyTemplate.titles;
+              track title
+            ) {
+              <div
+                class="d-flex justify-content-center empty-custom-template__title">
+                <p [ngClass]="title?.classCustom">{{ t(title.label, title.params) }}</p>
+              </div>
+            }
+          }
+          <div class="empty-custom-template__main">
+            @for (
+              btn of configTemplateTable?.emptyTemplate.buttons;
+              track btn
+            ) {
+              <div>
+                @if (getOpaEmptyCustomTemplate(btn, 'key')) {
+                  <aru-button-custom
+                    (click)="getActionsBtnEmptyCustomTemplate(btn)"
+                    [morningstar]="true"
+                    [attr.id]="btn?.id"
+                    [text]="t(btn?.label)"
+                    [disabled]="getOpaEmptyCustomTemplate(btn, 'disabled')">
+                  </aru-button-custom>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </ng-template>
+</div>

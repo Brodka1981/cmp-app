@@ -1,0 +1,577 @@
+{
+  "OBSERVABILITY_FILE": {
+    "RESOURCE_NAME": "crwdns1238290:0{{vpcName}}crwdne1238290:0",
+    "LOADING": "crwdns1338982:0crwdne1338982:0",
+    "REMOVE_ALL_FILTERS": "crwdns1338984:0crwdne1338984:0",
+    "CHIPS_INTERVAL_TITLE": "crwdns1338986:0crwdne1338986:0",
+    "MORE_INFO": "crwdns1338988:0crwdne1338988:0",
+    "CHIPS_TYPOLOGY": "crwdns1338990:0crwdne1338990:0",
+    "CHIPS_CATEGORY": "crwdns1338992:0crwdne1338992:0",
+    "CHART": {
+      "METRIC": {
+        "USED": "crwdns1338994:0crwdne1338994:0",
+        "USED_MHZ": "crwdns1338996:0crwdne1338996:0",
+        "USED_GB": "crwdns1338998:0crwdne1338998:0",
+        "ASSIGNED": "crwdns1339000:0crwdne1339000:0",
+        "THROUGHPUT": "crwdns1339002:0crwdne1339002:0",
+        "DISK_I/O": "crwdns1339004:0crwdne1339004:0",
+        "THROUGHPUT_I/O": "crwdns1339006:0crwdne1339006:0",
+        "THROUGHPUT_I": "crwdns1339008:0crwdne1339008:0",
+        "THROUGHPUT_O": "crwdns1339010:0crwdne1339010:0",
+        "THROUGHPUT_R/W": "crwdns1339012:0crwdne1339012:0",
+        "THROUGHPUT_R": "crwdns1339014:0crwdne1339014:0",
+        "THROUGHPUT_W": "crwdns1339016:0crwdne1339016:0",
+        "OPERATION_R/W": "crwdns1339018:0crwdne1339018:0",
+        "OPERATION_R": "crwdns1339020:0crwdne1339020:0",
+        "OPERATION_W": "crwdns1339022:0crwdne1339022:0",
+        "ERRORS_I/O": "crwdns1339024:0crwdne1339024:0",
+        "ERRORS_I": "crwdns1339026:0crwdne1339026:0",
+        "ERRORS_O": "crwdns1339028:0crwdne1339028:0",
+        "LATENCY": "crwdns1339030:0crwdne1339030:0",
+        "INCOMING": "crwdns1339032:0crwdne1339032:0",
+        "OUTGOING": "crwdns1339034:0crwdne1339034:0",
+        "READ": "crwdns1339036:0crwdne1339036:0",
+        "WRITE": "crwdns1339038:0crwdne1339038:0"
+      }
+    },
+    "FILTER_TABLE": {
+      "FILTERS": "crwdns1590818:0crwdne1590818:0",
+      "KEYWORD": "crwdns1590820:0crwdne1590820:0",
+      "NO_ITEMS_FOUND": "crwdns1590822:0crwdne1590822:0",
+      "SHOW_SELECT_ELEMENTS": "crwdns1590824:0crwdne1590824:0",
+      "SELECT_FILTER": "crwdns1590826:0crwdne1590826:0",
+      "FROM": "crwdns1595304:0crwdne1595304:0",
+      "TO": "crwdns1595306:0crwdne1595306:0",
+      "EXPORT_XLS": "crwdns1590828:0crwdne1590828:0",
+      "REMOVE_ALL_FILTERS": "crwdns1590830:0crwdne1590830:0",
+      "MANAGE_COLUMNS": "crwdns1590832:0crwdne1590832:0",
+      "SEARCH_PLACEHOLDER": "crwdns1590834:0crwdne1590834:0",
+      "DATE_PLACEHOLDER": "crwdns1590836:0crwdne1590836:0",
+      "CONFIRM_FILTER": "crwdns1590838:0crwdne1590838:0",
+      "RESET_COLUMNS_FILTER": "crwdns1590840:0crwdne1590840:0",
+      "ERROR_FROM_TO_NUMBER": "crwdns1619142:0{{number}}crwdne1619142:0"
+    },
+    "SHARED": {
+      "TABLE": {
+        "LENGTHMENU": "crwdns1590842:0crwdne1590842:0",
+        "INFO": "crwdns1590844:0{{startPage}}crwdnd1590844:0{{endPage}}crwdnd1590844:0{{maxPage}}crwdne1590844:0",
+        "PAGE_INFO": "crwdns1590846:0{{curPage}}crwdnd1590846:0{{maxPage}}crwdne1590846:0",
+        "NO_DATA_TO_DISPLAY": "crwdns1590848:0crwdne1590848:0",
+        "FILTER_NO_DATA_TO_DISPLAY_TITLE": "crwdns1590850:0crwdne1590850:0",
+        "FILTER_NO_DATA_TO_DISPLAY_SUBTITLE": "crwdns1590852:0crwdne1590852:0",
+        "CLEAR_FILTER": "crwdns1590854:0crwdne1590854:0",
+        "SELECT_ALL": "crwdns1590856:0{{length}}crwdne1590856:0",
+        "SELECTED_ITEMS": "crwdns1590858:0crwdne1590858:0",
+        "SELECT_ACTIONS": "crwdns1590860:0crwdne1590860:0"
+      }
+    },
+    "OBSERVABILITY": {
+      "CARD": {
+        "VPC_DESCRIPTION": "crwdns1590862:0crwdne1590862:0",
+        "COMPUTING_DESCRIPTION": "crwdns1590864:0crwdne1590864:0",
+        "CONTAINER_DESCRIPTION": "crwdns1590866:0crwdne1590866:0",
+        "CLOUD_DESCRIPTION": "crwdns1590868:0crwdne1590868:0",
+        "ALERTS_DESCRIPTION": "crwdns1619092:0crwdne1619092:0",
+        "BUTTONS": {
+          "VPC_TEXT": "crwdns1590872:0crwdne1590872:0",
+          "COMPUTING_TEXT": "crwdns1590874:0crwdne1590874:0",
+          "CONTAINER_TEXT": "crwdns1590876:0crwdne1590876:0",
+          "CLOUD_TEXT": "crwdns1590878:0crwdne1590878:0",
+          "ALERTS_TEXT": "crwdns1590880:0crwdne1590880:0"
+        }
+      },
+      "CARDS_PAGE": "crwdns1590882:0crwdne1590882:0",
+      "TITLE": "crwdns1344452:0crwdne1344452:0",
+      "ALERTS_CARD_TITLE": "crwdns1590884:0crwdne1590884:0",
+      "COMPUTING_CARD_TITLE": "crwdns1590886:0crwdne1590886:0",
+      "CONTAINER_CARD_TITLE": "crwdns1590888:0crwdne1590888:0",
+      "VPC_CARD_TITLE": "crwdns1590892:0crwdne1590892:0",
+      "TYPOLOGY": "crwdns1339042:0crwdne1339042:0",
+      "ALERTS": {
+        "TAB_INFO_TEXT": "crwdns1590896:0{{serviceTypology}}crwdne1590896:0"
+      },
+      "TAB": {
+        "RESOURCES": "crwdns1339044:0crwdne1339044:0",
+        "ALERTS": "crwdns1590898:0crwdne1590898:0"
+      },
+      "FILTERS": {
+        "SELECT_METRIC": "crwdns1339046:0crwdne1339046:0",
+        "CLUSTER": "crwdns1339048:0crwdne1339048:0",
+        "MEMORY": "crwdns1339050:0crwdne1339050:0",
+        "NET": "crwdns1339052:0crwdne1339052:0",
+        "NETWORK": "crwdns1590900:0crwdne1590900:0",
+        "CPU": "crwdns1339054:0crwdne1339054:0",
+        "DISK": "crwdns1339056:0crwdne1339056:0",
+        "SELECT_PROJECT": "crwdns1339058:0crwdne1339058:0",
+        "SELECT_PRODUCT": "crwdns1339060:0crwdne1339060:0",
+        "PROJECT_NO_RESULT": "crwdns1339062:0crwdne1339062:0",
+        "PRODUCT_NO_RESULT": "crwdns1339064:0crwdne1339064:0",
+        "ALL": "crwdns1339066:0crwdne1339066:0",
+        "TIME": {
+          "TEXT": "crwdns1339068:0crwdne1339068:0",
+          "BTN": {
+            "HOUR": "crwdns1339070:0crwdne1339070:0",
+            "DAY": "crwdns1339072:0crwdne1339072:0",
+            "WEEK": "crwdns1339074:0crwdne1339074:0",
+            "MONTH": "crwdns1339076:0crwdne1339076:0"
+          }
+        },
+        "PROJECTS": {
+          "SELECT_ALL_VALUE": "crwdns1339078:0crwdne1339078:0"
+        },
+        "PRODUCTS": {
+          "SELECT_ALL_VALUE": "crwdns1339080:0crwdne1339080:0"
+        },
+        "INTERVAL": {
+          "TEXT": "crwdns1339082:0crwdne1339082:0"
+        }
+      },
+      "CHIPS": {
+        "FIRST_TITLE": "crwdns1339084:0crwdne1339084:0",
+        "SECOND_TITLE": "crwdns1339086:0crwdne1339086:0",
+        "CATEGORY": "crwdns1339088:0crwdne1339088:0"
+      },
+      "CHARTS": {
+        "MANAGE": "crwdns1339090:0crwdne1339090:0",
+        "DOWNLOAD": "crwdns1339092:0crwdne1339092:0",
+        "DOWNLOAD_DASHBOARD": "crwdns1590902:0crwdne1590902:0",
+        "RESTORE_BUTTON": "crwdns1339094:0crwdne1339094:0",
+        "APPLY_BUTTON": "crwdns1339096:0crwdne1339096:0",
+        "REFRESH": "crwdns1339098:0crwdne1339098:0",
+        "DATA_UPDATED_TO": "crwdns1339100:0crwdne1339100:0"
+      },
+      "MODAL": {
+        "INFO": {
+          "HEADER": "crwdns1339102:0crwdne1339102:0",
+          "MEMORY_TITLE": "crwdns1339104:0crwdne1339104:0",
+          "MEMORY": "crwdns1339106:0crwdne1339106:0",
+          "NET_TITLE": "crwdns1339108:0crwdne1339108:0",
+          "NET": "crwdns1339110:0crwdne1339110:0",
+          "CPU_TITLE": "crwdns1339112:0crwdne1339112:0",
+          "CPU": "crwdns1339114:0crwdne1339114:0",
+          "DISK_TITLE": "crwdns1339116:0crwdne1339116:0",
+          "DISK": "crwdns1590904:0crwdne1590904:0"
+        }
+      },
+      "CLOUD_CARD_TITLE": "crwdns1593804:0crwdne1593804:0"
+    },
+    "VPC": {
+      "TITLE": "crwdns1339120:0crwdne1339120:0",
+      "TYPOLOGY": "crwdns1339122:0crwdne1339122:0",
+      "LEGACY": "crwdns1339124:0crwdne1339124:0",
+      "ALERT": "crwdns1339126:0crwdne1339126:0",
+      "MORE_INFO": "crwdns1339128:0crwdne1339128:0",
+      "ALERTS": {
+        "TAB_INFO_TEXT": "crwdns1590908:0{{serviceTypology}}crwdne1590908:0"
+      },
+      "TAB": {
+        "RESOURCES": "crwdns1339130:0crwdne1339130:0",
+        "ALERTS": "crwdns1590910:0crwdne1590910:0"
+      },
+      "CARD": {
+        "VCPU": "crwdns1339132:0crwdne1339132:0",
+        "VM": "crwdns1339134:0crwdne1339134:0",
+        "POSITION": "crwdns1339136:0crwdne1339136:0",
+        "RAM": "crwdns1339138:0crwdne1339138:0",
+        "DISK": "crwdns1339140:0crwdne1339140:0",
+        "UNIT_MEASURE_RAM": "crwdns1344454:0crwdne1344454:0",
+        "UNIT_MEASURE_STORAGE": "crwdns1344456:0crwdne1344456:0"
+      },
+      "INFO_CARD": {
+        "TITLE": "crwdns1339142:0crwdne1339142:0",
+        "SUBTITLE": "crwdns1339144:0crwdne1339144:0",
+        "TEXT": "crwdns1339146:0crwdne1339146:0"
+      },
+      "FILTERS": {
+        "SELECT_PROJECT": "crwdns1339148:0crwdne1339148:0",
+        "SELECT_PRODUCT": "crwdns1339150:0crwdne1339150:0",
+        "PROJECT_NO_RESULT": "crwdns1339152:0crwdne1339152:0",
+        "PRODUCT_NO_RESULT": "crwdns1339154:0crwdne1339154:0",
+        "PROJECTS": {
+          "SELECT_ALL_VALUE": "crwdns1339156:0crwdne1339156:0"
+        },
+        "PRODUCTS": {
+          "SELECT_ALL_VALUE": "crwdns1339158:0crwdne1339158:0"
+        }
+      },
+      "CHIPS": {
+        "FIRST_TITLE": "crwdns1339160:0crwdne1339160:0",
+        "SECOND_TITLE": "crwdns1339162:0crwdne1339162:0"
+      },
+      "MODAL": {
+        "INFO": {
+          "HEADER": "crwdns1339164:0crwdne1339164:0",
+          "MEMORY_TITLE": "crwdns1339166:0crwdne1339166:0",
+          "MEMORY": "crwdns1339168:0crwdne1339168:0",
+          "NET_TITLE": "crwdns1339170:0crwdne1339170:0",
+          "NET": "crwdns1339172:0crwdne1339172:0",
+          "CPU_TITLE": "crwdns1339174:0crwdne1339174:0",
+          "CPU": "crwdns1339176:0crwdne1339176:0",
+          "DISK_TITLE": "crwdns1339178:0crwdne1339178:0",
+          "DISK": "crwdns1339180:0crwdne1339180:0"
+        }
+      }
+    },
+    "CLOUD": {
+      "TITLE": "crwdns1339182:0crwdne1339182:0",
+      "TYPOLOGY": "crwdns1339184:0crwdne1339184:0",
+      "LEGACY": "crwdns1339186:0crwdne1339186:0",
+      "ALERT": "crwdns1339188:0crwdne1339188:0",
+      "MORE_INFO": "crwdns1339190:0crwdne1339190:0",
+      "ALERTS": {
+        "TAB_INFO_TEXT": "crwdns1590912:0{{serviceTypology}}crwdne1590912:0"
+      },
+      "TAB": {
+        "RESOURCES": "crwdns1339192:0crwdne1339192:0",
+        "ALERTS": "crwdns1590914:0crwdne1590914:0"
+      },
+      "INFO_CARD": {
+        "TITLE": "crwdns1339194:0crwdne1339194:0",
+        "SUBTITLE": "crwdns1339196:0crwdne1339196:0",
+        "TEXT": "crwdns1339198:0crwdne1339198:0"
+      },
+      "FILTERS": {
+        "SELECT_PROJECT": "crwdns1339200:0crwdne1339200:0",
+        "SELECT_PRODUCT": "crwdns1339202:0crwdne1339202:0",
+        "PROJECT_NO_RESULT": "crwdns1339204:0crwdne1339204:0",
+        "PRODUCT_NO_RESULT": "crwdns1339206:0crwdne1339206:0",
+        "PROJECTS": {
+          "SELECT_ALL_VALUE": "crwdns1339208:0crwdne1339208:0"
+        },
+        "PRODUCTS": {
+          "SELECT_ALL_VALUE": "crwdns1339210:0crwdne1339210:0"
+        }
+      },
+      "CHIPS": {
+        "FIRST_TITLE": "crwdns1339212:0crwdne1339212:0",
+        "SECOND_TITLE": "crwdns1339214:0crwdne1339214:0"
+      },
+      "MODAL": {
+        "INFO": {
+          "HEADER": "crwdns1339216:0crwdne1339216:0",
+          "MEMORY_TITLE": "crwdns1339218:0crwdne1339218:0",
+          "MEMORY": "crwdns1339220:0crwdne1339220:0",
+          "NET_TITLE": "crwdns1571846:0crwdne1571846:0",
+          "NET": "crwdns1571848:0crwdne1571848:0",
+          "CPU_TITLE": "crwdns1339226:0crwdne1339226:0",
+          "CPU": "crwdns1339228:0crwdne1339228:0",
+          "DISK_TITLE": "crwdns1571850:0crwdne1571850:0",
+          "DISK": "crwdns1571852:0crwdne1571852:0"
+        }
+      }
+    },
+    "COMPUTING": {
+      "TITLE": "crwdns1284352:0crwdne1284352:0",
+      "TYPOLOGY": "crwdns1284354:0crwdne1284354:0",
+      "ALERT": "crwdns1590916:0crwdne1590916:0",
+      "ALERTS": {
+        "TAB_INFO_TEXT": "crwdns1590918:0{{serviceTypology}}crwdne1590918:0"
+      },
+      "TAB": {
+        "RESOURCES": "crwdns1241742:0crwdne1241742:0",
+        "ALERTS": "crwdns1590920:0crwdne1590920:0"
+      },
+      "INFO_CARD": {
+        "TITLE": "crwdns1571854:0crwdne1571854:0"
+      },
+      "FILTERS": {
+        "SELECT_PROJECT": "crwdns1284358:0crwdne1284358:0",
+        "SELECT_PRODUCT": "crwdns1284360:0crwdne1284360:0",
+        "PROJECT_NO_RESULT": "crwdns1284362:0crwdne1284362:0",
+        "PRODUCT_NO_RESULT": "crwdns1299084:0crwdne1299084:0",
+        "PROJECTS": {
+          "SELECT_ALL_VALUE": "crwdns1284370:0crwdne1284370:0"
+        },
+        "PRODUCTS": {
+          "SELECT_ALL_VALUE": "crwdns1241792:0crwdne1241792:0"
+        }
+      },
+      "CHIPS": {
+        "FIRST_TITLE": "crwdns1241800:0crwdne1241800:0",
+        "SECOND_TITLE": "crwdns1284376:0crwdne1284376:0",
+        "CATEGORY": "crwdns1284378:0crwdne1284378:0"
+      },
+      "MODAL": {
+        "INFO": {
+          "HEADER": "crwdns1241824:0crwdne1241824:0",
+          "MEMORY_TITLE": "crwdns1241826:0crwdne1241826:0",
+          "MEMORY": "crwdns1241828:0crwdne1241828:0",
+          "NET_TITLE": "crwdns1284380:0crwdne1284380:0",
+          "NET": "crwdns1299086:0crwdne1299086:0",
+          "CPU_TITLE": "crwdns1241834:0crwdne1241834:0",
+          "CPU": "crwdns1299088:0crwdne1299088:0",
+          "DISK_TITLE": "crwdns1284384:0crwdne1284384:0",
+          "DISK": "crwdns1590922:0crwdne1590922:0"
+        }
+      }
+    },
+    "ALERTS": {
+      "TITLE": "crwdns1590924:0crwdne1590924:0",
+      "ALERT_DETAIL_TITLE": "crwdns1590926:0crwdne1590926:0",
+      "RECEIVED_ALERT_DETAIL": "crwdns1590928:0crwdne1590928:0",
+      "RECEIVED_ALERT_DETAIL_NOTES": "crwdns1590930:0crwdne1590930:0",
+      "NOTES_NOT_FOUND": "crwdns1590932:0crwdne1590932:0",
+      "NEW_ALERT": "crwdns1590934:0crwdne1590934:0",
+      "EDIT_ALERT": "crwdns1595308:0crwdne1595308:0",
+      "INFO_TEXT": "crwdns1590936:0crwdne1590936:0",
+      "INFO_MORE": "crwdns1590938:0crwdne1590938:0",
+      "CREATED_MESSAGE": "crwdns1590940:0{{alertName}}crwdne1590940:0",
+      "EDIT_MESSAGE": "crwdns1590942:0{{alertName}}crwdne1590942:0",
+      "EDIT_MULTIPLE_MESSAGE": "crwdns1660830:0{{alertName}}crwdne1660830:0",
+      "DELETE_MESSAGE": "crwdns1590944:0{{alertName}}crwdne1590944:0",
+      "DELETE_MULTIPLE_MESSAGE": "crwdns1660832:0{{alertName}}crwdne1660832:0",
+      "DELETE_FAIL_MESSAGE": "crwdns1590946:0{{alertName}}crwdne1590946:0",
+      "CREATED_FAIL_MESSAGE": "crwdns1590948:0{{alertName}}crwdne1590948:0",
+      "EDIT_FAIL_MESSAGE": "crwdns1590950:0{{alertName}}crwdne1590950:0",
+      "GHOST_BUTTON": "crwdns1590952:0crwdne1590952:0",
+      "CATEGORY": {
+        "COMPUTING": "crwdns1590954:0crwdne1590954:0",
+        "CONTAINER": "crwdns1590956:0crwdne1590956:0",
+        "STORAGE": "crwdns1682728:0crwdne1682728:0"
+      },
+      "TYPOLOGY": {
+        "COMPUTING": "crwdns1590960:0crwdne1590960:0",
+        "VPC": "crwdns1590962:0crwdne1590962:0",
+        "CLOUD": "crwdns1590964:0crwdne1590964:0",
+        "OBSERVABILITY": "crwdns1600308:0crwdne1600308:0",
+        "VOLUMES": "crwdns1682730:0crwdne1682730:0"
+      },
+      "RESOURCE": {
+        "MEMORY": "crwdns1590966:0crwdne1590966:0",
+        "NETWORK": "crwdns1590968:0crwdne1590968:0",
+        "CPU": "crwdns1590970:0crwdne1590970:0",
+        "DISK": "crwdns1590972:0crwdne1590972:0"
+      },
+      "METRIC": {
+        "ARUBA": {
+          "CLOUDMONITORING": {
+            "CPU": {
+              "AVERAGE": "crwdns1595310:0crwdne1595310:0",
+              "MHZ": {
+                "AVERAGE": "crwdns1595312:0crwdne1595312:0"
+              }
+            },
+            "MEMORY": {
+              "AVERAGE": "crwdns1595314:0crwdne1595314:0",
+              "SIZE": "crwdns1595316:0crwdne1595316:0",
+              "PERCENT": {
+                "AVERAGE": "crwdns1595318:0crwdne1595318:0"
+              }
+            },
+            "NET": {
+              "AVERAGE": "crwdns1595320:0crwdne1595320:0",
+              "INCOMING": "crwdns1595322:0crwdne1595322:0",
+              "OUTGOING": "crwdns1595324:0crwdne1595324:0",
+              "ERRORS": {
+                "INCOMING": "crwdns1595326:0crwdne1595326:0",
+                "OUTGOING": "crwdns1595328:0crwdne1595328:0"
+              }
+            },
+            "DISK": {
+              "REQUEST": {
+                "READ": "crwdns1595330:0crwdne1595330:0",
+                "WRITE": "crwdns1595332:0crwdne1595332:0"
+              },
+              "LATENCY": {
+                "AVERAGE": "crwdns1595334:0crwdne1595334:0"
+              },
+              "USAGE": {
+                "AVERAGE": "crwdns1619094:0crwdne1619094:0"
+              },
+              "BYTES": {
+                "READ": "crwdns1600312:0crwdne1600312:0",
+                "WRITE": "crwdns1600314:0crwdne1600314:0",
+                "READ_CLOUD_VPC": "crwdns1660844:0crwdne1660844:0",
+                "WRITE_CLOUD_VPC": "crwdns1660846:0crwdne1660846:0"
+              }
+            }
+          }
+        }
+      },
+      "ALERT_LIST": {
+        "CREATED_ALERTS_TITLE": "crwdns1590974:0crwdne1590974:0",
+        "RECEIVED_ALERTS_TITLE": "crwdns1590976:0crwdne1590976:0",
+        "EMPTY_TEMPLATE": {
+          "CREATED_ROW1": "crwdns1590978:0crwdne1590978:0",
+          "CREATED_ROW2": "crwdns1590980:0crwdne1590980:0",
+          "RECEIVED_ROW1": "crwdns1590982:0crwdne1590982:0",
+          "RECEIVED_ROW2": "crwdns1681388:0crwdne1681388:0"
+        },
+        "TABLE": {
+          "MANAGE": "crwdns1590986:0crwdne1590986:0",
+          "DISABLE": "crwdns1590988:0crwdne1590988:0",
+          "ACTIVE": "crwdns1590990:0crwdne1590990:0",
+          "DELETE": "crwdns1590992:0crwdne1590992:0",
+          "DELETE_ALL": "crwdns1619096:0crwdne1619096:0",
+          "SELECT_FILTER": "crwdns1590994:0crwdne1590994:0",
+          "CALENDAR_PLACEHOLDER": "crwdns1590998:0crwdne1590998:0",
+          "STATE": "crwdns1591000:0crwdne1591000:0",
+          "SERVICE_CATEGORY": "crwdns1591002:0crwdne1591002:0",
+          "SERVICE_TYPOLOGY": "crwdns1591004:0crwdne1591004:0",
+          "SERVICE_NUMBER": "crwdns1591006:0crwdne1591006:0",
+          "RESOURCE": "crwdns1591008:0crwdne1591008:0",
+          "METRIC": "crwdns1591010:0crwdne1591010:0",
+          "LAST_RECEPTION": "crwdns1591012:0crwdne1591012:0",
+          "LAST_ACTIVATION": "crwdns1591014:0crwdne1591014:0",
+          "RECEPTION_DATE": "crwdns1591018:0crwdne1591018:0",
+          "LAST_EDIT": "crwdns1591020:0crwdne1591020:0",
+          "ALERT_NAME": "crwdns1591022:0crwdne1591022:0",
+          "COMPONENT": "crwdns1591024:0crwdne1591024:0",
+          "CREATED_ALERT_NAME": "crwdns1591026:0crwdne1591026:0",
+          "RULE": "crwdns1591028:0crwdne1591028:0",
+          "THESHOLD": "crwdns1591030:0crwdne1591030:0",
+          "DURATION": "crwdns1591032:0crwdne1591032:0",
+          "CHANNEL": "crwdns1591034:0crwdne1591034:0",
+          "RECEIVED_ALERT_ID": "crwdns1595342:0crwdne1595342:0",
+          "ALERT_ID": "crwdns1591038:0crwdne1591038:0",
+          "SERVICE_NAME": "crwdns1591040:0crwdne1591040:0",
+          "CREATION_DATE_TIME": "crwdns1591042:0crwdne1591042:0",
+          "RECEPTION_DATE_TIME": "crwdns1591044:0crwdne1591044:0",
+          "THRESHOLD_EXCEEDED": "crwdns1591046:0crwdne1591046:0",
+          "ACTIVEINACTIVE": "crwdns1595344:0crwdne1595344:0",
+          "ACTIVE_ALL": "crwdns1660834:0crwdne1660834:0",
+          "DISABLE_ALL": "crwdns1660836:0crwdne1660836:0",
+          "VALUES": {
+            "ACTIVE": "crwdns1591048:0crwdne1591048:0",
+            "INACTIVE": "crwdns1591050:0crwdne1591050:0"
+          },
+          "TAG": "crwdns1596448:0crwdne1596448:0",
+          "CREATION_DATE": "crwdns1600316:0crwdne1600316:0"
+        }
+      },
+      "ACCORDIONS": {
+        "INFO": {
+          "TITLE": "crwdns1591052:0crwdne1591052:0",
+          "TEXT": "crwdns1591054:0crwdne1591054:0",
+          "FORM": {
+            "ALERT_NAME": "crwdns1591056:0crwdne1591056:0",
+            "ALERT_TAG": "crwdns1591060:0crwdne1591060:0",
+            "ALERT_TAG_ERROR": "crwdns1658754:0crwdne1658754:0",
+            "ALERT_NOTES": "crwdns1591064:0crwdne1591064:0",
+            "NOTES": "crwdns1595346:0crwdne1595346:0",
+            "OPTIONAL": "crwdns1591066:0crwdne1591066:0",
+            "ALERT_NAME_TEXT": "crwdns1600592:0crwdne1600592:0",
+            "ALERT_TAG_TEXT": "crwdns1600594:0crwdne1600594:0"
+          }
+        },
+        "SERVICE": {
+          "TITLE": "crwdns1591068:0crwdne1591068:0",
+          "TEXT": "crwdns1591070:0crwdne1591070:0",
+          "FORM": {
+            "SERVICE_TYPOLOGY": "crwdns1591072:0crwdne1591072:0",
+            "SERVICE_NAME": "crwdns1591074:0crwdne1591074:0",
+            "SELECT_SERVICE_NAME": "crwdns1591078:0crwdne1591078:0",
+            "VDC": "crwdns1591080:0crwdne1591080:0",
+            "VDC_FIELD": "crwdns1619098:0crwdne1619098:0",
+            "VM_FIELD": "crwdns1619100:0crwdne1619100:0",
+            "VM": "crwdns1591082:0crwdne1591082:0",
+            "ALL": "crwdns1591084:0crwdne1591084:0",
+            "ALL_F": "crwdns1658756:0crwdne1658756:0",
+            "NO_ITEMS": "crwdns1591086:0crwdne1591086:0",
+            "VPC": "crwdns1591090:0crwdne1591090:0",
+            "CLOUD_PRO": "crwdns1591092:0crwdne1591092:0",
+            "CLOUD_SERVER": "crwdns1591094:0crwdne1591094:0",
+            "CLUSTER_OPTION": "crwdns1591096:0crwdne1591096:0",
+            "NODEPOOL": "crwdns1591098:0crwdne1591098:0",
+            "NODE": "crwdns1591100:0crwdne1591100:0",
+            "COMPONENT": "crwdns1591102:0crwdne1591102:0",
+            "CONFIGURATION_CLUSTER": "crwdns1591104:0crwdne1591104:0",
+            "CONFIGURATION_CLUSTER_FIELD": "crwdns1619102:0crwdne1619102:0",
+            "CONFIGURATION_NODEPOOL": "crwdns1591106:0crwdne1591106:0",
+            "CONFIGURATION_NODEPOOL_FIELD": "crwdns1619104:0crwdne1619104:0",
+            "CONFIGURATION_NODE": "crwdns1591108:0crwdne1591108:0",
+            "CONFIGURATION_NODE_FIELD": "crwdns1619106:0crwdne1619106:0",
+            "CLUSTER": "crwdns1600310:0crwdne1600310:0",
+            "NO_VM": "crwdns1600318:0crwdne1600318:0",
+            "NO_VDC": "crwdns1600324:0crwdne1600324:0",
+            "VOLUME": "crwdns1682732:0crwdne1682732:0"
+          }
+        },
+        "CONFIGURATION": {
+          "TITLE": "crwdns1591110:0crwdne1591110:0",
+          "TEXT": "crwdns1591112:0crwdne1591112:0",
+          "MHZ": "crwdns1591114:0crwdne1591114:0",
+          "KBS": "crwdns1591116:0crwdne1591116:0",
+          "GB": "crwdns1591118:0crwdne1591118:0",
+          "MS": "crwdns1591120:0crwdne1591120:0",
+          "NUM": "crwdns1619108:0crwdne1619108:0",
+          "PERCENTAGE": "crwdns1591122:0crwdne1591122:0",
+          "FORM": {
+            "CONFIGURATION_METRIC": "crwdns1591124:0crwdne1591124:0",
+            "CONFIGURATION_RULE": "crwdns1591126:0crwdne1591126:0",
+            "CONFIGURATION_LIMIT": "crwdns1591128:0crwdne1591128:0",
+            "CONFIGURATION_LIMIT_TEXT": "crwdns1591130:0crwdne1591130:0",
+            "CONFIGURATION_RULE_TEXT": "crwdns1595348:0crwdne1595348:0",
+            "CONFIGURATION_INACTIVE": "crwdns1591132:0crwdne1591132:0",
+            "CONFIGURATION_ACTIVE": "crwdns1591134:0crwdne1591134:0",
+            "RESOURCE_TYPOLOGY": "crwdns1591136:0crwdne1591136:0",
+            "CONFIGURATION_TIME": "crwdns1591138:0crwdne1591138:0",
+            "TIME": {
+              "5": "crwdns1591142:0crwdne1591142:0",
+              "10": "crwdns1591144:0crwdne1591144:0",
+              "30": "crwdns1591146:0crwdne1591146:0",
+              "60": "crwdns1591148:0crwdne1591148:0"
+            },
+            "GREATER": "crwdns1591150:0crwdne1591150:0",
+            "GREATER_OR_EQUAL": "crwdns1591152:0crwdne1591152:0",
+            "LESS": "crwdns1591154:0crwdne1591154:0",
+            "LESS_OR_EQUAL": "crwdns1591156:0crwdne1591156:0",
+            "CONFIGURATION_TIME_TEXT": "crwdns1600598:0crwdne1600598:0"
+          }
+        },
+        "COMUNICATION": {
+          "TITLE": "crwdns1595350:0crwdne1595350:0",
+          "TEXT": "crwdns1591160:0crwdne1591160:0",
+          "LINK": "crwdns1591162:0crwdne1591162:0",
+          "FORM": {
+            "EMAIL_TEXT": "crwdns1591166:0{{userEmail}}crwdne1591166:0",
+            "EMAIL": "crwdns1595354:0crwdne1595354:0",
+            "SMS": "crwdns1595356:0crwdne1595356:0",
+            "SMS_TEXT": "crwdns1595358:0{{userNumber}}crwdne1595358:0",
+            "SMS_INFO_TEXT": "crwdns1591170:0crwdne1591170:0",
+            "PANEL_TEXT": "crwdns1600596:0crwdne1600596:0"
+          }
+        }
+      },
+      "BTN": {
+        "CREATE": "crwdns1591172:0crwdne1591172:0",
+        "NEXT": "crwdns1591174:0crwdne1591174:0",
+        "CONFIRM": "crwdns1619110:0crwdne1619110:0",
+        "CANCEL": "crwdns1619112:0crwdne1619112:0",
+        "EDIT": "crwdns1591176:0crwdne1591176:0",
+        "DELETE": "crwdns1591178:0crwdne1591178:0",
+        "ACTIONS": "crwdns1591180:0crwdne1591180:0"
+      },
+      "MODAL": {
+        "TITLE": "crwdns1591182:0crwdne1591182:0",
+        "TEXT": "crwdns1591184:0crwdne1591184:0",
+        "DELETE": "crwdns1591186:0crwdne1591186:0",
+        "CANCEL": "crwdns1591188:0crwdne1591188:0",
+        "CREATE": {
+          "TITLE": "crwdns1591190:0crwdne1591190:0",
+          "TEXT": "crwdns1591192:0crwdne1591192:0",
+          "BTN_CONFIRM": "crwdns1591194:0crwdne1591194:0",
+          "BTN_CLOSE": "crwdns1591196:0crwdne1591196:0",
+          "TITLE_DEPENDENCY": "crwdns1619114:0crwdne1619114:0",
+          "DEPENDENCY_TEXT": "crwdns1619116:0crwdne1619116:0",
+          "DEPENDENCY_BTN_CONFIRM": "crwdns1619118:0crwdne1619118:0",
+          "DEPENDENCY_BTN_CLOSE": "crwdns1619120:0crwdne1619120:0"
+        },
+        "EDIT": {
+          "TITLE": "crwdns1595360:0crwdne1595360:0",
+          "TEXT": "crwdns1595362:0crwdne1595362:0",
+          "BTN_CONFIRM": "crwdns1595364:0crwdne1595364:0",
+          "BTN_CLOSE": "crwdns1595366:0crwdne1595366:0"
+        }
+      },
+      "RECEIVED_TITLE": "crwdns1600552:0crwdne1600552:0"
+    },
+    "VOLUMES": {
+      "MODAL": {
+        "INFO": {
+          "DISK": "crwdns1682734:0crwdne1682734:0"
+        }
+      }
+    }
+  }
+}

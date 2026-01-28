@@ -1,0 +1,12 @@
+<aru-input-date
+  [minDate]="minSelect.toLocaleString()"
+  [maxDate]="maxSelect.toLocaleString()"
+  [placeholder]="'gg/mm/anno - gg/mm/anno'"
+  [singleDatePicker]="false"
+  [isDisabled]="false"
+  [startDate]="startDate"
+  [endDate]="endDate"
+  [state]="state"
+  (clickDate)="clickDate($event)"
+  (inputValueChange)="inputValueChange($event)">
+</aru-input-date>

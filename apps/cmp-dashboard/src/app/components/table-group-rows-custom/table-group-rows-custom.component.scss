@@ -1,0 +1,34 @@
+.container-group-custom {
+  width: 100%;
+  display: flex;
+  min-height: 60px;
+  align-items: center;
+  a {
+    display: flex;
+    align-items: center;
+    width: 20%;
+  }
+}
+.container-group-custom-expanded {
+  border-left: 3px solid #222222 !important;
+}
+.category-group-items-custom {
+  width: 20%;
+  padding: 0.52rem;
+  font-weight: bold;
+}
+
+.custom-footer-total {
+  background-color: #f9f9f9;
+  min-height: 80px;
+  align-items: center;
+  &__label {
+    color: #666666;
+    font-size: 14px;
+    font-weight: bold;
+  }
+  &__value {
+    font-size: 18px;
+    font-weight: bold;
+  }
+}

@@ -1,0 +1,25 @@
+<div *transloco="let t">
+  <div class="input-container position-relative" [class.is-invalid]="isInvalid">
+    <div [formGroup]="formGroupRef" class="time-picker-form-group">
+      @if (beValidationPending) {
+        <aru-spinner-custom class="valid-spinner" [width]="'1rem'" [height]="'1rem'" />
+      }
+
+      <aru-input-wrap id="{{inputWrapId}}" inputId="{{id}}">
+        <cmp-time-picker 
+          #aruInputTimePiker 
+          id="{{id}}"
+          [isDisabled]="isDisabled" 
+          [state]="state" 
+          [size]="size"
+          [hour]="hour" 
+          [minute]="minute" 
+          [inputMin]="inputMin"
+          [inputMax]="inputMax"
+          [validators]="validators" 
+          (inputValueChange)="inputValueChange($event)">
+        </cmp-time-picker>
+      </aru-input-wrap>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,1438 @@
+{
+  "PROVISIONING_FILE": {
+    "LANG": "en",
+    "LOADING": "Loading...",
+    "PROVISIONING": {
+      "MANAGE": {
+        "BETA": {
+          "BANNER": {
+            "TITLE": "At this stage, services are completely free and you will not be charged anything."
+          }
+        },
+        "CONTAINER": {
+          "SPEC": {
+            "TITLE": "Create new Kubernetes cluster",
+            "TITLE_ON_EDIT": "Edit cluster",
+            "TITLE_ON_DUPLICATE": "Duplicate cluster",
+            "SECTION": {
+              "INFORMATION_CLUSTER": {
+                "TITLE": "Cluster details",
+                "DESCRIPTION": "Assegna un nome al tuo cluster. <br>Tieni presente che in qualsiasi momento potrai modificare nome, spazio, progetto di destinazione e tag.",
+                "FORM_FIELDS": {
+                  "NAME_CLUSTER": {
+                    "LABEL": "Cluster name",
+                    "PLACEHOLDER": "Cluster name",
+                    "FILL_INFO": "Puoi inserire un massimo di 50 digitazioni, utilizzando caratteri alfanumerici in minuscolo.</br>Simboli e spazio non sono consentiti.",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "This field is required.",
+                      "PATTERN": "Il carattere \"{{character}}\" non è ammesso.</br>Puoi utilizzare caratteri alfanumerici in minuscolo.",
+                      "STARTENDWITH": "Il nome che hai inserito non può iniziare e/o terminare con il carattere \"{{character}}\".",
+                      "LOWERCASELETTER": "The name entered must contain at least one lower case letter.",
+                      "MINLENGTH": "Enter a name containing at least {{minLength}} characters.",
+                      "ALREADY_EXIST": "The name entered has already been used. Please select a different one."
+                    }
+                  },
+                  "TAG": {
+                    "LABEL": "Tag",
+                    "OPTIONAL_LABEL": "(optional)",
+                    "PLACEHOLDER": "Tag",
+                    "PLACEHOLDER_2": "Tag",
+                    "FILL_INFO": "Puoi inserire un massimo di 20 digitazioni, utilizzando caratteri alfanumerici in minuscolo e in maiuscolo. L'unico simbolo consentito è \"-\", lo spazio non è consentito. Premi invio per separare fra loro i tag.",
+                    "ERRORS_MESSAGE": {
+                      "PATTERN": "The character \"{{character}}\" is not allowed.</br>Please use upper or lower case, alphanumeric charachters and the symbol \"-\".",
+                      "MINLENGTH": "Enter a name containing at least {{minLength}} characters."
+                    }
+                  },
+                  "PROJECT": {
+                    "LABEL": "Project",
+                    "PLACEHOLDER": "Select project",
+                    "FILL_INFO": "Select the project you want to assign this cluster to. If no selection is made, the cluster will be assigned to the default project."
+                  }
+                }
+              },
+              "CLUSTER_POSITION": {
+                "TITLE": "Cluster location",
+                "INFO_MESSAGE": "Once selected, the location of the cluster cannot be changed.",
+                "DESCRIPTION": "Select the region in which your Kubernetes cluster will be located."
+              },
+              "KUBERNETES_VERSION": {
+                "TITLE": "Kubernetes version",
+                "INFO_MESSAGE": "L'update della versione di Kubernetes sarà avviato alla conferma dell'operazione.",
+                "DESCRIPTION": "Ti consigliamo di scegliere la versione di Kubernetes più recente.",
+                "VERSIONS": {
+                  "1_21": {
+                    "LABEL": "Versione 1.21.13",
+                    "DESCRIPTION": "Breve descrizione con le caratteristiche della versione"
+                  },
+                  "1_23": {
+                    "LABEL": "Versione 1.23.13",
+                    "DESCRIPTION": "Breve descrizione con le caratteristiche della versione"
+                  },
+                  "1_23_13": {
+                    "LABEL": "Versione 1.23.13",
+                    "DESCRIPTION": "Breve descrizione con le caratteristiche della versione"
+                  },
+                  "1_24": {
+                    "DESCRIPTION": "Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "Versione 1.24.7"
+                  },
+                  "1_24_7": {
+                    "DESCRIPTION": "Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "Versione 1.24.7"
+                  },
+                  "1_24_10": {
+                    "DESCRIPTION": "Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "Version 1.24.10"
+                  },
+                  "1_25": {
+                    "DESCRIPTION": "Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "Versione 1.25.2"
+                  },
+                  "1_25_2": {
+                    "DESCRIPTION": "Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "Versione 1.25.2"
+                  },
+                  "1_25_6": {
+                    "DESCRIPTION": "Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "Versione 1.25.6"
+                  },
+                  "1_25_7": {
+                    "DESCRIPTION": "Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "Version 1.25.7"
+                  },
+                  "1_25_10": {
+                    "DESCRIPTION": "** Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "** Versione 1.25.10"
+                  },
+                  "1_26_1": {
+                    "DESCRIPTION": "Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "Versione 1.26.1"
+                  },
+                  "1_26_2": {
+                    "DESCRIPTION": "Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "Version 1.26.2"
+                  },
+                  "1_26_5": {
+                    "DESCRIPTION": "** Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "** Versione 1.26.5"
+                  },
+                  "1_27_2": {
+                    "DESCRIPTION": "** Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "** Versione 1.27.2"
+                  },
+                  "1_27_3": {
+                    "DESCRIPTION": "** Breve descrizione con le caratteristiche della versione",
+                    "LABEL": "** Versione 1.27.3"
+                  }
+                },
+                "UPGRADE": {
+                  "TITLE": "Upgrade Kubernetes",
+                  "DESCRIPTION": "Verrà effettuato l'upgrade di Kubernetes alla seguente versione:",
+                  "MORE_INFO": {
+                    "TEXT": "<strong>Patch version: {{newVersion}}</strong>",
+                    "LINK_LABEL": "Find out more"
+                  },
+                  "WINDOWS_UPDATE": {
+                    "LABEL": "Choose when to run update:",
+                    "EXTRA_VALUE": {
+                      "INSTANT_UPDATE": "Update now"
+                    },
+                    "DATE": "{{date}} at {{time}}"
+                  }
+                }
+              },
+              "NODE_POOL_CONFIG": {
+                "TITLE": "Node Pool configuration",
+                "DESCRIPTION": "Create your Node Pools, choosing the number and type of Worker Nodes used.",
+                "MORE_INFO": {
+                  "LABEL": "Further information can be found in our Guide"
+                },
+                "INFO_MESSAGE": "Potrai modificare il tuo cluster anche in seguito alla sua creazione. Tieni presente che non potrai intervenire sulle istanze scelte, mentre sarà possibile aggiungere fino ad un massimo di {{ maxElements }} Node Pool.",
+                "GROUPS_CONTAINER": {
+                  "TITLE": "Node Pool",
+                  "BTN_ADD_LABEL": "Add Node Pool",
+                  "BTN_REMOVE_LABEL": "Remove Node Pool",
+                  "REMOVE_CONFIRM_MODAL": {
+                    "TITLE": "Delete Node Pool",
+                    "PARAGRAPH": "Confermi di voler eliminare il seguente node pool?",
+                    "BUTTONS_LABEL": {
+                      "CONFIRM": "Confirm to delete",
+                      "CANCEL": "Chiudi"
+                    }
+                  },
+                  "SUMMARY_LABEL": "Number of Node Pools:",
+                  "MAX_ELEMENTS_ERROR": "Il numero massimo consentito per la region selezionata è di {{max}} nodePoools. I nodePools in eccesso sono stati eliminati."
+                },
+                "FORM_FIELDS": {
+                  "NODES_NAME": {
+                    "LABEL": "Node Pool name",
+                    "PLACEHOLDER": "Node Pool name",
+                    "FILL_INFO": "Puoi inserire un massimo di 50 digitazioni, utilizzando caratteri alfanumerici in minuscolo.</br>Simboli e spazio non sono consentiti.",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "This field is required.",
+                      "PATTERN": "Il carattere \"{{character}}\" non è ammesso.</br>Puoi utilizzare caratteri alfanumerici in minuscolo.",
+                      "STARTENDWITH": "Il nome che hai inserito non può iniziare e/o terminare con il carattere \"{{character}}\".",
+                      "LOWERCASELETTER": "The name entered must contain at least one lower case letter.",
+                      "MINLENGTH": "Enter a name containing at least {{minLength}} characters.",
+                      "UNIQUE": "The name entered has already been used. Please select a different one."
+                    }
+                  },
+                  "INSTANCE": {
+                    "CPU": "{{value}} Virtual CPUs",
+                    "RAM": "{{value}} GB of RAM",
+                    "HDD": "{{value}} GB of Hard Disk",
+                    "TRAFFIC": "{{value}} TB/mese traffico"
+                  },
+                  "REPLICAS": {
+                    "LABEL": "Number of nodes",
+                    "FILL_INFO": "Min. {{min}} - Max. {{max}}",
+                    "PLACEHOLDER": "Enter number of nodes",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "This field is required.",
+                      "RANGE": "Incorrect value entered.\nMin. {{min}} - Max. {{max}}"
+                    },
+                    "SUMMARY_LABEL": "Number of Nodes: {{value}}"
+                  },
+                  "CATEGORY": {
+                    "LABEL": "Category",
+                    "INFO_MESSAGE": "Al momento è possibile selezionare solo alcune delle taglie sottostanti, le altre saranno rese disponibili al più presto.",
+                    "CARD": {
+                      "FROM_TO": "from"
+                    }
+                  },
+                  "DATA_CENTER": {
+                    "LABEL": "Zones",
+                    "PARAGRAPH": "For maximum redundancy, choose a different zone for each Node Pool."
+                  },
+                  "CONTROL_PLANE": {
+                    "LABEL": "Control Plane in HA",
+                    "BADGE_LABEL": "Recommended",
+                    "DESCRIPTION": "Proteggi il tuo clutser replicandolo su 3 availability zone all'interno della region selezionata.",
+                    "LINK_LABEL": "Scopri di più sulle nostre guide",
+                    "INFO_MESSAGE": "Please note that the Control Panel in HA cannot be disabled once the cluster has been created.",
+                    "PRICE_LABEL": "Cost: {{price}}",
+                    "PRICE_INFO_LABEL": "One-off charge",
+                    "OPTIONS": {
+                      "ACTIVE": "Control Plane in HA: enabled",
+                      "NOT_ACTIVE": "Control Plane in HA: disabled"
+                    }
+                  }
+                }
+              },
+              "PRICING_PLAN": {
+                "TITLE": "Price plan",
+                "PRICE": {
+                  "HOUR": "{{value}}/hour",
+                  "MONTH": "{{value}}/month"
+                },
+                "RATE": {
+                  "HOUR": "Tariffazione oraria",
+                  "MONTH": "Tariffazione mensile",
+                  "MONTHLY_PROJECTION": "( {{value}} {{currency}}/month )"
+                }
+              }
+            },
+            "DUPLICATE": {
+              "TITLE": "Duplica cluster"
+            },
+            "MODALS_K8S": {
+              "CANCEL": {
+                "TITLE": "Cancel creating cluster",
+                "PARAGRAPHS_1": "Confermando questa azione annullerai la creazione del cluster. </br>Le informazioni inserite verranno eliminate e non saranno recuperabili.",
+                "PARAGRAPHS_2": "Are you sure you want to cancel creating this cluster?",
+                "BTN_LABEL": {
+                  "CONFIRM": "Cancel"
+                }
+              },
+              "CANCEL_EDIT": {
+                "TITLE": "Cancel changes",
+                "PARAGRAPHS_1": "Confermando questa azione annullerai la modifica del cluster. </br>Le informazioni inserite verranno eliminate e non saranno recuperabili.",
+                "PARAGRAPHS_2": "Are you sure you want to cancel changes?",
+                "BTN_LABEL": {
+                  "CONFIRM": "Cancel change"
+                }
+              },
+              "CANCEL_DUPLICATION": {
+                "TITLE": "Cancel duplicating cluster",
+                "PARAGRAPHS_1": "Confermando questa azione annullerai la duplicazione del cluster. </br>Le informazioni inserite verranno eliminate e non saranno recuperabili.",
+                "PARAGRAPHS_2": "Are you sure you want to cancel duplicating this cluster?",
+                "BTN_LABEL": {
+                  "CONFIRM": "Cancel duplicating"
+                }
+              }
+            }
+          },
+          "DETAIL": {
+            "HEADER": {
+              "BANNERS": {
+                "NEW_VERSION_AVAILABLE": {
+                  "TITLE": "New Kubernetes version available",
+                  "PARAGRAPH": "È disponibile la nuova versione patch {{ version }}.",
+                  "BUTTONS": {
+                    "UPDATE": "Request update"
+                  }
+                },
+                "UPGRADE_SCHEDULED": {
+                  "PARAGRAPH": "La versione di Kubernetes verrà aggiornata il <strong>{{date}} alle {{time}}</strong>"
+                },
+                "VERSION_EXPIRED": {
+                  "TITLE": "La tua versione sarà supportata fino al {{ date }}.",
+                  "PARAGRAPH": "Aggiorna il tuo cluster all'ultima versione: <strong>{{version}}</strong>.</br>In caso di mancato aggiornamento, Aruba procederà all'upgrade forzato in <strong>data {{date}} - {{time}}</strong>"
+                }
+              }
+            },
+            "TITLE": "Kubernetes Cluster",
+            "INFO": "Per fare upgrade e modificare le risorse, archiviare o eliminare il cluster, questo deve essere spento.",
+            "INFO_LIST_LABELS": {
+              "STATE": "Status",
+              "ID": "ID",
+              "TAG": "Tag",
+              "CLUSTER_POSITION": "Location",
+              "NODES_NUMBER": "Number of Node Pools",
+              "CONTROL_PLANE": "Control Plane in HA",
+              "PROJECT": "Project",
+              "VERSION": "Version",
+              "MANAGE_VERSION": "Manage version",
+              "CREATION_DATE": "Data creazione"
+            },
+            "COSTS": "Cluster cost",
+            "PRICING_LABEL": "Price plan",
+            "PRICING_MONTH": "Monthly",
+            "PRICING_HOUR": "Hourly",
+            "PRICING_LINK_LABEL": "Change price plan",
+            "ACTIONS": {
+              "TITLE": "Actions",
+              "BTN_LABEL": {
+                "TURN_OFF": "Spegni cluster",
+                "DOWNLOAD_CONFIG": "Download config file",
+                "DUPLICATE": "Duplicate",
+                "DELETE": "Delete",
+                "EDIT": "Edit",
+                "ADD_NODE_POOLS": "New Node Pool"
+              }
+            },
+            "TABS": {
+              "ACTIVITY": {
+                "TITLE": "Activity"
+              },
+              "LOAD_BALANCER": {
+                "TITLE": "Load balancers"
+              },
+              "MONITORING": {
+                "TITLE": "Monitoring"
+              },
+              "RESOURCE": {
+                "TITLE": "Resources"
+              },
+              "VERSION": {
+                "TITLE": "Kubernetes version"
+              }
+            },
+            "ACTIVITY": {
+              "SOON": {
+                "TITLE": "Activity",
+                "DESCRIPTION": "Content will be available soon.",
+                "BADGE": "Coming soon",
+                "BODY": {
+                  "TITLE": "Le attività del tuo cluster kubernetes",
+                  "DESCRIPTION": "You will be able to keep track of your activity here."
+                }
+              }
+            },
+            "MONITORING": {
+              "SOON": {
+                "TITLE": "Monitoring",
+                "DESCRIPTION": "Content will be available soon.",
+                "BADGE": "Coming soon",
+                "BODY": {
+                  "TITLE": "Monitor your kubernetes cluster",
+                  "DESCRIPTION": "Details of all your usage and resources will be displayed here."
+                }
+              }
+            },
+            "LOAD_BALANCER": {
+              "SOON": {
+                "TITLE": "Load balancers",
+                "DESCRIPTION": "Content will be available soon.",
+                "BADGE": "Coming soon",
+                "BODY": {
+                  "TITLE": "Bilanciamento del carico del tuo cluster",
+                  "DESCRIPTION": "In questa sezione saranno disponibili tutte le informazioni sugli indirizzi IP associati al tuo cluster."
+                }
+              },
+              "DESCRIPTION": "IP addresses associated with this Kubernetes cluster are displayed here."
+            },
+            "VERSION": {
+              "TITLE": "Kubernetes version",
+              "SECTION_BANNER": {
+                "TITLE": "Only the latest 3 versions of Kubernetes are supported",
+                "PARAGRAPH": "Please note that we will force the update automatically if your cluster uses an obsolete version. Updates will be performed during scheduled maintenance times and you will be notified in advance."
+              },
+              "CURRENT_SECTION": {
+                "TITLE": "Your version",
+                "NUMBER": "{{ version }}",
+                "EXPIRATION_BANNER": "Your version will be supported <strong> until {{ date }}.</strong>",
+                "NEW_VERSION_AVAILABLE_BANNER": {
+                  "TITLE": "New Kubernetes version available",
+                  "PARAGRAPH": "È disponibile la nuova versione patch {{ version }}.</br>La tua versione sarà supportata <strong>fino al {{ date }}.</strong>"
+                },
+                "UPDATE_SECTION": {
+                  "TITLE": "Manage update",
+                  "PARAGRAPH": "Before running the update, check that your cluster settings are compatible with the version selected.",
+                  "API_BANNER": {
+                    "TITLE": "Manage APIs",
+                    "PARAGRAPH": "Use Pluto to check which Kubernetes APIs will no longer be supported following the update.",
+                    "BUTTON": "Learn about Pluto"
+                  },
+                  "INFO_CONFIG": "Ti suggeriamo di scaricare il file config della tua Versione attuale per mantenere una fotografia dello stato delle cose precedente all'aggiornamento. Puoi scaricare il file config dalle Azioni cluster, in alto a destra della schermata.",
+                  "FOOTER": {
+                    "PARAGRAPH": "Aggiorna il tuo cluster all'ultima versione: <b>patch {{ version }}<b>",
+                    "BUTTONS": {
+                      "UPDATE": "Request update",
+                      "UNDO": "Annulla update"
+                    }
+                  }
+                }
+              },
+              "UPGRADE": {
+                "UNDO_MODAL": {
+                  "TITLE": "Cancel scheduled change",
+                  "PARAGRAPH": "Changes to cluster <strong>{{name}}</strong> have been scheduled for <strong>{{date}}</strong>.<br>By confirming these changes, the data entered will be deleted and can no longer be recovered.",
+                  "REQUEST": "Confermi di voler annullare la Modifica programmata?",
+                  "BTN": {
+                    "UNDO_CONFIRM": "Confirm to cancel"
+                  }
+                }
+              }
+            }
+          },
+          "ACTION_MESSAGES": {
+            "EDIT": {
+              "MESSAGE": "La richiesta di modifica del cluster è stata presa in carico",
+              "GHOST_BUTTON": ""
+            },
+            "DUPLICATE": {
+              "MESSAGE": "La richiesta di duplica del cluster è stata presa in carico",
+              "GHOST_BUTTON": "Vai al dettaglio"
+            },
+            "PENDING": {
+              "MESSAGE": "** La creazione del cluster {{name}} è stata presa in carico correttamente",
+              "ERROR_MESSAGE": "** La creazione del cluster {{name}} non è stata presa in carico correttamente.",
+              "GHOST_BUTTON": "Vai al dettaglio"
+            },
+            "DELETE": {
+              "MESSAGE": "** L'eliminazione del cluster {{name}}, e dei relativi indirizzi IP, non è stata presa in carico correttamente.",
+              "GHOST_BUTTON": ""
+            },
+            "MULTIPLE_DELETE": {
+              "MESSAGE": "** L'eliminazione dei cluster selezionati, e dei relativi indirizzi IP, è stata presa in carico correttamente.",
+              "GHOST_BUTTON": ""
+            },
+            "UNDO_UPGRADE": {
+              "MESSAGE": "Azione avvenuta con successo."
+            }
+          }
+        },
+        "NETWORKING": {
+          "ELASTIC": {
+            "METADATA": {
+              "TITLE": "Elastic IP",
+              "DESCRIPTION": "Breve descrizione caratteristiche di questo servizio.",
+              "BTN": "Acquista un Elastic IP"
+            },
+            "SPEC": {
+              "TITLE": "Buy a new IP address",
+              "TITLE_ON_EDIT": "Modifica indirizzo IP",
+              "SECTION": {
+                "INFORMATION_IP": {
+                  "TITLE": "IP address details",
+                  "DESCRIPTION": "Choose name, tag and project for your new IP address.",
+                  "FORM_FIELDS": {
+                    "NAME_IP": {
+                      "LABEL": "IP address name",
+                      "PLACEHOLDER": "IP name",
+                      "FILL_INFO": "Puoi inserire un massimo di 50 digitazioni, utilizzando caratteri alfanumerici in minuscolo.</br>Simboli e spazio non sono consentiti.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "This field is required.",
+                        "PATTERN": "Il carattere \"{{character}}\" non è ammesso.</br>Puoi utilizzare caratteri alfanumerici in minuscolo.",
+                        "STARTENDWITH": "Il nome che hai inserito non può iniziare e/o terminare con il carattere \"{{character}}\".",
+                        "LOWERCASELETTER": "The name entered must contain at least one lower case letter.",
+                        "MINLENGTH": "Enter a name containing at least {{minLength}} characters.",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                      }
+                    },
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(optional)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire un massimo di 20 digitazioni, utilizzando caratteri alfanumerici in minuscolo e in maiuscolo. L'unico simbolo consentito è \"-\", lo spazio non è consentito. Premi invio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "The character \"{{character}}\" is not allowed.</br>Please use upper or lower case, alphanumeric charachters and the symbol \"-\".",
+                        "MINLENGTH": "Enter a name containing at least {{minLength}} characters."
+                      }
+                    },
+                    "PROJECT": {
+                      "LABEL": "Project",
+                      "PLACEHOLDER": "Select project",
+                      "FILL_INFO": "Select the project you want to assign this IP address to. If no selection is made, the IP address will be assigned to the default project"
+                    }
+                  }
+                },
+                "POSITION": {
+                  "TITLE": "IP location",
+                  "INFO_MESSAGE": "Once selected, the location of the IP address cannot be changed.",
+                  "DESCRIPTION": "Select the region in which your IP address will be located."
+                },
+                "PRICING_PLAN": {
+                  "TITLE": "Price plan",
+                  "PRICE": {
+                    "HOUR": "{{value}}/hour",
+                    "MONTH": "{{value}}/month"
+                  },
+                  "RATE": {
+                    "HOUR": "Tariffazione oraria",
+                    "MONTH": "Tariffazione mensile",
+                    "MONTHLY_PROJECTION": "( {{value}} {{currency}}/mese )"
+                  }
+                }
+              },
+              "MODALS_IP": {
+                "CANCEL": {
+                  "TITLE": "Cancel buying IP",
+                  "PARAGRAPHS_1": "Confermando questa azione, annullerai l'acquisto dell'IP'. </br>Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Are you sure you want to cancel buying?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla acquisto"
+                  }
+                },
+                "CANCEL_EDIT": {
+                  "TITLE": "Annulla modifica IP",
+                  "PARAGRAPHS_1": "Confermando questa azione annullerai la modifica dell'IP. </br>Le informazioni inserite verranno eliminate e non saranno recuperabili.",
+                  "PARAGRAPHS_2": "Are you sure you want to cancel changes?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Cancel changes"
+                  }
+                }
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La richiesta di creazione dell'IP è stata presa in carico",
+                "GHOST_BUTTON": ""
+              },
+              "CREATE": {
+                "MESSAGE": "L'indirizzo IP {{name}} è stato creato con successo",
+                "GHOST_BUTTON": ""
+              },
+              "EDIT": {
+                "MESSAGE": "La richiesta di modifica IP è stata presa in carico",
+                "GHOST_BUTTON": ""
+              },
+              "DELETE": {
+                "MESSAGE": "La richiesta di cancellazione dell'IP è stata presa in carica",
+                "GHOST_BUTTON": ""
+              },
+              "MULTIPLE_DELETE": {
+                "MESSAGE": "La richiesta di cancellazione degli IP è stata presa in carica",
+                "GHOST_BUTTON": ""
+              }
+            },
+            "ELASTIC_TABLE": {
+              "COLUMN": {
+                "IP_NAME": "IP name",
+                "IP_ADDRESS": "IP address",
+                "TAG": "Tag",
+                "STATUS": "Status",
+                "ASSIGNED_TO": "Assigned to",
+                "LOCATION": "Location",
+                "COST": "Cost",
+                "DATE": "Created on",
+                "TARIFF_PLAN": "Price plan",
+                "PROJECT": "Project"
+              },
+              "MORE_ACTION": {
+                "DELETE": "Delete IP",
+                "EDIT": "Edit IP"
+              },
+              "MULTIPLE_ACTION": {
+                "DELETE": "Elimina IP ({{length}} items)",
+                "XLS": "Esporta XLS ({{length}} items)"
+              },
+              "MODALS": {
+                "DELETE": {
+                  "TITLE": "Delete Elastic IP",
+                  "PARAGRAPH": "Are you sure you want to delete the following IP addresses?",
+                  "ELEMENT": "{{elementName}}",
+                  "DISCLAIMER": "Questa operazione non è reversibile.",
+                  "CONFIRM_ELIMINATION": "Per confermare l'operazione, digita la parola chiave",
+                  "KEYWORD": "ELIMINA",
+                  "PLACEHOLDER_CONFIRM_ELIMINATION": "Inserisci testo",
+                  "BUTTON_DELETE": "Confirm to delete"
+                },
+                "MULTIPLE_DELETE": {
+                  "TITLE": "Eliminazione Elastic IP",
+                  "PARAGRAPH": "Confermi di voler eliminare i seguenti indirizzi IP?",
+                  "ELEMENT": "{{elementName}}",
+                  "DISCLAIMER": "Questa operazione non è reversibile.",
+                  "CONFIRM_ELIMINATION": "Per confermare l'operazione, digita la parola chiave",
+                  "KEYWORD": "ELIMINA",
+                  "PLACEHOLDER_CONFIRM_ELIMINATION": "Inserisci testo",
+                  "BUTTON_DELETE": "Confirm to delete"
+                }
+              }
+            }
+          },
+          "LOAD_BALANCER": {
+            "LOAD_BALANCER_TABLE": {
+              "COLUMN": {
+                "IP_NAME": "IP name",
+                "IP_ADDRESS": "IP address",
+                "ASSIGNED_TO": "Assigned to",
+                "STATUS": "Stato",
+                "LOCATION": "Location"
+              }
+            }
+          }
+        }
+      },
+      "BTN": {
+        "CANCEL": "Cancel",
+        "NEXT": "Next",
+        "NEXT_ON_EDIT": "Confirm",
+        "RECCOMENDED": "Recommended"
+      },
+      "LOCATIONS": {
+        "AREZZO": "Arezzo",
+        "BERGAMO": "Bergamo",
+        "ROMA": "Rome",
+        "KTIS": "Ktiš",
+        "PARIS": "Paris Saint-Denis",
+        "FRANKFURT": "Frankfurt",
+        "SLOUGH": "Slough",
+        "WARSAW": "Warsaw"
+      },
+      "DEPLOYMENT_MODAL": {
+        "DELETE": {
+          "TITLE": "Eliminazione cluster",
+          "PARAGRAPH": "Confermi di voler eliminare i seguenti clusters?",
+          "KEYWORD": "ELIMINA",
+          "OPTION_1": "Elimina i cluster e gli indirizzi IP ad esso associati",
+          "OPTION_2": "Elimina i cluster e mantieni gli indirizzi IP",
+          "KEYWORD_OPTION_1": "ELIMINA CLUSTER E IP",
+          "KEYWORD_OPTION_2": "ELIMINA CLUSTER",
+          "BUTTON_DELETE": "Conferma eliminazione",
+          "BUTTON_CANCEL": "Annulla",
+          "DISCLAIMER": "Questa operazione non è reversibile.",
+          "BANNER": {
+            "MESSAGE": "Eliminando i cluster, gli indirizzi IP ad esso associati non vengono eliminati in automatico. Gli indirizzi IP non assegnati continueranno ad essere fatturati secondo il piano di tariffazione scelto."
+          },
+          "RADIO_LABEL": "Scegli una delle seguenti opzioni:"
+        },
+        "MULTIPLE_DELETE": {
+          "TITLE": "Eliminazione clusters",
+          "PARAGRAPH": "Confermi di voler eliminare i seguenti clusters?",
+          "KEYWORD": "ELIMINA",
+          "OPTION_1": "Elimina i cluster e gli indirizzi IP ad esso associati",
+          "OPTION_2": "Elimina i cluster e mantieni gli indirizzi IP",
+          "KEYWORD_OPTION_1": "ELIMINA CLUSTER E IP",
+          "KEYWORD_OPTION_2": "ELIMINA CLUSTER",
+          "BUTTON_DELETE": "Conferma eliminazione",
+          "BUTTON_CANCEL": "Annulla",
+          "DISCLAIMER": "Questa operazione non è reversibile.",
+          "BANNER": {
+            "MESSAGE": "Eliminando i cluster, gli indirizzi IP ad esso associati non vengono eliminati in automatico. Gli indirizzi IP non assegnati continueranno ad essere fatturati secondo il piano di tariffazione scelto."
+          },
+          "RADIO_LABEL": "Scegli una delle seguenti opzioni:"
+        }
+      },
+      "DEPLOYMENT_TABLE": {
+        "COLUMN": {
+          "DEPLOYMENT_NAME": "Cluster Name",
+          "DATE": "Created on",
+          "TAG": "Tag",
+          "STATUS": "Status",
+          "LOCATION": "Location",
+          "NODEPOOL": "Number of Node Pools",
+          "VERSION": "Version",
+          "PROJECT": "Project",
+          "MASTER_HA": "Control Plane in HA",
+          "TARIFF_PLAN": "Price plan",
+          "IP_ADDRESS": "Indirizzo IP",
+          "ASSIGNED_TO": "Assigned to",
+          "PLAN":"** Piano/bundle",
+          "ADD_ON":"** Servizi aggiuntivi",
+          "ACTIVE_CLIENTS":"** N. client attivi"
+        },
+        "MORE_ACTION": {
+          "MANAGE": "Manage",
+          "DELETE": "Delete",
+          "DOWNLOAD_CONFIG": "Download config file",
+          "DUPLICATE": "Duplicate",
+          "XLS": "Export XLS"
+        },
+        "MULTIPLE_ACTION": {
+          "MANAGE": "Gestisci cluster",
+          "DELETE": "Delete cluster ({{length}} items)",
+          "DOWNLOAD_CONFIG": "Download config file ({{length}} items)",
+          "DUPLICATE": "Duplica cluster",
+          "XLS": "Esporta XLS ({{length}} elementi)"
+        },
+        "REFACTOR_VALUE": {
+          "HOUR": "Orario",
+          "MONTH": "Monthly",
+          "HA": {
+            "TRUE": "Active",
+            "FALSE": "Inactive"
+          },
+          "INCREATION": "Creating",
+          "ACTIVE": "Acceso",
+          "FAILED": "Fallito",
+          "DELETING": "In eliminazione",
+          "UPDATING": "In aggiornamento",
+          "DELETED": "Eliminato",
+          "USED": "In use",
+          "NOTUSED": "Not in use",
+          "INALLOCATION": "Reserved"
+        }
+      },
+      "NODE_POOL_TABLE": {
+        "COLUMN": {
+          "NODE_POOL": "Resource name",
+          "LENGTH": "Number of nodes",
+          "INSTANCE": "Tipologia di instanza",
+          "ZONE": "Zone",
+          "CREATION_DATE": "Created on"
+        },
+        "MORE_ACTION": {
+          "EDIT": "Modifica node pool",
+          "DELETE": "Elimina node pool"
+        }
+      },
+      "LOAD_BALANCER_TABLE": {
+        "COLUMN": {
+          "IP": "IP name",
+          "IP_ADDRESS": "Indirizzo IP",
+          "STATUS": "Stato",
+          "LOCATION": "Location"
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+          "TITLE": {
+            "ROW_1": "Our load balancer service allows you to spread requests to applications running in the cluster, without using cluster resources.",
+            "ROW_2": "The service is managed inside the cluster and comes at no additional charge."
+          }
+        },
+        "FLAVOR_DETAIL_TABLE": {
+          "COLUMN": {
+            "RESOURCE": "** Risorsa",
+            "VALUE": "** Quantità"
+          }
+        }
+
+      },
+      "CART": {
+        "SUMMARY_COST": "SUMMARY OF COSTS",
+        "MORE_INFO": "Show details",
+        "LESS_INFO": "Nascondi dettagli",
+        "COST_MONTH": "Costo mensile",
+        "COST_HOUR": "Hourly cost",
+        "MONTHLY_PROJECTION": "Monthly forecast",
+        "MODIFIED_PROJECTION": "Proiezione modificata",
+        "MESSAGE_BANNER_MODIFIED_PROJECTION": "La proiezione modificata sarà applicata al prossimo rinnovo",
+        "PROMO_ACTIVE": "Promo attiva",
+        "APPLY_PROMO": "Applica promo code",
+        "REMOVE_PROMO": "Rimuovi promo code",
+        "BTN_CONFIRM": "Confirm",
+        "BTN_CANCEL": "Cancel",
+        "PRICING": "Price plan",
+        "PRICING_MONTH": "Mensile",
+        "PRICING_HOUR": "Hourly",
+        "DETAILS": "DETAILS",
+        "COLUMN_NAME": "Resource",
+        "COLUMN_QUANTITY": "Quantity",
+        "COLUMN_UNITPRICE": "Unit cost",
+        "COLUMN_TOTALPRICE": "Total Cost",
+        "COLUMN_PRE_EDIT": "** Pre-Modifica",
+        "COLUMN_POST_EDIT": "** Post-Modifica",
+        "FINAL_COST": "Final cost",
+        "FINAL_COST_PROMO": "Nuovo costo consuntivo con Promo applicata",
+        "MONTH": " {{currency}}/month",
+        "HOUR": " {{currency}}/hour",
+        "TOTAL_COST_COLUMN": "Costo consuntivo",
+        "TYPOLOGY": {
+          "SUBNET": "Subnet",
+          "VPC": "VPC",
+          "SG": "Security Group",
+          "CLOUD_SERVER": "** Server"
+        },
+        "REFACTOR_VALUE": {
+          "QUANTITY": "({{quantity}} tot)"
+        }
+      },
+      "LAYOUT": {
+        "HEADER": {
+          "TITLE": {
+            "K8S": "Kubernetes Clusters",
+            "IP": "Elastic IPs",
+            "LB": "Load balancers",
+            "KMS": "** Key Management System",
+            "IAM": "** IAM",
+            "ENC_VPC": "** Encrypted VPC",
+            "CLOUD_SERVER": "** Cloud Servers"
+          },
+          "BUTTON": {
+            "K8S": "Crea nuovo Cluster",
+            "IP": "Acquista un Elastic IP",
+            "LB": "Acquista Load Balancer",
+            "KMS": "** Crea nuovo KMS",
+            "IAM": "** Crea nuova IAM",
+            "ENC_VPC": "** Crea nuova Encrypted VPC",
+            "CLOUD_SERVER": "** Crea nuovo Server"
+          }
+        },
+        "CARD": {
+          "TITLE": {
+            "IP": "Elastic IP",
+            "K8S": "Cluster kubernetes",
+            "LOAD_BALANCER": "Load Balancer",
+            "KMS": "** Key Management System",
+            "IAM": "** IAM",
+            "ENC_VPC": "** Encryption @ Rest VPC",
+            "CLOUD_SERVER": "** Cloud Servers",
+            "CLOUD_SERVER_SNAPSHOT": "** Snapshot",
+            "CLOUD_SERVER_SSH": "** SSH Key"
+          },
+          "DESCRIPTION": {
+            "IP": "An Elastic IP is a public IP address that can be pointed to one of your Aruba Cloud services. In other words, it allows you to redirect network traffic to any of your Aruba Cloud services.",
+            "K8S": "Crea il tuo cluster Kubernetes scegliendo tra i diversi Datacenter, le tipologie di Worker Node e le funzionalità avanzate più adatte alle tue necessità",
+            "LOAD_BALANCER": "Load Balancers allow you to distribute traffic across multiple instances and are a good way of scaling the application horizontally.",
+            "KMS": "** Il KMS è un servizio cloud gestito da Aruba per la gestione centralizzata delle chiavi di crittografia utilizzate per proteggere i dati. Permette di creare chiavi crittografiche, conservarle in modo sicuro e avere un controllo completo sul ciclo di vita delle stesse.",
+            "IAM": "** IAM è la disciplina di sicurezza che consente alle entità (persone o cose) giuste di utilizzare le giuste risorse (applicazioni o dati) quando ne hanno bisogno, senza interferenze, utilizzando i dispositivi che desiderano utilizzare. IAM comprende i sistemi e i processi che consentono agli amministratori IT di assegnare un'unica identità digitale a ciascuna entità, autenticarli quando effettuano l'accesso, autorizzarli ad accedere a risorse specificate e monitorare e gestire tali identità per tutto il loro ciclo di vita.",
+            "ENC_VPC": "** Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
+          },
+          "BUTTONS": {
+            "MORE_INFO": "** Maggiori informazioni",
+            "FIRST": {
+              "IP": "Go to your IPs",
+              "K8S": "Vai ai tuoi Cluster",
+              "LB": "See Load Balancers",
+              "KMS": "** Vai al servizio",
+              "IAM": "** Vai al servizio",
+              "ENC_VPC": "** Vai al servizio",
+              "CLOUD_SERVER": "** Go to your Cloud Servers",
+              "CLOUD_SERVER_SNAPSHOT": "** Go to your Snapshots",
+              "CLOUD_SERVER_SSH": "** Go to your SSH Keys"
+            }
+          }
+        },
+        "MESSAGE": {
+          "TITLE": {
+            "IP": {
+              "TITLE_TEXT": "Puoi creare fino a un massimo di {{typology}}",
+              "REGION": "{{limit}} indirizzo IP nella region {{region}}{{type}}",
+              "AND": " e "
+            },
+            "K8S": {
+              "TITLE_TEXT": "Puoi creare fino a un massimo di {{typology}}",
+              "REGION": "{{limit}} cluster Kubernetes nella region {{region}}{{type}}",
+              "AND": " e "
+            },
+            "LB": {
+              "TITLE": "Descrizione Load Balancer"
+            },
+            "PROJECT": {
+              "TITLE": "You can create up to {{maxCreateCount}} projects."
+            },
+            "KMS": {
+              "TITLE_TEXT": "** Per sapere di più su come utilizzare il KMS per rendere sicuri i tuoi servizi cloud clicca qui",
+              "REGION": "** {{limit}} KMS nella region {{region}}{{type}}",
+              "AND": "**  e "
+            },
+            "CLOUD_SERVER": {
+              "TITLE_TEXT": "** Puoi creare fino a {{typology}}",
+              "REGION": "** {{limit}} cloud server nella region {{region}}{{type}}",
+              "AND": "** e "
+            }
+          },
+          "BUTTONS": {
+            "IP": {
+              "MORE_INFO": "** Maggiori informazioni"
+            },
+            "K8S": {
+              "MORE_INFO": "** Maggiori informazioni"
+            },
+            "PROJECT": {
+              "MORE_INFO": "** Maggiori informazioni"
+            },
+            "KMS": {
+              "MORE_INFO": "** Maggiori informazioni"
+            },
+            "CLOUD_SERVER": {
+              "MORE_INFO": "** Maggiori informazioni"
+            }
+          }
+        }
+      },
+      "EMPTY_TEMPLATE_TABLE": {
+        "BUTTON": {
+          "K8S": "Create new cluster",
+          "IP": "Acquista un Elastic IP",
+          "LB": "Scopri di più",
+          "KMS": "** Crea nuovo KMS",
+          "CLOUD_SERVER": "** Crea nuovo Cloud Server"
+        },
+        "TITLE": {
+          "K8S": {
+            "ROW_1": "Create your Kubernetes Cluster",
+            "ROW_2": "Customize by choosing location, Node Pool configuration and other advanced features."
+          },
+          "IP": {
+            "ROW_1": "Non hai alcun Elastic IP",
+            "ROW_2": "This service allows you to redirect network traffic towards one of your Aruba Cloud services."
+          },
+          "LB": {
+            "ROW_1": "Utilizza un load balancer per gestire il traffico verso le applicazioni Kubernetes",
+            "ROW_2": "Il nostro servizio di load balancer consente di distribuire le richieste alle applicazioni in esecuzione nel cluster, senza occupare risorse all'interno del cluster.",
+            "ROW_3": "The service is managed inside the cluster and comes at no additional charge"
+          },
+          "KMS": {
+            "ROW_1": "** Crea KMS",
+            "ROW_2": "** Da questa pagina puoi creare un nuovo KMS per gestire facilmente e in modo sicuro le tue chiavi di crittografia"
+          }
+        }
+      },
+      "CATEGORY_SOON": {
+        "CLOUD-SERVER": {
+          "TITLE": "Cloud Servers",
+          "DESCRIPTION": "Content will be available soon.",
+          "BADGE": "Coming soon",
+          "BODY": {
+            "TITLE": "Cloud Servers",
+            "DESCRIPTION": "All the information you need to create your Cloud Server service will be provided here."
+          }
+        },
+        "DATABASE": {
+          "TITLE": "Database as a Service",
+          "DESCRIPTION": "Content will be available soon.",
+          "BADGE": "Coming soon",
+          "BODY": {
+            "TITLE": "Database as a Service",
+            "DESCRIPTION": "All the information you need to create your Database as a Service will be provided here."
+          }
+        }
+      }
+    },
+    "PROJECT": {
+      "BTN": {
+        "CREATE": "Create project"
+      },
+      "CREATE": {
+        "PAGE": {
+          "TITLE": "Create a project"
+        },
+        "ACCORDIONS": {
+          "1": {
+            "INFO": {
+              "TITLE": "Project details",
+              "DESCRIPTION": "Start by giving your project a name. You can change the name at any time."
+            },
+            "FORM_FIELDS": {
+              "OPTIONAL_LABEL": "(optional)",
+              "PROJECT": {
+                "LABEL": "Project name",
+                "FILL_INFO": "Puoi inserire un massimo di 50 digitazioni, utilizzando caratteri alfanumerici in minuscolo.</br>Simboli e spazio non sono consentiti.",
+                "PLACEHOLDER": "Project name",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "This field is required.",
+                  "PATTERN": "Il carattere \"{{character}}\" non è ammesso.</br>Puoi utilizzare caratteri alfanumerici in minuscolo.",
+                  "STARTENDWITH": "Il nome che hai inserito non può iniziare e/o terminare con il carattere \"{{character}}\".",
+                  "LOWERCASELETTER": "The name entered must contain at least one lower case letter.",
+                  "MINLENGTH": "Enter a name containing at least {{minLength}} characters.",
+                  "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                }
+              },
+              "DESCRIPTION": {
+                "LABEL": "Description",
+                "FILL_INFO": "{{counter}} characters remaining",
+                "PLACEHOLDER": "Text",
+                "ERRORS_MESSAGE": {
+                  "MINLENGTH": "Enter a name containing at least {{minLength}} characters."
+                }
+              },
+              "TAG": {
+                "LABEL": "Tag",
+                "PLACEHOLDER": "Tag",
+                "PLACEHOLDER2": "Tag",
+                "FILL_INFO": "Puoi inserire un massimo di 20 digitazioni, utilizzando caratteri alfanumerici in minuscolo e in maiuscolo. L'unico simbolo consentito è \"-\", lo spazio non è consentito. Premi invio per separare fra loro i tag.",
+                "ERRORS_MESSAGE": {
+                  "PATTERN": "The character \"{{character}}\" is not allowed.</br>Please use upper or lower case, alphanumeric charachters and the symbol \"-\".",
+                  "MINLENGTH": "Enter a name containing at least {{minLength}} characters."
+                }
+              },
+              "DEFAULT_PROJECT": {
+                "LABEL": "Set as default project",
+                "DESCRIPTION": "</br>The current default project is {{name}}; by selecting this option, it will be replaced by this project.",
+                "RECAP_LABEL": "Progetto di defaul"
+              },
+              "ALERT_MESSAGE": {
+                "TITLE": "There can only be one default project",
+                "DESCRIPTION": "New resources created will automatically be assigned to this project not added to other existing projects."
+              }
+            }
+          },
+          "2": {
+            "INFO": {
+              "TITLE": "Modalità di addebito",
+              "DESCRIPTION": "Scegli la modalità di addebito che preferisci utilizzare per le risorse di questo progetto:"
+            },
+            "DEBIT_MODE": {
+              "WALLET": {
+                "LABEL": "Wallet",
+                "INFO": "Breve descrizione per questa modalità"
+              },
+              "FINAL_BALANCE": {
+                "LABEL": "A consutivo",
+                "INFO": "Breve descrizione per questa modalità"
+              }
+            }
+          },
+          "BTN": {
+            "NEXT": "Next",
+            "CREATE": "Create project",
+            "CANCEL": "Cancel"
+          }
+        },
+        "MODALS": {
+          "CANCEL": {
+            "TITLE": "Cancel creating project",
+            "PARAGRAPHS_1": "Completando questa azione annullerai la creazione del progetto. </br> Le informazioni inserite verranno eliminate e non saranno recuperabili.",
+            "PARAGRAPHS_2": "Are you sure you want to cancel creating this project?",
+            "BTN_LABEL": {
+              "CONFIRM": "Cancel"
+            }
+          }
+        }
+      },
+      "DEBIT_MODE": {
+        "WALLET": "Wallet",
+        "FINAL_BALANCE": "A consutivo"
+      },
+      "DEFAULT": "DEFAULT",
+      "DETAIL": {
+        "INFO": {
+          "DESCRIPTION": "Description",
+          "TAG": "Tag",
+          "CREATION_DATE": "Data creazione"
+        },
+        "COST": {
+          "CURRENT_MONTH_CONSUMPTION": "Previous month's usage",
+          "DETAILS": "vedi dettagli",
+          "DEBIT_MODE": "Modalità di addebito",
+          "EDIT_DEBIT_MODE": "modifica modalità di addebito"
+        },
+        "DASHBOARD": {
+          "BTN_LABEL": {
+            "TITLE": "Project actions",
+            "DELETE_PRJ": "Delete project",
+            "EDIT_PRJ": "Edit details"
+          },
+          "MESSAGE": {
+            "DEFAULT_MSG": "Default project cannot be deleted.",
+            "RESOURCES_MSG": "Before deleting a project, make sure it does not contain any resources."
+          }
+        },
+        "MODALS": {
+          "DELETE": {
+            "TITLE": "Delete project",
+            "PARAGRAPH": "Are you sure you want to delete the following projects?",
+            "PROJECT": "{{projectName}}",
+            "BUTTON_DELETE": "Conferma Eliminazione",
+            "DELETING_NOT_ALLOWED_PARAGRAPH": "Puoi eliminare il progetto solo se non contiene risorse.",
+            "DELETING_NOT_ALLOWED_DISCLAIMER": "Per poter eliminare il progetto, sposta o elimina tutte le sue risorse."
+          },
+          "MULTIPLE_DELETE": {
+            "TITLE": "Delete projects",
+            "PARAGRAPH": "Are you sure you want to delete the following projects?",
+            "PROJECTS": "{{projectName}}",
+            "BUTTON_DELETE": "Conferma Eliminazione"
+          },
+          "EDIT": {
+            "TITLE": "Edit details"
+          },
+          "PAYMENT": {
+            "TITLE": "Modifica modalità di addebito",
+            "WALLET": "Wallet",
+            "FINAL_BALANCE": "A consuntivo",
+            "CREDIT": "Credito disponibile",
+            "INFO_PAYMENT": "Metodo di pagamento",
+            "REDIRECT": "Puoi modificare il metodo di pagamento associato alla modalità di addebito dall'",
+            "LINK": "area clienti."
+          }
+        },
+        "TABS": {
+          "RESOURCES": {
+            "TITLE": "Resources",
+            "BTN_LABEL": {
+              "IMPORT": "Import resources"
+            },
+            "LABELS": {
+              "CREATION_TITLE": "Create resources from this project",
+              "OTHERWISE": "or"
+            },
+            "MODALS": {
+              "MOVE_RESOURCE": {
+                "TITLE": "Move resource",
+                "PARAGRAPHS": "Select project you want to move resources to:",
+                "WARNING": {
+                  "PARAGRAPHS": "Hai selezionato un progetto con modalità di addebito {{debitMode}}. Al prossimo rinnovo delle risorse spostate, l'addebito avverrà secondo la nuova modalità di addebito stabilita."
+                },
+                "BTN_LABEL": {
+                  "CONFIRM": "Move resource"
+                }
+              },
+              "IMPORT_RESOURCE": {
+                "TITLE": "Import resources",
+                "PARAGRAPHS": "Seleziona il progetto dal quale importare le risorse:",
+                "FORM_FIELDS": {
+                  "PROJECTS": {
+                    "LABEL": "Select project",
+                    "PLACEHOLDER": "Select project"
+                  }
+                },
+                "TABLE_PARAGRAPHS": "Select resources to import",
+                "BTN_LABEL": {
+                  "CONFIRM": "Import resources"
+                }
+              }
+            }
+          },
+          "ACTIVITIES": {
+            "TITLE": "Activity",
+            "SOON": {
+              "TITLE": "Activity",
+              "DESCRIPTION": "Content will be available soon.",
+              "BADGE": "Coming soon",
+              "BODY": {
+                "TITLE": "Your project activity",
+                "DESCRIPTION": "Details of all your project activity will be displayed here."
+              }
+            }
+          },
+          "CONSUMPTION": {
+            "TITLE": "Usage",
+            "SOON": {
+              "TITLE": "Usage",
+              "DESCRIPTION": "Content will be available soon.",
+              "BADGE": "Coming soon",
+              "BODY": {
+                "TITLE": "Your project usage",
+                "DESCRIPTION": "Details of all your project usage and resources will be displayed here."
+              }
+            }
+          }
+        },
+        "RESOURCES": {
+          "TABLE": {
+            "HEADER_LABEL": {
+              "RESOURCE_NAME": "Nome risorsa",
+              "TIPOLOGY": "Type",
+              "TAG": "Tag",
+              "CREATION_DATE": "Created on",
+              "EXPIRATION_DATE": "Data di scadenza",
+              "STATE": "Status",
+              "RENEWAL": "Renewal"
+            },
+            "MORE_ACTION": {
+              "SHOW_DETAIL": "Show details",
+              "MOVE_RESOURCE": "Move resource"
+            },
+            "MULTIPLE_ACTION": {
+              "MOVE_RESOURCE": "Sposta risorse ({{length}} elementi)",
+              "XLS": "Esporta XLS ({{length}} elementi)"
+            },
+            "REFACTOR_VALUE": {
+              "INCREATION": "In creazione",
+              "ACTIVE": "Acceso",
+              "FAILED": "Fallito",
+              "DELETING": "Deleting",
+              "UPDATING": "In aggiornamento",
+              "DELETED": "Eliminato",
+              "USED": "In use",
+              "NOTUSED": "Not in use",
+              "INALLOCATION": "Reserved"
+            }
+          }
+        }
+      },
+      "LIST_TABLE": {
+        "HEADER_COLUMN": {
+          "PROJECT_NAME": "Project name",
+          "RESOURCE_NUMBER": "Number of resources",
+          "DEBIT_MODE": "Modalità di addebito",
+          "CREATION_DATE": "Created on",
+          "TAG": "Tag",
+          "PLAN": "** Piano/bundle",
+          "ADD_ON": "** Servizi aggiuntivi",
+          "ACTIVE_CLIENTS": "** N. client attivi"
+        },
+        "MORE_ACTION": {
+          "MANAGE_PROJECT": "Manage",
+          "DELETE_PROJECT": "Delete"
+        },
+        "MULTIPLE_ACTION": {
+          "EXPORT_XLS": "Export XLS ({{length}} items)",
+          "DELETE_ALL": "Delete all ({{length}} items)"
+        }
+      },
+      "ACTION_MESSAGES": {
+        "CREATE": {
+          "SUCCESS": "** La creazione del progetto {{name}} è avvenuta correttamente.",
+          "ERROR": "** La creazione del progetto {{name}} è fallita.",
+          "GHOST_BUTTON": "Vai al dettaglio"
+        },
+        "DELETE": {
+          "SUCCESS": "** L'eliminazione del progetto è avvenuta correttamente.",
+          "ERROR": "** L'eliminazione del progetto {{name}} è fallita.",
+          "GHOST_BUTTON": ""
+        },
+        "MULTIPLE_DELETE": {
+          "SUCCESS": "** L'eliminazione dei progetti selezionati è avvenuta correttamente.",
+          "ERROR": "** L'eliminazione dei progetti selezionati è fallita.",
+          "GHOST_BUTTON": ""
+        },
+        "IMPORT": {
+          "SINGLE_RESOURCE": "** L'importazione della risorsa {{name}} è avvenuto correttamente.",
+          "MULTIPLE_RESOURCES": "** L'importazione delle risorse selezionate è avvenuto correttamente.",
+          "ERROR": "** L'importazione della risorsa {{name}} è fallito.",
+          "MULTIPLE_ERROR": "** L'importazione delle risorse selezionate è fallito.",
+          "GHOST_BUTTON": ""
+        },
+        "EXPORT": {
+          "SINGLE_RESOURCE": "** Lo spostamento della risorsa {{name}} è avvenuto correttamente.",
+          "MULTIPLE_RESOURCES": "** Lo spostamento delle risorse selezionate è avvenuto correttamente.",
+          "ERROR": "** Lo spostamento della risorsa {{name}} è fallito.",
+          "MULTIPLE_ERROR": "** Lo spostamento delle risorse selezionate è fallito.",
+          "GHOST_BUTTON": ""
+        },
+        "EDIT": {
+          "SUCCESS": "** La modifica al progetto {{name}} è avvenuta correttamente.",
+          "ERROR": "** La modifica al progetto {{name}} è fallita."
+        }
+      },
+      "TITLE": "Projects",
+      "CREATE_RESOURCE": {
+        "K8S": {
+          "TITLE": "Create Kubernetes Clusters",
+          "DESCRIPTION": "Manage your containerized applications"
+        },
+        "IP": {
+          "TITLE": "Create Elastic IPs",
+          "DESCRIPTION": "Add an IP address to your Kubernetes cluster"
+        }
+      }
+    },
+    "SHARED": {
+      "DELETE": {
+        "KEYWORD": "Delete",
+        "KEYWORD_INFO": "Per confermare l'operazione, digita la parola chiave",
+        "KEYWORD_LABEL": "Keyword"
+      },
+      "PROVISIONING": {
+        "DETAIL": "Details",
+        "EDIT": "Edit",
+        "DUPLICATE": {
+          "CONCAT_LABEL": "copy"
+        }
+      },
+      "BACKEND_ERROR_MESSAGES": {
+        "K8S": {
+          "DOESNT_EXIST": "** La pagina di dettaglio del cluster selezionato è inesistente.",
+          "NAME": {
+            "ALREADY_EXIST": "** Hai già creato un cluster con lo stesso nome.",
+            "PATTERN": "** Il nome cluster contiene un carattere non ammesso.",
+            "MINLENGTH": "** Il nome cluster può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il nome cluster può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "** Il nome cluster deve contenere almeno una lettera minuscola."
+          },
+          "TAG": {
+            "PATTERN": "** Il tag del cluster contiene un carattere non ammesso.",
+            "DUPLICATE_TAG": "** Hai già inserito un tag con lo stesso nome per questo cluster.",
+            "MINLENGTH": "** Il tag del cluster può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il tag del cluster può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "** Il numero di tag inserito non è consentito."
+          },
+          "NODEPOOL": {
+            "UNIQUE": "** Hai già creato un cluster con lo stesso nome.",
+            "TOO_MANY": "** Il numero di nodi inserito non è consentito."
+          }
+        },
+        "VPS": {
+          "ALREADY_EXIST": "Hai già creato un vps con lo stesso nome."
+        },
+        "IP": {
+          "DOESNT_EXIST": "** La pagina di dettaglio dell'ip selezionato è inesistente.",
+          "NAME": {
+            "ALREADY_EXIST": "** Hai già creato un ip con lo stesso nome.",
+            "PATTERN": "** Il nome dell'ip contiene un carattere non ammesso.",
+            "MINLENGTH": "** Il nome dell'ip può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il nome dell'ip può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "** Il nome dell'ip deve contenere almeno una lettera minuscola."
+          },
+          "TAG": {
+            "PATTERN": "** Il tag dell'ip contiene un carattere non ammesso.",
+            "DUPLICATE_TAG": "** Hai già inserito un tag con lo stesso nome per questo ip.",
+            "MINLENGTH": "** Il tag dell'ip può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il tag dell'ip può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "** Il numero di tag inserito non è consentito."
+          }
+        },
+        "KMS": {
+          "DOESNT_EXIST": "** La pagina di dettaglio del KMS selezionato è inesistente.",
+          "NAME": {
+            "REQUIRED": "** Il nome KMS è un dato obbligatorio.",
+            "ALREADY_EXIST": "** Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente.",
+            "PATTERN": "** Il nome KMS contiene un carattere non ammesso.",
+            "MINLENGTH": "** Il nome KMS può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il nome KMS può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "** Il nome KMS deve contenere almeno una lettera minuscola.",
+            "NOT_UNIQUE": "** Hai già creato un KMS con lo stesso nome."
+          },
+          "TAG": {
+            "PATTERN": "** Il tag del KMS contiene un carattere non ammesso.",
+            "MISSING_REQUIRED_CHARS": "** Il tag del KMS deve contenere almeno una lettera.",
+            "DUPLICATE_TAG": "** Hai già inserito un tag con lo stesso nome per questo KMS.",
+            "MINLENGTH": "** Il tag del KMS può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il tag del KMS può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "** Hai inserito un numero di tag non consentito."
+          }
+        },
+        "PROJECT": {
+          "DOESNT_EXIST": "** La pagina di dettaglio del progetto selezionato è inesistente.",
+          "NAME": {
+            "PATTERN": "** Il nome progetto contiene un carattere non ammesso.",
+            "ALREADY_EXIST": "** Hai già creato un progetto con lo stesso nome.",
+            "MINLENGTH": "** Il nome progetto può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il nome progetto può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "** Il nome progetto deve contenere almeno una lettera minuscola."
+          },
+          "TAG": {
+            "DUPLICATE_TAG": "** Hai già inserito un tag con lo stesso nome per questo progetto.",
+            "MINLENGTH": "** Il tag del progetto può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "** Il tag del progetto può essere composto da un massimo di {{maxLength}} caratteri.",
+            "PATTERN": "** Il tag del progetto contiene un carattere non ammesso.",
+            "TOO_MANY_TAGS": "** Il numero di tag inserito non è consentito."
+          },
+          "DESCRIPTION": {
+            "MINLENGTH": "** La descrizione del progetto deve contenere almeno {{minLength}} digitazioni.",
+            "MAXLENGTH": "** La descrizione del progetto deve contenere al massimo {{maxLength}} digitazioni.",
+            "PATTERN": "** La descrizione del progetto contiene un carattere non ammesso."
+          }
+        },
+        "REQUIRED": "This field is required.",
+        "PATTERN": "Il carattere \"{{character}}\" non è ammesso.</br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".",
+        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+        "MAXLENGTH": "Il campo può contenere fino a {{maxLength}} caratteri.",
+        "ALREADY_EXIST": "Hai già creato una risorsa con lo stesso nome.",
+        "DUPLICATE_TAG": "Tag: {{tag}} è duplicato.",
+        "NOT_READY": "Servizio non raggiungibile",
+        "LOCATION": "Location non valida",
+        "PROJECT_ID": "Il progetto selezionato non è valido"
+      },
+      "TABLE": {
+        "NO_RECORDS": "Nessun risultato corrispondente alla ricerca",
+        "LENGTHMENU": "Items per page:",
+        "INFO": "{{startPage}} - {{endPage}} of {{maxPage}} items",
+        "PAGE_INFO": "Page {{curPage}} of {{maxPage}}",
+        "NO_DATA_TO_DISPLAY": "No data to display",
+        "FILTER_NO_DATA_TO_DISPLAY_TITLE": "No results found.",
+        "FILTER_NO_DATA_TO_DISPLAY_SUBTITLE": "Remove filters or try with a new search criteria.",
+        "CLEAR_FILTER": "Clear filters",
+        "SELECT_ALL": "Select all ({{length}})",
+        "SELECT_ACTIONS": "Choose action",
+        "SELECTED_ITEMS": "Items selected"
+      },
+      "MODAL": {
+        "BTN_LABEL": {
+          "CONFIRM": "Confirm",
+          "EDIT_PROJECT": "Edit details",
+          "DELETE": "Elimina",
+          "CLOSE": "Close",
+          "CANCEL": "Cancel"
+        }
+      },
+      "ALERT": {
+        "TITLE": "Attenzione",
+        "DESCRIPTION": "Al prossimo rinnovo delle risorse spostate, l'addebito avverrà secondo la nuova modalità di addebito stabilita."
+      },
+      "STATE": {
+        "ACTIVE": "Active",
+        "NOT_ACTIVE": "Inactive"
+      },
+      "DEPLOYMENT": {
+        "TAKEN_IN": {
+          "K8S": "** La creazione del cluster {{name}} non è stata presa in carico correttamente.",
+          "IP": "La creazione dell'indirizzo IP {{name}} non è stata presa in carico correttamente."
+        },
+        "UPDATE": {
+          "K8S": "** La modifica al cluster {{name}} non è stata presa in carico correttamente.",
+          "IP": "La modifica all'indirizzo IP {{name}} è fallita."
+        },
+        "DELETE": {
+          "K8S": "** L'eliminazione del cluster {{name}} non è stata presa in carico correttamente.",
+          "IP": "L'eliminazione dell'indirizzo IP {{name}} non è stata presa in carico correttamente."
+        },
+        "MULTIPLE_DELETE": {
+          "K8S": "** L'eliminazione dei cluster selezionati non è stata presa in carico correttamente."
+        },
+        "RECURSIVE": {
+          "DELETE": {
+            "K8S": "** L'eliminazione del cluster {{name}}, e dei relativi indirizzi IP, non è stata presa in carico correttamente."
+          },
+          "MULTIPLE_DELETE": {
+            "K8S": "** L'eliminazione dei cluster selezionati, e dei relativi indirizzi IP, non è stata presa in carico correttamente."
+          }
+        }
+      }
+    },
+    "FILTER_TABLE": {
+      "FILTERS": "Filters",
+      "SHOW_SELECT_ELEMENTS": "Show items by:",
+      "SELECT_FILTER": "Select filter",
+      "EXPORT_XLS": "Export XLS",
+      "REMOVE_ALL_FILTERS": "Clear all filters",
+      "MANAGE_COLUMNS": "Display columns",
+      "SEARCHPLACEHOLDERPROJECTS": "Search...",
+      "SEARCH_PLACEHOLDER_CLUSTER": "Search...",
+      "SEARCH_PLACEHOLDER_IP": "Search...",
+      "SEARCH_PLACEHOLDER_K8S_LOAD_BALANCER": "Cerca per nome IP...",
+      "SEARCH_PLACEHOLDER_KMS": "** Cerca per nome KMS...",
+      "EXPORT_DATA": {
+        "TITLE": "Export items",
+        "EXPORT": "Export",
+        "CLOSE": "Cancel",
+        "BODY_TITLE": "Which items do you want to export?",
+        "BODY_TITLE_ROW": "Rows",
+        "BODY_TITLE_COLUMNS": "Columns",
+        "RADIO_ALL_COLUMNS": "All columns",
+        "RADIO_SHOW_COLUMNS": "Displayed columns only",
+        "RADIO_PROJECT_FILTERED": "Solo i progetti filtrati",
+        "RADIO_PROJECT_SELECTED": "Only selected projects",
+        "RADIO_PROJECT_ALL": "All projects",
+        "RADIO_RESOURCES_FILTERED": "Solo le risorse filtrate",
+        "RADIO_RESOURCES_SELECTED": "Solo le risorse selezionate",
+        "RADIO_RESOURCES_ALL": "Tutte le risorse",
+        "RADIO_CLUSTER_FILTERED": "Solo i cluster filtrati",
+        "RADIO_CLUSTER_SELECTED": "Selected clusters only",
+        "RADIO_CLUSTER_ALL": "All clusters"
+      },
+      "CONFIRM_FILTER": "Apply",
+      "KEYWORD": "Keyword",
+      "RESET_COLUMNS_FILTER": "Restore original view",
+      "ERROR_FROM_TO_NUMBER": "Inserire un valore superiore o uguale a {{number}}"
+    },
+    "BREADCRUMB": {
+      "PROJECT_TITLE": "Projects",
+      "PROJECT_CREATE": "Create a project"
+    }
+  }
+}

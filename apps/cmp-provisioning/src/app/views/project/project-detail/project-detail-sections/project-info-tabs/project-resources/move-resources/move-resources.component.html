@@ -1,0 +1,30 @@
+<div *transloco="let t; read: 'PROVISIONING_FILE'">
+  <form class="move-resource" [formGroup]="formData">
+    @for (widget of template; track widget; let i = $index) {
+      <div>
+        <div
+          (widgetOutput)="verifyDebitMode($event)"
+          aruWidgetHost
+          [sectionIndex]="i"
+          [widgetParams]="widget"></div>
+      </div>
+    }
+  </form>
+
+  <!--aru-alert
+  *ngIf="showAlert"
+  [type]="'warning'"
+  [title]="t('SHARED.ALERT.TITLE')"
+    [description]="
+      t(
+        'PROJECT.DETAIL.TABS.RESOURCES.MODALS.MOVE_RESOURCE.WARNING.PARAGRAPHS',
+        {
+          debitMode: t(
+            this.projectSelectedDetail.debitMode === 0
+              ? 'PROJECT.DEBIT_MODE.WALLET'
+              : 'PROJECT.DEBIT_MODE.FINAL_BALANCE'
+          ).toLowerCase()
+        }
+      )
+    "></aru-alert-->
+</div>

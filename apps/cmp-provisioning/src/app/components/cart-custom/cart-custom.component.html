@@ -1,0 +1,98 @@
+<ng-container *transloco="let t; read: readTransloco">
+  <div class="cart-custom" id="id-cart-custom">
+    <div class="cart-header">
+      <div
+        class="title-style d-flex justify-content-between align-items-center">
+        {{ t('PROVISIONING.CART.SUMMARY_COST') }}
+        <aru-button-custom
+          [class]="'btn btn-sm btn-link font-custom'"
+          [type]="'button'"
+          [label]="t(btnDetailsLabel)"
+          (clickEvent)="openDetails()" />
+      </div>
+    </div>
+    @if (data?.creditOk === false) {
+      <div class="cart-check">
+        <aru-alert
+          [title]="t('PROVISIONING.CART.WALLET_CHECK.TITLE')"
+          [type]="'warning'"
+          [buttons]="[
+            {
+              text: t('PROVISIONING.CART.WALLET_CHECK.BTN'),
+              kind: 'outline',
+              contentEnd: {
+                symbol: 'link-external'
+              },
+              payload: {
+                action: {
+                  key: 'cart'
+                }
+              }
+            }
+          ]"
+          (handleSubmit)="handleSubmitOpenCart()">
+        </aru-alert>
+      </div>
+    }
+    <div class="cart-body d-flex justify-content-end">
+      <aru-cart-summary
+        class="d-flex flex-row flex-grow-1 gap-2"
+        [show]="show"
+        [data]="data"
+        [unpay]="unpay"
+        [onEdit]="onEdit" />
+
+      <div class="d-flex">
+        <aru-button-custom
+          [id]="'btn-create-cancel'"
+          [morningstar]="true"
+          [kind]="'ghost'"
+          [text]="t('PROVISIONING.CART.BTN_CANCEL')"
+          (handleClickSubmitEvent)="emitCancel()" />
+
+        <aru-button-custom
+          [id]="'btn-create-confirm'"
+          [morningstar]="true"
+          [kind]="'solid'"
+          [disabled]="!enable || data?.creditOk === false"
+          [text]="t('PROVISIONING.CART.BTN_CONFIRM')"
+          (handleClickSubmitEvent)="emitConfirm()" />
+      </div>
+    </div>
+    @if (isOpen) {
+      <div>
+        <div class="hr-custom-cart"></div>
+        <div class="px-3 pb-2">
+          <div class="aru-fs-xs fw-bold pb-1 font-custom">
+            {{ t('PROVISIONING.CART.DETAILS') }}
+          </div>
+          <div class="detail-overflow">
+            @if (loaded) {
+              <div class="dataTables_wrapper mt-1">
+                <aru-table-custom
+                  [id]="'table-deployment-cart'"
+                  [rows]="rows"
+                  [columns]="columns"
+                  [columnMode]="'force'"
+                  [scrollbarH]="true"
+                  [scrollbarV]="true"
+                  [footerHeight]="0"
+                  [headerHeight]="60"
+                  [page]="page"
+                  [externalPaging]="false"
+                  [selectionType]="'none'"
+                  [pageLimitOptions]="pageLimitOptions"
+                  [cartTable]="true"
+                  [classCustom]="
+                    'cmp-table-custom cart-table datatable-scroll-custom'
+                  "
+                  [readTransloco]="readTransloco"
+                  [sortType]="'single'" />
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</ng-container>

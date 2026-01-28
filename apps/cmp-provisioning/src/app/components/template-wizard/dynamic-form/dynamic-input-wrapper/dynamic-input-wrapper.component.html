@@ -1,0 +1,68 @@
+<ng-container *transloco="let t">
+  <div [class.d-none]="checkVisibility(inputAttributes)">
+    @if (inputAttributes.visible) {
+      <div class="widget__row">
+        @if (inputAttributes.title) {
+          <h5 class="fw-bolder mb-3">
+            {{ t(inputAttributes.title) }}
+          </h5>
+        }
+        <div class="d-flex align-center">
+          @if (inputAttributes.label) {
+            <label
+              [attr.for]="index + '_' + inputAttributes.input.key"
+              class="form-label"
+              >{{ t(inputAttributes.label) }}
+              @if (inputAttributes.optionLabel) {
+                <span class="optional-label">
+                  {{ t(inputAttributes.optionLabel) }}
+                </span>
+              }
+            </label>
+          }
+          @else {
+            @if (inputAttributes.noLabelSpace) {
+              <div class="form-label">
+                <span>&nbsp;</span>
+              </div>
+            }
+          }
+          @if (inputAttributes.badge; as badge) {
+            <aru-badge-custom
+              class="ps-1 d-flex align-items-center"
+              [bgColor]="'bg-green-gradient text-uppercase'"
+              [text]="t(badge.label)" />
+          }
+        </div>
+        @if (inputAttributes.paragraph) {
+          <p class="pb-1 mb-0">
+            {{ t(inputAttributes.paragraph) }}
+            @if (inputAttributes.info; as info) {
+              <a
+                class="link d-block"
+                target="_blank"
+                [href]="info.url"
+                [attr.id]="'info-link-' + index">
+                {{ t(info.linklabel) }}
+              </a>
+            }
+          </p>
+        }
+        @if (inputAttributes.message; as message) {
+          <aru-alert
+            [description]="t(message.paragraph)"
+            [direction]="message?.direction" />
+        }
+        <div class="dynamic-fields">
+          <ng-container
+            aruFormFieldHost
+            [index]="index"
+            [formGroupRef]="formRef"
+            [attributes]="inputAttributes.input"
+            [context]="context"
+            (fieldOutput)="handleFieldOutput($event)" />
+        </div>
+      </div>
+    }
+  </div>
+</ng-container>

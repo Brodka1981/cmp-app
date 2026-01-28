@@ -1,0 +1,14 @@
+@if (!isTitle) {
+  <aru-text
+    [style.--aru-text-font-weight]="weight"
+    [text]="text"
+    [size]="size"
+    [color]="color" />
+}
+@if (isTitle) {
+  <aru-title
+    [isBold]="true"
+    [text]="text"
+    [titleTag]="titleTag"
+    [color]="color" />
+}

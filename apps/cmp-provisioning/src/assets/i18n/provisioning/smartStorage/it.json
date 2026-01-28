@@ -1,0 +1,629 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "SMARTSTORAGE": {
+        "SPEC": {
+          "TITLE": "Aggiungi Smart Storage"
+        },
+        "LIST": {
+          "EMPTY_TEMPLATE_TABLE": {
+            "ROW_2": "Crea il tuo primo Smart Storage e personalizzalo con i servizi disponibili.",
+            "BTN": "Aggiungi Smart Storage",
+            "ROW_1": "Aggiungi Smart Storage"
+          },
+          "TEMPLATE_TABLE": {
+            "COLUMN": {
+              "NAME": "Nome Smart Storage",
+              "STATUS": "Stato",
+              "PACKAGE": "Pacchetto",
+              "DUE_DATE": "Data scadenza"
+            },
+            "SEARCH_PLACEHOLDER": "Cerca...",
+            "MORE_ACTION": {
+              "MANAGE": "Gestisci Smart Storage"
+            }
+          },
+          "CARDS": {
+            "TITLE": "Ti potrebbero interessare"
+          }
+        },
+        "DETAIL": {
+          "MANAGE_PAYMENT": "Gestisci pagamento",
+          "COSTS": "Costo mensile",
+          "EXPIRATION_DATE": "Scadenza",
+          "INFO_LIST_LABELS": {
+            "STATE": "Stato",
+            "FOLDER": "** Folder",
+            "PACKAGE": "Pacchetto",
+            "REPLY": "Replica",
+            "USERNAME": "Username",
+            "FALSE": "No",
+            "TRUE": "Sì"
+          },
+          "ACTIONS": {
+            "TITLE": "Azioni Smart Storage",
+            "EDIT_NAME": "Modifica nome",
+            "CHANGE_PASSWORD": "Cambia password",
+            "RENEW_NOW": "Rinnova ora",
+            "UPGRADE": "Upgrade",
+            "UPGRADE_RENEW": "Upgrade e rinnovo"
+          },
+          "MODAL": {
+            "RENEW": {
+              "TITLE": "Attiva rinnovo automatico",
+              "PARAGRAPH": "Scegli la frequenza di rinnovo e il metodo di pagamento da utilizzare",
+              "CONFIRM_BTN": "Rinnova",
+              "CANCEL_BTN": "Annulla",
+              "RENEWAL_DURATION_DESCRIPTION": "Frequenza di rinnovo",
+              "PAYMENT_METHOD_DESCRIPTION": "Metodo di pagamento",
+              "SELECT_PLACEHOLDER": "Seleziona",
+              "SUCCESS_MESSAGE": "Rinnovo automatico attivato con successo",
+              "BANNER": {
+                "TITLE": "Stai attivando il rinnovo automatico.",
+                "DESCRIPTION": "Potrai modificare le tue scelte su frequenza e metodo di pagamento in qualsiasi momento attraverso le schede di gestione di ogni singolo servizio."
+              }
+            },
+            "INFO_RENEW": {
+              "TITLE": "Rinnovo automatico",
+              "PARAGRAPH_1": "Il rinnovo automatico dei servizi viene gestito nell'area clienti.",
+              "PARAGRAPH_2": "Accedi alla tua area clienti per attivare o disattivare il rinnovo automatico dei tuoi servizi.",
+              "CANCEL_BTN": "Chiudi"
+            },
+            "DISABLE_RENEW": {
+              "TITLE_DISABLE": "Disattiva rinnovo automatico",
+              "PARAGRAPH_DISABLE_1": "Vuoi disattivare il rinnovo automatico?",
+              "TITLE": "Disattiva rinnovo automatico",
+              "PARAGRAPH_1": "Rinnovo automatico è attivo su questo servizio ed è associato a questo metodo di pagamento: <b> {{value}} </b>",
+              "PARAGRAPH_2": "Con il rinnovo automatico viene addebitato direttamente sul metodo di pagamento selezionato il costo di rinnovo del tuo servizio. Ti ricordiamo inoltre, che i dati della tua carta di credito o del tuo account PayPal <b> non vengono memorizzati </b> da Aruba, ma dal fornitore del servizio di pagamento scelto: <b>Banca Sella</b> (nel caso di pagamento con carta di credito) o <b> PayPal</b>.",
+              "TITLE_BANNER": "Stai disattivando il rinnovo automatico.",
+              "INFO_BANNER": "Il fornitore del servizio di pagamento restituisce ad Aruba dei token contenenti i dati di pagamento in forma criptata, consentendo di gestire le transazioni con carta di credito e PayPal in totale sicurezza, in quanto i token sarebbero inutilizzabili da terze parti. \n Tutte le comunicazioni tra Aruba e i fornitori dei servizi di pagamento avvengono su canale cifrato HTTPS.",
+              "PARAGRAPH_3": "<b>Vuoi disattivare il rinnovo automatico? </b>",
+              "PARAGRAPH_4": "Tieni presente che al prossimo rinnovo, previsto per il {{date}}, il servizio non sarà rinnovato automaticamente.",
+              "CONFIRM_BUTTON": "Disattiva rinnovo",
+              "CANCEL_BUTTON": "Annulla",
+              "SUCCESS_MESSAGE": "Rinnovo automatico disattivato con successo",
+              "PARAGRAPH_DISABLE_2": "Vuoi disattivare il rinnovo automatico? Alla scadenza del {{date}} non verrà effettuato il rinnovo automatico del servizio."
+            },
+            "CHANGE_NAME": {
+              "TITLE_ON_EDIT": "Modifica nome Smart Storage",
+              "PARAGRAPH": "Modifica il nome del tuo Smart Storage",
+              "PATTERN_INFO": "Inserisci un nome che comprenda meno di 50 caratteri alfanumerici. I caratteri speciali ammissibili sono: .,;:?!@#$%^&*\\_~'()-/+",
+              "INPUT": {
+                "TITLE": "Nome Smart Storage",
+                "PLACEHOLDER": "Nome Smart Storage",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "Il campo è obbligatorio.",
+                  "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                  "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                  "MAXLENGTH": "Inserisci un nome composto da al massimo {{maxLength}} caratteri.",
+                  "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente.",
+                  "PATTERN": "È stato inserito un carattere non valido. </br> I caratteri speciali ammissibili sono: .,;:?!@#$%^&*\\_~'()-/+",
+                  "MINLENGTH": "La lunghezza deve essere compresa tra 4 e 50 caratteri alfanumerici. I caratteri speciali ammissibili sono: .,;:?!@#$%^&*\\_~'()-/+"
+                }
+              },
+              "BTN_CONFIRM_ON_EDIT": "Conferma",
+              "BTN_CANCEL": "Annulla",
+              "CANCEL_EDIT": {
+                "TITLE": "Annulla la modifica del nome",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "BTN_CONFIRM": "Annulla modifica"
+              }
+            },
+            "CHANGE_PASSWORD": {
+              "TITLE_ON_EDIT": "Cambia password",
+              "PARAGRAPH": "Imposta di seguito la nuova password",
+              "PARAGRAPH_DOWN": "La password non viene conservata e non sarà recuperabile, conservala in un luogo sicuro",
+              "PATTERN_INFO": "La password deve avere una lunghezza compresa tra 10 e 50 caratteri, almeno una lettera maiuscola e una minuscola, un numero e almeno un carattere speciale tra !#$@()+.-:?[]_|*. Lo spazio non è consentito.",
+              "INPUT": {
+                "PASSWORD": {
+                  "TITLE": "Nuova password",
+                  "PLACEHOLDER": "Nuova password"
+                },
+                "CONFIRM_PASSWORD": {
+                  "TITLE": "Ripeti password",
+                  "PLACEHOLDER": "Ripeti password"
+                },
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "Il campo è obbligatorio.",
+                  "PATTERN": "La password deve avere una lunghezza compresa tra 10 e 50 caratteri, almeno una lettera maiuscola e una minuscola, un numero e almeno un carattere speciale tra !#$@()+.-:?[]_|*. Lo spazio non è consentito.",
+                  "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                  "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                  "MINLENGTH": "Inserisci una password composta da almeno {{minLength}} caratteri."
+                }
+              },
+              "BTN_CONFIRM_ON_EDIT": "Cambia password",
+              "BTN_CANCEL": "Annulla",
+              "CANCEL_EDIT": {
+                "TITLE": "Annulla la modifica della password",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "BTN_CONFIRM": "Annulla modifica"
+              }
+            },
+            "CREATE_FOLDER": {
+              "INPUT": {
+                "ERRORS_MESSAGE": {
+                  "NAME": {
+                    "NOTVALID": "Il nome inserito non è valido",
+                    "EXISTS": "Nome già esistente"
+                  }
+                }
+              }
+            },
+            "ACTIVATE": {
+              "TITLE": "Attiva il tuo Smart Storage",
+              "PARAGRAPH": "Imposta di seguito la nuova password",
+              "PARAGRAPH_DOWN": "La password non viene conservata e non sarà recuperabile, conservala in un luogo sicuro",
+              "PATTERN_INFO": "La password deve avere una lunghezza compresa tra 10 e 50 caratteri, almeno una lettera maiuscola e una minuscola, un numero e almeno un carattere speciale tra !#$@()+.-:?[]_|*. Lo spazio non è consentito.",
+              "INPUT": {
+                "USERNAME": {
+                  "TITLE": "Username"
+                },
+                "PASSWORD": {
+                  "TITLE": "Imposta password",
+                  "PLACEHOLDER": "Nuova password"
+                },
+                "CONFIRM_PASSWORD": {
+                  "TITLE": "Ripeti password",
+                  "PLACEHOLDER": "Ripeti password"
+                },
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "Il campo è obbligatorio.",
+                  "PATTERN": "La password deve avere una lunghezza compresa tra 10 e 50 caratteri, almeno una lettera maiuscola e una minuscola, un numero e almeno un carattere speciale tra !#$@()+.-:?[]_|*. Lo spazio non è consentito.",
+                  "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                  "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                  "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                }
+              },
+              "BTN_CONFIRM_ON_EDIT": "Attiva Smart Storage",
+              "BTN_CANCEL": "Annulla",
+              "CANCEL_EDIT": {
+                "TITLE": "Annulla la modifica della password",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "BTN_CONFIRM": "Annulla modifica"
+              },
+              "TITLE_ON_EDIT": "Attiva il tuo Smart Storage"
+            }
+          },
+          "TOGGLE": {
+            "TRUE": "Rinnovo automatico attivo",
+            "FALSE": "Rinnovo automatico non attivo",
+            "DESCRIPTION": "Alla scadenza il servizio verrà rinnovato automaticamente per il periodo desiderato."
+          },
+          "TABS": {
+            "GENERAL_INFORMATION": {
+              "TAB_TITLE": "Informazioni generali",
+              "SERVER": "Server",
+              "USERNAME": "Username",
+              "SAMBA": "Samba"
+            },
+            "PROTOCOL": {
+              "TAB_TITLE": "Protocolli",
+              "BANNER": "Solo nel caso in cui sia attivo il protocollo WebDAV e si effettuino modifiche su Snapshot e/o SmartFolder è necessario disattivare e poi riattivare il protocollo, al fine di avere piena visibilità delle modifiche e di utilizzarlo correttamente. Per i protocolli Samba e SSH support non è necessaria alcuna azione.",
+              "STATE": {
+                "ACTIVE": "Attivato",
+                "INACTIVE": "Disattivato"
+              },
+              "TOAST_MESSAGE_ACTIVE": "{{name}} attivo",
+              "TOAST_MESSAGE_INACTIVE": "{{name}} disattivo",
+              "SAMBA": "Samba support",
+              "SSH": "SFTP/SSH support",
+              "WEBDAV": "WebDAV support",
+              "EXTERNAL_REACHABILITY": "External reachability",
+              "SNAPSHOT": "Display snapshot directory"
+            },
+            "SMART_FOLDER": {
+              "TAB_TITLE": "Smart Folder",
+              "NO_CONTENT_MESSAGE": "Nessun risultato",
+              "TITLE": "Smart folder",
+              "PARAGRAPH": "Scegli come organizzare il tuo storage, puoi creare cartelle partendo da snapshot diversi.",
+              "PARAGRAPH_1": "È presente un limite massimo di 20 smart folder creabili."
+            },
+            "SNAPSHOT": {
+              "TAB_TITLE": "Snapshot",
+              "MANUAL_SNAPSHOT_TABLE": {
+                "HEADER_BTN": "Crea Snapshot Manuale",
+                "HEADER": "Snapshot creati / manuali (Disponibili {{remainingSnapshots}} su {{totalSnapshots}})",
+                "COLUMN": {
+                  "SMART_FOLDER": "Smart Folder",
+                  "SNAPSHOT": "Snapshot",
+                  "CREATION_DATE": "Data creazione",
+                  "USED": "Utilizzato",
+                  "REFERENCED": "Referenziato"
+                },
+                "MORE_ACTION": {
+                  "APPLY": "Applica",
+                  "DELETE": "Elimina"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "ROW_1": "Nessun Snapshot presente",
+                  "ROW_2": "Qui è possibile trovare l'elenco degli snapshot che vengono creati manualmente",
+                  "CREATE_BTN": "Aggiungi snapshot manuale"
+                },
+                "ACTION_MESSAGES": {
+                  "DELETE": {
+                    "MESSAGE": "L'eliminazione dello snapshot {{name}} è stata presa in carico correttamente.",
+                    "ERROR": "L'eliminazione dello snapshot {{name}} non è stata presa in carico correttamente.",
+                    "GHOST_BUTTON": ""
+                  },
+                  "APPLY": {
+                    "MESSAGE": "Snapshot applicato.",
+                    "ERROR": "L'applicazione dello snapshot {{name}} non è stata presa in carico correttamente.",
+                    "GHOST_BUTTON": ""
+                  }
+                },
+                "SEARCH_PLACEHOLDER": {
+                  "": "Cerca per smart folder..."
+                }
+              },
+              "TEMPLATE_TABLE": {
+                "HEADER": "Snapshot schedulati / automatici.",
+                "COLUMN": {
+                  "ID": "ID",
+                  "SMART_FOLDER": "Smart folder",
+                  "STATUS": "Stato",
+                  "WEEK_DAY": "G. della settimana",
+                  "MONTH_DAY": "G. del mese",
+                  "HOUR": "Ora creazione",
+                  "ITERATION": "N. iterazioni",
+                  "REFACTOR_VALUE": {
+                    "DAYS_NUMBER": {
+                      "0": "Domenica",
+                      "1": "Lunedì",
+                      "2": "Martedì",
+                      "3": "Mercoledì",
+                      "4": "Giovedì",
+                      "5": "Venerdì",
+                      "6": "Sabato"
+                    }
+                  }
+                },
+                "SEARCH_PLACEHOLDER": "Cerca per smart folder...",
+                "MORE_ACTION": {
+                  "ACTIVATE": "Abilita",
+                  "DEACTIVATE": "Disabilita",
+                  "DELETE": "Elimina"
+                }
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "ROW_1": "Nessun snapshot presente",
+                "ROW_2": "Qui è possibile trovare l'elenco degli snapshot che vengono creati automaticamente dopo aver impostato i parametri di creazione"
+              },
+              "BTN_CREATE_SNAPSHOT": "Crea snapshot",
+              "MODAL": {
+                "AUTOMATIC_SNAPSHOT": {
+                  "TITLE": "Schedula snapshot automatico",
+                  "PARAGRAPH": "Nei mesi con meno di {{daysOfMonth}} giorni lo snapshot non verrà eseguito",
+                  "DAYS": {
+                    "MONDAY": "Lunedì",
+                    "TUESDAY": "Martedì",
+                    "WEDNESDAY": "Mercoledì",
+                    "THURSDAY": "Giovedì",
+                    "FRIDAY": "Venerdì",
+                    "SATURDAY": "Sabato",
+                    "SUNDAY": "Domenica"
+                  },
+                  "TIME_UNIT_TYPE": {
+                    "HOURLY": "Oraria",
+                    "DAILY": "Giornaliera",
+                    "WEEKLY": "Settimanale",
+                    "MONTHLY": "Mensile"
+                  },
+                  "SMART_FOLDER": "Scegli smart folder",
+                  "STATUS": "Scegli stato",
+                  "FREQUENCY": "Frequenza",
+                  "DAY_OF_MOUNTH": "Giorno del mese",
+                  "DAY_OF_WEEK": "Giorno della settimana",
+                  "HOUR": "Orario di creazione",
+                  "ITERATION": "N. iterazioni",
+                  "STATUS_TRUE": "Abilitato",
+                  "STATUS_FALSE": "Disabilitato",
+                  "ACTIVATE": {
+                    "TITLE": "Abilita snapshot",
+                    "PARAGRAPH": "Prosegui per abilitare lo snapshot",
+                    "BUTTONS": {
+                      "CONFIRM": "Abilita snapshot",
+                      "CANCEL": "Annulla"
+                    },
+                    "MESSAGE": "Snapshot abilitato"
+                  },
+                  "DEACTIVATE": {
+                    "TITLE": "Disattiva snapshot",
+                    "PARAGRAPH": "Prosegui per disattivare lo snapshot",
+                    "BUTTONS": {
+                      "CONFIRM": "Disattiva snapshot",
+                      "CANCEL": "Annulla"
+                    },
+                    "MESSAGE": "Snapshot disattivato"
+                  },
+                  "DELETE": {
+                    "TITLE": "Elimina snapshot",
+                    "PARAGRAPH": "Stai per eliminare lo snapshot, questa operazione non è reversibile.",
+                    "PARAGRAPH1": "Solo nel caso in cui sia attivo il protocollo WebDAV e si creino nuovi snapshot e/o smart folder è necessario disattivare e poi riattivare il protocollo, al fine di avere piena visibilità delle modifiche e di utilizzarlo correttamente. Per i protocolli Samba e SSH support non è necessaria alcuna azione.",
+                    "BUTTONS": {
+                      "DELETE": "Elimina snapshot",
+                      "CANCEL": "Annulla"
+                    },
+                    "MESSAGE": "Snapshot eliminato"
+                  },
+                  "CANCEL_BTN": "Annulla",
+                  "CONFIRM_BTN": "Schedula snapshot",
+                  "SUCCESS_MESSAGE": "Snapshot automatico creato con successo",
+                  "ITERATION_INFO": "Il numero d'iterazione realizzabili è pari a quello degli snapshot disponibili",
+                  "HOUR_PLACEHOLDER": "hh",
+                  "MINUTE_PLACEHOLDER": "mm"
+                },
+                "MANUAL_SNAPSHOT": {
+                  "CREATE": {
+                    "TITLE": "Crea snapshot manuale",
+                    "PARAGRAPH": "**Crea un nuovo snapshot. Disponibilità {{remainingSnapshots}} su {{totalSnapshots}}",
+                    "HEADER_SELECT": "Scegli smart folder",
+                    "PLACEHOLDER_SELECT": "Nome smart folder",
+                    "CONFIRM_BTN": "Crea snapshot",
+                    "CANCEL_BTN": "Annulla",
+                    "SUCCESS_MESSAGE": "Snapshot creato con successo"
+                  },
+                  "APPLY": {
+                    "TITLE": "Applica snapshot",
+                    "PARAGRAPH": "Procedi per applicare lo snapshot, tutti i dati successivi alla data di creazione dello snapshot per la smart folder saranno eliminati definitivamente.",
+                    "CONFIRM_BTN": "Applica snapshot",
+                    "CANCEL_BTN": "Annulla",
+                    "SUCCESS_MESSAGE": "Snapshot applicato"
+                  },
+                  "DELETE": {
+                    "TITLE": "Elimina snapshot",
+                    "PARAGRAPH": "Stai per eliminare lo snapshot, questa operazione non è reversibile.",
+                    "CONFIRM_BTN": "Elimina snapshot",
+                    "CANCEL_BTN": "Annulla",
+                    "SUCCESS_MESSAGE": "Snapshot eliminato",
+                    "PARAGRAPH1": "Solo nel caso in cui sia attivo il protocollo WebDAV e si creino nuovi snapshot e/o smart folder è necessario disattivare e poi riattivare il protocollo, al fine di avere piena visibilità delle modifiche e di utilizzarlo correttamente. Per i protocolli Samba e SSH support non è necessaria alcuna azione."
+                  }
+                },
+                "SNAPSHOT_LIMIT_REACHED": {
+                  "TITLE": "Limite snapshot superato",
+                  "PARAGRAPH": "Per aumentare il numero di snapshot disponibili è necessario fare un upgrade.",
+                  "BTN_CONFIRM": "Procedi con l'upgrade",
+                  "BTN_CANCEL": "Annulla"
+                }
+              }
+            },
+            "STATISTICS": {
+              "TAB_TITLE": "Statistiche",
+              "BANNER": {
+                "TITLE": "Come calcoliamo lo spazio utilizzato?",
+                "MESSAGE": "Lo spazio attualmente utilizzato, oltre alla somma di quello delle smart folder e degli snapshot, include una porzione di spazio extra occupato da elementi essenziali per il funzionamento di smart storage (come metadati del filesystem, file di sistema, etc.)",
+                "BTN_1": "Come leggere le statistiche?",
+                "BTN_2": "Come liberare lo spazio dalle smart folder"
+              },
+              "USED": "UTILIZZATO",
+              "SPACE_AVAILABLE_CHART": {
+                "TITLE": "Spazio utilizzato",
+                "SPACE_AVAILABLE": "Spazio disponibile",
+                "SPACE_USED": "Spazio utilizzato",
+                "LINK": "Come calcoliamo lo spazio utilizzato?"
+              },
+              "SMART_FOLDER_CHART": {
+                "TITLE": "Smart folder",
+                "SPACE_AVAILABLE": "Spazio disponibile",
+                "SPACE_USED": "Spazio utilizzato",
+                "BUTTONS": {
+                  "SHOW_TABLE": "Vedi tabella",
+                  "HIDE_TABLE": "Nascondi tabella"
+                },
+                "TABLE": {
+                  "TITLE": "Smart folder",
+                  "COLUMN": {
+                    "NAME": "Nome",
+                    "SIZE": "Dimensione"
+                  }
+                }
+              },
+              "SNAPSHOT_CHART": {
+                "TITLE": "Snapshot",
+                "PARAGRAPH": "Gli snapshot delle smart folder ottimizzano lo spazio disco conservando solo le modifiche effettuate e condividendo i dati invariati con la smart folder principale. Lo \"<b>spazio referenziato</b>\" indica la dimensione totale della smart folder al momento della creazione dello snapshot e rimane invariato nel tempo, mentre lo spazio utilizzato misura le modifiche successive. Approfondisci il funzionamento completo degli snapshot. ",
+                "SHOW_MORE": "Mostra più",
+                "SHOW_LESS": "Mostra meno",
+                "PARAGRAPH_EXPANDED": "<b>Gestione degli snapshot nelle smart folder</b><br><br>La tecnologia utilizzata per gli snapshot consente di ottimizzare lo spazio disco condividendo i dati invariati tra smart folder e snapshot e conservando solo le modifiche effettuate. Di seguito, una spiegazione dettagliata del funzionamento.<br><br><b>Come funziona il salvataggio degli snapshot</b><br><ol type=\"1\"><li><b>Ottimizzazione dello spazio</b><ul type=\"disc\"><li>Gli snapshot condividono con la smart folder principale i dati invariati, riducendo il consumo di spazio.</li><li>Lo spazio disco è usato solo per conservare le modifiche successive, sia nella smart folder che negli snapshot.</li></ul></li><li><b>Gestione dello spazio disco</b><ul type=\"disc\"><li><b>Smart folder:</b> utilizza spazio per nuovi dati o modifiche ai dati esistenti.</li><li><b>Snapshot:</b> registra le informazioni necessarie per ricostruire i dati della smart folder al momento della creazione dello snapshot.</li></ul></li></ol><b>Metriche principali degli snapshot</b><br><br>Ogni snapshot è rappresentato da due metriche fondamentali:<br><br><ul><li><b>Spazio utilizzato:</b><br>Indica il volume di modifiche salvate rispetto al momento della creazione dello snapshot.<br>Raccoglie quindi tutte le eventuali differenze fra lo stato originale dello snapshot e il momento attuale.<br><br><br></li><li><b>Spazio referenziato:</b><br>Rappresenta la dimensione complessiva della smart folder al momento della creazione dello snapshot.<br>Questo valore rimane invariato, anche in caso di modifiche successive alla smart folder.</li></ul><b>Esempio pratico</b><br><ul><li><b>Situazione iniziale (T0):</b><br>Una smart folder contiene 756 GB di dati.<br>Si crea uno snapshot con:<ul type=\"disc\"><li>Spazio utilizzato: 0 GB (nessuna modifica).</li><li>Spazio referenziato: 756 GB (dimensione totale della smart folder).</li></ul></li><li><b>Modifiche successive:</b><br>Se vengono cancellati o modificati dei dati:<ul type=\"disc\"><li>Lo spazio utilizzato cambia per riflettere le modifiche.</li><li>Lo spazio referenziato resta invariato a 756 GB, rappresentando lo stato della smart folder al momento dello snapshot.</li></ul></li></ul>",
+                "SPACE_AVAILABLE": "Spazio disponibile",
+                "SPACE_USED": "Spazio utilizzato",
+                "BUTTONS": {
+                  "SHOW_TABLE": "Vedi tabella",
+                  "HIDE_TABLE": "Nascondi tabella"
+                },
+                "TABLE": {
+                  "TITLE": "Spazio smart folder e snapshot",
+                  "COLUMN": {
+                    "SMARTFOLDER_NAME": "Smart folder",
+                    "SMART_FOLDER_SPACE": "Spazio smart folder",
+                    "SNAPSHOT_TOTAL_SPACE": "Spazio totale snapshot relativo alla smart folder"
+                  }
+                }
+              }
+            },
+            "ACTIVITY_LOG": {
+              "TAB_TITLE": "Registro attività"
+            },
+            "MAINTENAINCE_BANNER_MESSAGE": "A causa di un intervento di manutenzione possono verificarsi disservizi su Smart Storage. Riprova più tardi.",
+            "UNAVAILABLE_BANNER_MESSAGE": "L'operazione non è andata a buon fine. Si è verificato un errore durante l'esecuzione dell'operazione. Riprova più tardi."
+          },
+          "INFO_TEXT_SNAPSHOT": {
+            "PARAGRAPH": "Esempio: ad un dato istante T0 è presente una smart folder che contiene 756 GB di dati scritti. In questo momento viene creato uno snapshot he avrà quindi come spazio utilizzato zero (non essendoci ancora modifiche) e referenziato 756 GB. Nel momento in cui vengano effettuate modifiche alla smart folder (ad esempio cancellando dati e modificandone altri) si vedrà che cambia lo spazio utilizzato sia dalla smart folder che dallo snapshot mentre il referenziato rimarrà sempre 756 GB.",
+            "SHOW_MORE": "Maggiori informazioni",
+            "BTN_CLOSE": "Chiudi",
+            "PARAGRAPH_EXPANDED": "<p><strong>Spazio occupato dagli snapshot</strong><br />Gli snapshot delle smart folder ottimizzano lo spazio disco conservando solo le modifiche effettuate e condividendo i dati invariati con la smart folder principale. Lo \"spazio referenziato\" indica la dimensione totale della smart folder al momento della creazione dello snapshot e rimane invariato nel tempo, mentre lo spazio utilizzato misura le modifiche successive. Approfondisci il funzionamento completo degli snapshot.<br /><br /><strong>Gestione degli snapshot nelle smart folder</strong></p>\n<p>La tecnologia utilizzata per gli snapshot consente di ottimizzare lo spazio disco condividendo i dati invariati tra smart folder e snapshot e conservando solo le modifiche effettuate. Di seguito, una spiegazione dettagliata del funzionamento.</p>\n<p><strong>Come funziona il salvataggio degli snapshot</strong></p>\n<ol>\n<li><strong>Ottimizzazione dello spazio</strong><br />Gli snapshot condividono con la smart folder principale i dati invariati, riducendo il consumo di spazio.<br />Lo spazio disco &egrave; usato solo per conservare le modifiche successive, sia nella smart folder che negli snapshot.</li>\n<li><strong>Gestione dello spazio disco</strong><br /><strong>smart folder</strong>: utilizza spazio per nuovi dati o modifiche ai dati esistenti.<br /><strong>Snapshot</strong>: registra le informazioni necessarie per ricostruire i dati della smart folder al momento della creazione dello snapshot.</li>\n</ol>\n<p><br /><strong>Metriche principali degli snapshot</strong></p>\n<p>Ogni snapshot &egrave; rappresentato da due metriche fondamentali:</p>\n<ul>\n<li><strong>Spazio utilizzato</strong>:&nbsp;Indica il volume di modifiche salvate rispetto al momento della creazione dello snapshot.<br />Raccoglie quindi tutte le eventuali differenze fra lo stato originale dello snapshot e il momento attuale.</li>\n<li><strong>Spazio referenziato</strong>:&nbsp;Rappresenta la dimensione complessiva della smart folder al momento della creazione dello snapshot.<br />Questo valore rimane invariato, anche in caso di modifiche successive alla smart folder.</li>\n</ul>\n<p><strong>Esempio pratico</strong></p>\n<ul>\n<li><strong>Situazione iniziale (T0)</strong>:<br />Una smart folder contiene 756 GB di dati.<br />Si crea uno snapshot con:<br />\n<ul>\n<li>Spazio utilizzato: 0 GB (nessuna modifica).</li>\n<li>Spazio referenziato: 756 GB (dimensione totale della smart folder).</li>\n</ul>\n</li>\n<li><strong>Modifiche successive</strong>:<br />Se vengono cancellati o modificati dei dati:<br />\n<ul>\n<li>Lo spazio utilizzato cambia per riflettere le modifiche.</li>\n<li>Lo spazio referenziato resta invariato a 756 GB, rappresentando lo stato della smart folder al momento dello snapshot.\"</li>\n</ul>\n</li>\n</ul>\n</ul>"
+          },
+          "GUIDE_BANNER": {
+            "TITLE": "Leggi la guida",
+            "BTN": "Scarica la guida",
+            "HREF": "https://guide.aruba.it/server-dedicati/smart-storage"
+          },
+          "ACTIVE_BANNER": {
+            "TITLE": "Attiva il tuo Smart Storage",
+            "DESCRIPTION": "Clicca sul pulsante per proseguire con l'attivazione",
+            "BTN": "Attiva Smart Storage"
+          }
+        },
+        "VALIDATION_ERROR_MESSAGES": {
+          "PAYMENT_METHOD": {
+            "REQUIRED": "Il metodo di pagamento è obbligatorio."
+          },
+          "MONTHS": {
+            "REQUIRED": "Il numero di mesi è obbligatorio.",
+            "PATTERN": "[[ MismatchCharacterResolver(Il carattere {{character}} non è ammesso,  i caratteri {{characters}} non sono ammessi. </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]"
+          },
+          "SERVICETYPE": {
+            "REQUIRED": "Il service type è obbligatorio"
+          }
+        },
+        "ASYNC_BE_ERROR_MESSAGES": {
+          "FRAUD_RISK": "Fraud risk",
+          "SDD_NOT_ALLOWED": "SDD not allowed"
+        },
+        "LEGACY": {
+          "INPUT": {
+            "ERRORS_MESSAGE": {
+              "ERR_CLOUDDCS_SMARTSTORAGE_DELETESNAPSHOT_FAILED": "Solo nel caso in cui sia attivo il protocollo WebDAV, prima di effettuare modifiche è necessario disattivare il protocollo.\nLe modifiche saranno visibili in seguito alla riattivazione del protocollo.",
+              "ERR_CLOUDDCS_SMARTSTORAGE_SETPASSWORD_INVALID": "Smart Storage invalid password",
+              "ERR_CLOUDDCS_SETCUSTOMNAME_INVALID_LENGTH": "La lunghezza deve essere compresa tra 4 e 50 caratteri alfanumerici. I caratteri speciali ammissibili sono: .,;:?!@#$%^&*\\_~'()-/+",
+              "ERR_CLOUDDCS_INVALID_AUTORENEW_INPUT_DATA": "Si è verificato un errore",
+              "MAXIMUM_FOLDERS_REACHED": "Sono state già create 20 smart folder",
+              "VLD_PAYMENT_PUTAUTOMATICRENEWAL_EXPIRE_DATE_OUT_OF_RANGE": "Si è verificato un errore, servizio prossimo alla scadenza",
+              "ERR_PAYMENT_PUTAUTOMATICRENEWAL_FAILED": "Si è verificato un errore",
+              "ERR_MYDC_BOXSTORAGE_ENABLESERVICE_INPROGRESS": "Non è stato possibile eseguire l'operazione. Si consiglia di aspettare alcuni secondi fra attivazione e disattivazione dei protocolli.",
+              "ERR_CLOUDDCS_SMARTSTORAGE_DELETESNAPSHOTTASK_FAILED": "Solo nel caso in cui sia attivo il protocollo WebDAV, prima di effettuare modifiche è necessario disattivare il protocollo.\nLe modifiche saranno visibili in seguito alla riattivazione del protocollo.",
+              "ERR_CLOUDDCS_SMARTSTORAGE_CREATESNAPSHOT_OUTOFSPACE": "Spazio insufficiente <br> Per creare nuovi elementi è necessario acquistare la taglia Smart Storage superiore.",
+              "ERR_CLOUDDCS_SMARTSTORAGE_CREATESMARTFOLDER_OUTOFSPACE": "Spazio insufficiente <br> Per creare nuovi elementi è necessario acquistare la taglia Smart Storage superiore.",
+              "ERR_CLOUDDCS_SMARTSTORAGE_DELETESMARTFOLDER_BUSY": "La cartella è bloccata dalla presenza di uno snapshot.",
+              "ERR_CLOUDDCS_SMARTSTORAGE_ENABLESERVICE_INPROGRESS": "**Non è stato possibile eseguire l'operazione. Si consiglia di aspettare alcuni secondi fra attivazione e disattivazione dei protocolli."
+            },
+            "ERR_CLOUDDCS_SMARTSTORAGE_CREATESMARTFOLDER_OUTOFSPACE": "Si è verificato un errore durante l'esecuzione dell'operazione. Puoi riprovare in un secondo momento"
+          }
+        },
+        "ACTION_MESSAGES": {
+          "PENDING": {
+            "MESSAGE": "La modifica dello Smart Storage {{name}} è stata presa in carico correttamente.",
+            "ERROR": "La modifica dello Smart Storage {{name}} non è stata presa in carico correttamente.",
+            "GHOST_BUTTON": ""
+          },
+          "EDIT": {
+            "MESSAGE": "La modifica dello Smart Storage {{name}} è avvenuta correttamente.",
+            "ERROR": "La modifica dello Smart Storage {{name}} è fallita."
+          },
+          "DELETE": {
+            "MESSAGE": "L'eliminazione dello Smart Storage {{name}} è stata presa in carico correttamente.",
+            "ERROR": "L'eliminazione dello Smart Storage {{name}} non è stata presa in carico correttamente."
+          }
+        },
+        "FOLDER": {
+          "LIST": {
+            "TEMPLATE_TABLE": {
+              "COLUMN": {
+                "NAME": "Nome",
+                "POSITION": "Posizione",
+                "USED": "Utilizzato"
+              },
+              "MORE_ACTION": {
+                "DELETE": "Elimina"
+              }
+            },
+            "EMPTY_TEMPLATE_TABLE": {
+              "ROW_1": "Nessuna smart folder presente"
+            }
+          },
+          "MODAL": {
+            "CREATE_SMART_FOLDER": {
+              "TITLE": "Crea smart folder",
+              "PARAGRAPH": "Inserisci il nome e prosegui per creare la tua smart folder.",
+              "PATTERN_INFO": "Puoi inserire un massimo di 100 caratteri alfanumerici in minuscolo e in maiuscolo. È consentito l’uso dello spazio (non all’inizio o alla fine) e dei simboli «–» « _» «.» La smart folder non può avere lo stesso nome di un'altra già creata.",
+              "INFO_BANNER": "Solo nel caso in cui sia attivo il protocollo WebDAV e si creino nuovi snapshot e/o smart folder è necessario disattivare e poi riattivare il protocollo, al fine di avere piena visibilità delle modifiche e di utilizzarlo correttamente. Per i protocolli Samba e SSH support non è necessaria alcuna azione.",
+              "INPUT": {
+                "TITLE": "Nome smart folder",
+                "PLACEHOLDER": "Nome smart folder",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "Il campo è obbligatorio.",
+                  "PATTERN": "Puoi inserire un massimo di 100 caratteri alfanumerici in minuscolo e in maiuscolo. È consentito l’uso dello spazio (non all’inizio o alla fine) e dei simboli «–» « _» «.» La smart folder non può avere lo stesso nome di un'altra già creata.",
+                  "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                  "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                  "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                  "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, ti chiediamo di utilizzarne uno differente."
+                }
+              },
+              "BTN_CONFIRM": "Crea smart folder",
+              "BTN_CANCEL": "Annulla"
+            },
+            "DELETE": {
+              "TITLE": "Elimina smart folder",
+              "PARAGRAPH": "La smart folder e tutte le risorse collegate (ad es. gli snapshot) saranno eliminate definitivamente.",
+              "DISCLAIMER": "Questa operazione non è reversibile.",
+              "MESSAGE": "Solo nel caso in cui sia attivo il protocollo WebDAV e si creino nuovi snapshot e/o smart folder è necessario disattivare e poi riattivare il protocollo, al fine di avere piena visibilità delle modifiche e di utilizzarlo correttamente. Per i protocolli Samba e SSH support non è necessaria alcuna azione.",
+              "BUTTON_DELETE": "Elimina smart folder"
+            }
+          },
+          "ACTION_MESSAGES": {
+            "CREATE": {
+              "MESSAGE": "Smart folder creata con successo",
+              "ERROR": "La creazione della smart folder {{name}} è fallita."
+            },
+            "DELETE": {
+              "MESSAGE": "L'eliminazione della smart folder {{name}} è stata presa in carico correttamente."
+            }
+          },
+          "BTN_CREATE_SMART_FOLDER": "Crea smart folder"
+        }
+      },
+      "SMARTSTORAGE_FAMILIES": {
+        "HEADER": {
+          "TITLE": "Smart Storage"
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+          "ROW_1": "Nessun elemento presente"
+        },
+        "TABLE": {
+          "SEARCH_PLACEHOLDER": "Cerca modello...",
+          "COLUMN": {
+            "MODEL": "Modello",
+            "SIZE": "Taglia",
+            "N_SNAPSHOT": "N. snapshot",
+            "REPLICA": "Replica",
+            "PRICE": "Prezzo /mese"
+          },
+          "REFACTOR_VALUE": {
+            "REPLICA": {
+              "TRUE": "Sì",
+              "FALSE": "No"
+            },
+            "PRICE_VALUE": "{{price}} €",
+            "PRICE_VALUE_FROM": "da {{price}} €",
+            "SETUP_PRICE_VALUE": "Setup: {{setupFeePrice}} €"
+          },
+          "INFO_PRICE_TOOLTIP": "Setup gratuito se ordini per almeno 6 mesi.",
+          "MORE_ACTION": {
+            "CONFIGURE": "Configura"
+          }
+        }
+      }
+    }
+  },
+  "SHELL_FILE": {
+    "COMPONENTS": {
+      "VALIDATIONS": {
+        "PASSWORDMISMATCH": "Le password non coincidono"
+      }
+    }
+  },
+  "DASHBOARD_FILE": {
+    "SERVICES": {
+      "CARD": {
+        "TABS": {
+          "ELEMENTS": {
+            "TITLE": {
+              "SMARTSTORAGE": "Smart Storage"
+            }
+          }
+        }
+      }
+    }
+  },
+  "PROVISIONING_FILE -> PROVISIONING -> SMARTSTORAGE -> FOLDER -> ACTION_MESSAGES -> DELETE -> ERROR": "L'eliminazione della smart folder {{name}} non è stata presa in carico correttamente."
+}
+
+

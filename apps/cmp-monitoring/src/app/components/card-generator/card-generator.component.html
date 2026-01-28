@@ -1,0 +1,85 @@
+<!-- cluster template -->
+<ng-container
+  *transloco="let t; read: 'MONITORING_FILE'"
+  class="monitoring-container">
+  <div class="d-flex flex-wrap mb-3 padding-card gap-3">
+    @if (selectedGroup !== 'N') {
+      <ng-container>
+        @for (
+          chartDataWrapper of filteredChartsDataWrapper;
+          track $index;
+          let i = $index
+        ) {
+          <cmp-chart-card-extended
+            [timeFrameOrPeriod]="timeFrameOrPeriod"
+            [timeFrameOrPeriodFormatter]="timeFrameOrPeriodFormatter"
+            [sizeRadioOptions]="sizeRadioOptionsSDefault"
+            [sliderInterval]="sliderInterval"
+            [chartDataWrapper]="chartDataWrapper"
+            [index]="i"
+            [queryParams]="queryParams"
+            (exportData)="emitQueryParams($event)"
+            [headerTemplate]="header"
+            [cardConfig]="chartCard">
+            <ng-template #header>
+              <div class="overlay__header__chips">
+                @for (chip of chips; track $index) {
+                  <aru-chip
+                    [removable]="false"
+                    [disabled]="true"
+                    [text]="chip.text">
+                  </aru-chip>
+                }
+              </div>
+            </ng-template>
+          </cmp-chart-card-extended>
+        }
+      </ng-container>
+    }
+    @if (selectedGroup === 'N') {
+      <ng-container>
+        @for (
+          chartDataByGroupN of chartDatasByGroupN;
+          track $index;
+          let i = $index
+        ) {
+          <aru-accordion [isOpen]="true" [isCardCollapse]="true" class="w-100">
+            <div slot="summary">{{ chartDataByGroupN.nodepoolName }}</div>
+            <div slot="details">
+              <div class="d-flex flex-wrap mb-3 gap-3">
+                @for (
+                  chartDataWrapper of chartDataByGroupN?.data;
+                  track $index;
+                  let i = $index
+                ) {
+                  <cmp-chart-card-extended
+                    [timeFrameOrPeriod]="timeFrameOrPeriod"
+                    [timeFrameOrPeriodFormatter]="timeFrameOrPeriodFormatter"
+                    [sizeRadioOptions]="sizeRadioOptionsSDefault"
+                    [chartDataWrapper]="chartDataWrapper"
+                    [index]="i"
+                    [queryParams]="queryParams"
+                    (exportData)="emitQueryParams($event)"
+                    [headerTemplate]="header"
+                    [cardConfig]="chartCard">
+                    <ng-template #header>
+                      <div class="overlay__header__chips">
+                        @for (chip of chips; track $index) {
+                          <aru-chip
+                            [removable]="false"
+                            [disabled]="true"
+                            [text]="chip.text">
+                          </aru-chip>
+                        }
+                      </div>
+                    </ng-template>
+                  </cmp-chart-card-extended>
+                }
+              </div>
+            </div>
+          </aru-accordion>
+        }
+      </ng-container>
+    }
+  </div>
+</ng-container>

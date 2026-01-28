@@ -1,0 +1,4 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+.textSpace {
+  margin: var(--tkn-layout-spacing-md);
+}

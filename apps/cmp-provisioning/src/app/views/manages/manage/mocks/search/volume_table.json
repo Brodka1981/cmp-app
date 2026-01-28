@@ -1,0 +1,1012 @@
+{
+  "_id": {
+    "$oid": "655229fa2b02e08e529ad390"
+  },
+  "entity": "volume",
+  "api": {
+    "verb": "get",
+    "service": "deployment",
+    "endpoint": "/web/blockStorages/search",
+    "parameters": {
+      "page": 0,
+      "externalPaging": true,
+      "limit": 8,
+      "filters": [],
+      "orders": [],
+      "search": "",
+      "dataLimits": [
+        {
+          "name": "8",
+          "Value": 8
+        },
+        {
+          "name": "15",
+          "Value": 15
+        },
+        {
+          "name": "25",
+          "Value": 25
+        },
+        {
+          "name": "50",
+          "Value": 50
+        }
+      ]
+    }
+  },
+  "filters": {
+    "data": [
+      {
+        "key": "tag",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.TAG",
+        "path": "tag",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "in",
+        "filter_options": {
+          "items": {
+            "verb": "get",
+            "service": "deployment",
+            "endpoint": "/web/blockStorages/select?field=tag",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": true,
+          "clearable": true,
+          "multiple": true,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "project",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.PROJECT",
+        "path": "project",
+        "type": "objectId_single_value",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "endpoint": "/web/blockStorages/select?field=project",
+            "verb": "get",
+            "service": "deployment",
+            "data": [
+              {
+                "disabled": false,
+                "key": null,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "name": null,
+                "nameTranslate": false,
+                "type": null
+              }
+            ]
+          },
+          "clearable": false,
+          "multiple": false,
+          "searchable": false,
+          "valueSelected": null,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "singleDatePicker": null,
+          "state": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "creationDate",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.DATE",
+        "path": "creationDate",
+        "type": "datetime",
+        "nameTranslate": true,
+        "filter_type": "calendar",
+        "filter_function": "between",
+        "filter_options": {
+          "items": {
+            "endPoint": null,
+            "data": [
+              {
+                "key": "1",
+                "name": "calendar",
+                "nameTranslate": false,
+                "disabled": true,
+                "manageType": null,
+                "type": "calendar"
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.CALENDAR_PLACEHOLDER",
+          "state": "default",
+          "singleDatePicker": null,
+          "isDisabled": false
+        },
+        "readFE": true
+      },
+      {
+        "key": "state",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.STATUS",
+        "path": "status",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "endpoint": "/web/blockStorages/select?field=status",
+            "verb": "get",
+            "service": "deployment",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+      },
+      {
+        "key": "type",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.VOLUME_TYPOLOGY",
+        "path": "type",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "endpoint": "/web/blockStorages/select?field=type",
+            "verb": "get",
+            "service": "deployment",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "linkedResourceType",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.TYPOLOGY_RESOURCE",
+        "path": "linkedResourceType",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "endpoint": "/web/blockStorages/select?field=linkedResourceType",
+            "verb": "get",
+            "service": "deployment",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+      },
+      {
+        "key": "size",
+        "path": "size",
+        "type": "number_single_value",
+        "nameTranslate": true,
+        "filter_type": "fromToNumber",
+        "filter_function": "between",
+        "readFE": true,
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.DIMENSION",
+        "filter_options": {
+          "clearable": false,
+          "isDisabled": null,
+          "items": {
+            "endPoint": null,
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "manageType": {
+                  "operation": 1,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "searchable": false,
+          "singleDatePicker": null,
+          "state": null,
+          "valueSelected": null
+        }
+      },
+      {
+        "key": "bootable",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.BOOTABLE",
+        "path": "bootable",
+        "type": "boolean_single_value",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_options": {
+          "items": {
+            "data": [
+              {
+                "key": true,
+                "name": "TRUE",
+                "disabled": false,
+                "default": false
+              },
+              {
+                "key": false,
+                "name": "FALSE",
+                "disabled": false,
+                "default": false
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true,
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE.BOOTABLE",
+        "filter_function": "eq"
+      },
+      {
+        "key": "image",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.IMAGE",
+        "path": "image",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "endpoint": "/web/blockStorages/select?field=image",
+            "verb": "get",
+            "service": "deployment",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "location",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.POSITION",
+        "path": "location",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "endpoint": "/web/blockStorages/select?field=location",
+            "verb": "get",
+            "service": "deployment",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      },
+      {
+        "key": "dataCenter",
+        "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.ZONE",
+        "path": "dataCenter",
+        "type": "string_array",
+        "nameTranslate": true,
+        "filter_type": "select",
+        "filter_function": "eq",
+        "filter_options": {
+          "items": {
+            "endpoint": "/web/blockStorages/select?field=dataCenter",
+            "verb": "get",
+            "service": "deployment",
+            "data": [
+              {
+                "key": null,
+                "name": null,
+                "nameTranslate": false,
+                "disabled": false,
+                "manageType": {
+                  "operation": 0,
+                  "value": null,
+                  "values": [],
+                  "rangeValues": null
+                },
+                "type": null
+              }
+            ]
+          },
+          "valueSelected": null,
+          "searchable": false,
+          "clearable": false,
+          "multiple": false,
+          "placeholder": "FILTER_TABLE.SELECT_FILTER",
+          "state": null,
+          "singleDatePicker": null,
+          "isDisabled": null
+        },
+        "readFE": true
+      }
+    ],
+    "search": {
+      "keys": ["name"],
+      "name": "FILTER_TABLE.SEARCH_PLACEHOLDER_VOLUME"
+    },
+    "selectionType": "none",
+    "manageColumns": true
+  },
+  "multipleActions": [
+    {
+      "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.MULTIPLE_ACTION.XLS",
+      "key": "export",
+      "endPoint": "/typology/blockStorages/export-deployments",
+      "verb": "get",
+      "service": "deployment",
+      "tame": null,
+      "disabled": false,
+      "opaPropertyName": null
+    }
+  ],
+  "excelOptions": {
+    "rows": [
+      {
+        "id": 1,
+        "name": "FILTER_TABLE.EXPORT_DATA.VOLUMES_FILTERED",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 2,
+        "name": "FILTER_TABLE.EXPORT_DATA.VOLUMES_SELECTED",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 3,
+        "name": "FILTER_TABLE.EXPORT_DATA.VOLUMES_ALL",
+        "nameTranslate": true,
+        "checked": true
+      }
+    ],
+    "colums": [
+      {
+        "id": 4,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_SHOW_COLUMNS",
+        "nameTranslate": true,
+        "checked": false
+      },
+      {
+        "id": 5,
+        "name": "FILTER_TABLE.EXPORT_DATA.RADIO_ALL_COLUMNS",
+        "nameTranslate": true,
+        "checked": true
+      }
+    ]
+  },
+  "columns": [
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.ID",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenRight": false,
+      "frozenLeft": false,
+      "key": "id",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.DEPLOYMENT_NAME",
+      "flexGrow": 2,
+      "width": 100,
+      "frozenLeft": true,
+      "frozenRight": false,
+      "key": "name",
+      "refactorValue": null,
+      "sort": true,
+      "type": "link",
+      "show": {
+        "value": true,
+        "disabled": true
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": "{id}",
+      "verb": "get",
+      "service": "deployment",
+      "optionsType": {
+        "opaKey": "detail",
+        "deploymentParentId": true
+      },
+      "sortFieldKey": "name"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.TAG",
+      "key": "tag",
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "refactorValue": null,
+      "sort": true,
+      "type": "arrayToString",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "sortFieldKey": "tag"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.PROJECT",
+      "key": "projectName",
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": false,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "sortFieldKey": "project"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.DATE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "creationDate",
+      "refactorValue": null,
+      "sort": true,
+      "type": "date",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "sortFieldKey": "creationDate"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.STATUS",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "state",
+      "refactorValue": null,
+      "sort": true,
+      "type": "state",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "optionsType": {
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE",
+        "tooltip": {
+          "text": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.COLUMN.TOOLTIP.STATUS",
+          "condition": {
+            "key": "disableReasonsStatus",
+            "differentValue": []
+          },
+          "concatKeys": ["state", "disableReasonsStatus.0"]
+        },
+        "state": {
+          "skin": "badge",
+          "text": "state"
+        }
+      },
+      "sortFieldKey": "state"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.VOLUME_TYPOLOGY",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "type",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "sortFieldKey": "type"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.TYPOLOGY_RESOURCE",
+      "flexGrow": 2,
+      "width": 250,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "linkedResourceType",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "optionsType": {
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE"
+      },
+      "sortFieldKey": "linkedResourceType"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.NAME_RESOURCE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "linkedResourceName",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "sortFieldKey": "linkedResourceName"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.DIMENSION",
+      "flexGrow": 2,
+      "width": 120,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "size",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "verb": "get",
+      "service": "deployment",
+      "optionsType": {
+        "opaKey": "detail",
+        "deploymentParentId": true
+      },
+      "sortFieldKey": "size"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.BOOTABLE",
+      "flexGrow": 2,
+      "width": 150,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "bootable",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "optionsType": {
+        "crowdinBase": "PROVISIONING_FILE.PROVISIONING.DEPLOYMENT_TABLE.REFACTOR_VALUE.BOOTABLE"
+      },
+      "sortFieldKey": "bootable"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.IMAGE",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "image",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "sortFieldKey": "image"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.POSITION",
+      "flexGrow": 2,
+      "width": 200,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "location.name",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": false,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "optionsType": {
+        "icon": "location.flag"
+      },
+      "sortFieldKey": "location"
+    },
+    {
+      "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.COLUMN.ZONE",
+      "flexGrow": 2,
+      "width": 100,
+      "frozenLeft": false,
+      "frozenRight": false,
+      "key": "dataCenter",
+      "refactorValue": null,
+      "sort": true,
+      "type": "default",
+      "show": {
+        "value": false,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [],
+      "endPoint": null,
+      "sortFieldKey": "zone"
+    },
+    {
+      "label": null,
+      "flexGrow": 1,
+      "width": 100,
+      "frozenLeft": false,
+      "frozenRight": true,
+      "key": "",
+      "refactorValue": null,
+      "sort": false,
+      "type": "more",
+      "show": {
+        "value": true,
+        "disabled": false
+      },
+      "tags": [],
+      "more": [{}, {}],
+      "endPoint": null
+    }
+  ],
+  "actions": [
+    {
+      "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.MORE_ACTION.DETAIL",
+      "key": "detail",
+      "endPoint": "{id}",
+      "verb": "get",
+      "service": "deployment",
+      "opaPropertyName": null,
+      "deploymentParentId": true
+    },
+    {
+      "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.MORE_ACTION.DELETE",
+      "key": "delete",
+      "toast": {
+        "button": "PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.ACTION_MESSAGES.GHOST_BUTTON",
+        "message": "PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.VOLUMES.ACTION_MESSAGES.DELETE.MESSAGE"
+      },
+      "opaPropertyName": null,
+      "endpoint": "/web/blockStorages/{id}",
+      "verb": "delete",
+      "service": "deployment"
+    },
+    {
+      "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.MORE_ACTION.SNAPSHOT",
+      "alias": "createSnapshot",
+      "endPoint": null,
+      "key": "create",
+      "manageParams": {
+        "initValues": [
+          {
+            "property": "volume",
+            "value": "{id}",
+            "disabled": true
+          }
+        ]
+      },
+      "deploymentParentId": true,
+      "typology": {
+        "id": "snapshot"
+      }
+    },
+    {
+      "name": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.MORE_ACTION.BACKUP",
+      "alias": "createBackup",
+      "endPoint": null,
+      "key": "create",
+      "manageParams": {
+        "initValues": [
+          {
+            "property": "volume",
+            "value": "{uri}",
+            "disabled": true
+          }
+        ]
+      },
+      "deploymentParentId": true,
+      "typology": {
+        "id": "blockStorageBackup"
+      }
+    }
+  ],
+  "emptyTemplate": {
+    "titles": [
+      {
+        "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.EMPTY_TEMPLATE_TABLE.TITLE.ROW_1",
+        "classCustom": "fw-bold"
+      },
+      {
+        "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.DETAIL.VOLUMES_TABLE.EMPTY_TEMPLATE_TABLE.TITLE.ROW_2"
+      }
+    ],
+    "buttons": [],
+    "icon": "database"
+  },
+  "modal": {
+    "deleteAction": {
+      "button": [
+        {
+          "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.DELETE.BUTTON_DELETE",
+          "skin": "danger"
+        },
+        {
+          "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.DELETE.BUTTON_CANCEL",
+          "skin": "primary"
+        }
+      ],
+      "title": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.DELETE.TITLE",
+      "keyword": true,
+      "widget": [
+        {
+          "layout": "paragraph",
+          "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.DELETE.PARAGRAPH",
+          "listStyle": "dots",
+          "list": "{{ rowSelected.name }}"
+        }
+      ]
+    },
+    "deleteMultipleAction": {
+      "button": [
+        {
+          "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.DELETE.BUTTON_DELETE",
+          "skin": "danger"
+        },
+        {
+          "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.DELETE.BUTTON_CANCEL",
+          "skin": "primary"
+        }
+      ],
+      "title": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.MULTIPLE_DELETE.TITLE",
+      "keyword": true,
+      "widget": [
+        {
+          "layout": "paragraph",
+          "description": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.MULTIPLE_DELETE.PARAGRAPH",
+          "listStyle": "dots",
+          "list": "{{ rowSelected }}",
+          "filterData": "name",
+          "info": {
+            "text": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.MULTIPLE_DELETE.DISCLAIMER"
+          }
+        }
+      ]
+    },
+    "removeAction": {
+      "button": [
+        {
+          "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.REMOVE.BUTTON_DELETE",
+          "skin": "danger",
+          "disabled": false
+        },
+        {
+          "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.REMOVE.BUTTON_CANCEL",
+          "skin": "primary"
+        }
+      ],
+      "title": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.REMOVE.TITLE",
+      "keyword": false,
+      "widget": [
+        {
+          "layout": "paragraph",
+          "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.REMOVE.PARAGRAPH",
+          "listStyle": "dots",
+          "list": "{{ rowSelected.name }}"
+        }
+      ]
+    },
+    "removeMultipleAction": {
+      "button": [
+        {
+          "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.REMOVE.BUTTON_DELETE",
+          "skin": "danger",
+          "disabled": false
+        },
+        {
+          "label": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.REMOVE.BUTTON_CANCEL",
+          "skin": "primary"
+        }
+      ],
+      "title": "PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.REMOVE.TITLE",
+      "keyword": false,
+      "widget": [
+        {
+          "layout": "paragraph",
+          "description": "PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.BLOCK_STORAGE.MODAL.REMOVE.PARAGRAPH",
+          "listStyle": "dots",
+          "list": "{{ rowSelected}}",
+          "filterData": "name"
+        }
+      ]
+    }
+  }
+}

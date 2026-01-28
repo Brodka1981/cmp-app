@@ -1,0 +1,33 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.aru-icon {
+  width: auto;
+  height: 1.5rem;
+}
+
+.card {
+  font-family: var(--tkn-typo-family-primary);
+
+  &:not(.disabled) {
+    cursor: pointer;
+  }
+
+  &:after {
+    content: '';
+    background: url('/assets/icons/arrow-right.svg') no-repeat;
+    width: 1.3rem;
+    height: 2rem;
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    background-size: 100%;
+  }
+
+  &.disabled {
+    background-color: rgba(var(--tkn-color-global-disabled-background));
+    color: rgba(var(--tkn-color-global-disabled-foreground));
+    &:after {
+      filter: grayscale(1);
+    }
+  }
+}

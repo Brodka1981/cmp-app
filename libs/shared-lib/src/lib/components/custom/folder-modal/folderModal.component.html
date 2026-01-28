@@ -1,0 +1,222 @@
+<aru-custom-modal
+  *transloco="let t; read: readTransloco"
+  #customModal
+  [title]="t(fieldset?.title)"
+  [btnStylePosition]="'d-flex justify-content-start'"
+  [btnDismissLabel]="t(fieldset?.btnDismissLabel)"
+  [btnDismissCallBack]="dismiss.bind(this)"
+  [btnCloseLabel]="t(fieldset?.btnCloseLabel)"
+  [btnCloseCallBack]="close.bind(this)"
+  [childTemplate]="modalBody"
+  [hasModalInputValid]="formValid()">
+  <ng-template #modalBody>
+    @if (loader) {
+      <cmp-skeleton-group
+        [type]="'list'"
+        [items]="2"
+        [hasIcon]="false"
+        [hasTitle]="false" />
+    } @else {
+      <div [formGroup]="form">
+        @if (fieldset?.addService) {
+          <div
+            class="widget__paragraph d-flex flex-column"
+            [innerHtml]="
+            t('PROVISIONING.FOLDER.EXTERNAL_TAB.MODAL.CONNECT.PARAGRAPH')
+            "></div>
+
+          <br>
+
+          <div
+            class="widget__paragraph d-flex flex-column fw-bolder"
+            [innerHtml]="
+              t('PROVISIONING.FOLDER.EXTERNAL_TAB.MODAL.CONNECT.INPUT.TITLE')
+            "></div>
+
+          <cmp-select-box
+            [attr.w-readOnly]="folderList.disabled || false"
+            [items]="folderList?.length > 0 ? folderList : []"
+            [localizeItems]="true"
+            [formControlName]="'folderSelected'"
+            [id]="'folderSelected'"
+            [placeHolder]="
+              t(
+                'PROVISIONING.FOLDER.EXTERNAL_TAB.MODAL.CONNECT.INPUT.PLACEHOLDER'
+              )
+            "
+            [emptyLabel]="
+              t(
+                'PROVISIONING.FOLDER.EXTERNAL_TAB.MODAL.CONNECT.INPUT.EMPTY_LABEL'
+              )
+            "
+            (ngModelChange)="onSelectChange($event)"
+            (open)="preventOpenOnDisabled()">
+          </cmp-select-box>
+
+          @if (showResetSection) {
+            <aru-alert
+              [title]="t('PROVISIONING.FOLDER.EXTERNAL_TAB.MODAL.CONNECT.RESET_SECTION.PARAGRAPH_1')"
+              [description]="t('PROVISIONING.FOLDER.EXTERNAL_TAB.MODAL.CONNECT.RESET_SECTION.PARAGRAPH_2')"
+              [direction]="'vertical'"
+              [type]="'info'">
+            </aru-alert>
+
+            <br />
+
+            <aru-button-custom
+              [id]="'btn-reset'"
+              [morningstar]="true"
+              [skin]="'primary'"
+              [kind]="'outline'"
+              [text]="
+                t(
+                  'PROVISIONING.FOLDER.EXTERNAL_TAB.MODAL.CONNECT.RESET_SECTION.RESET_BTN'
+                )
+              "
+              (handleClickSubmitEvent)="resetModal()" />
+          }
+
+          @if (showBanner) {
+            <ng-container *ngTemplateOutlet="banner"></ng-container>
+          }
+        } @else {
+          @if (fieldset?.createFolder) {
+            <div>
+              <cmp-input-string
+                #baseInput
+                [label]="
+                  t('PROVISIONING.FOLDER.DETAIL.MODAL.CREATE.INPUT.TITLE')
+                "
+                [id]="'nameFolder'"
+                [formControlName]="'folderName'"
+                [showMultipleErrors]="true"
+                [customErrorsLabel]="customErrors"
+                [placeHolder]="
+                  t('PROVISIONING.FOLDER.DETAIL.MODAL.CREATE.INPUT.PLACEHOLDER')
+                ">
+              </cmp-input-string>
+            </div>
+          }
+
+          @if (showAutorechargeBanner && !fieldset?.createFolder) {
+            <ng-container *ngTemplateOutlet="banner"></ng-container>
+          }
+
+          <div class="modal-body-container">
+            <div
+              class="widget__paragraph d-flex flex-column fw-bolder"
+              [innerHtml]="
+                t('PROVISIONING.FOLDER.DETAIL.MODAL.CREATE.PARAGRAPH')
+              "></div>
+
+            <aru-input-lookup
+              [noResultText]="
+                t('PROVISIONING.FOLDER.DETAIL.MODAL.CREATE.LOOKUP.NO_RESULT')
+              "
+              [showResultsOnFocus]="true"
+              [isSearchable]="true"
+              [filterOnSearch]="false"
+              [inputSearchPlaceholder]="
+                t('PROVISIONING.FOLDER.DETAIL.MODAL.CREATE.LOOKUP.SEARCH')
+              "
+              [inputSearchClearInput]="true"
+              [inputSearchShowSearchButton]="false"
+              [inputSearchShowChosen]="false"
+              [expandChoicesOnCheck]="true"
+              [allowIntermediateNodesSelection]="false"
+              [inputGroupInputs]="data"
+              [inputGroupMaxHeight]="480"
+              [inputGrouInnerSpacingHorizontal]="'xs'"
+              [inputGroupBehaviour]="'checkbox'"
+              [inputGroupType]="'checkbox'"
+              [inputGroupSelectAll]="true"
+              [inputGroupSelectAllText]="
+                t('PROVISIONING.FOLDER.DETAIL.MODAL.CREATE.LOOKUP.SELECT_ALL')
+              "
+              [footerButtons]="[]"
+              [inputGroupExpandCollapseButtonPosition]="'start'"
+              (aru-change)="change($event)"
+              (aru-cancel)="change($event)"
+              (aru-selected)="change($event)"
+              (aru-selected-choice-lookup)="change($event)"
+              (aru-selected-all)="change($event)">
+            </aru-input-lookup>
+
+            <br /><br />
+          </div>
+        }
+        @if (showRadioButton) {
+          <div>
+            <div>
+              <div
+                class="widget__paragraph d-flex flex-column fw-bolder"
+                [innerHtml]="
+                  t(
+                    this.fieldset?.addService
+                      ? 'PROVISIONING.FOLDER.DETAIL.TABS.SERVICES_MODAL.RADIO_SECTION.PARAGRAPH_1_CONNECT_SERVICES'
+                      : 'PROVISIONING.FOLDER.DETAIL.TABS.SERVICES_MODAL.RADIO_SECTION.PARAGRAPH_1'
+                  )
+                "></div>
+              <div
+                class="widget__paragraph d-flex flex-column"
+                [innerHtml]="
+                  t(
+                    'PROVISIONING.FOLDER.DETAIL.TABS.SERVICES_MODAL.RADIO_SECTION.PARAGRAPH_2'
+                  )
+                "></div>
+              <br />
+
+              <div>
+                <cmp-input-radio
+                  id="1"
+                  [type]="'radio'"
+                  [checked]="payload.safe === true"
+                  slotName="PROVISIONING.FOLDER.DETAIL.TABS.SERVICES_MODAL.RADIO_SECTION.OPTION_1"
+                  (onCheckChange)="onRadioSelected(true)">
+                  <aru-text [value]="true">
+                    {{
+                      t(
+                        this.fieldset?.addService
+                          ? 'PROVISIONING.FOLDER.DETAIL.TABS.SERVICES_MODAL.RADIO_SECTION.OPTION_1_CONNECT_SERVICES'
+                          : 'PROVISIONING.FOLDER.DETAIL.TABS.SERVICES_MODAL.RADIO_SECTION.OPTION_1'
+                      )
+                    }}
+                  </aru-text>
+                </cmp-input-radio>
+                <cmp-input-radio
+                  id="2"
+                  [type]="'radio'"
+                  [checked]="payload.safe === false"
+                  slotName="PROVISIONING.FOLDER.DETAIL.TABS.SERVICES_MODAL.RADIO_SECTION.OPTION_2"
+                  (onCheckChange)="onRadioSelected(false)">
+                  <aru-text [value]="false">
+                    {{
+                      t(
+                        this.fieldset?.addService
+                          ? 'PROVISIONING.FOLDER.DETAIL.TABS.SERVICES_MODAL.RADIO_SECTION.OPTION_2_CONNECT_SERVICES'
+                          : 'PROVISIONING.FOLDER.DETAIL.TABS.SERVICES_MODAL.RADIO_SECTION.OPTION_2'
+                      )
+                    }}
+                  </aru-text>
+                </cmp-input-radio>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </ng-template>
+
+  <ng-template #banner>
+    <aru-alert
+      [title]="t('PROVISIONING.FOLDER.DETAIL.TABS.SERVICES_MODAL.BANNER.TITLE')"
+      [description]="
+        t('PROVISIONING.FOLDER.DETAIL.TABS.SERVICES_MODAL.BANNER.PARAGRAPH')
+      "
+      [direction]="'vertical'"
+      [type]="'warning'"
+      [buttons]="alertButtons"
+      (handleSubmit)="goToLegacy($event)">
+    </aru-alert>
+  </ng-template>
+</aru-custom-modal>

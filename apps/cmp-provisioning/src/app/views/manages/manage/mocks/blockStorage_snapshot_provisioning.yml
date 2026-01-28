@@ -1,0 +1,264 @@
+kind: Template
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.TITLE
+  onDuplicate:
+    title: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.DUPLICATE.TITLE
+    concatLabel: PROVISIONING_FILE.SHARED.PROVISIONING.DUPLICATE.CONCAT_LABEL
+  steps:
+    #Volume choice
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.VOLUME_CHOICE.TITLE
+      widget:
+        - layout: form
+          description: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.VOLUME_CHOICE.DESCRIPTION
+          elements:
+            - summaryType: optionLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.VOLUME_CHOICE.FORM_FIELDS.VOLUME.LABEL
+              input:
+                key: volume
+                type: select
+                required: true
+                # attribute: "label"
+                disabledOnEdit: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.VOLUME_CHOICE.FORM_FIELDS.VOLUME.PLACEHOLDER
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.VOLUME_CHOICE.FORM_FIELDS.VOLUME.FILL_INFO
+                datasource: context.volumes
+                # options:
+                #   - value: ""
+                #     label: "test"
+                # selected: default
+                # api:
+                #   verb: get
+                #   service: deployment
+                #   url: "/web/cloudservers/select?field=name&JustActive=true"
+                model:
+                  value: "{{ id }}"
+                  label: "{{ name }}"
+    #Info
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.TITLE
+      widget:
+        - layout: form
+          description: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.DESCRIPTION
+          elements:
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.SNAPSHOT_NAME.LABEL
+              input:
+                key: name
+                type: text
+                required: true
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.SNAPSHOT_NAME.PLACEHOLDER
+                minLength: 4
+                maxLength: 50
+                pattern:
+                  - pattern: '^[a-z\d-]{0,50}$'
+                  - startEndWith: "^(?!-).*[^-]$"
+                  - lowerCaseLetter: "[a-z]"
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.SNAPSHOT_NAME.FILL_INFO
+                markAsCopyOnDuplicate: true
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/snapshots/validate?id={{ deploymentId }}
+                  body: provisioning
+                  filterErrorByKey: Name
+                errors:
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.SNAPSHOT_NAME.ERRORS_MESSAGE.REQUIRED
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.SNAPSHOT_NAME.ERRORS_MESSAGE.PATTERN
+                  startEndWith: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.SNAPSHOT_NAME.ERRORS_MESSAGE.STARTENDWITH
+                  lowerCaseLetter: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.SNAPSHOT_NAME.ERRORS_MESSAGE.LOWERCASELETTER
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.SNAPSHOT_NAME.ERRORS_MESSAGE.MINLENGTH
+                  alreadyExist: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.SNAPSHOT_NAME.ERRORS_MESSAGE.ALREADY_EXIST
+            - summaryType: lengthWithLabel
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.TAG.LABEL
+              optionLabel: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.TAG.OPTIONAL_LABEL
+              input:
+                key: tag
+                type: tag
+                required: false
+                maxItems: 5
+                minLength: 4
+                maxLength: 20
+                separatorKeysCode:
+                  - 32
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER
+                secondaryPlaceholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.TAG.PLACEHOLDER_2
+                patternInfo: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.TAG.FILL_INFO
+                pattern: '^[A-Za-z\d-]+$'
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/snapshots/validate?id={{ deploymentId }}
+                  body: provisioning
+                  filterErrorByKey: Tags
+                errors:
+                  pattern: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.PATTERN
+                  minlength: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.TAG.ERRORS_MESSAGE.MINLENGTH
+            - summaryType: inputValue
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.PROJECT.LABEL
+              input:
+                key: project
+                type: text
+                #type: select
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.PROJECT.PLACEHOLDER
+                infoLabel: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.SNAPSHOT_INFORMATION.FORM_FIELDS.PROJECT.FILL_INFO
+                #selected: default
+                required: true
+                #fallBackOnFirstNoDefault: true
+                datasource: context.volumes[volume].project
+                observe: volume
+                observeValuePath: id
+                disabled: true
+                disabledOnEdit: true
+                model:
+                  value: "{{ name }}"
+                  # value: "{{ id }}"
+                  # label: "{{ name }}"
+    #Position
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.POSITION.TITLE
+      widget:
+        - layout: message
+          type: info
+          description: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.POSITION.INFO_MESSAGE
+        - layout: tiles
+          onCart: true
+          datasource: "context.volumes[id={{volume}}].regions"
+          observe: volume
+          model:
+            summaryType: customLabel
+            customLabel: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SUMMARY_LABEL
+            shortLabel: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.SHORT_LABEL
+            label: PROVISIONING_FILE.PROVISIONING.LOCATIONS.{{ value }}.LABEL
+            input:
+              checked: "{{ active }}"
+              value: "{{ value }}"
+              key: location
+              required: true
+              icon: "{{ flag }}"
+              disabled: true
+              disabledOnEdit: true
+        - layout: conditional
+          # onInit: true
+          datasource: "context.volumes[id={{volume}}]"
+          observe:
+            - observeKey: volume
+            - observeKey: location
+          model:
+            if: "{{entireRegion}}"
+          then: # ENTIRE-REGION
+            - layout: form
+              elements:
+                - input:
+                    key: dataCenter
+                    type: text
+                    value: null
+                    disabledOnEdit: true
+                    disabled: true
+                    hidden: true
+          else: # SPECIFIC-ZONA
+            - layout: form
+              # Zone - Data center
+              elements:
+                - label: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.POSITION.FORM_FIELDS.DATA_CENTER.LABEL
+                  # paragraph: >-
+                  #   PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.POSITION.FORM_FIELDS.DATA_CENTER.PARAGRAPH
+                  input:
+                    key: dataCenter
+                    type: radio
+                    required: true
+                    disabled: true
+                    disabledOnEdit: true
+                    datasource: "context.volumes[id={{volume}}].regions[value={{location}}].datacenters"
+                    observe:
+                      - observeKey: volume
+                      - observeKey: location
+                    randomsort: true
+                    model:
+                      label: "{{ name }}"
+                      value: "{{ name }}"
+                      checked: "{{ active }}"
+    #Configuration
+    - title: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.CONFIGURATION.TITLE
+      widget:
+        - layout: paragraph
+          title:
+            label: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.CONFIGURATION.SUBTITLE
+          description: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.CONFIGURATION.DESCRIPTION
+        - layout: form
+          onInit: true
+          onCart: true
+          elements:
+            - summaryType: customLabel
+              customLabel: PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.CONFIGURATION.LIMIT_RANGE.SUMMARY_LABEL
+              label: >-
+                PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.CONFIGURATION.LIMIT_RANGE.LABEL
+              input:
+                type: number
+                key: sizevolume
+                placeholder: >-
+                  PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.CONFIGURATION.LIMIT_RANGE.PLACEHOLDER
+                required: true
+                disabled: true
+                disabledOnEdit: true
+                onCart: true
+                datasource: context.volumes[volume]
+                observe: volume
+                observeValuePath: id
+                model:
+                  value: "{{size}}"
+                validationBE:
+                  verb: post
+                  service: deployment
+                  url: /web/snapshots/validate?id={{ deploymentId }}
+                  body: provisioning
+                  filterErrorByKey: Size
+                errors:
+                  range: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.CONFIGURATION.LIMIT_RANGE.ERRORS_MESSAGE.RANGE
+                  required: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.SPEC.SECTION.CONFIGURATION.LIMIT_RANGE.ERRORS_MESSAGE.REQUIRED
+  dismissGuardModal:
+    create:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.MODALS.CANCEL.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.MODALS.CANCEL.BUTTONS.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.MODALS.CANCEL.PARAGRAPHS_1
+    edit:
+      title: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.MODALS.CANCEL_EDIT.TITLE
+      confirmButton: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.MODALS.CANCEL_EDIT.BUTTONS.CONFIRM
+      paragraph1: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.MODALS.CANCEL_EDIT.PARAGRAPHS_1
+  action:
+    messages:
+      pendingCreation: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.ACTION_MESSAGES.PENDING.MESSAGE
+      edit: >-
+        PROVISIONING_FILE.PROVISIONING.MANAGE.STORAGE.SNAPSHOT.ACTION_MESSAGES.EDIT.MESSAGE

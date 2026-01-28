@@ -1,0 +1,14 @@
+.isActive::part(button) {
+  background-color: rgb(var(--tkn-color-global-background-primary));
+  color: rgb(var(--tkn-color-primary-500));
+  border-color: rgb(var(--tkn-color-primary-500));
+}
+
+aru-button::part(button) {
+  background-color: rgb(var(--aru-button-color-default-background));
+  color: rgb(var(--aru-button-color-default));
+  border-color: rgb(var(--aru-button-color-border));
+  //workaround. waiting morningstar to fix xl size attribute
+  min-height: 41px;
+}
+

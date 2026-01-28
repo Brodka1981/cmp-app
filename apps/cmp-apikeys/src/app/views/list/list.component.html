@@ -1,0 +1,36 @@
+<ng-container *transloco="let t; read: 'APIKEYS_FILE'">
+  <aru-breadcrumb-custom
+    [items]="[
+      {
+        id: 1,
+        label: t('APIKEYS.PREVIOUS_PAGE_HEADER_TITLE'),
+        url: '/apikeys',
+        active: false
+      },
+      {
+        id: 2,
+        label: t('APIKEYS.HEADER_TITLE'),
+        active: true
+      }
+    ]"></aru-breadcrumb-custom>
+
+  <aru-section-header
+    (handleAction)="handleHeaderAction($event)"
+    [actions]="showCreateButton ? [btnCreate] : []"
+    [title]="t('APIKEYS.HEADER_TITLE')"></aru-section-header>
+
+  <aru-table-master
+    [id]="'table-wizard-' + fieldset.tableTemplateId"
+    [tableData]="fieldset"
+    [readTransloco]="'APIKEYS_FILE'"
+    [serviceController]="apikeysService"
+    [tableConfigurationService]="tableConfigurationService"
+    [opaData]="opaData"
+    [parameters]="parameters"
+    (handleTableActions)="handleTableMasterMoreAction($event)"
+    (handleEmptyTableActions)="handleEmptyTableActions($event)"
+    (handleTableColumnActions)="handleTableColumnActions($event)"
+    (handleSetTemplateTable)="handleSetTemplateTable($event)"
+    (handleRows)="handleRow($event)">
+  </aru-table-master>
+</ng-container>

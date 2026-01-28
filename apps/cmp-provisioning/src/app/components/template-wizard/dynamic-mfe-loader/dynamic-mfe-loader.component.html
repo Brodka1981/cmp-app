@@ -1,0 +1,15 @@
+@if (!loader) {
+  @if (loadError) {
+    <aru-alert
+      type="warning"
+      title="Error: "
+      [description]="'Cannot load Mfe - ' + fieldset?.app" />
+  }
+} @else {
+  <aru-spinner-custom
+    class="d-flex justify-content-center mb-3"
+    [width]="'1.3rem'"
+    [height]="'1.3rem'"></aru-spinner-custom>
+}
+
+<ng-template #mfeHost />

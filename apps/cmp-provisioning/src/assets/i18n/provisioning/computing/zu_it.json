@@ -1,0 +1,1289 @@
+{
+  "PROVISIONING_FILE": {
+    "PROVISIONING": {
+      "MANAGE": {
+        "COMPUTING": {
+          "SPEC": {
+            "TITLE": "crwdns1346836:0crwdne1346836:0",
+            "SECTION": {
+              "CLOUD_SERVER_PRICING_PLAN": {
+                "TITLE": "crwdns1358174:0crwdne1358174:0",
+                "PRICE": {
+                  "HOUR": "crwdns1358176:0{{value}}crwdne1358176:0",
+                  "MONTH": "crwdns1358178:0{{value}}crwdne1358178:0"
+                },
+                "RATE": {
+                  "HOUR": "crwdns1358180:0crwdne1358180:0",
+                  "MONTH": "crwdns1358182:0crwdne1358182:0",
+                  "MONTHLY_PROJECTION": "crwdns1358184:0{{value}}crwdnd1358184:0{{currency}}crwdne1358184:0"
+                }
+              },
+              "CLOUD_SERVER_INFORMATION": {
+                "TITLE": "crwdns1346570:0crwdne1346570:0",
+                "DESCRIPTION": "crwdns1346572:0crwdne1346572:0",
+                "FORM_FIELDS": {
+                  "CLOUD_SERVER_NAME": {
+                    "LABEL": "crwdns1345902:0crwdne1345902:0",
+                    "PLACEHOLDER": "crwdns1345904:0crwdne1345904:0",
+                    "FILL_INFO": "crwdns1577330:0crwdne1577330:0",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "crwdns1348860:0crwdne1348860:0",
+                      "PATTERN": "crwdns1345908:0{{character}}crwdnd1345908:0{{characters}}crwdne1345908:0",
+                      "STARTENDWITH": "crwdns1236092:0{{character}}crwdne1236092:0",
+                      "LOWERCASELETTER": "crwdns1345910:0crwdne1345910:0",
+                      "MINLENGTH": "crwdns1236096:0{{minLength}}crwdne1236096:0",
+                      "ALREADY_EXIST": "crwdns1236098:0crwdne1236098:0"
+                    }
+                  },
+                  "TAG": {
+                    "LABEL": "crwdns1236100:0crwdne1236100:0",
+                    "OPTIONAL_LABEL": "crwdns1236102:0crwdne1236102:0",
+                    "PLACEHOLDER": "crwdns1236104:0crwdne1236104:0",
+                    "PLACEHOLDER_2": "crwdns1236106:0crwdne1236106:0",
+                    "FILL_INFO": "crwdns1577332:0crwdne1577332:0",
+                    "ERRORS_MESSAGE": {
+                      "PATTERN": "crwdns1236110:0{{character}}crwdnd1236110:0{{characters}}crwdne1236110:0",
+                      "MINLENGTH": "crwdns1236112:0{{minLength}}crwdne1236112:0"
+                    }
+                  },
+                  "PROJECT": {
+                    "LABEL": "crwdns1236114:0crwdne1236114:0",
+                    "FILL_INFO": "crwdns1346578:0crwdne1346578:0",
+                    "FILL_INFO_ON_EDIT": "crwdns1348862:0crwdne1348862:0"
+                  },
+                  "CLOUD_SERVER_SSH": {
+                    "PASSWORD": {
+                      "PLACEHOLDER": "crwdns1345912:0crwdne1345912:0",
+                      "FILL_INFO": "crwdns1598972:0crwdne1598972:0",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "crwdns1345916:0crwdne1345916:0",
+                        "MINLENGTH": "crwdns1599378:0crwdne1599378:0",
+                        "PATTERN": "crwdns1599380:0crwdne1599380:0"
+                      }
+                    },
+                    "REPEATPASSWORD": {
+                      "PLACEHOLDER": "crwdns1345920:0crwdne1345920:0",
+                      "ERRORS_MESSAGE": {
+                        "PASSWORDMISMATCH": "crwdns1599864:0crwdne1599864:0",
+                        "REQUIRED": "crwdns1599866:0crwdne1599866:0"
+                      }
+                    }
+                  },
+                  "CLOUD_SERVER_ADMIN": {
+                    "LABEL": "crwdns1345926:0crwdne1345926:0",
+                    "PLACEHOLDER": "crwdns1345928:0crwdne1345928:0",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "crwdns1345930:0crwdne1345930:0"
+                    }
+                  },
+                  "REINIT": {
+                    "LINUX": {
+                      "LABEL": "crwdns1345934:0crwdne1345934:0"
+                    },
+                    "PASSWORD": {
+                      "PLACEHOLDER": "crwdns1345936:0crwdne1345936:0"
+                    },
+                    "REPEATPASSWORD": {
+                      "PLACEHOLDER": "crwdns1345938:0crwdne1345938:0"
+                    }
+                  }
+                },
+                "DESCRIPTION_ON_EDIT": "crwdns1349218:0crwdne1349218:0"
+              },
+              "CLOUD_SERVER_STORAGE": {
+                "TITLE": "crwdns1349220:0crwdne1349220:0",
+                "BANNER": "crwdns1349222:0crwdne1349222:0",
+                "DESCRIPTION": "crwdns1358134:0crwdne1358134:0",
+                "TITLE_SELECT": "crwdns1349226:0crwdne1349226:0",
+                "PLACEHOLDER_SELECT": "crwdns1349228:0crwdne1349228:0",
+                "CREATE_STORAGE_BTN": "crwdns1349230:0crwdne1349230:0",
+                "REFRESH_STORAGE_BTN": "crwdns1349232:0crwdne1349232:0",
+                "CREATE_STORAGE_TEXT": "crwdns1349234:0crwdne1349234:0",
+                "INFOBANNER": "crwdns1733851:0crwdne1733851:0",
+                "TITLEINPUT": "crwdns1753907:0crwdne1753907:0",
+                "PLACEHOLDERINPUT": "crwdns1791461:0crwdne1791461:0",
+                "ERRORNOTALLOWED": "crwdns1733857:0crwdne1733857:0"
+              },
+              "CLOUD_SERVER_NETWORKING": {
+                "TITLE": "crwdns1236130:0crwdne1236130:0",
+                "MESSAGE": {
+                  "INFO_MESSAGE": "crwdns1346582:0crwdne1346582:0",
+                  "TITLE_MESSAGE": "crwdns1236134:0crwdne1236134:0",
+                  "BUTTONS": {
+                    "INFO": "crwdns1236136:0crwdne1236136:0"
+                  },
+                  "CREATION_MESSAGE": "crwdns1236138:0crwdne1236138:0"
+                },
+                "PRESET": {
+                  "TITLE_VPC": "crwdns1236140:0crwdne1236140:0",
+                  "TITLE_SUBNET": "crwdns1236142:0crwdne1236142:0",
+                  "SHOW_DETAILS": "crwdns1236148:0crwdne1236148:0",
+                  "BUTTONS": {
+                    "CREATE": "crwdns1348710:0crwdne1348710:0",
+                    "REFRESH": "crwdns1236152:0crwdne1236152:0"
+                  },
+                  "ACTIVE": {
+                    "LABEL": "crwdns1346584:0crwdne1346584:0",
+                    "VPC": {
+                      "PLACEHOLDER": "crwdns1236158:0crwdne1236158:0",
+                      "FILL_INFO": "crwdns1236160:0crwdne1236160:0",
+                      "LABEL": "crwdns1644378:0crwdne1644378:0"
+                    },
+                    "SUBNET": {
+                      "LABEL": "crwdns1236162:0crwdne1236162:0",
+                      "PLACEHOLDER": "crwdns1236164:0crwdne1236164:0",
+                      "FILL_INFO": "crwdns1236166:0crwdne1236166:0",
+                      "MODAL": {
+                        "TITLE": "crwdns1236168:0crwdne1236168:0"
+                      }
+                    },
+                    "SG": {
+                      "LABEL": "crwdns1572182:0crwdne1572182:0",
+                      "PLACEHOLDER": "crwdns1572184:0crwdne1572184:0",
+                      "FILL_INFO": "crwdns1572186:0crwdne1572186:0",
+                      "MODAL": {
+                        "TITLE": "crwdns1236178:0crwdne1236178:0"
+                      }
+                    },
+                    "REFACTOR_VALUE": {
+                      "DHCP": {
+                        "TRUE": "crwdns1236200:0crwdne1236200:0",
+                        "FALSE": "crwdns1236202:0crwdne1236202:0"
+                      }
+                    }
+                  },
+                  "NOT_ACTIVE": {
+                    "LABEL": "crwdns1346586:0crwdne1346586:0"
+                  },
+                  "HIDDEN": {
+                    "VPC": {
+                      "LABEL": "crwdns1348712:0crwdne1348712:0",
+                      "PLACEHOLDER": "crwdns1346590:0crwdne1346590:0",
+                      "FILL_INFO": "crwdns1346592:0crwdne1346592:0"
+                    },
+                    "SUBNET": {
+                      "LABEL": "crwdns1348714:0crwdne1348714:0",
+                      "PLACEHOLDER": "crwdns1236214:0crwdne1236214:0",
+                      "FILL_INFO": "crwdns1346594:0crwdne1346594:0"
+                    },
+                    "SG": {
+                      "LABEL": "crwdns1236218:0crwdne1236218:0",
+                      "PLACEHOLDER": "crwdns1236220:0crwdne1236220:0",
+                      "FILL_INFO": "crwdns1346596:0crwdne1346596:0"
+                    }
+                  },
+                  "VPC": {
+                    "FILL_INFO": "crwdns1348716:0crwdne1348716:0"
+                  },
+                  "SUBNET": {
+                    "FILL_INFO": "crwdns1348718:0crwdne1348718:0"
+                  },
+                  "SG": {
+                    "FILL_INFO": "crwdns1572188:0crwdne1572188:0"
+                  }
+                },
+                "ATTRIBUTES": {
+                  "FORM_FIELDS": {
+                    "CIDR": {
+                      "NODE": {
+                        "RETE": {
+                          "ERRORS_MESSAGE": {
+                            "REQUIRED": "crwdns1236234:0crwdne1236234:0"
+                          }
+                        },
+                        "HOST": {
+                          "ERRORS_MESSAGE": {
+                            "REQUIRED": "crwdns1236240:0crwdne1236240:0"
+                          }
+                        }
+                      },
+                      "NAME": {
+                        "ERRORS_MESSAGE": {
+                          "REQUIRED": "crwdns1236256:0crwdne1236256:0",
+                          "STARTENDWITH": "crwdns1236260:0{{character}}crwdne1236260:0",
+                          "LOWERCASELETTER": "crwdns1236262:0crwdne1236262:0",
+                          "MINLENGTH": "crwdns1236264:0{{minLength}}crwdne1236264:0",
+                          "ALREADY_EXIST": "crwdns1236266:0crwdne1236266:0"
+                        }
+                      }
+                    },
+                    "VPC": {
+                      "TITLE": "crwdns1348720:0crwdne1348720:0"
+                    },
+                    "SUBNET": {
+                      "TITLE": "crwdns1236276:0crwdne1236276:0"
+                    },
+                    "SG": {
+                      "TITLE": "crwdns1236280:0crwdne1236280:0",
+                      "FORM_FIELDS": {
+                        "NAME": {
+                          "PLACEHOLDER": "crwdns1236286:0crwdne1236286:0",
+                          "FILL_INFO": "crwdns1236288:0crwdne1236288:0"
+                        }
+                      }
+                    },
+                    "ELASTIC_IP": {
+                      "TITLE": "crwdns1669508:0crwdne1669508:0",
+                      "OPTIONS": {
+                        "ACTIVE": {
+                          "TITLE": "crwdns1345944:0crwdne1345944:0",
+                          "CHOICES": {
+                            "BUY_IP": {
+                              "TITLE": "crwdns1682366:0crwdne1682366:0"
+                            },
+                            "SELECT_IP": {
+                              "TITLE": "crwdns1345948:0crwdne1345948:0",
+                              "PLACEHOLDER": "crwdns1358582:0crwdne1358582:0",
+                              "FILL_INFO": "crwdns1345952:0crwdne1345952:0"
+                            }
+                          }
+                        },
+                        "NOT_ACTIVE": {
+                          "TITLE": "crwdns1345954:0crwdne1345954:0"
+                        }
+                      }
+                    },
+                    "VPCPRESET": {
+                      "OPTIONS": {
+                        "ACTIVE": {
+                          "TITLE": "crwdns1570462:0crwdne1570462:0"
+                        },
+                        "NOT_ACTIVE": {
+                          "TITLE": "crwdns1570464:0crwdne1570464:0"
+                        }
+                      },
+                      "TITLE": "crwdns1570466:0crwdne1570466:0"
+                    }
+                  }
+                },
+                "FORM_FIELDS": {
+                  "SG": {
+                    "FILL_INFO": "crwdns1348726:0crwdne1348726:0"
+                  }
+                }
+              },
+              "CLOUD_SERVER_ACCOUNT_MANAGEMENT": {
+                "TITLE": "crwdns1346600:0crwdne1346600:0",
+                "DESCRIPTION": "crwdns1629696:0crwdne1629696:0",
+                "PRESET": {
+                  "HIDDEN": {
+                    "VPC": {
+                      "LABEL": "crwdns1346604:0crwdne1346604:0"
+                    }
+                  }
+                },
+                "DESCRIPTION2": "crwdns1346606:0crwdne1346606:0",
+                "DESCRIPTION3": "crwdns1346608:0crwdne1346608:0",
+                "DESCRIPTION4": "crwdns1346610:0crwdne1346610:0"
+              },
+              "SNAPSHOT_CLOUD_SERVER": {
+                "TITLE": "crwdns1345962:0crwdne1345962:0",
+                "DESCRIPTION": "crwdns1345964:0crwdne1345964:0",
+                "FORM_FIELDS": {
+                  "PROJECT": {
+                    "LABEL": "crwdns1577326:0crwdne1577326:0",
+                    "PLACEHOLDER": "crwdns1345968:0crwdne1345968:0"
+                  }
+                },
+                "TITLE_ON_EDIT": "crwdns1366686:0crwdne1366686:0",
+                "CLOUD_SERVER": {
+                  "TITLE": "crwdns1571774:0crwdne1571774:0"
+                }
+              },
+              "SNAPSHOT_INFORMATION": {
+                "TITLE": "crwdns1345970:0crwdne1345970:0",
+                "DESCRIPTION": "crwdns1345972:0crwdne1345972:0",
+                "FORM_FIELDS": {
+                  "CLOUD_SERVER_NAME": {
+                    "LABEL": "crwdns1345976:0crwdne1345976:0",
+                    "PLACEHOLDER": "crwdns1345978:0crwdne1345978:0",
+                    "FILL_INFO": "crwdns1577334:0crwdne1577334:0",
+                    "ERRORS_MESSAGE": {
+                      "ALREADY_EXIST": "crwdns1345982:0crwdne1345982:0",
+                      "LOWERCASELETTER": "crwdns1345984:0crwdne1345984:0",
+                      "MINLENGTH": "crwdns1345986:0{{minLength}}crwdne1345986:0",
+                      "PATTERN": "crwdns1556600:0{{character}}crwdnd1556600:0{{characters}}crwdne1556600:0",
+                      "REQUIRED": "crwdns1345990:0crwdne1345990:0",
+                      "STARTENDWITH": "crwdns1556602:0{{character}}crwdne1556602:0"
+                    }
+                  },
+                  "TAG": {
+                    "LABEL": "crwdns1345994:0crwdne1345994:0",
+                    "OPTIONAL_LABEL ": "crwdns1345996:0crwdne1345996:0",
+                    "OPTIONAL_LABEL": "crwdns1345998:0crwdne1345998:0",
+                    "PLACEHOLDER_2": "crwdns1346000:0crwdne1346000:0",
+                    "FILL_INFO": "crwdns1577336:0crwdne1577336:0",
+                    "ERRORS_MESSAGE": {
+                      "MINLENGTH": "crwdns1346004:0{{minLength}}crwdne1346004:0",
+                      "PATTERN": "crwdns1556604:0{{character}}crwdnd1556604:0{{characters}}crwdne1556604:0"
+                    },
+                    "PLACEHOLDER": "crwdns1346008:0crwdne1346008:0"
+                  },
+                  "PROJECT": {
+                    "LABEL": "crwdns1346010:0crwdne1346010:0",
+                    "PLACEHOLDER": "crwdns1346012:0crwdne1346012:0",
+                    "FILL_INFO": "crwdns1346014:0crwdne1346014:0"
+                  }
+                },
+                "DESCRIPTION_ON_EDIT": "crwdns1366688:0crwdne1366688:0"
+              },
+              "SSH": {
+                "TITLE": "crwdns1346016:0crwdne1346016:0",
+                "FORM_FIELDS": {
+                  "CLOUD_SERVER_SSH_NAME": {
+                    "LABEL": "crwdns1346020:0crwdne1346020:0",
+                    "PLACEHOLDER": "crwdns1346022:0crwdne1346022:0",
+                    "FILL_INFO": "crwdns1576858:0crwdne1576858:0",
+                    "ERRORS_MESSAGE": {
+                      "MINLENGTH": "crwdns1346026:0crwdne1346026:0",
+                      "PATTERN": "crwdns1556606:0{{character}}crwdnd1556606:0{{characters}}crwdne1556606:0",
+                      "ALREADY_EXIST": "crwdns1346030:0crwdne1346030:0",
+                      "LOWERCASELETTER": "crwdns1681872:0crwdne1681872:0",
+                      "REQUIRED": "crwdns1346034:0crwdne1346034:0",
+                      "STARTENDWITH": "crwdns1346036:0crwdne1346036:0"
+                    }
+                  },
+                  "TAG": {
+                    "LABEL": "crwdns1346038:0crwdne1346038:0",
+                    "OPTIONAL_LABEL": "crwdns1346040:0crwdne1346040:0",
+                    "PLACEHOLDER_2": "crwdns1346042:0crwdne1346042:0",
+                    "FILL_INFO": "crwdns1576860:0crwdne1576860:0",
+                    "ERRORS_MESSAGE": {
+                      "MINLENGTH": "crwdns1346046:0crwdne1346046:0",
+                      "PATTERN": "crwdns1556608:0{{character}}crwdnd1556608:0{{characters}}crwdne1556608:0"
+                    },
+                    "PLACEHOLDER": "crwdns1346050:0crwdne1346050:0"
+                  },
+                  "PROJECT": {
+                    "LABEL": "crwdns1346052:0crwdne1346052:0",
+                    "PLACEHOLDER": "crwdns1346054:0crwdne1346054:0",
+                    "FILL_INFO": "crwdns1346056:0crwdne1346056:0"
+                  },
+                  "CLOUD_SERVER_SSH": {
+                    "INSERTKEY": {
+                      "LABEL": "crwdns1346058:0crwdne1346058:0",
+                      "PLACEHOLDER": "crwdns1346060:0crwdne1346060:0",
+                      "FILL_INFO": "crwdns1346062:0{{counter}}crwdne1346062:0",
+                      "ERRORS_MESSAGE": {
+                        "MINLENGTH": "crwdns1346064:0crwdne1346064:0",
+                        "PATTERN": "crwdns1358660:0crwdne1358660:0",
+                        "ALREADY_EXIST": "crwdns1346068:0crwdne1346068:0",
+                        "LOWERCASELETTER": "crwdns1346070:0crwdne1346070:0",
+                        "REQUIRED": "crwdns1346072:0crwdne1346072:0",
+                        "STARTENDWITH": "crwdns1346074:0crwdne1346074:0"
+                      }
+                    }
+                  }
+                },
+                "DESCRIPTION": "crwdns1576852:0crwdne1576852:0"
+              },
+              "CLOUD_SERVER_SSH_POSITION": {
+                "TITLE": "crwdns1346076:0crwdne1346076:0",
+                "DESCRIPTION": "crwdns1346080:0crwdne1346080:0",
+                "INFO_MESSAGE": "crwdns1476338:0crwdne1476338:0"
+              },
+              "CLOUD_SERVER_SSH_NETWORKING": {
+                "TITLE": "crwdns1346082:0crwdne1346082:0",
+                "PRESET": {
+                  "HIDDEN": {
+                    "VPC": {
+                      "FILL_INFO": "crwdns1346100:0crwdne1346100:0"
+                    }
+                  }
+                }
+              },
+              "CLOUD_SERVER_SSH": {
+                "INSERTKEY": {
+                  "TITLE": "crwdns1346102:0crwdne1346102:0",
+                  "DESCRIPTION": "crwdns1366690:0crwdne1366690:0"
+                },
+                "PRESET": {
+                  "BUTTONS": {
+                    "CREATE": "crwdns1346612:0crwdne1346612:0",
+                    "REFRESH": "crwdns1346112:0crwdne1346112:0"
+                  },
+                  "HIDDEN": {
+                    "VPC": {
+                      "PLACEHOLDER": "crwdns1366220:0crwdne1366220:0"
+                    }
+                  }
+                },
+                "MESSAGE": {
+                  "PASSWORD": "crwdns1596450:0crwdne1596450:0",
+                  "PASSWORDDESCRIPTION": "crwdns1596452:0crwdne1596452:0",
+                  "REPEATPASSWORD": "crwdns1346618:0crwdne1346618:0",
+                  "PASSWORD_WINDOWS": "crwdns1596454:0crwdne1596454:0"
+                }
+              },
+              "NETWORKING": {
+                "BANNER": "crwdns1576884:0crwdne1576884:0",
+                "BOX_INFO": {
+                  "TITLE": "crwdns1346122:0crwdne1346122:0",
+                  "ROW_2": "crwdns1346126:0crwdne1346126:0",
+                  "ROW_1": "crwdns1750930:0crwdne1750930:0"
+                }
+              },
+              "REINIT": {
+                "MESSAGE": {
+                  "PASSWORD": "crwdns1346128:0crwdne1346128:0",
+                  "REPEATPASSWORD": "crwdns1346130:0crwdne1346130:0"
+                }
+              },
+              "CLOUD_SERVER_CREDENTHIALS": {
+                "DESCRIPTION": "crwdns1596456:0crwdne1596456:0",
+                "DESCRIPTION_WINDOWS": "crwdns1596458:0crwdne1596458:0"
+              },
+              "CLOUD_SERVER_FLAVOR": {
+                "DESCRIPTION_ON_EDIT": "crwdns1348866:0crwdne1348866:0",
+                "FORM_FIELDS": {
+                  "FLAVOR": {
+                    "CARD": {
+                      "FROM_TO": "crwdns1358158:0crwdne1358158:0"
+                    }
+                  },
+                  "INSTANCE": {
+                    "CPU": "crwdns1358160:0{{value}}crwdne1358160:0",
+                    "RAM": "crwdns1358162:0{{value}}crwdne1358162:0",
+                    "HDD": "crwdns1562794:0{{value}}crwdne1562794:0",
+                    "TRAFFIC": "crwdns1358166:0crwdne1358166:0"
+                  }
+                },
+                "DESCRIPTION": "crwdns1791463:0crwdne1791463:0",
+                "BANNER": "crwdns1573262:0crwdne1573262:0",
+                "BANNERTRIAL": "crwdns1621634:0crwdne1621634:0",
+                "TRIAL": {
+                  "BUTTONS": {
+                    "RECHARGE": "crwdns1580540:0crwdne1580540:0"
+                  }
+                }
+              },
+              "CLOUD_SERVER_TEMPLATE": {
+                "DESCRIPTION": "crwdns1358172:0crwdne1358172:0"
+              }
+            },
+            "TITLE_ON_EDIT": "crwdns1348868:0crwdne1348868:0"
+          },
+          "CLOUD_SERVER_POSITION": {
+            "TITLE": "crwdns1346624:0crwdne1346624:0",
+            "DESCRIPTION": "crwdns1346626:0crwdne1346626:0",
+            "FORM_FIELDS": {
+              "DATA_CENTER": {
+                "LABEL": "crwdns1346138:0crwdne1346138:0",
+                "PARAGRAPH": "crwdns1346628:0crwdne1346628:0"
+              }
+            },
+            "INFO_MESSAGE": "crwdns1358186:0crwdne1358186:0"
+          },
+          "CLOUD_SERVER_FLAVOR": {
+            "TITLE": "crwdns1346154:0crwdne1346154:0"
+          },
+          "CLOUD_SERVER_TEMPLATE": {
+            "TITLE": "crwdns1346168:0crwdne1346168:0",
+            "DESCRIPTION": "crwdns1346636:0crwdne1346636:0"
+          },
+          "SSH": {
+            "SPEC": {
+              "TITLE": "crwdns1346172:0crwdne1346172:0"
+            }
+          },
+          "CLOUD_SERVER_SNAPSHOT": {
+            "TITLE": "crwdns1346174:0crwdne1346174:0",
+            "DESCRIPTION": "crwdns1346176:0crwdne1346176:0",
+            "FORM_FIELDS": {
+              "CLOUD_SERVER_SNAPSHOT_NAME": {
+                "LABEL": "crwdns1346178:0crwdne1346178:0",
+                "PLACEHOLDER": "crwdns1346180:0crwdne1346180:0",
+                "FILL_INFO": "crwdns1346182:0crwdne1346182:0",
+                "ERRORS_MESSAGE": {
+                  "MINLENGTH": "crwdns1346184:0crwdne1346184:0",
+                  "PATTERN": "crwdns1556610:0{{character}}crwdnd1556610:0{{characters}}crwdne1556610:0"
+                }
+              },
+              "TAG": {
+                "LABEL": "crwdns1346188:0crwdne1346188:0",
+                "OPTIONAL_LABEL": "crwdns1346190:0crwdne1346190:0",
+                "PLACEHOLDER_2": "crwdns1346192:0crwdne1346192:0",
+                "FILL_INFO": "crwdns1346194:0crwdne1346194:0",
+                "ERRORS_MESSAGE": {
+                  "MINLENGTH": "crwdns1346196:0crwdne1346196:0"
+                }
+              },
+              "PROJECT": {
+                "LABEL": "crwdns1346198:0crwdne1346198:0",
+                "PLACEHOLDER": "crwdns1346200:0crwdne1346200:0",
+                "FILL_INFO": "crwdns1346202:0crwdne1346202:0"
+              }
+            }
+          },
+          "INFORMATION_CLOUD_SERVER": {
+            "FORM_FIELDS": {
+              "NAME_CLOUD_SERVER": {
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "crwdns1346204:0crwdne1346204:0",
+                  "PATTERN": "crwdns1556612:0{{character}}crwdnd1556612:0{{characters}}crwdne1556612:0",
+                  "STARTENDWITH": "crwdns1346208:0crwdne1346208:0",
+                  "LOWERCASELETTER": "crwdns1346210:0crwdne1346210:0",
+                  "MINLENGTH": "crwdns1346212:0{{minLength}}crwdne1346212:0"
+                }
+              }
+            }
+          },
+          "DETAIL": {
+            "INFO_LIST_LABELS": {
+              "STATE": "crwdns1236374:0crwdne1236374:0",
+              "ID": "crwdns1236376:0crwdne1236376:0",
+              "TAG": "crwdns1236378:0crwdne1236378:0",
+              "CLUSTER_POSITION": "crwdns1236380:0crwdne1236380:0",
+              "PROJECT": "crwdns1236382:0crwdne1236382:0",
+              "ZONE": "crwdns1421824:0crwdne1421824:0",
+              "CREATION_DATE": "crwdns1236388:0crwdne1236388:0",
+              "TEMPLATE": "crwdns1236390:0crwdne1236390:0",
+              "FLAVOR": "crwdns1236392:0crwdne1236392:0",
+              "PRIVATEIP": "crwdns1358136:0crwdne1358136:0"
+            },
+            "ACTIONS": {
+              "TITLE": "crwdns1236396:0crwdne1236396:0",
+              "BTN_LABEL": {
+                "DELETE": "crwdns1236398:0crwdne1236398:0",
+                "EDIT": "crwdns1236400:0crwdne1236400:0",
+                "CONSOLE_ACCESS": "crwdns1236402:0crwdne1236402:0",
+                "REINITIALIZE": "crwdns1236406:0crwdne1236406:0",
+                "SNAPSHOT": "crwdns1366248:0crwdne1366248:0",
+                "RESET": "crwdns1236410:0crwdne1236410:0",
+                "START": "crwdns1236414:0crwdne1236414:0",
+                "SHUTDOWN": "crwdns1236416:0crwdne1236416:0",
+                "REINIT": "crwdns1346214:0crwdne1346214:0",
+                "DISASSOCIATE": "crwdns1366920:0crwdne1366920:0",
+                "CHANGEPASSWORD": "crwdns1595374:0crwdne1595374:0"
+              }
+            },
+            "TABS": {
+              "FLAVOR": {
+                "TITLE": "crwdns1236418:0crwdne1236418:0"
+              },
+              "STORAGE": {
+                "TITLE": "crwdns1236420:0crwdne1236420:0"
+              },
+              "NETWORKING": {
+                "TITLE": "crwdns1236422:0crwdne1236422:0"
+              },
+              "SNAPSHOT": {
+                "TITLE": "crwdns1236424:0crwdne1236424:0",
+                "ADD_BUTTON": "crwdns1366250:0crwdne1366250:0"
+              },
+              "SSHKEY": {
+                "TITLE": "crwdns1236426:0crwdne1236426:0"
+              },
+              "MONITORING": {
+                "TITLE": "crwdns1236428:0crwdne1236428:0"
+              },
+              "ACTIVITYLOG": {
+                "TITLE": "crwdns1236430:0crwdne1236430:0"
+              }
+            },
+            "FLAVOR": {
+              "SECTION_TITLE": "crwdns1236434:0crwdne1236434:0",
+              "CPU": "crwdns1236438:0crwdne1236438:0",
+              "RAM": "crwdns1236440:0crwdne1236440:0",
+              "HARDDISK": "crwdns1562792:0crwdne1562792:0",
+              "BUTTON": {
+                "EDIT": "crwdns1348728:0crwdne1348728:0"
+              },
+              "PRICE": "crwdns1765701:0crwdne1765701:0"
+            },
+            "NETWORKING": {
+              "VPC_SECTION": {
+                "TITLE": "crwdns1346218:0crwdne1346218:0",
+                "LABEL": "crwdns1346220:0crwdne1346220:0",
+                "PROJECT": "crwdns1346222:0crwdne1346222:0",
+                "BUTTONS": {
+                  "DETAIL": "crwdns1346224:0crwdne1346224:0"
+                }
+              },
+              "SUBNET_SECTION": {
+                "TITLE": "crwdns1346226:0crwdne1346226:0",
+                "LABEL": "crwdns1346228:0crwdne1346228:0",
+                "BUTTONS": {
+                  "DISCONNECT": "crwdns1346230:0crwdne1346230:0",
+                  "SELECT": "crwdns1682518:0crwdne1682518:0"
+                },
+                "SELECT_MODAL": {
+                  "TITLE": "crwdns1346234:0crwdne1346234:0",
+                  "LABEL": "crwdns1682376:0crwdne1682376:0",
+                  "BUTTON_DELETE": "crwdns1682380:0crwdne1682380:0",
+                  "BUTTON_CANCEL": "crwdns1348870:0crwdne1348870:0",
+                  "MESSAGE_SUCCESS": "crwdns1346242:0crwdne1346242:0",
+                  "SUB_TITLE": "crwdns1358152:0crwdne1358152:0"
+                },
+                "DISCONNECT_MODAL": {
+                  "TITLE": "crwdns1366234:0crwdne1366234:0",
+                  "PARAGRAPH": "crwdns1346246:0crwdne1346246:0",
+                  "BUTTON_DELETE": "crwdns1682368:0crwdne1682368:0",
+                  "BUTTON_CANCEL": "crwdns1346250:0crwdne1346250:0",
+                  "MESSAGE_SUCCESS": "crwdns1346254:0crwdne1346254:0",
+                  "DISCLAIMER": "crwdns1366238:0crwdne1366238:0",
+                  "CAPTCHAKEY": "crwdns1421826:0crwdne1421826:0"
+                }
+              },
+              "SG_SECTION": {
+                "TITLE": "crwdns1346256:0crwdne1346256:0",
+                "LABEL": "crwdns1346258:0crwdne1346258:0",
+                "BUTTONS": {
+                  "DISCONNECT": "crwdns1346260:0crwdne1346260:0",
+                  "SELECT": "crwdns1682520:0crwdne1682520:0"
+                },
+                "SELECT_MODAL": {
+                  "TITLE": "crwdns1346264:0crwdne1346264:0",
+                  "LABEL": "crwdns1346266:0crwdne1346266:0",
+                  "BUTTON_DELETE": "crwdns1346268:0crwdne1346268:0",
+                  "BUTTON_CANCEL": "crwdns1346270:0crwdne1346270:0",
+                  "MESSAGE_SUCCESS": "crwdns1346272:0crwdne1346272:0",
+                  "SUB_TITLE": "crwdns1577338:0crwdne1577338:0"
+                },
+                "DISCONNECT_MODAL": {
+                  "TITLE": "crwdns1366240:0crwdne1366240:0",
+                  "PARAGRAPH": "crwdns1358138:0crwdne1358138:0",
+                  "BUTTON_DELETE": "crwdns1682370:0crwdne1682370:0",
+                  "BUTTON_CANCEL": "crwdns1346280:0crwdne1346280:0",
+                  "MESSAGE_SUCCESS": "crwdns1346284:0crwdne1346284:0",
+                  "DISCLAIMER": "crwdns1366244:0crwdne1366244:0",
+                  "CAPTCHAKEY": "crwdns1421828:0crwdne1421828:0"
+                }
+              },
+              "ELASTIC_IP_SECTION": {
+                "TITLE": "crwdns1346286:0crwdne1346286:0",
+                "LABEL": "crwdns1346288:0crwdne1346288:0",
+                "BUTTONS": {
+                  "DETAIL": "crwdns1346290:0crwdne1346290:0",
+                  "DISCONNECT": "crwdns1346292:0crwdne1346292:0",
+                  "SELECT_IP": "crwdns1682522:0crwdne1682522:0",
+                  "BUY_IP": "crwdns1682524:0crwdne1682524:0"
+                },
+                "SELECT_MODAL": {
+                  "TITLE": "crwdns1346298:0crwdne1346298:0",
+                  "LABEL": "crwdns1682612:0crwdne1682612:0",
+                  "BUTTON_DELETE": "crwdns1682382:0crwdne1682382:0",
+                  "BUTTON_CANCEL": "crwdns1346304:0crwdne1346304:0",
+                  "MESSAGE_SUCCESS": "crwdns1346306:0crwdne1346306:0",
+                  "SUB_TITLE": "crwdns1366222:0crwdne1366222:0"
+                },
+                "DISCONNECT_MODAL": {
+                  "TITLE": "crwdns1366224:0crwdne1366224:0",
+                  "PARAGRAPH": "crwdns1366226:0crwdne1366226:0",
+                  "BUTTON_DELETE": "crwdns1682372:0crwdne1682372:0",
+                  "BUTTON_CANCEL": "crwdns1346314:0crwdne1346314:0",
+                  "MESSAGE_SUCCESS": "crwdns1346318:0crwdne1346318:0",
+                  "DISCLAIMER": "crwdns1366230:0crwdne1366230:0",
+                  "CAPTCHAKEY": "crwdns1421830:0crwdne1421830:0"
+                }
+              }
+            },
+            "SSH": {
+              "SECTION_TITLE": "crwdns1346320:0crwdne1346320:0",
+              "SECTION_DESCRIPTION": "crwdns1346322:0crwdne1346322:0",
+              "NAME": "crwdns1346324:0crwdne1346324:0"
+            },
+            "COSTS": "crwdns1236444:0crwdne1236444:0",
+            "PRICING_LABEL": "crwdns1236446:0crwdne1236446:0",
+            "STORAGE": {
+              "EMPTY_TEMPLATE_TABLE": {
+                "ROW_1": "crwdns1366880:0crwdne1366880:0",
+                "ROW_2": "crwdns1366882:0crwdne1366882:0"
+              },
+              "HEADER_ACTION_BUTTONS": {
+                "BTN_CREATE": "crwdns1366884:0crwdne1366884:0",
+                "BTN_DISASSOCIATE": "crwdns1366888:0crwdne1366888:0",
+                "BTN_ASSOCIATE": "crwdns1576874:0crwdne1576874:0"
+              },
+              "MODAL": {
+                "ASSOCIATE": {
+                  "TITLE": "crwdns1366892:0crwdne1366892:0",
+                  "ROW1": "crwdns1366894:0crwdne1366894:0",
+                  "HEADER_SELECT": "crwdns1366896:0crwdne1366896:0",
+                  "PLACEHOLDER_SELECT": "crwdns1366898:0crwdne1366898:0",
+                  "BTN_CONFIRM": "crwdns1366900:0crwdne1366900:0",
+                  "BTN_CANCEL": "crwdns1366902:0crwdne1366902:0"
+                },
+                "DISASSOCIATE": {
+                  "TITLE": "crwdns1366904:0crwdne1366904:0",
+                  "ROW1": "crwdns1366906:0crwdne1366906:0",
+                  "ROW2": "crwdns1366908:0crwdne1366908:0",
+                  "KEYWORD": "crwdns1366910:0crwdne1366910:0",
+                  "HEADER_INPUT": "crwdns1366912:0crwdne1366912:0",
+                  "PLACEHOLDER_INPUT": "crwdns1366914:0crwdne1366914:0",
+                  "BTN_CONFIRM": "crwdns1366916:0crwdne1366916:0",
+                  "BTN_CANCEL": "crwdns1366918:0crwdne1366918:0"
+                }
+              },
+              "BANNER": "crwdns1562796:0{{hd}}crwdne1562796:0"
+            }
+          },
+          "MODALS_CLOUD_SERVER": {
+            "CANCEL": {
+              "TITLE": "crwdns1346326:0crwdne1346326:0",
+              "PARAGRAPHS_1": "crwdns1346328:0crwdne1346328:0",
+              "BTN_LABEL": {
+                "CONFIRM": "crwdns1346332:0crwdne1346332:0"
+              }
+            },
+            "CANCEL_EDIT": {
+              "TITLE": "crwdns1366692:0crwdne1366692:0",
+              "PARAGRAPHS_1": "crwdns1346336:0crwdne1346336:0",
+              "BTN_LABEL": {
+                "CONFIRM": "crwdns1346340:0crwdne1346340:0"
+              }
+            },
+            "DELETE": {
+              "PARAGRAPH": "crwdns1495386:0crwdne1495386:0",
+              "CAPTCHAKEY": "crwdns1495388:0crwdne1495388:0"
+            }
+          },
+          "MODALS_CLOUD_SERVER_SSH": {
+            "CANCEL": {
+              "TITLE": "crwdns1346342:0crwdne1346342:0",
+              "PARAGRAPHS_1": "crwdns1346344:0crwdne1346344:0",
+              "BTN_LABEL": {
+                "CONFIRM": "crwdns1346348:0crwdne1346348:0"
+              }
+            }
+          },
+          "MODALS_CLOUD_SERVER_SNAPSHOT": {
+            "DELETE": {
+              "TITLE": "crwdns1346350:0crwdne1346350:0",
+              "BTN_LABEL": {
+                "CONFIRM": "crwdns1346352:0crwdne1346352:0"
+              },
+              "PARAGRAPHS_1": "crwdns1346354:0crwdne1346354:0",
+              "CAPTCHAKEY": "crwdns1421832:0crwdne1421832:0"
+            },
+            "CANCEL": {
+              "TITLE": "crwdns1346356:0crwdne1346356:0",
+              "BTN_LABEL": {
+                "CONFIRM": "crwdns1346358:0crwdne1346358:0"
+              },
+              "PARAGRAPHS_1": "crwdns1346360:0crwdne1346360:0"
+            },
+            "CANCEL_EDIT": {
+              "PARAGRAPHS_1": "crwdns1346364:0crwdne1346364:0",
+              "TITLE": "crwdns1346368:0crwdne1346368:0",
+              "BTN_LABEL": {
+                "CONFIRM": "crwdns1346370:0crwdne1346370:0"
+              }
+            },
+            "RESTORE": {
+              "TITLE": "crwdns1366694:0crwdne1366694:0",
+              "BTN_LABEL": {
+                "CONFIRM": "crwdns1753879:0crwdne1753879:0"
+              },
+              "CAPTCHAKEY": "crwdns1753877:0crwdne1753877:0"
+            }
+          },
+          "SNAPSHOT_CLOUD_SERVER": {
+            "TITLE": "crwdns1346372:0crwdne1346372:0"
+          },
+          "CLOUD_SERVER_TABLE": {
+            "COLUMN": {
+              "NAME": "crwdns1236350:0crwdne1236350:0",
+              "DATE": "crwdns1236352:0crwdne1236352:0",
+              "PROJECT": "crwdns1236354:0crwdne1236354:0",
+              "STATUS": "crwdns1236356:0crwdne1236356:0",
+              "TAG": "crwdns1236358:0crwdne1236358:0",
+              "LOCATION": "crwdns1236360:0crwdne1236360:0",
+              "ZONE": "crwdns1421834:0crwdne1421834:0",
+              "VPC": "crwdns1561320:0crwdne1561320:0",
+              "TEMPLATENAME": "crwdns1561322:0crwdne1561322:0",
+              "OS": "crwdns1561324:0crwdne1561324:0",
+              "FLAVOR": "crwdns1561326:0crwdne1561326:0",
+              "BILLINGPERIOD": "crwdns1561328:0crwdne1561328:0"
+            },
+            "MORE_ACTION": {
+              "MANAGE": "crwdns1346374:0crwdne1346374:0",
+              "EDIT": "crwdns1348872:0crwdne1348872:0",
+              "DELETE": "crwdns1346378:0crwdne1346378:0",
+              "CONSOLE_ACCESS": "crwdns1358196:0crwdne1358196:0"
+            }
+          },
+          "CLOUD_SERVER_SSH_TABLE": {
+            "COLUMN": {
+              "NAME": "crwdns1346382:0crwdne1346382:0",
+              "KEY": "crwdns1346384:0crwdne1346384:0",
+              "STATUS": "crwdns1346386:0crwdne1346386:0",
+              "LOCATION": "crwdns1346388:0crwdne1346388:0",
+              "TAG": "crwdns1346390:0crwdne1346390:0",
+              "PROJECT": "crwdns1346392:0crwdne1346392:0",
+              "DATE": "crwdns1346396:0crwdne1346396:0"
+            },
+            "MORE_ACTION": {
+              "DELETE": "crwdns1346400:0crwdne1346400:0"
+            }
+          },
+          "CLOUD_SERVER_SNAPSHOT_TABLE": {
+            "COLUMN": {
+              "NAME": "crwdns1346402:0crwdne1346402:0",
+              "CLOUD_SERVER": "crwdns1346404:0crwdne1346404:0",
+              "TAG": "crwdns1346406:0crwdne1346406:0",
+              "PROJECT": "crwdns1346408:0crwdne1346408:0",
+              "VPC": "crwdns1346410:0crwdne1346410:0",
+              "DATE": "crwdns1346412:0crwdne1346412:0",
+              "BOOTABLE": "crwdns1753639:0crwdne1753639:0",
+              "SIZE": "crwdns1766887:0crwdne1766887:0"
+            },
+            "MORE_ACTION": {
+              "RESTORE": "crwdns1346414:0crwdne1346414:0",
+              "EDIT": "crwdns1346418:0crwdne1346418:0",
+              "DELETE": "crwdns1346420:0crwdne1346420:0"
+            }
+          },
+          "CLOUDSERVER": {
+            "ACTION_MESSAGES": {
+              "DELETE": {
+                "MESSAGE": "crwdns1346838:0{{name}}crwdne1346838:0"
+              },
+              "PENDING": {
+                "MESSAGE": "crwdns1346840:0{{name}}crwdne1346840:0"
+              },
+              "CREATEERROR": {
+                "MESSAGE": "crwdns1346842:0{{name}}crwdne1346842:0",
+                "WALLETCREDIT": "crwdns1765591:0crwdne1765591:0"
+              },
+              "DELETEERROR": {
+                "MESSAGE": "crwdns1623574:0{{name}}crwdne1623574:0"
+              },
+              "EDIT": {
+                "MESSAGE": "crwdns1346846:0{{name}}crwdne1346846:0"
+              },
+              "EDITERROR": {
+                "MESSAGE": "crwdns1346848:0{{name}}crwdne1346848:0"
+              },
+              "START": {
+                "MESSAGE": "crwdns1346850:0{{name}}crwdne1346850:0"
+              },
+              "STARTERROR": {
+                "MESSAGE": "crwdns1346852:0{{name}}crwdne1346852:0"
+              },
+              "SHUTDOWN": {
+                "MESSAGE": "crwdns1346854:0{{name}}crwdne1346854:0"
+              },
+              "SHUTDOWNERROR": {
+                "MESSAGE": "crwdns1346856:0{{name}}crwdne1346856:0"
+              },
+              "REBOOT": {
+                "MESSAGE": "crwdns1346858:0{{name}}crwdne1346858:0"
+              },
+              "REBOOTERROR": {
+                "MESSAGE": "crwdns1346860:0{{name}}crwdne1346860:0"
+              },
+              "REINIT": {
+                "MESSAGE": "crwdns1346862:0{{name}}crwdne1346862:0"
+              },
+              "REINITERROR": {
+                "MESSAGE": "crwdns1346864:0{{name}}crwdne1346864:0"
+              },
+              "RESET": {
+                "MESSAGE": "crwdns1581146:0{{name}}crwdne1581146:0"
+              },
+              "DELETE_NESTED": {
+                "MESSAGE": "crwdns1585454:0{{name}}crwdne1585454:0"
+              }
+            }
+          },
+          "KEYPAIR": {
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "crwdns1348730:0{{name}}crwdne1348730:0"
+              },
+              "CREATEERROR": {
+                "MESSAGE": "crwdns1348732:0{{name}}crwdne1348732:0"
+              },
+              "LINK": {
+                "MESSAGE": "crwdns1348734:0{{name}}crwdne1348734:0"
+              },
+              "LINKERROR": {
+                "MESSAGE": "crwdns1348736:0{{name}}crwdne1348736:0"
+              },
+              "DELETE": {
+                "MESSAGE": "crwdns1348738:0{{name}}crwdne1348738:0"
+              },
+              "DELETEERROR": {
+                "MESSAGE": "crwdns1348740:0{{name}}crwdne1348740:0"
+              },
+              "EDIT": {
+                "MESSAGE": "crwdns1348742:0{{name}}crwdne1348742:0"
+              },
+              "EDITERROR": {
+                "MESSAGE": "crwdns1348744:0{{name}}crwdne1348744:0"
+              }
+            },
+            "DELETE": {
+              "TITLE": "crwdns1366700:0crwdne1366700:0",
+              "CAPTCHAKEY": "crwdns1366702:0crwdne1366702:0",
+              "BTN_LABEL": {
+                "CONFIRM": "crwdns1366704:0crwdne1366704:0"
+              }
+            }
+          },
+          "CLOUDSERVERSNAPSHOT": {
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "crwdns1571898:0{{properties.cloudserver.name}}crwdne1571898:0"
+              },
+              "CREATEERROR": {
+                "MESSAGE": "crwdns1571900:0{{properties.cloudserver.name}}crwdne1571900:0"
+              },
+              "EDIT": {
+                "MESSAGE": "crwdns1571902:0{{properties.cloudserver.name}}crwdne1571902:0"
+              },
+              "EDITERROR": {
+                "MESSAGE": "crwdns1571904:0{{properties.cloudserver.name}}crwdne1571904:0"
+              },
+              "DELETE": {
+                "MESSAGE": "crwdns1571906:0{{properties.cloudserver.name}}crwdne1571906:0"
+              },
+              "DELETEERROR": {
+                "MESSAGE": "crwdns1571908:0{{properties.cloudserver.name}}crwdne1571908:0"
+              },
+              "RECOVERY": {
+                "MESSAGE": "crwdns1571910:0{{properties.cloudserver.name}}crwdnd1571910:0{{name}}crwdne1571910:0"
+              },
+              "RECOVERYERROR": {
+                "MESSAGE": "crwdns1571912:0{{properties.cloudserver.name}}crwdnd1571912:0{{name}}crwdne1571912:0"
+              }
+            }
+          },
+          "CONSOLE": {
+            "BUTTON": {
+              "SETPASSWORD": "crwdns1595470:0crwdne1595470:0",
+              "CTRLALTDEL": "crwdns1595472:0crwdne1595472:0",
+              "GOBACK": "crwdns1599056:0crwdne1599056:0"
+            }
+          },
+          "SETPASSWORD": {
+            "TOASTOK": "crwdns1598762:0{{name}}crwdne1598762:0",
+            "TOASTERROR": "crwdns1598764:0{{name}}crwdne1598764:0"
+          },
+          "SHARED": {
+            "ERRORS": {
+              "VALIDATION": {
+                "TAG": {
+                  "MINLENGTH": "crwdns1598840:0crwdne1598840:0",
+                  "MAXLENGTH": "crwdns1598842:0crwdne1598842:0",
+                  "PATTERN": "crwdns1599054:0crwdne1599054:0"
+                }
+              }
+            }
+          },
+          "NETWORKING": {
+            "SUBNET": {
+              "ACTION_MESSAGES": {
+                "DEASSOCIATE": {
+                  "MESSAGE": "crwdns1765531:0{{name}}crwdne1765531:0"
+                }
+              }
+            },
+            "SECURITY_GROUP": {
+              "ACTION_MESSAGES": {
+                "DELETE": {
+                  "MESSAGE": "crwdns1765533:0{{name}}crwdne1765533:0"
+                }
+              }
+            },
+            "ELASTIC_IP": {
+              "ACTION_MESSAGES": {
+                "DEASSOCIATE": {
+                  "MESSAGE": "crwdns1765535:0{{name}}crwdne1765535:0"
+                }
+              }
+            },
+            "VPC": {
+              "SUBNET_TABLE": {
+                "COLUMN": {
+                  "NAME": "crwdns1765575:0crwdne1765575:0",
+                  "TAG": "crwdns1765577:0crwdne1765577:0",
+                  "RANGE_IP": "crwdns1765579:0crwdne1765579:0"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "TITLE": {
+                    "ROW_1": "crwdns1765721:0crwdne1765721:0"
+                  }
+                }
+              },
+              "SECURITY_GROUP_TABLE": {
+                "COLUMN": {
+                  "NAME": "crwdns1765581:0crwdne1765581:0",
+                  "TAG": "crwdns1765583:0crwdne1765583:0"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "TITLE": {
+                    "ROW_1": "crwdns1765723:0crwdne1765723:0"
+                  }
+                }
+              }
+            },
+            "ELASTIC": {
+              "ELASTIC_TABLE": {
+                "COLUMN": {
+                  "IP_NAME": "crwdns1765585:0crwdne1765585:0",
+                  "IP_ADDRESS": "crwdns1765587:0crwdne1765587:0",
+                  "TAG": "crwdns1765589:0crwdne1765589:0"
+                }
+              }
+            }
+          }
+        }
+      },
+      "LAYOUT": {
+        "HEADER": {
+          "TITLE": {
+            "CLOUD_SERVER": "crwdns1346424:0crwdne1346424:0",
+            "CLOUD_SERVER_SSH": "crwdns1346426:0crwdne1346426:0",
+            "CLOUD_SERVER_SNAPSHOT": "crwdns1346428:0crwdne1346428:0"
+          },
+          "BUTTON": {
+            "CLOUD_SERVER": "crwdns1346430:0crwdne1346430:0",
+            "CLOUD_SERVER_SSH": "crwdns1346432:0crwdne1346432:0",
+            "CLOUD_SERVER_SNAPSHOT": "crwdns1366254:0crwdne1366254:0"
+          }
+        },
+        "CARD": {
+          "TITLE": {
+            "CLOUD_SERVER": "crwdns1346436:0crwdne1346436:0",
+            "CLOUD_SERVER_SNAPSHOT": "crwdns1346438:0crwdne1346438:0",
+            "CLOUD_SERVER_SSH": "crwdns1346440:0crwdne1346440:0",
+            "OPENSTACK_CLOUD_SERVER": "crwdns1830379:0crwdne1830379:0",
+            "VMWARE_CLOUD_SERVER": "crwdns1830381:0crwdne1830381:0"
+          },
+          "DESCRIPTION": {
+            "CLOUD_SERVER": "crwdns1346638:0crwdne1346638:0",
+            "CLOUD_SERVER_SNAPSHOT": "crwdns1366256:0crwdne1366256:0",
+            "CLOUD_SERVER_SSH": "crwdns1346446:0crwdne1346446:0",
+            "OPENSTACK_CLOUD_SERVER": "crwdns1830383:0crwdne1830383:0",
+            "VMWARE_CLOUD_SERVER": "crwdns1830385:0crwdne1830385:0"
+          },
+          "BUTTONS": {
+            "FIRST": {
+              "CLOUDSERVER": "crwdns1346660:0crwdne1346660:0",
+              "CLOUDSERVERSNAPSHOT": "crwdns1346662:0crwdne1346662:0",
+              "KEYPAIR": "crwdns1346664:0crwdne1346664:0",
+              "OPENSTACKCLOUDSERVER": "crwdns1830387:0crwdne1830387:0",
+              "VMWARECLOUDSERVER": "crwdns1830389:0crwdne1830389:0"
+            }
+          }
+        },
+        "MESSAGE": {
+          "BUTTONS": {
+            "CLOUD_SERVER": {
+              "MORE_INFO": "crwdns1346466:0crwdne1346466:0"
+            },
+            "CLOUD_SERVER_SSH": {
+              "MORE_INFO": "crwdns1346468:0crwdne1346468:0"
+            }
+          }
+        }
+      },
+      "EMPTY_TEMPLATE_TABLE": {
+        "BUTTON": {
+          "CLOUD_SERVER": "crwdns1576854:0crwdne1576854:0",
+          "CLOUD_SERVER_SSH": "crwdns1346472:0crwdne1346472:0",
+          "CLOUD_SERVER_SNAPSHOT": "crwdns1358662:0crwdne1358662:0"
+        },
+        "TITLE": {
+          "CLOUD_SERVER_SNAPSHOT": {
+            "ROW_1": "crwdns1358664:0crwdne1358664:0",
+            "ROW_2": "crwdns1366258:0crwdne1366258:0"
+          },
+          "CLOUD_SERVER": {
+            "ROW_1": "crwdns1576856:0crwdne1576856:0",
+            "ROW_2": "crwdns1346476:0crwdne1346476:0"
+          },
+          "CLOUD_SERVER_SSH": {
+            "ROW_1": "crwdns1366216:0crwdne1366216:0",
+            "ROW_2": "crwdns1366218:0crwdne1366218:0"
+          },
+          "CLOUD_SERVER_SNAPSHOT_TAB": {
+            "ROW_2": "crwdns1476776:0crwdne1476776:0"
+          }
+        }
+      },
+      "DEPLOYMENT_MODAL": {
+        "CLOUD_SERVER_SNAPSHOT": {
+          "DELETE": {
+            "PARAGRAPH": "crwdns1346480:0crwdne1346480:0"
+          },
+          "RESTORE": {
+            "PARAGRAPH1": "crwdns1756153:0crwdne1756153:0",
+            "PARAGRAPH2": "crwdns1753871:0crwdne1753871:0",
+            "PARAGRAPH3": "crwdns1756155:0crwdne1756155:0",
+            "KEEPVOLUME": "crwdns1756157:0crwdne1756157:0"
+          }
+        },
+        "REINIT": {
+          "TITLE": "crwdns1346482:0crwdne1346482:0",
+          "LINUX": {
+            "BANNER": {
+              "MESSAGE1": "crwdns1346484:0crwdne1346484:0"
+            },
+            "SELECTSSH": "crwdns1346486:0crwdne1346486:0"
+          },
+          "BUTTON_REINIT": "crwdns1346488:0crwdne1346488:0",
+          "BUTTON_CANCEL": "crwdns1346490:0crwdne1346490:0",
+          "WINDOWS": {
+            "BANNER": {
+              "MESSAGE1": "crwdns1346492:0crwdne1346492:0"
+            }
+          }
+        },
+        "RESTORE": {
+          "BUTTON_CANCEL": "crwdns1366710:0crwdne1366710:0"
+        },
+        "KEYPAIR": {
+          "DELETE": {
+            "PARAGRAPH1": "crwdns1366712:0crwdne1366712:0",
+            "BUTTON_CANCEL": "crwdns1366714:0crwdne1366714:0"
+          }
+        },
+        "REBOOT": {
+          "WINDOWS": {
+            "BANNER": {
+              "MESSAGE1": "crwdns1366716:0crwdne1366716:0"
+            }
+          },
+          "BUTTON_REINIT": "crwdns1366718:0crwdne1366718:0",
+          "BUTTON_CANCEL": "crwdns1366720:0crwdne1366720:0",
+          "TITLE": "crwdns1366722:0crwdne1366722:0"
+        },
+        "SHUTDOWN": {
+          "TITLE": "crwdns1366724:0crwdne1366724:0",
+          "WINDOWS": {
+            "BANNER": {
+              "MESSAGE1": "crwdns1366726:0crwdne1366726:0"
+            }
+          },
+          "BUTTON_REINIT": "crwdns1366728:0crwdne1366728:0",
+          "BUTTON_CANCEL": "crwdns1366730:0crwdne1366730:0"
+        },
+        "RESET": {
+          "BANNER": {
+            "MESSAGE": "crwdns1492714:0crwdne1492714:0"
+          },
+          "BUTTON_RESET": "crwdns1492716:0crwdne1492716:0",
+          "BUTTON_CANCEL": "crwdns1492718:0crwdne1492718:0"
+        },
+        "START": {
+          "WINDOWS": {
+            "BANNER": {
+              "MESSAGE1": "crwdns1597264:0crwdne1597264:0"
+            }
+          },
+          "BUTTON_CANCEL": "crwdns1597266:0crwdne1597266:0"
+        },
+        "CHANGEPASSWORD": {
+          "TITLE": "crwdns1595376:0crwdne1595376:0",
+          "WINDOWS": {
+            "BANNER": {
+              "MESSAGE1": "crwdns1595378:0crwdne1595378:0"
+            },
+            "MESSAGE": {
+              "PASSWORD": "crwdns1595380:0crwdne1595380:0",
+              "REPEATPASSWORD": "crwdns1595382:0crwdne1595382:0",
+              "PASSWORDPLACEHOLDER": "crwdns1595384:0crwdne1595384:0",
+              "REPEATPASSWORDPLACEHOLDER": "crwdns1595386:0crwdne1595386:0"
+            }
+          },
+          "BUTTON_OK": "crwdns1595388:0crwdne1595388:0",
+          "BUTTON_CANCEL": "crwdns1595390:0crwdne1595390:0"
+        }
+      },
+      "CLOUD_SERVER_SNAPSHOT_TABLE": {
+        "COLUMN": {
+          "CLOUD_SERVER": "crwdns1346494:0crwdne1346494:0",
+          "SIZE": "crwdns1346496:0crwdne1346496:0"
+        }
+      },
+      "CLOUDSERVER": {
+        "DEPLOYMENT_MODAL": {
+          "DELETE": {
+            "PARAGRAPH": "crwdns1753637:0crwdne1753637:0",
+            "RESOURCES": "crwdns1358142:0crwdne1358142:0",
+            "DISCLAIMER": "crwdns1358144:0crwdne1358144:0",
+            "TITLE": "crwdns1571778:0crwdne1571778:0",
+            "HD0": {
+              "TITLE": "crwdns1744968:0crwdne1744968:0",
+              "CHECK": "crwdns1744970:0crwdne1744970:0"
+            }
+          }
+        }
+      },
+      "CART": {
+        "TYPOLOGY": {
+          "KEYPAIR": "crwdns1476528:0crwdne1476528:0"
+        }
+      },
+      "DEPLOYMENT_TABLE": {
+        "COLUMN": {
+          "TOOLTIP": {
+            "STATUS": {
+              "DISABLING": {
+                "NOCREDIT": "crwdns1489426:0crwdne1489426:0",
+                "SPAMMING": "crwdns1489428:0crwdne1489428:0"
+              },
+              "DELETING": {
+                "NOCREDIT": "crwdns1560222:0crwdne1560222:0",
+                "SPAMMING": "crwdns1560224:0crwdne1560224:0"
+              },
+              "DISABLED": {
+                "PHISHING": "crwdns1762413:0crwdne1762413:0",
+                "OTHERATTACKTYPES": "crwdns1764763:0crwdne1764763:0",
+                "COPYRIGHTVIOLATION": "crwdns1764765:0crwdne1764765:0",
+                "VIRUS": "crwdns1764767:0crwdne1764767:0",
+                "UNAUTHORIZEDSTOLENCREDENTIALSACCESS": "crwdns1764769:0crwdne1764769:0",
+                "SQLINJECTION": "crwdns1764771:0crwdne1764771:0"
+              }
+            }
+          }
+        }
+      }
+    },
+    "DEPLOYMENT_TABLE": {
+      "REFACTOR_VALUE": {
+        "SHUTDOWN": "crwdns1346498:0crwdne1346498:0"
+      }
+    },
+    "CART": {
+      "TYPOLOGY": {
+        "CLOUD_SERVER": "crwdns1346500:0crwdne1346500:0"
+      }
+    },
+    "PROVISIONING_FILE": {
+      "PROVISIONING": {
+        "CLOUDSERVER": {
+          "DEPLOYMENT_MODAL": {
+            "RESET": {
+              "TITLE": "crwdns1492720:0crwdne1492720:0"
+            }
+          }
+        },
+        "DEPLOYMENT_MODAL": {
+          "DELETE": {
+            "BUTTON_DELETE": "crwdns1358148:0crwdne1358148:0",
+            "BUTTON_CANCEL": "crwdns1358150:0crwdne1358150:0"
+          }
+        }
+      }
+    }
+  },
+  "SHARED": {
+    "BACKEND_ERROR_MESSAGES": {
+      "CLOUD_SERVER_SSH": {
+        "NAME": {
+          "ALREADY_EXIST": "crwdns1346502:0crwdne1346502:0"
+        }
+      }
+    },
+    "DEPLOYMENT": {
+      "TAKEN_IN": {
+        "CLOUD_SERVER": "crwdns1346504:0{{name}}crwdne1346504:0",
+        "CLOUD_SERVER_SSH": "crwdns1346506:0{{name}}crwdne1346506:0"
+      }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<cmp-modal
+  [buttons]="buttons | translocoObject: 'text'"
+  (onClose)="close()"
+  [header]="'SHELL_FILE.COMPONENTS.CHART.DOWNLOAD.HEADERMODAL' | transloco">
+  <aru-text
+    class="textSpace title"
+    [text]="'SHELL_FILE.COMPONENTS.CHART.DOWNLOAD.HEADER1' | transloco">
+  </aru-text>
+  <aru-text
+    class="textSpace"
+    [text]="'SHELL_FILE.COMPONENTS.CHART.DOWNLOAD.SUBTEXT' | transloco">
+  </aru-text>
+  <aru-text
+    class="textSpace"
+    [text]="'SHELL_FILE.COMPONENTS.CHART.DOWNLOAD.TEXT1' | transloco">
+  </aru-text>
+
+  <aru-input-choice-group
+    [inputs]="radioButtons1 | translocoObject: 'text'"
+    (aru-selected)="selectDownloadType($event)">
+  </aru-input-choice-group>
+  <aru-text
+    class="textSpace title"
+    [text]="'SHELL_FILE.COMPONENTS.CHART.EXPORT.HEADER' | transloco">
+  </aru-text>
+  <aru-text
+    class="textSpace"
+    [text]="'SHELL_FILE.COMPONENTS.CHART.EXPORT.SUBTEXT' | transloco">
+  </aru-text>
+  <aru-text
+    class="textSpace"
+    [text]="'SHELL_FILE.COMPONENTS.CHART.EXPORT.TEXT' | transloco">
+  </aru-text>
+  <aru-input-choice-group
+    [inputs]="radioButtons2 | translocoObject: 'text'"
+    (aru-selected)="selectExportType($event)">
+  </aru-input-choice-group>
+</cmp-modal>

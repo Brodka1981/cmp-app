@@ -1,0 +1,28 @@
+aru-input-card {
+  .card-wrap-content {
+    min-width: 10rem;
+    max-width: 15rem;
+  }
+
+  div[class*='content-'] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+  }
+
+  .icon {
+    width: 2rem;
+    margin: auto;
+  }
+
+  &.disabled {
+    filter: grayscale(100%);
+    cursor: initial;
+    opacity: 0.5;
+
+    &.checked {
+      filter: contrast(0.8) grayscale(1) brightness(0.9);
+    }
+  }
+}

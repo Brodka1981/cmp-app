@@ -1,0 +1,71 @@
+<div class="row">
+  @if (chartVisible) {
+    <aru-card
+      [body]="true"
+      [buttons]="cardConfig.buttons"
+      [hasFooter]="true"
+      (submit)="toggleInfoModal($event)"
+      class="chart-card"
+      [ngClass]="cardSize">
+      <div class="chart-card__header">
+        <aru-title
+          [text]="cardConfig.title | transloco"
+          [titleTag]="3"></aru-title>
+        <aru-menu
+          #actionsChartMenuEl
+          [inputData]="actionsChartMenu"
+          direction="y"
+          buttonKind="ghost">
+          <div slot="test-slot">
+            <aru-panel>
+              <div slot="body" class="panel-body">
+                <aru-button
+                  [kind]="'ghost'"
+                  [skin]="'secondary'"
+                  [text]="
+                    'SHELL_FILE.COMPONENTS.CHART.ACTIONS.FULLSCREEN' | transloco
+                  "
+                  (click)="handleFullScreen()">
+                </aru-button>
+                <aru-input-choice-group
+                  [inputs]="sizeRadioOptions"
+                  [type]="'radio'"
+                  [behaviour]="'radio'"
+                  [inputChoiceSpace]="'xs'"
+                  (aru-selected)="sizeChange($event)">
+                </aru-input-choice-group>
+                <aru-button
+                  class="dropdownSelect"
+                  [kind]="'ghost'"
+                  [skin]="'secondary'"
+                  [text]="
+                    'SHELL_FILE.COMPONENTS.CHART.ACTIONS.EXPORT' | transloco
+                  "
+                  (submit)="toggleModal($event, 'export')">
+                </aru-button>
+                <aru-button
+                  [kind]="'ghost'"
+                  [skin]="'secondary'"
+                  [text]="
+                    'SHELL_FILE.COMPONENTS.CHART.ACTIONS.DOWNLOAD' | transloco
+                  "
+                  (submit)="toggleModal($event, 'download')">
+                </aru-button>
+              </div>
+            </aru-panel>
+          </div>
+        </aru-menu>
+      </div>
+      @if (chartVisible) {
+        <div>
+          <cmp-chart
+            class="w-100 h-100"
+            [chartId]="chartId"
+            [config]="chartConfig"
+            [headerTemplate]="headerTemplate">
+          </cmp-chart>
+        </div>
+      }
+    </aru-card>
+  }
+</div>

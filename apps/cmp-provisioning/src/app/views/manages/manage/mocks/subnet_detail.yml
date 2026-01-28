@@ -1,0 +1,142 @@
+kind: Template_DeploymentDetail_SUBNET
+metadata:
+  version: v1
+spec:
+  title: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.METADATA.TITLE
+  details:
+    icon: >-
+      web
+    name: "{{ deployment.name }}"
+    elements:
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.INFO_LIST_LABELS.STATE
+        type: state
+        value: "{{ deployment.state.name }}"
+        badge: "{{ deployment.state.badge }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.INFO_LIST_LABELS.ID
+        type: id
+        value: "{{ deployment.deploymentId }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.INFO_LIST_LABELS.TAG
+        value: "{{ deployment.tag }}"
+        type: tag
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.INFO_LIST_LABELS.CONFIGURATION
+        type: text
+        value: "{{ deployment.properties.configuration }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.INFO_LIST_LABELS.RANGE_IP
+        type: text
+        value: "{{ deployment.properties.network.rete }} / {{ deployment.properties.network.host }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.INFO_LIST_LABELS.GATEWAY
+        type: text
+        value: "{{ deployment.properties.network.gateway }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.INFO_LIST_LABELS.DHCP
+        type: text
+        value: "{{ deployment.properties.dhcp.enabled }}"
+      - label: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.INFO_LIST_LABELS.CREATION_DATE
+        type: date
+        value: "{{ deployment.creationDate }}"
+    info: PROVISIONING_FILE.PROVISIONING.MANAGE.CONTAINER.DETAIL.INFO
+    costSection:
+      - layout: message
+        description: >-
+          PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.MESSAGE_DESCRIPTION
+        type: info
+        direction: horizontal
+    actions:
+      sectionTitle: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.ACTIONS.TITLE
+      btn:
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.ACTIONS.BTN_LABEL.EDIT
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAjVBMVEUAAAAAVaoAgL8AZswAgKokbbYAcaocccYSbbYRd7sPeMMUgMQVc70Ucr4Tc74TdL0UdL0Uc7wTdL4TcrwTdLwUc7wUdL4Tc7wVdL0Udb0UdLwTdLwVdL0Udb0UdL0Uc70UdL0UdLwVdL0UdL0UdL4Udb0UdL0UdL0UdL0UdL0UdL0UdL0UdL0UdL3///872ZX7AAAALXRSTlMAAwQFBgcJCQ4PERpJTmpscHN5hpGZnJ2ur7C4ubzIyczO09be4+vu9Pj5+v4uVz44AAAAAWJLR0QuVNMQhwAAAGZJREFUGNNjYCAesIirCSDz2WR05HUFkeQVdUUZZTWY4XwpHRVtYS1pGJ9ZUoefQ1lXiQuJz8CjqcqNylfgwsFnENPhY+DVkuOE8Zm0RFD4DKy6EkLIfAZGdV1daU5kR7NzceDzIwBY4ghZvrJGCQAAAABJRU5ErkJggg==
+          action:
+            type: edit
+            deploymentParentId: "{{ deployment.parentUri }}"
+        - label: >-
+            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.ACTIONS.BTN_LABEL.DELETE
+          icon: >-
+            data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABHNCSVQICAgIfAhkiAAAAmFJREFUWEftVztsE0EQfbOXpKGABgpokEIBTWKqSICDS3QESEtSBEQBHaSPhCPRJ3RQINJAWpOEE6WxAYmKhAYKkGiggAIoaHB2h7k9O/HZ91krkSwkn2Sdbmfmzdt365k5Qp8v6nN+/H8EeLp0CFqPJyrneVtUqf7qRVVnBWziv/qxaDadmYBRwYh33ZWIOwH/3DKIbjvtjvk+Ba/uuPg6EbC7b+ifO4CMl4nghPOtdXped8JOdeJLpZPQ2wdB6hiUOQVD95rgn6FwI5GAwSNZH7U2xQsw6gPYfIU39JvWqx+TYhIJcC9yu+gc+qS8lmQCU8UtMMZcsZ38CO9po97170lTYEZkXgLTkQicfwA0LLv4I/dP2Qn5hBzWA+LTkN9h60v4DsPzcjCfdsamn4GpybIkvBsB0CJt1MqdwewXr1lzUF/psjnER9xSLs4BYH/yJogfRALRLQpqD9uh8uJbvs4EJOCJKLLaVOQqjJkVZSKFmBehVNwOzOYp2JMCkpAlYfQamMM7xQjIasyuFO03gfAs7O44Ohvpz0qFRDPPUK8KDAgMFBgo0GcFtH4r1S6whcgYX2rARKwOMMftnjexr3UgbEZ8+exRWzzWXn/ji8Vw5Fpq1vR5mYCWY/Y9N6N4gmeSoGsYlYa0YAkFtda0tNOPhGBFHq60E2xvVvnNyD9TAHnvdhFl2gVvJoF0r5HEtk3PrE9T8CYxNnNwlF2sCPicW9IUr5wJOZuA/RbYLjuP450cJDlGhspZ3whOozNfKB3HsC7I4FFwUoPkVTW8TXpR/ZLn70QgD2Qv9r4T+Afx5bUwhmrE6gAAAABJRU5ErkJggg==
+          action:
+            verb: delete
+            service: resource
+            url: "{{ deployment.uri }}"
+            queryParams:
+              - newDefaultSubnet
+            type: delete
+            modal:
+              button:
+                - label: PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.MODAL.DELETE.BUTTON_DELETE
+                  skin: danger
+                - label: PROVISIONING.DEPLOYMENT_MODAL.DELETE.BUTTON_CANCEL
+                  skin: primary
+              title: PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.MODAL.DELETE.TITLE
+              keyword: true
+              widget:
+                - layout: paragraph
+                  description: >-
+                    PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.MODAL.DELETE.PARAGRAPH
+                  listStyle: dots
+                  list: "{{ deployment.name }}"
+              widgetBottom:
+                - layout: conditional
+                  if: "{{ deployment.properties.default }}"
+                  then:
+                  - layout: form
+                    elements:
+                      - paragraph: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.MODAL.DELETE.DEFAULT_CHANGE_DESCRIPTION
+                        input:
+                          key: newDefaultSubnet
+                          type: select
+                          required: true
+                          placeholder: >-
+                            PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.MODAL.DELETE.DEFAULT_CHANGE_PLACEHOLDER
+                          datasource: "{{deployment.availableSubnets}}"
+                          model:
+                            value: "{{[[uri]]}}"
+                            label: "{{[[name]]}}"
+            messages: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.ACTION_MESSAGES.DELETE.MESSAGE
+            param:
+              name: "{{ deployment.name }}"
+            deploymentParentId: "{{ deployment.parentId }}"
+    costList:
+      labelCost: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.COSTS
+      # valueCost: 0
+      # currency: 'EUR'
+      # labelPricing: PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.PRICING_LABEL
+      # valuePricing: 'month'
+      # link:
+      # label: >-
+      # PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.PRICING_LINK_LABEL
+      # action:
+      # type: edit
+      # scrollTo:
+      # fragment: price
+    widget:
+      - layout: tabs
+        tabData:
+          - tabKey: service
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.TABS.SERVICE.TITLE
+            widget:
+              - layout: table
+                tableTemplateId: subnetService
+                parentId: "{{ deployment.deploymentId }}"
+                uri: "{{ deployment.uri }}"
+          - tabKey: subnet_activity_log
+            tabTitle: >-
+              PROVISIONING_FILE.PROVISIONING.MANAGE.NETWORKING.SUBNET.DETAIL.TABS.ACTIVITY_LOG.TITLE
+            widget:
+              - layout: mfe
+                app: cmpAuditing
+                module: Component
+                component: Auditing
+                data:
+                  dataSection: "subnet"
+                  deploymentId: "{{ deployment.deploymentId }}"

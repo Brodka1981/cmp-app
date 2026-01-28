@@ -1,0 +1,51 @@
+@use '@morningstar/morningstar-core/src/bootstrap/themes/dashboard/config' as *;
+
+.dynamic-form {
+  &.inline {
+    float: left;
+    margin-right: 1rem;
+  }
+
+  .widget {
+    &__form--fields {
+      .form-group {
+        display: block;
+
+        > .inline {
+          @include media-breakpoint-up(md) {
+            float: left;
+            margin-right: 1rem;
+            max-width: 32rem;
+            width: 100%;
+          }
+
+          .w-input-groups__container.mb-3 {
+            margin-bottom: 0 !important;
+          }
+        }
+      }
+      .form-label {
+        margin-bottom: 0;
+        font-weight: bold;
+        .optional-label {
+          font-weight: normal;
+          font-style: italic;
+          color: rgb(var(--tkn-color-gray-iron));
+        }
+      }
+    }
+  }
+
+  .valid-spinner {
+    position: absolute;
+    right: 13px;
+    top: 1.2rem;
+    z-index: 1;
+  }
+
+  .pos-ab-bottom {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+  }
+}

@@ -1,0 +1,20 @@
+<aru-card
+  [hasSymbol]="icon"
+  [body]="bodyKind != 'none'"
+  [header]="header | transloco"
+  [showInfoIcon]="hasInfo"
+  [iconTooltipText]="infoText"
+  [hasFooter]="hasFooter"
+  [transparent]="transparent"
+  [buttons]="buttons">
+  @if (bodyKind == 'string') {
+    <ng-container style="line-height: 1.5">
+      <p>
+        {{ $any(body) | transloco }}
+      </p>
+    </ng-container>
+  }
+  @if (bodyKind == 'template') {
+    <ng-container [ngTemplateOutlet]="$any(body)"></ng-container>
+  }
+</aru-card>

@@ -1,0 +1,70 @@
+<div class="accordion-summary aru-fs-sm" *transloco="let t">
+  @for (
+    field of accordionData[index] | keyvalue: originalOrder | passwordFilter;
+    track field
+  ) {
+    @if (isFormFieldValid(index, field)) {
+      @if (!isPrimitiveArray(field, field.value)) {
+        <ng-container
+          aruWizardFieldsSummary
+          [parsingMode]="parsingMode"
+          [keyValue]="field"
+          [widgets]="widgets"
+          (formattedValue)="updateSummary($event)">
+        </ng-container>
+      }
+    }
+  }
+
+  @for (field of summaryValues; track field) {
+    @if (!isPrimitiveArray(field, field.value, false)) {
+      @if (field.value && !isObject(field.value)) {
+        <div class="accordion-summary__value">
+          <span [innerHTML]="field.value | translocoTrimUppercase"></span>
+        </div>
+      }
+    } @else {
+      @if (getSummaryArrayGroupLabel(widgets, field.value); as groupLabel) {
+        <div class="accordion-summary__value">
+          <span [innerHTML]="groupLabel"> </span>
+        </div>
+      }
+      @for (w of widgets; track w) {
+        @if (w.summaryFieldsConfig; as fieldsConfig) {
+          @if (
+            getFieldsChildCustomSummary(fieldsConfig, field.value);
+            as childSummaryLabels
+          ) {
+            @for (childLabel of childSummaryLabels; track childLabel) {
+              <div class="accordion-summary__value">
+                <span [innerHTML]="t(childLabel.label, childLabel)"> </span>
+              </div>
+            }
+          }
+        }
+      }
+      <!--  single summary value for field inner multipleWidgetGroup
+          <ng-container *ngFor=" let itemGroup of field.value | keyvalue : originalOrder;
+            let iGroup = index ">
+        <ng-container *ngIf="itemGroup.value">
+          <ng-container
+                *ngFor="
+                  let fieldOnGroup of itemGroup.value | keyvalue : originalOrder
+                ">
+            <ng-container
+              aruWizardFieldsSummary
+              [keyValue]="fieldOnGroup"
+              [widgets]="widgets">
+              <div
+                class="accordion-summary__value"
+                *ngIf="fieldOnGroup.value">
+                <span [innerHTML]="t(fieldOnGroup.value)"></span>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+      -->
+    }
+  }
+</div>

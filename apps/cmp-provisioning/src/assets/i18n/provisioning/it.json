@@ -1,0 +1,3240 @@
+{
+  "PROVISIONING_FILE": {
+    "LANG": "it",
+    "LOADING": "Caricamento...",
+    "PROVISIONING": {
+      "MANAGE": {
+        "BETA": {
+          "BANNER": {
+            "TITLE": "In questa fase i servizi sono completamente gratuiti, non ti sarà addebitato alcun costo."
+          }
+        },
+        "CONTAINER": {
+          "SPEC": {
+            "BANNERS": {
+              "WARNING": {
+                "NETWORKING": "Attenzione! Compila la sezione di Networking per procedere con la creazione del cluster."
+              }
+            },
+            "TITLE": "Crea nuovo cluster Kubernetes",
+            "TITLE_ON_EDIT": "Modifica cluster",
+            "TITLE_ON_DUPLICATE": "Duplica cluster",
+            "SECTION": {
+              "INFORMATION_CLUSTER": {
+                "TITLE": "Informazioni",
+                "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per il tuo nuovo cluster Kubernetes.",
+                "DESCRIPTION_ON_EDIT": "Puoi modificare nome e tag per il tuo Cluster Kubernetes.",
+                "FORM_FIELDS": {
+                  "NAME_CLUSTER": {
+                    "LABEL": "Nome del cluster",
+                    "PLACEHOLDER": "Nome cluster",
+                    "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "Il campo è obbligatorio.",
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                      "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                      "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                    }
+                  },
+                  "TAG": {
+                    "LABEL": "Tag",
+                    "OPTIONAL_LABEL": "(opzionale)",
+                    "PLACEHOLDER": "Tag",
+                    "PLACEHOLDER_2": "Tag",
+                    "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                    "ERRORS_MESSAGE": {
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                    }
+                  },
+                  "PROJECT": {
+                    "LABEL": "Progetto di destinazione",
+                    "PLACEHOLDER": "Seleziona un progetto",
+                    "FILL_INFO": "Seleziona il progetto a cui assegnare questo cluster. Se non effettuerai una scelta, il cluster verrà assegnato al progetto di default."
+                  }
+                }
+              },
+              "CLUSTER_POSITION": {
+                "TITLE": "Posizione",
+                "INFO_MESSAGE": "Una volta scelta, la posizione del cluster non potrà essere modificata.",
+                "DESCRIPTION": "Indica in quale region sarà posizionato il tuo cluster Kubernetes."
+              },
+              "KUBERNETES_VERSION": {
+                "TITLE": "Versione di Kubernetes",
+                "DESCRIPTION": "Ti consigliamo di scegliere la versione più recente di Kubernetes.",
+                "VERSIONS": "Versione {{version}}",
+                "UPGRADE": {
+                  "TITLE": "Update Kubernetes",
+                  "DESCRIPTION": "Verrà effettuato l'update di Kubernetes alla seguente versione:",
+                  "MORE_INFO": {
+                    "TEXT": "<strong>Version: {{newVersion}}</strong>",
+                    "LINK_LABEL": "Scopri di più"
+                  },
+                  "WINDOWS_UPDATE": {
+                    "LABEL": "Puoi scegliere quando eseguire l'aggiornamento:",
+                    "EXTRA_VALUE": {
+                      "INSTANT_UPDATE": "Esegui l'aggiornamento immediatamente"
+                    },
+                    "DATE": "{{date}} alle {{time}}"
+                  }
+                }
+              },
+              "NODE_POOL_CONFIG": {
+                "TITLE": "Configurazione",
+                "DESCRIPTION": "Crea i tuoi Node Pool scegliendo numero e categoria di Worker Node impiegati.",
+                "MORE_INFO": {
+                  "LABEL": "Ottieni maggiori informazioni sulla nostra Guida"
+                },
+                "INFO_MESSAGE": "Potrai modificare il tuo cluster anche in seguito alla sua creazione. Tieni presente che non potrai intervenire sulle istanze scelte, mentre sarà possibile aggiungere Node Pool.",
+                "GROUPS_CONTAINER": {
+                  "TITLE": "Node Pool",
+                  "BTN_ADD_LABEL": "Aggiungi Node Pool",
+                  "BTN_REMOVE_LABEL": "Rimuovi Node Pool",
+                  "REMOVE_CONFIRM_MODAL": {
+                    "TITLE": "Elimina Node Pool",
+                    "PARAGRAPH": "I seguenti Node Pool saranno eliminati, l'operazione non sarà reversibile.",
+                    "DISCLAIMER": "Questa operazione non è reversibile.",
+                    "BUTTONS_LABEL": {
+                      "CONFIRM": "Elimina Node Pool",
+                      "CANCEL": "Annulla"
+                    }
+                  },
+                  "SUMMARY_LABEL": "Numero di Node Pool :"
+                },
+                "FORM_FIELDS": {
+                  "NODES_NAME": {
+                    "LABEL": "Nome del Node Pool",
+                    "PLACEHOLDER": "Nome Node Pool",
+                    "FILL_INFO": "Puoi inserire da 4 a 30 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "Il campo è obbligatorio.",
+                      "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                      "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                      "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                      "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                      "MAXLENGTH": "Inserisci un nome composto da massimo {{maxLength}} caratteri.",
+                      "UNIQUE": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+                    }
+                  },
+                  "INSTANCE": {
+                    "CPU": "{{value}} CPU Virtuale",
+                    "RAM": "{{value}} GB di RAM",
+                    "HDD": "{{value}} GB di Hard Disk",
+                    "TRAFFIC": "{{value}} TB/mese traffico",
+                    "PRICE": {
+                      "HOUR": "{{value}}/ora",
+                      "MONTH": "{{value}}/mese"
+                    }
+                  },
+                  "REPLICAS": {
+                    "LABEL": "Numero di nodi",
+                    "FILL_INFO": "Min. {{min}} - Max. {{max}}",
+                    "PLACEHOLDER": "Inserire numero di nodi",
+                    "ERRORS_MESSAGE": {
+                      "REQUIRED": "Il campo è obbligatorio.",
+                      "RANGE": "Il valore inserito non è corretto.\nMin. {{min}} - Max. {{max}}"
+                    },
+                    "SUMMARY_LABEL": "Numero di Nodi: {{value}}"
+                  },
+                  "CATEGORY": {
+                    "LABEL": "Categoria",
+                    "CARD": {
+                      "FROM_TO": "a partire da"
+                    }
+                  },
+                  "DATA_CENTER": {
+                    "LABEL": "Zone",
+                    "PARAGRAPH": "Per sfruttare il massimo della ridondanza scegli una zona diversa per ciascun Node Pool."
+                  },
+                  "CONTROL_PLANE": {
+                    "LABEL": "Control Plane in HA",
+                    "BADGE_LABEL": "Consigliato",
+                    "DESCRIPTION": "Proteggi il tuo cluster replicandolo su 3 zone all'interno della region selezionata.",
+                    "LINK_LABEL": "Maggiori informazioni",
+                    "INFO_MESSAGE": "Tieni presente che non è possibile disattivare il Control Plane in HA dopo la creazione del cluster.",
+                    "PRICE_LABEL": "Costo: {{price}}",
+                    "PRICE_INFO_LABEL": "Pagamento orario",
+                    "OPTIONS": {
+                      "ACTIVE": "Control Plane in HA: attivo",
+                      "NOT_ACTIVE": "Control Plane in HA: non attivo"
+                    }
+                  }
+                }
+              },
+              "NETWORKING": {
+                "TITLE": "Networking",
+                "BOX_INFO": {
+                  "TITLE": "Virtual Private Cloud Network",
+                  "ROW_2": "Il servizio VPC Network non ha costo.",
+                  "ROW_1": "VPC Network ti permette di connettere il tuo cluster Kubernetes ad altri servizi gestiti tramite una rete privata, configurabile con Subnet e Security Group."
+                },
+                "MESSAGE": {
+                  "BUTTONS": {
+                    "INFO": "Maggiori informazioni"
+                  },
+                  "INFO_MESSAGE": "Se stai creando il tuo primo VPC Network, la coppia region/progetto viene configurata automaticamente.\nSe hai già creato VPC Network in precedenza, puoi utilizzare i valori di default già configurati oppure selezionarne altri."
+                },
+                "PRESET": {
+                  "TITLE_VPC": "Virtual Private Cloud Network",
+                  "TITLE_SUBNET": "Subnet",
+                  "PARAGRAPH_1": "Dovrai creare una nuova subnet dalla pagina di dettaglio del nuovo VPC Network. Mentre il nuovo Security Group, dedicato, al tuo cluster, sarà creato in automatico.",
+                  "PARAGRAPH_2": "Troverai le azioni nella pagina di dettaglio di questa risorsa, una volta creata.",
+                  "SHOW_DETAILS": "Mostra dettagli",
+                  "BUTTONS": {
+                    "CREATE": "Crea nuovo VPC Network",
+                    "REFRESH": "Refresh"
+                  },
+                  "ACTIVE": {
+                    "LABEL": "Configurazione automatica attiva",
+                    "VPC": {
+                      "LABEL": "Nome VPC Network",
+                      "PLACEHOLDER": "Nome VPC Network",
+                      "FILL_INFO": "Nome automatico, potrai modificarlo in seguito alla creazione."
+                    },
+                    "SUBNET": {
+                      "LABEL": "Nome subnet",
+                      "PLACEHOLDER": "Nome subnet",
+                      "FILL_INFO": "Nome automatico, potrai modificarlo in seguito alla creazione.",
+                      "MODAL": {
+                        "TITLE": "Dettagli subnet",
+                        "RANGE_IP": "Range IP: <b>{{ value }}</b>",
+                        "GATEWAY": "Gateway: <b>{{ value }}</b>",
+                        "DHCP_TRUE": "DHCP: <b>Attivo</b>",
+                        "DHCP_FALSE": "DHCP: <b>Non attivo</b>"
+                      }
+                    },
+                    "SG": {
+                      "MODAL": {
+                        "TITLE": "Dettagli Security Group",
+                        "ENTRY_RULES": {
+                          "TITLE": "REGOLE IN ENTRATA",
+                          "PROTOCOL": "Protocollo: <b>{{ value }}</b>",
+                          "DOOR": "Porta: <b>{{ value }}</b>",
+                          "SOURCE_TYPE": "Tipo di sorgente: <b>{{ value }}</b>",
+                          "SOURCE": "Sorgente: <b>{{ value }}</b>"
+                        },
+                        "EXIT_RULES": {
+                          "TITLE": "REGOLA IN USCITA",
+                          "PROTOCOL": "Protocollo: <b>{{ value }}</b>",
+                          "DOOR": "Porta: <b>{{ value }}</b>",
+                          "DESTINATION_TYPE": "Tipo di destinazione: <b>{{ value }}</b>",
+                          "DESTINATION": "Destinazione: <b>{{ value }}</b>"
+                        }
+                      }
+                    },
+                    "REFACTOR_VALUE": {
+                      "DHCP": {
+                        "TRUE": "Attivo",
+                        "FALSE": "Non attivo"
+                      }
+                    }
+                  },
+                  "NOT_ACTIVE": {
+                    "LABEL": "Configurazione automatica non attiva",
+                    "PARAGRAPH": "Dovrai creare una nuova subnet dalla pagina di dettaglio del nuovo VPC Network. Mentre il nuovo Security Group, dedicato al tuo cluster, sarà creato in automatico."
+                  },
+                  "HIDDEN": {
+                    "VPC": {
+                      "LABEL": "Seleziona VPC Network",
+                      "PLACEHOLDER": "Seleziona VPC Network",
+                      "FILL_INFO": "Puoi selezionare qui uno dei VPC Network creati in precedenza."
+                    },
+                    "SUBNET": {
+                      "LABEL": "Seleziona subnet",
+                      "PLACEHOLDER": "Seleziona subnet",
+                      "FILL_INFO": "Puoi selezionare qui una delle subnet create in precedenza."
+                    }
+                  }
+                },
+                "ATTRIBUTES": {
+                  "TITLE": "Attributi VPC Network dedicati al cluster",
+                  "DESCRIPTION": "Node CIDR e Security Group sono attributi propri del cluster.\nDopo la creazione potrai trovarli all'interno del servizio Networking.\nL'eliminazione del cluster comporterà anche quella degli attributi Node CIDR e Security Group.",
+                  "FORM_FIELDS": {
+                    "CIDR": {
+                      "NODE": {
+                        "LABEL": "Node CIDR",
+                        "FILL_INFO": "Il Node CIDR sarà riportato tra le tue subnet.",
+                        "RETE": {
+                          "PLACEHOLDER": "Rete",
+                          "ERRORS_MESSAGE": {
+                            "REQUIRED": "Il campo è obbligatorio.",
+                            "PATTERN": "Il formato inserito non è ammesso."
+                          }
+                        },
+                        "HOST": {
+                          "PLACEHOLDER": "Host",
+                          "ERRORS_MESSAGE": {
+                            "REQUIRED": "Il campo è obbligatorio.",
+                            "MIN": "L'host inserito non è ammesso.",
+                            "MAX": "L'host inserito non è ammesso.",
+                            "RANGE": "L'host inserito non è ammesso."
+                          }
+                        }
+                      },
+                      "NAME": {
+                        "LABEL": "Nome node CIDR",
+                        "PLACEHOLDER": "Nome node CIDR",
+                        "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                        "FILL_INFO_AUTO": "Nome automatico, potrai modificarlo in seguito alla creazione.",
+                        "ERRORS_MESSAGE": {
+                          "REQUIRED": "Il campo è obbligatorio.",
+                          "PATTERN": "[[ MismatchCharacterResolver(e, Il carattere {{character}} non è ammesso., I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                          "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome.",
+                          "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                          "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                          "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+                        }
+                      }
+                    },
+                    "SG": {
+                      "TITLE": "Security Group",
+                      "DESCRIPTION": "Il Security Group creato in automatico utilizza regole standard in entrata e in uscita, si tratta di regole necessarie al funzionamento del cluster.\nDopo la creazione sarà possibile aggiungere nuove regole.",
+                      "FORM_FIELDS": {
+                        "NAME": {
+                          "LABEL": "Nome Security Group",
+                          "PLACEHOLDER": "Nome Security Group",
+                          "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                          "FILL_INFO_AUTO": "Nome automatico, potrai modificarlo in seguito alla creazione."
+                        }
+                      },
+                      "BOX_DETAIL": {
+                        "TITLE": "Configurazione subnet",
+                        "ROLE": {
+                          "ENTRY": {
+                            "TITLE": "REGOLA IN ENTRATA",
+                            "PROTOCOL": "Protocollo: <b>{{protocol}}</b>",
+                            "PORT": "Porta: <b>{{port}}</b>",
+                            "SOURCE_TYPE": "Tipo di sorgente: <b>{source_type, select, ip {** IP } security_group {** Gruppo } other {}}</b>",
+                            "SOURCE": "Sorgente: <b>{{source}}</b>"
+                          },
+                          "EXIT": {
+                            "TITLE": "REGOLA IN USCITA",
+                            "PROTOCOL": "Protocollo: <b>{{protocol}}</b>",
+                            "PORT": "Porta: <b>{{port}}</b>",
+                            "DESTINATION_TYPE": "Tipo di destinazione: <b>{destination_type, select, ip {** IP } security_group {** Gruppo } other {}}</b>",
+                            "DESTINATION": "Destinazione: <b>{{destination}}</b>"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "STORAGE": {
+                "TITLE": "Storage",
+                "BOX_INFO": {
+                  "TITLE": "Block Storage",
+                  "ROW_1": "Il sistema di Block Storage ti permette di archiviare un blocco di dati su uno storage fisico in modo ottimizzato, garantendo rapidità di accesso e di recupero.",
+                  "ROW_2": "I volumi sono unità logiche di archiviazione dati, la cui tariffazione è 1 GB/h, non ti verrà addebitato alcun costo fino alla loro creazione."
+                },
+                "MESSAGE": {
+                  "INFO_MESSAGE": "Puoi impostare un limite di storage sul tuo cluster Kubernetes, questo sarà un vincolo per la creazione dei volumi, che avverrà successivamente attraverso la console Kubernetes del tuo cluster. Dopo la creazione, potrai trovare i volumi nella sezione dedicata tra le risorse del cluster.",
+                  "BUTTONS": {
+                    "INFO": "Maggiori informazioni"
+                  }
+                },
+                "BLOCK_STORAGE": {
+                  "TITLE": "Block Storage",
+                  "PARAGRAPH": "Seleziona il limite di storage per questo cluster Kubernetes. \nIl costo del Block Storage si basa sui volumi effettivamente creati, ogni GB ha un costo di {{hourlyPrice}} {{currency}}/ora con una proiezione mensile di {{monthlyPrice}} {{currency}}/mese."
+                },
+                "LIMIT_RANGE": {
+                  "LABEL": "Limite di storage in GB",
+                  "OPTIONAL_LABEL": "(opzionale)",
+                  "FILL_INFO": "Puoi inserire un limite di storage a partire da un valore minimo di {{min}}.",
+                  "PLACEHOLDER": "Inserire limite di storage",
+                  "ERRORS_MESSAGE": {
+                    "RANGE": "Il valore inserito non è ammesso."
+                  },
+                  "SUMMARY_LABEL": "{{value}} GB"
+                },
+                "COST_PER_GB": {
+                  "TITLE": "Proiezione di utilizzo massimo GB:",
+                  "PARAGRAPH": "{{formattedValue}}/ora"
+                },
+                "MONTHLY_PROJECTION": {
+                  "TITLE": "Proiezione mensile",
+                  "PARAGRAPH": "{{formattedValue}}/mese"
+                },
+                "USAGE": {
+                  "TITLE": "Percentuale utilizzo Storage",
+                  "INFO": "Rappresenta la percentuale dei volumi in uso rispetto al limite massimo dello Storage."
+                }
+              },
+              "PRICING_PLAN": {
+                "TITLE": "Frequenza di tariffazione",
+                "PRICE": {
+                  "HOUR": "{{value}}/ora",
+                  "MONTH": "{{value}}/mese"
+                },
+                "RATE": {
+                  "HOUR": "Oraria",
+                  "MONTH": "Mensile",
+                  "MONTHLY_PROJECTION": "( {{value}}/mese )"
+                }
+              }
+            },
+            "MODALS_K8S": {
+              "CANCEL": {
+                "TITLE": "Annulla la creazione del cluster",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "PARAGRAPHS_2": "Confermi di voler annullare la creazione del cluster?",
+                "BTN_LABEL": {
+                  "CONFIRM": "Annulla creazione"
+                }
+              },
+              "CANCEL_EDIT": {
+                "TITLE": "Annulla la modifica al cluster",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "PARAGRAPHS_2": "Confermi di voler annullare la modifica del cluster?",
+                "BTN_LABEL": {
+                  "CONFIRM": "Annulla modifica"
+                }
+              },
+              "CANCEL_DUPLICATION": {
+                "TITLE": "Annulla duplicazione cluster",
+                "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                "PARAGRAPHS_2": "Confermi di voler annullare la duplicazione del cluster?",
+                "BTN_LABEL": {
+                  "CONFIRM": "Annulla duplicazione"
+                }
+              }
+            }
+          },
+          "DETAIL": {
+            "HEADER": {
+              "BANNERS": {
+                "NEW_VERSION_AVAILABLE": {
+                  "TITLE": "Nuova versione Kubernetes disponibile.",
+                  "PARAGRAPH": "È disponibile la nuova versione {{ version }}.",
+                  "BUTTONS": {
+                    "UPDATE": "Richiedi update"
+                  }
+                },
+                "UPGRADE_SCHEDULED": {
+                  "PARAGRAPH": "La versione Kubernetes verrà aggiornata il <strong>{{date}} alle {{time}}</strong>"
+                },
+                "VERSION_EXPIRED": {
+                  "TITLE": "La tua versione sarà supportata fino al {{ date }}.",
+                  "PARAGRAPH": "Aggiorna il tuo cluster all'ultima versione: <strong>{{version}}</strong>.</br>In caso di mancato aggiornamento, procederemo all'upgrade forzato."
+                },
+                "SERVICE_INFO": {
+                  "PARAGRAPH": "Puoi utilizzare il servizio Kubernetes da remoto tramite client come kubectl e Lens."
+                }
+              }
+            },
+            "TITLE": "Cluster Kubernetes",
+            "INFO_LIST_LABELS": {
+              "STATE": "Stato",
+              "ID": "ID",
+              "TAG": "Tag",
+              "CLUSTER_POSITION": "Posizione",
+              "NODES_NUMBER": "Numero di Node Pool",
+              "CONTROL_PLANE": "Control Plane in HA",
+              "PROJECT": "Progetto",
+              "PROJECTID": "**ProjectID",
+              "VERSION": "Versione",
+              "IP_ADDRESS": "Indirizzo IP",
+              "MANAGE_VERSION": "Gestisci versione",
+              "CREATION_DATE": "Data di creazione"
+            },
+            "COSTS": "Costo cluster",
+            "PRICING_LABEL": "Tariffazione",
+            "PRICING_MONTH": "Mensile",
+            "PRICING_HOUR": "Oraria",
+            "PRICING_LINK_LABEL": "Modifica tariffazione",
+            "ACTIONS": {
+              "TITLE": "Azioni cluster",
+              "BTN_LABEL": {
+                "DOWNLOAD_CONFIG": "Scarica file config",
+                "DUPLICATE": "Duplica cluster",
+                "DELETE": "Elimina cluster",
+                "EDIT": "Modifica cluster",
+                "ADD_NODE_POOLS": "Nuovo Node Pool"
+              },
+              "DELETE": {
+                "OPTIONS": {
+                  "REMOVE_IP": "Elimina IP associati",
+                  "KEEP_IP": "Mantieni IP",
+                  "REMOVE_VOLUME": "Elimina volumi associati",
+                  "KEEP_VOLUME": "Mantieni volumi"
+                }
+              }
+            },
+            "TABS": {
+              "ACTIVITY": {
+                "TITLE": "Registro attività"
+              },
+              "LOAD_BALANCER": {
+                "TITLE": "Load Balancer"
+              },
+              "NETWORKING": {
+                "TITLE": "Networking",
+                "VPC_NETWORK": {
+                  "TITLE": "VPC Network",
+                  "VPC_NAME": "Nome VPC Network",
+                  "PROJECT_NAME": "Nome progetto",
+                  "SUBNET": {
+                    "TITLE": "Subnet",
+                    "NAME": "Nome Subnet",
+                    "NODE_CIDR": "Nome Node Cidr"
+                  },
+                  "SECURITY_GROUP": {
+                    "TITLE": "Security Group",
+                    "NAME": "Nome Security Group"
+                  },
+                  "BTN": {
+                    "MANAGE": "Gestisci"
+                  }
+                },
+                "LOAD_BALANCER": {
+                  "TITLE": "Load Balancer",
+                  "NAME": "Nome Load Balancer",
+                  "ADDRESS": "Indirizzo IP"
+                },
+                "ELASTIC_IP": {
+                  "NAME": "Indirizzo IP",
+                  "BTN": {
+                    "BUY": "Acquista"
+                  },
+                  "TITLE": "Elastic IP disponibili"
+                }
+              },
+              "MONITORING": {
+                "TITLE": "Monitoraggio"
+              },
+              "RESOURCE": {
+                "TITLE": "Risorse"
+              },
+              "VERSION": {
+                "TITLE": "Versione Kubernetes"
+              },
+              "VOLUMES": {
+                "TITLE": "Volumi"
+              },
+              "BACKUPS": {
+                "ACTIONS": {
+                  "CREATE": "** Aggiungi backup"
+                },
+                "TITLE": "** Backup Agentless"
+              }
+            },
+            "ACTIVITY": {
+              "SOON": {
+                "TITLE": "Attività",
+                "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+                "BADGE": "COMING SOON",
+                "BODY": {
+                  "TITLE": "Le attività del tuo Cluster Kubernetes",
+                  "DESCRIPTION": "In questa sezione potrai visualizzare le operazioni eseguite sul Cluster fino a un intervallo massimo di 24 mesi."
+                }
+              }
+            },
+            "MONITORING": {
+              "SOON": {
+                "TITLE": "Monitoraggio",
+                "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+                "BADGE": "COMING SOON",
+                "BODY": {
+                  "TITLE": "Monitora il tuo cluster kubernetes",
+                  "DESCRIPTION": "In questa sezione potrai tenere d'occhio le metriche del tuo Cluster fino a un intervallo massimo di 30 giorni."
+                }
+              }
+            },
+            "LOAD_BALANCER": {
+              "SOON": {
+                "TITLE": "Load Balancer",
+                "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+                "BADGE": "COMING SOON"
+              },
+              "DESCRIPTION": "In questa sezione puoi trovare i Load Balancer e i relativi indirizzi IP associati a questo cluster Kubernetes."
+            },
+            "VERSION": {
+              "TITLE": "Versione Kubernetes",
+              "SECTION_BANNER": {
+                "TITLE": "Sono supportate solo le ultime 3 versioni di Kubernetes",
+                "PARAGRAPH": "Tieni presente che forzeremo l'aggiornamento automatico nel caso in cui il tuo cluster esegua una versione obsoleta. L'eventuale aggiornamento avverrà nel corso delle finestre di manutenzione programmata, ti avviseremo prima dell'update."
+              },
+              "CURRENT_SECTION": {
+                "TITLE": "La tua versione",
+                "NUMBER": "{{ version }}",
+                "EXPIRATION_BANNER": "La tua versione sarà supportata <strong>fino al {{ date }}.</strong>",
+                "NEW_VERSION_AVAILABLE_BANNER": {
+                  "TITLE": "Nuova versione Kubernetes disponibile.",
+                  "PARAGRAPH": "È disponibile la nuova versione {{ version }}."
+                },
+                "UPDATE_SECTION": {
+                  "TITLE": "Gestione dell'aggiornamento",
+                  "PARAGRAPH": "Prima di effettuare l'update, verifica che la configurazione del tuo cluster sia compatibile con la versione scelta.",
+                  "API_BANNER": {
+                    "TITLE": "Gestione delle API",
+                    "PARAGRAPH": "Con Pluto puoi controllare quali API Kubernetes non saranno più supportate dopo l'update.",
+                    "BUTTON": "Scopri Pluto"
+                  },
+                  "INFO_CONFIG": "Ti suggeriamo di scaricare il file config della tua versione attuale per mantenere una fotografia dello stato delle cose precedente all'aggiornamento. Puoi scaricare il file config dalle Azioni cluster, in alto a destra della schermata.",
+                  "FOOTER": {
+                    "PARAGRAPH": "Aggiorna il tuo cluster all'ultima versione: <b>patch {{ version }}<b>",
+                    "BUTTONS": {
+                      "UPDATE": "Richiedi update",
+                      "UNDO": "Annulla update"
+                    },
+                    "TOOLTIPS": {
+                      "NO_UPDATE_AVAILABLE": "L'update è disabilitato poichè il tuo cluster è già aggiornato all'ultima versione.",
+                      "INACTIVE_NOT_UPDATABLE": "L'update è disabilitato poichè il tuo cluster non è in stato Attivo.",
+                      "INACTIVE_UPGRADE_INPROGRESS": "L'update è disabilitato poichè il tuo cluster ha già un update in corso."
+                    }
+                  }
+                }
+              },
+              "UPGRADE": {
+                "UNDO_MODAL": {
+                  "TITLE": "Annullamento modifica programmata",
+                  "PARAGRAPH": "La modifica al cluster <strong>{{name}}</strong> è stata programmata per il <strong>{{date}}</strong>.<br>Confermando questa azione le informazioni inserite verranno eliminate e non saranno recuperabili.",
+                  "REQUEST": "Confermi di voler annullare la modifica programmata?",
+                  "BTN": {
+                    "UNDO_CONFIRM": "Conferma annullamento"
+                  }
+                }
+              }
+            },
+            "VOLUMES": {
+              "TITLE": "Volumi",
+              "SECTION_BANNER": {
+                "TITLE": "Utilizza la console Kubernetes per modificare o eliminare i volumi associati ai tuoi cluster Kubernetes."
+              }
+            },
+            "SNAPSHOT": {
+              "TITLE": "Snapshot"
+            }
+          },
+          "ACTION_MESSAGES": {
+            "EDIT": {
+              "MESSAGE": "La modifica al cluster {{name}} è stata presa in carico correttamente."
+            },
+            "DUPLICATE": {
+              "GHOST_BUTTON": "Vai al dettaglio"
+            },
+            "PENDING": {
+              "MESSAGE": "La creazione del cluster {{name}} è stata presa in carico correttamente.",
+              "ERROR_MESSAGE": "La creazione del cluster {{name}} non è stata presa in carico correttamente.",
+              "GHOST_BUTTON": "Vai al dettaglio"
+            },
+            "DELETE": {
+              "MESSAGE": "L'eliminazione del cluster {{name}} è stata presa in carico correttamente."
+            },
+            "DELETE_NESTED": {
+              "MESSAGE": "L'eliminazione del cluster {{name}}, e dei relativi indirizzi IP, è stata presa in carico correttamente."
+            },
+            "MULTIPLE_DELETE": {
+              "MESSAGE": "L'eliminazione dei cluster selezionati è stata presa in carico correttamente."
+            },
+            "MULTIPLE_DELETE_NESTED": {
+              "MESSAGE": "L'eliminazione dei cluster selezionati, e dei relativi indirizzi IP, è stata presa in carico correttamente."
+            },
+            "UNDO_UPGRADE": {
+              "MESSAGE": "Azione avvenuta con successo."
+            }
+          }
+        },
+        "NETWORKING": {
+          "ELASTIC": {
+            "METADATA": {
+              "TITLE": "Elastic IP",
+              "BTN": "Acquista Elastic IP"
+            },
+            "SPEC": {
+              "TITLE": "Acquista nuovo indirizzo IP",
+              "TITLE_ON_EDIT": "Modifica Elastic IP",
+              "SECTION": {
+                "INFORMATION_IP": {
+                  "TITLE": "Informazioni",
+                  "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per il tuo nuovo Elastic IP.",
+                  "DESCRIPTION_ON_EDIT": "Puoi modificare nome e tag per il tuo Elastic IP.",
+                  "FORM_FIELDS": {
+                    "NAME_IP": {
+                      "LABEL": "Nome indirizzo IP",
+                      "PLACEHOLDER": "Nome dell'IP",
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    },
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    },
+                    "PROJECT": {
+                      "LABEL": "Progetto di destinazione",
+                      "PLACEHOLDER": "Seleziona un progetto",
+                      "FILL_INFO": "Seleziona il progetto a cui assegnare questo indirizzo IP. Se non effettuerai una scelta, l'indirizzo IP verrà assegnato al progetto di default."
+                    }
+                  }
+                },
+                "POSITION": {
+                  "TITLE": "Posizione",
+                  "INFO_MESSAGE": "Una volta scelta, la posizione dell'Indirizzo IP non potrà essere modificata.",
+                  "DESCRIPTION": "Indica in quale region sarà posizionato il tuo indirizzo IP."
+                },
+                "IP_CONFIGURATION": {
+                  "TITLE": "VPC Network",
+                  "VPC": {
+                    "LABEL": "Seleziona VPC Network",
+                    "PLACEHOLDER": "Seleziona VPC Network",
+                    "FILL_INFO": "Puoi selezionare qui uno dei VPC Network creati in precedenza.",
+                    "BOX_INFO": {
+                      "TITLE": "Virtual Private Cloud Network",
+                      "ROW_2": "Il servizio VPC Network non ha costo.",
+                      "ROW_1": "VPC Network ti permette di connettere il tuo Elastic IP ad altri servizi gestiti tramite una rete privata, configurabile con Subnet e Security Group."
+                    },
+                    "PARAGRAPH": {
+                      "TITLE": "Virtual Private Cloud Network",
+                      "DESCRIPTION": "La creazione di un VPC Network avverrà in una nuova scheda. Una volta conclusa l'operazione, ritorna in questa sezione e vai su Refresh per far comparire il VPC Network appena creato nel campo di selezione."
+                    },
+                    "BUTTONS": {
+                      "CREATE": "Crea nuovo VPC Network",
+                      "REFRESH": "Refresh"
+                    }
+                  }
+                },
+                "PRICING_PLAN": {
+                  "TITLE": "Frequenza di tariffazione",
+                  "PRICE": {
+                    "HOUR": "{{value}}/ora",
+                    "MONTH": "{{value}}/mese"
+                  },
+                  "RATE": {
+                    "HOUR": "Oraria",
+                    "MONTH": "Mensile",
+                    "MONTHLY_PROJECTION": "( {{value}}/mese )"
+                  }
+                }
+              },
+              "MODALS_IP": {
+                "CANCEL": {
+                  "TITLE": "Annulla l'acquisto dell'Elastic IP",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare l'acquisto dell'IP?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla acquisto"
+                  }
+                },
+                "CANCEL_EDIT": {
+                  "TITLE": "Annulla la modifica all'Elastic IP",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la modifica dell'IP?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla modifica"
+                  }
+                }
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione dell'indirizzo IP {{name}} è stata presa in carico correttamente."
+              },
+              "CREATE": {
+                "MESSAGE": "L'indirizzo IP {{name}} è stato creato correttamente."
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica all'indirizzo IP {{name}} è stata presa in carico correttamente."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione dell'indirizzo IP {{name}} è stata presa in carico correttamente."
+              }
+            },
+            "ELASTIC_TABLE": {
+              "COLUMN": {
+                "IP_NAME": "Nome IP",
+                "IP_ADDRESS": "Indirizzo IP",
+                "TAG": "Tag",
+                "STATUS": "Stato",
+                "BOUND_RESOURCE_TYPOLOGY": "Tipologia risorsa associata",
+                "BOUND_RESOURCE_NAME": "Nome risorsa associata",
+                "LOCATION": "Posizione",
+                "COST": "Costo",
+                "DATE": "Data di creazione",
+                "TARIFF_PLAN": "Frequenza di tariffazione",
+                "PROJECT": "Progetto",
+                "VPC": "VPC Network",
+                "ASSIGNED_TO": "Assegnato a"
+              },
+              "MORE_ACTION": {
+                "DELETE": "Elimina IP",
+                "EDIT": "Modifica IP",
+                "DETAIL": "Gestisci IP"
+              },
+              "MODALS": {
+                "DELETE": {
+                  "TITLE": "Elimina Elastic IP",
+                  "PARAGRAPH": "I seguenti Elastic IP saranno eliminati, l'operazione non sarà reversibile.",
+                  "ELEMENT": "{{elementName}}",
+                  "DISCLAIMER": "Questa operazione non è reversibile.",
+                  "CONFIRM_ELIMINATION": "Digita la parola chiave per confermare:",
+                  "KEYWORD": "ELIMINA",
+                  "BUTTON_DELETE": "Elimina Elastic IP"
+                },
+                "MULTIPLE_DELETE": {
+                  "DISCLAIMER": "Questa operazione non è reversibile.",
+                  "BUTTON_DELETE": "Elimina Elastic IP"
+                },
+                "LINKED_RESOURCE": {
+                  "ROW_INFO": "Num. risorse: {{length}}",
+                  "TITLE": "Elenco risorse associate",
+                  "DESCRIPTION": "Questo è l'elenco delle risorse associate all'Elastic IP:"
+                }
+              }
+            }
+          },
+          "LOAD_BALANCER": {
+            "LOAD_BALANCER_TABLE": {
+              "COLUMN": {
+                "IP_ADDRESS": "Indirizzo IP",
+                "ASSIGNED_TO": "Assegnato a",
+                "STATUS": "Stato",
+                "LOCATION": "Posizione",
+                "IP_NAME": "Nome Load Balancer"
+              }
+            }
+          },
+          "SECURITY_GROUP": {
+            "SPEC": {
+              "TITLE": "Crea nuovo Security Group",
+              "TITLE_ON_EDIT": "Modifica Security Group",
+              "SECTION": {
+                "SECURITY_GROUP_INFORMATION": {
+                  "TITLE": "Informazioni",
+                  "DESCRIPTION": "Scegli nome e tag per il tuo nuovo Security Group.",
+                  "DESCRIPTION_ON_EDIT": "Puoi modificare nome e tag per il tuo Security Group.",
+                  "FORM_FIELDS": {
+                    "SECURITY_GROUP_NAME": {
+                      "LABEL": "Nome Security Group",
+                      "PLACEHOLDER": "Nome Security Group",
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e, Il carattere {{character}} non è ammesso., I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+                      }
+                    },
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "[[ MismatchCharacterResolver(e, Il carattere {{character}} non è ammesso., I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    },
+                    "PROJECT": {
+                      "LABEL": "Progetto di destinazione",
+                      "PLACEHOLDER": "Progetto di destinazione",
+                      "FILL_INFO": "Seleziona il progetto a cui assegnare questo Security Group. Se non effettuerai una scelta, il Security Group verrà assegnato al progetto di default."
+                    },
+                    "DEFAULT_SECURITY_GROUP": {
+                      "DEFAULT": "Default",
+                      "DESCRIPTION": "</br>In questo momento, il Security Group di default è {{ name }}, scegliendo questa opzione lo sostituirai con il Security Group corrente.",
+                      "LABEL": "Imposta come Security Group di default",
+                      "RECAP_LABEL": "Security Group di default"
+                    },
+                    "ALERT_MESSAGE": {
+                      "DESCRIPTION": "Imposta questo Security Group come default in modo da averlo preselezionato in fase di creazione dei tuoi servizi.",
+                      "TITLE": "Può esserci un solo Security Group di default"
+                    }
+                  }
+                }
+              },
+              "MODALS_SECURITY_GROUP": {
+                "CANCEL": {
+                  "TITLE": "Annulla la creazione del Security Group",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la creazione del Security Group?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla creazione"
+                  }
+                },
+                "CANCEL_EDIT": {
+                  "TITLE": "Annulla la modifica al Security Group",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la modifica del Security Group?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla modifica"
+                  }
+                }
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione del Security Group {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La creazione del Security Group {{name}} non è stata presa in carico correttamente.",
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "DUPLICATE": {
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica al Security Group {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La modifica al Security Group {{name}} non è stata presa in carico correttamente."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione del Security Group {{name}} è stata presa in carico correttamente.",
+                "ERROR": "L'eliminazione del Security Group {{name}} non è stata presa in carico correttamente."
+              }
+            },
+            "DETAIL": {
+              "INFO_LIST_LABELS": {
+                "TAG": "Tag",
+                "STATE": "Stato",
+                "ID": "ID",
+                "PROJECT": "Progetto",
+                "CREATION_DATE": "Data di creazione"
+              },
+              "COSTS": "Costo Security Group",
+              "MESSAGE_DESCRIPTION": "Il servizio Security Group non ha costo.",
+              "ACTIONS": {
+                "TITLE": "Azioni Security Group",
+                "BTN_LABEL": {
+                  "DELETE": "Elimina Security Group",
+                  "EDIT": "Modifica Security Group"
+                }
+              },
+              "MODAL": {
+                "DELETE": {
+                  "TITLE": "Elimina Security Group",
+                  "TITLE_ROLE_IN": "Elimina regole",
+                  "TITLE_ROLE_OUT": "Elimina regole",
+                  "PARAGRAPH": "I seguenti Security Group saranno eliminati, l'operazione non sarà reversibile.",
+                  "PARAGRAPH_ROLE_IN": "Le seguenti regole saranno eliminate, l'operazione non sarà reversibile.",
+                  "PARAGRAPH_ROLE_OUT": "Le seguenti regole saranno eliminate, l'operazione non sarà reversibile.",
+                  "KEYWORD": "ELIMINA",
+                  "DEFAULT_CHANGE_DESCRIPTION": "Prima di eliminare il Security Group di default è necessario impostarne uno nuovo:",
+                  "DEFAULT_CHANGE_PLACEHOLDER": "Seleziona un nuovo Security Group di default",
+                  "BUTTON_DELETE": "Elimina Security Group",
+                  "BUTTON_DELETE_ROLE": "Elimina regole",
+                  "BUTTON_CANCEL": "Annulla",
+                  "DISCLAIMER": "Questa operazione non è reversibile."
+                }
+              },
+              "TABS": {
+                "SERVICE": {
+                  "TITLE": "Servizi associati"
+                },
+                "ACTIVITY_LOG": {
+                  "TITLE": "Registro attività",
+                  "SOON": {
+                    "TITLE": "Attività",
+                    "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+                    "BADGE": "COMING SOON",
+                    "BODY": {
+                      "TITLE": "Le attività del tuo Security Group",
+                      "DESCRIPTION": "In questa sezione potrai visualizzare le operazioni eseguite sul Security Group fino a un intervallo massimo di 24 mesi."
+                    }
+                  }
+                },
+                "ROLE_IN": {
+                  "TITLE": "Regole in entrata",
+                  "MESSAGE": {
+                    "DESCRIPTION": "Le regole in entrata ti aiutano a gestire il traffico verso l'interno.",
+                    "BUTTONS": {
+                      "INFO": "Maggiori informazioni"
+                    }
+                  }
+                },
+                "ROLE_OUT": {
+                  "TITLE": "Regole in uscita",
+                  "MESSAGE": {
+                    "DESCRIPTION": "Le regole in uscita ti aiutano a gestire il traffico verso l'esterno.",
+                    "BUTTONS": {
+                      "INFO": "Maggiori informazioni"
+                    }
+                  }
+                }
+              },
+              "ROLE_IN_TABLE": {
+                "COLUMN": {
+                  "NAME": "Nome regola",
+                  "PROTOCOL": "Protocollo",
+                  "PORT": "Porta",
+                  "TYPE": "Tipo di sorgente",
+                  "DESTINATION": "Sorgente",
+                  "STATUS": "Stato",
+                  "DATE": "Data di creazione",
+                  "RANGE_PORT": "Range di porte"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "TITLE": {
+                    "ROW_1": "Nessuna regola in entrata presente nel Security Group"
+                  },
+                  "BUTTONS": {
+                    "CREATE": "Aggiungi regola"
+                  }
+                },
+                "MORE_ACTION": {
+                  "EDIT": "Modifica regola",
+                  "DELETE": "Elimina regola"
+                },
+                "REFACTOR_VALUE": {
+                  "TCP": "TCP",
+                  "UDP": "UDP",
+                  "ICMP": "ICMP",
+                  "ANY": "Tutti i protocolli"
+                }
+              },
+              "ROLE_OUT_TABLE": {
+                "COLUMN": {
+                  "NAME": "Nome regola",
+                  "PROTOCOL": "Protocollo",
+                  "PORT": "Porta",
+                  "TYPE": "Tipo di destinazione",
+                  "DESTINATION": "Destinazione",
+                  "STATUS": "Stato",
+                  "DATE": "Data di creazione",
+                  "RANGE_PORT": "Range di porte"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "TITLE": {
+                    "ROW_1": "Nessuna regola in uscita presente nel Security Group"
+                  },
+                  "BUTTONS": {
+                    "CREATE": "Aggiungi regola"
+                  }
+                },
+                "MORE_ACTION": {
+                  "EDIT": "Modifica regola",
+                  "DELETE": "Elimina regola"
+                },
+                "REFACTOR_VALUE": {
+                  "TCP": "TCP",
+                  "UDP": "UDP",
+                  "ICMP": "ICMP",
+                  "ANY": "Tutti i protocolli"
+                }
+              },
+              "SERVICE_TABLE": {
+                "COLUMN": {
+                  "NAME": "Nome servizio",
+                  "TAG": "Tag",
+                  "STATUS": "Stato",
+                  "TYPOLOGY": "Tipologia servizio",
+                  "DATE": "Data di creazione"
+                },
+                "EMPTY_TEMPLATE_TABLE": {
+                  "TITLE": {
+                    "ROW_1": "Nessun servizio associato al Security Group"
+                  }
+                }
+              }
+            },
+            "RULES": {
+              "SPEC": {
+                "COMMONS": {
+                  "FORM_FIELDS": {
+                    "ROLE_NAME": {
+                      "LABEL": "Nome regola",
+                      "PLACEHOLDER": "Nome regola",
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e, Il carattere {{character}} non è ammesso., I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    },
+                    "PROTOCOL": {
+                      "LABEL": "Protocollo",
+                      "PLACEHOLDER": "Seleziona protocollo",
+                      "OPTIONS": {
+                        "TCP": "TCP",
+                        "UDP": "UDP",
+                        "ICMP": "ICMP",
+                        "ANY": "Tutti i protocolli"
+                      }
+                    },
+                    "PORT": {
+                      "LABEL": "Porta",
+                      "PLACEHOLDER": "Seleziona porta",
+                      "OPTIONS": {
+                        "HTTP": "HTTP",
+                        "HTTPS": "HTTPS",
+                        "SSH": "SSH",
+                        "DNS": "DNS",
+                        "CUSTOM": "Custom",
+                        "NONE": "Nessuna"
+                      }
+                    },
+                    "CUSTOM_PORT": {
+                      "LABEL": "Inserisci un range di porte",
+                      "FILL_INFO": "Inserisci un range di porte con porte che vanno da un minimo di {{min}} a un massimo di {{max}}; l'unica combinazione possibile con valore porta uguale a 0 è un range port \"0-0\".",
+                      "PLACEHOLDER": "Inserisci un range di porte",
+                      "MIN": {
+                        "PLACEHOLDER": "Da"
+                      },
+                      "MAX": {
+                        "PLACEHOLDER": "A"
+                      },
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "Il valore inserito non è ammesso.",
+                        "MIN": "Il valore inserito non è ammesso.",
+                        "MAX": "Il valore inserito non è ammesso.",
+                        "RANGE": "Il valore inserito non è ammesso."
+                      }
+                    },
+                    "CUSTOM_IP": {
+                      "LABEL": "Indirizzo IP custom",
+                      "PLACEHOLDER": "Indirizzo IP",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "Il formato inserito non è ammesso."
+                      }
+                    }
+                  }
+                },
+                "ENTRY_RULES": {
+                  "TITLE": "Crea regola in entrata",
+                  "TITLE_ON_EDIT": "Modifica regola in entrata",
+                  "DESCRIPTION": "Le regole in entrata ti aiutano a gestire il traffico verso l'interno.",
+                  "FORM_FIELDS": {
+                    "SOURCE_TYPE": {
+                      "LABEL": "Tipo di sorgente",
+                      "PLACEHOLDER": "Tipo di sorgente",
+                      "OPTIONS": {
+                        "IP": "Indirizzo IP",
+                        "GROUP": "Gruppo"
+                      }
+                    },
+                    "SOURCE": {
+                      "LABEL": "Sorgente",
+                      "PLACEHOLDER": "Sorgente",
+                      "OPTIONS": {
+                        "CUSTOM": "Custom",
+                        "MYIP": "Il mio Indirizzo IP"
+                      }
+                    }
+                  }
+                },
+                "EXIT_RULES": {
+                  "TITLE": "Crea regola in uscita",
+                  "TITLE_ON_EDIT": "Modifica regola in uscita",
+                  "DESCRIPTION": "Le regole in uscita ti aiutano a gestire il traffico verso l'esterno.",
+                  "FORM_FIELDS": {
+                    "DESTINATION_TYPE": {
+                      "LABEL": "Tipo di destinazione",
+                      "PLACEHOLDER": "Tipo di destinazione",
+                      "OPTIONS": {
+                        "IP": "Indirizzo IP",
+                        "GROUP": "Gruppo"
+                      }
+                    },
+                    "DESTINATION": {
+                      "LABEL": "Destinazione",
+                      "PLACEHOLDER": "Destinazione",
+                      "OPTIONS": {
+                        "CUSTOM": "Custom"
+                      }
+                    }
+                  }
+                },
+                "BUTTONS": {
+                  "SAVE": "Salva",
+                  "UNDO": "Annulla"
+                },
+                "MODALS_ENTRY_RULES": {
+                  "CANCEL": {
+                    "TITLE": "Annulla la creazione della regola",
+                    "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                    "PARAGRAPHS_2": "Confermi di voler annullare la creazione della regola?",
+                    "BTN_LABEL": {
+                      "CONFIRM": "Annulla creazione"
+                    }
+                  },
+                  "CANCEL_EDIT": {
+                    "TITLE": "Annulla modifica regola",
+                    "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                    "PARAGRAPHS_2": "Confermi di voler annullare la modifica della regola?",
+                    "BTN_LABEL": {
+                      "CONFIRM": "Annulla modifica"
+                    }
+                  }
+                },
+                "MODALS_EXIT_RULES": {
+                  "CANCEL": {
+                    "TITLE": "Annulla la creazione della regola",
+                    "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                    "PARAGRAPHS_2": "Confermi di voler annullare la creazione della regola?",
+                    "BTN_LABEL": {
+                      "CONFIRM": "Annulla creazione"
+                    }
+                  },
+                  "CANCEL_EDIT": {
+                    "TITLE": "Annulla modifica regola",
+                    "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                    "PARAGRAPHS_2": "Confermi di voler annullare la modifica della regola?",
+                    "BTN_LABEL": {
+                      "CONFIRM": "Annulla modifica"
+                    }
+                  }
+                }
+              },
+              "ENTRY": {
+                "ACTION_MESSAGES": {
+                  "PENDING": {
+                    "MESSAGE": "La creazione della regola {{name}} è stata presa in carico correttamente.",
+                    "ERROR": "La creazione della regola {{name}} non è stata presa in carico correttamente.",
+                    "GHOST_BUTTON": "Vai al dettaglio"
+                  },
+                  "EDIT": {
+                    "MESSAGE": "La modifica alla regola {{name}} è avvenuta correttamente.",
+                    "ERROR": "La modifica alla regola {{name}} è fallita."
+                  },
+                  "DELETE": {
+                    "MESSAGE": "L'eliminazione della regola {{name}} è stata presa in carico correttamente.",
+                    "ERROR": "L'eliminazione della regola {{name}} non è stata presa in carico correttamente."
+                  }
+                }
+              },
+              "EXIT": {
+                "ACTION_MESSAGES": {
+                  "PENDING": {
+                    "MESSAGE": "La creazione della regola {{name}} è stata presa in carico correttamente.",
+                    "ERROR": "La creazione della regola {{name}} non è stata presa in carico correttamente.",
+                    "GHOST_BUTTON": "Vai al dettaglio"
+                  },
+                  "EDIT": {
+                    "MESSAGE": "La modifica alla regola {{name}} è avvenuta correttamente.",
+                    "ERROR": "La modifica alla regola {{name}} è fallita."
+                  },
+                  "DELETE": {
+                    "MESSAGE": "L'eliminazione della regola {{name}} è stata presa in carico correttamente.",
+                    "ERROR": "L'eliminazione della regola {{name}} non è stata presa in carico correttamente."
+                  }
+                }
+              }
+            }
+          },
+          "SUBNET": {
+            "METADATA": {
+              "TITLE": "Subnet",
+              "TITLE_ON_EDIT": "Modifica subnet",
+              "BTN": "Crea nuova subnet"
+            },
+            "SPEC": {
+              "TITLE": "Crea nuova subnet",
+              "TITLE_ON_EDIT": "Modifica subnet",
+              "SECTION": {
+                "SUBNET_INFORMATION": {
+                  "TITLE": "Informazioni",
+                  "DESCRIPTION": "Scegli nome e tag per la tua nuova subnet.",
+                  "DESCRIPTION_ON_EDIT": "Puoi modificare nome e tag per la tua subnet.",
+                  "FORM_FIELDS": {
+                    "SUBNET_NAME": {
+                      "LABEL": "Nome subnet",
+                      "PLACEHOLDER": "Nome subnet",
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+                      }
+                    },
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    },
+                    "PROJECT": {
+                      "LABEL": "Progetto di destinazione",
+                      "PLACEHOLDER": "Progetto di destinazione",
+                      "FILL_INFO": "Seleziona il progetto a cui assegnare questa subnet. Se non effettuerai una scelta, la subnet verrà assegnata al progetto di default."
+                    },
+                    "DEFAULT_SUBNET": {
+                      "DEFAULT": "Default",
+                      "LABEL": "Imposta come subnet di default",
+                      "DESCRIPTION": "</br>In questo momento, la subnet di default è {{ name }}, scegliendo questa opzione la sostituirai con la subnet corrente.",
+                      "RECAP_LABEL": "Subnet di default"
+                    },
+                    "ALERT_MESSAGE": {
+                      "TITLE": "Può esserci una sola subnet di default",
+                      "DESCRIPTION": "Imposta questa subnet come default in modo da averla preselezionata in fase di creazione dei tuoi servizi."
+                    }
+                  }
+                },
+                "POSITION": {
+                  "TITLE": "Posizione subnet",
+                  "INFO_MESSAGE": "Una volta scelta, la posizione della subnet non potrà essere modificata."
+                },
+                "CONFIGURATION": {
+                  "TITLE": "Configurazione",
+                  "DESCRIPTION": "Scegli fra configurazione default, con range IP assegnato e configurazione avanzata, con range IP privato.",
+                  "FORM_FIELDS": {
+                    "SUB_CONFIG": {
+                      "LABEL": "Configurazione subnet",
+                      "OPTIONS": {
+                        "DEFAULT": "Default",
+                        "ADVANCED": "Avanzata"
+                      },
+                      "FILL_INFO": "Scegli a che livello preferisci configurare la tua subnet: seleziona la configurazione desiderata, se default con range IP assegnato, se avanzata con range IP privato."
+                    },
+                    "RANGE_IP": {
+                      "SUMMARY": "Range IP: {{rete}}/{{host}}",
+                      "LABEL": "Range IP",
+                      "FILL_INFO": "Il range IP può essere compreso all'interno delle reti 10.0.0.0/8, 172.16.0.0/12 oppure 192.168.0.0/16.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio."
+                      }
+                    },
+                    "RETE": {
+                      "PLACEHOLDER": "Rete",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "Il formato inserito non è ammesso."
+                      }
+                    },
+                    "HOST": {
+                      "PLACEHOLDER": "Host",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "MIN": "L'host inserito non è ammesso.",
+                        "MAX": "L'host inserito non è ammesso.",
+                        "RANGE": "L'host inserito non è ammesso."
+                      }
+                    },
+                    "GATEWAY": {
+                      "LABEL": "Gateway"
+                    },
+                    "DHCP": {
+                      "LABEL": "DHCP",
+                      "INFO_MESSAGE": "Con DHCP attivo è possibile avere un'unica configurazione della subnet per tutte le istanze collegate.\nCon DHCP non attivo occorre configurare la subnet di ogni singola istanza collegata. \nPer la modifica del DHCP è necessario un Range IP avanzato.",
+                      "OPTIONS": {
+                        "ACTIVE": "DHCP attivo",
+                        "NOT_ACTIVE": "DHCP non attivo"
+                      }
+                    },
+                    "DHCP_CONFIG": {
+                      "DESCRIPTION": "DHCP NON MODIFICATO",
+                      "DESCRIPTION_EDIT": "DHCP MODIFICATO",
+                      "BUTTONS": {
+                        "SHOW_EDIT": "Modifica parametri DHCP",
+                        "CONFIRM_EDIT": "Conferma",
+                        "UNDO_EDIT": "Cancella"
+                      },
+                      "FORM_FIELDS": {
+                        "SUBNET_RANGE": {
+                          "LABEL": "Range start",
+                          "OPTIONAL_LABEL": "(opzionale)",
+                          "PLACEHOLDER": "Range start",
+                          "FILL_INFO": "Utilizza un Range start compreso nel Range IP inserito sopra.",
+                          "ERRORS_MESSAGE": {
+                            "PATTERN": "Il formato inserito non è ammesso."
+                          }
+                        },
+                        "IPS": {
+                          "LABEL": "Numero di IP",
+                          "PLACEHOLDER": "Numero",
+                          "FILL_INFO": "Puoi inserire fino a 254 indirizzi IP, sulla base del range start definito.",
+                          "ERRORS_MESSAGE": {
+                            "REQUIRED": "Il campo è obbligatorio.",
+                            "MIN": "Il numero di indirizzi IP inserito non è ammesso.",
+                            "MAX": "Il numero di indirizzi IP inserito non è ammesso.",
+                            "RANGE": "Il numero di indirizzi IP inserito non è ammesso."
+                          }
+                        },
+                        "ROUTES": {
+                          "LABEL": "Route",
+                          "OPTIONAL_LABEL": "(opzionale)",
+                          "PLACEHOLDER": "Route",
+                          "PLACEHOLDER_2": "Route",
+                          "FILL_INFO": "Inserire fino a 3 route utilizzando il seguente formato [rete/host] gw [Gateway_Address], per separarle premere il tasto invio.",
+                          "ERRORS_MESSAGE": {
+                            "PATTERN": "Il formato inserito non è ammesso. Puoi inserire le route in formato [rete/host] gw [Gateway_Address]."
+                          }
+                        },
+                        "DNS": {
+                          "LABEL": "DNS",
+                          "OPTIONAL_LABEL": "(opzionale)",
+                          "PLACEHOLDER": "DNS",
+                          "PLACEHOLDER_2": "DNS",
+                          "FILL_INFO": "Puoi inserire fino a 4 DNS, per separarli premere il tasto invio o spazio.",
+                          "ERRORS_MESSAGE": {
+                            "PATTERN": "Il formato inserito non è ammesso."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "MODALS_SUBNET": {
+                "CANCEL": {
+                  "TITLE": "Annulla la creazione della subnet",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la creazione della subnet?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla creazione"
+                  }
+                },
+                "CANCEL_EDIT": {
+                  "TITLE": "Annulla la modifica alla subnet",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "PARAGRAPHS_2": "Confermi di voler annullare la modifica della subnet?",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla modifica"
+                  }
+                }
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione della subnet {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La creazione della subnet {{name}} non è stata presa in carico correttamente.",
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica alla subnet {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La modifica alla subnet {{name}} non è stata presa in carico correttamente."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione della subnet {{name}} è stata presa in carico correttamente.",
+                "ERROR": "L'eliminazione della subnet {{name}} non è stata presa in carico correttamente."
+              }
+            },
+            "DETAIL": {
+              "INFO_LIST_LABELS": {
+                "STATE": "Stato",
+                "ID": "ID",
+                "TAG": "Tag",
+                "CONFIGURATION": "Configurazione",
+                "RANGE_IP": "Range IP",
+                "GATEWAY": "Gateway",
+                "DHCP": "DHCP",
+                "PROJECT": "Progetto",
+                "CREATION_DATE": "Data di creazione"
+              },
+              "COSTS": "Costo subnet",
+              "PRICING_LABEL": "Tariffazione",
+              "MESSAGE_DESCRIPTION": "Il servizio subnet non ha costo.",
+              "ACTIONS": {
+                "TITLE": "Azioni subnet",
+                "BTN_LABEL": {
+                  "DELETE": "Elimina subnet",
+                  "EDIT": "Modifica subnet"
+                }
+              },
+              "MODAL": {
+                "DELETE": {
+                  "TITLE": "Elimina subnet",
+                  "PARAGRAPH": "Le seguenti subnet saranno eliminate, l'operazione non sarà reversibile.",
+                  "KEYWORD": "ELIMINA",
+                  "DEFAULT_CHANGE_DESCRIPTION": "Prima di eliminare la subnet di default è necessario impostarne una nuova:",
+                  "DEFAULT_CHANGE_PLACEHOLDER": "Seleziona una nuova subnet di default",
+                  "BUTTON_DELETE": "Elimina subnet",
+                  "BUTTON_CANCEL": "Annulla",
+                  "DISCLAIMER": "Questa operazione non è reversibile."
+                }
+              },
+              "TABS": {
+                "SERVICE": {
+                  "TITLE": "Servizi associati"
+                },
+                "ACTIVITY_LOG": {
+                  "TITLE": "Registro attività",
+                  "SOON": {
+                    "TITLE": "Attività",
+                    "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+                    "BADGE": "COMING SOON",
+                    "BODY": {
+                      "TITLE": "Le attività della tua Subnet",
+                      "DESCRIPTION": "In questa sezione potrai visualizzare le operazioni eseguite sulla Subnet fino a un intervallo massimo di 24 mesi."
+                    }
+                  }
+                }
+              }
+            },
+            "SERVICE_TABLE": {
+              "COLUMN": {
+                "NAME": "Nome servizio",
+                "TAG": "Tag",
+                "STATUS": "Stato",
+                "TYPOLOGY": "Tipologia servizio",
+                "DATE": "Data di creazione"
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "TITLE": {
+                  "ROW_1": "Nessun servizio associato alla subnet"
+                }
+              }
+            }
+          },
+          "VPC": {
+            "METADATA": {
+              "TITLE": "Virtual Private Cloud Network",
+              "BTN": "Crea nuovo VPC Network"
+            },
+            "SPEC": {
+              "TITLE": "Crea nuovo VPC Network",
+              "TITLE_ON_EDIT": "Modifica VPC Network",
+              "SECTION": {
+                "VPC_INFORMATION": {
+                  "TITLE": "Informazioni",
+                  "DESCRIPTION": "Scegli nome, tag e progetto di destinazione per il tuo nuovo VPC Network.",
+                  "DESCRIPTION_ON_EDIT": "Puoi modificare nome e tag per il tuo VPC Network.",
+                  "FORM_FIELDS": {
+                    "VPC_NAME": {
+                      "LABEL": "Nome VPC Network",
+                      "PLACEHOLDER": "Nome VPC Network",
+                      "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                      "ERRORS_MESSAGE": {
+                        "REQUIRED": "Il campo è obbligatorio.",
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                        "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all'inizio e/o alla fine del nome.",
+                        "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+                        "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+                      }
+                    },
+                    "TAG": {
+                      "LABEL": "Tag",
+                      "OPTIONAL_LABEL": "(opzionale)",
+                      "PLACEHOLDER": "Tag",
+                      "PLACEHOLDER_2": "Tag",
+                      "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                      "ERRORS_MESSAGE": {
+                        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                      }
+                    },
+                    "PROJECT": {
+                      "LABEL": "Progetto di destinazione",
+                      "PLACEHOLDER": "Progetto di destinazione",
+                      "FILL_INFO": "Seleziona il progetto a cui assegnare questo VPC Network. Se non effettuerai una scelta, il VPC Network verrà assegnato al progetto di default."
+                    },
+                    "DEFAULT_VPC": {
+                      "TITLE": "Default",
+                      "RECAP_LABEL": "VPC Network di default",
+                      "LABEL": "Imposta come VPC Network di default",
+                      "DESCRIPTION_EXIST_VPC": "</br>In questo momento, il VPC Network di default è {{name}}, scegliendo questa opzione lo sostituirai con il VPC Network corrente.",
+                      "MESSAGE_TITLE": "Può esserci un solo VPC Network di default",
+                      "MESSAGE_DESCRIPTION": "Imposta questo VPC Network come default in modo da averlo preselezionato in fase di creazione dei tuoi servizi."
+                    }
+                  }
+                },
+                "POSITION": {
+                  "TITLE": "Posizione",
+                  "INFO_MESSAGE": "Una volta scelta, la posizione del VPC Network non potrà essere modificata.",
+                  "DESCRIPTION": "Indica in quale region sarà posizionato il tuo VPC Network."
+                },
+                "CONFIGURATION": {
+                  "TITLE": "Configurazione",
+                  "MESSAGE": {
+                    "BUTTONS": {
+                      "INFO": "Maggiori informazioni"
+                    },
+                    "DESCRIPTION": "Nella creazione del tuo VPC Network siamo noi a creare per te Subnet e Security Group."
+                  },
+                  "PRESET": {
+                    "DESCRIPTION": "Dopo la creazione di questo VPC Network ricorda di creare anche i relativi Subnet e Security Group, da connettere a questa VPC.\nUna volta creata la risorsa, potrai farlo dalle azioni disponibili nella pagina di dettaglio.",
+                    "ACTIVE": {
+                      "LABEL": "Configurazione automatica attiva",
+                      "SHOW_DETAILS": "Mostra dettagli",
+                      "MODAL": {
+                        "SUBNET": {
+                          "TITLE": "Dettagli subnet",
+                          "RANGE_IP": "Range IP: <b>{{value}}</b>",
+                          "GATEWAY": "Gateway: <b>{{value}}</b>",
+                          "DHCP_TRUE": "DHCP: <b>Attivo</b>",
+                          "DHCP_FALSE": "DHCP: <b>Non attivo</b>"
+                        },
+                        "SG": {
+                          "TITLE": "Dettagli Security Group",
+                          "ENTRY_RULES": {
+                            "TITLE": "REGOLA IN ENTRATA",
+                            "PROTOCOL": "Protocollo: <b>{{value}}</b>",
+                            "DOOR": "Porta: <b>{{value}}</b>",
+                            "SOURCE_TYPE": "Tipo di sorgente: <b>{{value}}</b>",
+                            "SOURCE": "Sorgente: <b>{{value}}</b>"
+                          },
+                          "EXIT_RULES": {
+                            "TITLE": "REGOLA IN USCITA",
+                            "PROTOCOL": "Protocollo: <b>{{value}}</b>",
+                            "DOOR": "Porta: <b>{{value}}</b>",
+                            "DESTINATION_TYPE": "Tipo di destinazione: <b>{{value}}</b>",
+                            "DESTINATION": "Destinazione: <b>{{value}}</b>"
+                          }
+                        }
+                      }
+                    },
+                    "NOT_ACTIVE": {
+                      "LABEL": "Configurazione automatica non attiva"
+                    }
+                  },
+                  "SUBNET": {
+                    "TITLE": "Subnet",
+                    "FORM_FIELDS": {
+                      "SUBNET_NAME": {
+                        "LABEL": "Nome subnet",
+                        "PLACEHOLDER": "Nome subnet",
+                        "FILL_INFO": "Nome automatico, potrai modificarlo in seguito alla creazione."
+                      }
+                    }
+                  },
+                  "SECURITY_GROUP": {
+                    "TITLE": "Security Group",
+                    "DESCRIPTION": "Il Security Group creato in automatico avrà una configurazione base senza specifiche regole in entrata e in uscita.",
+                    "FORM_FIELDS": {
+                      "SG_NAME": {
+                        "LABEL": "Nome Security Group",
+                        "PLACEHOLDER": "Nome Security Group",
+                        "FILL_INFO": "Nome automatico, potrai modificarlo in seguito alla creazione."
+                      }
+                    }
+                  }
+                }
+              },
+              "MODALS_VPC": {
+                "CANCEL": {
+                  "TITLE": "Annulla la creazione del VPC Network",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla creazione"
+                  }
+                },
+                "CANCEL_EDIT": {
+                  "TITLE": "Annulla la modifica al VPC Network",
+                  "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+                  "BTN_LABEL": {
+                    "CONFIRM": "Annulla modifica"
+                  }
+                }
+              }
+            },
+            "ACTION_MESSAGES": {
+              "PENDING": {
+                "MESSAGE": "La creazione del VPC Network {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La creazione del VPC Network {{name}} non è stata presa in carico correttamente.",
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "DUPLICATE": {
+                "GHOST_BUTTON": "Vai al dettaglio"
+              },
+              "EDIT": {
+                "MESSAGE": "La modifica al VPC Network {{name}} è stata presa in carico correttamente.",
+                "ERROR": "La modifica al VPC Network {{name}} non è stata presa in carico correttamente."
+              },
+              "DELETE": {
+                "MESSAGE": "L'eliminazione del VPC Network {{name}} è stata presa in carico correttamente.",
+                "ERROR": "L'eliminazione del VPC Network {{name}} non è stata presa in carico correttamente."
+              }
+            },
+            "DETAIL": {
+              "INFO_LIST_LABELS": {
+                "STATE": "Stato",
+                "ID": "ID",
+                "TAG": "Tag",
+                "POSITION": "Posizione",
+                "SUBNET_NUMBER": "Numero di subnet",
+                "PEERING_NUMBER": "Numero Peering",
+                "SG_NUMBER": "Numero di Security Group",
+                "VPN_NUMBER": "Numero VPN Tunnel",
+                "PROJECT": "Progetto",
+                "CREATION_DATE": "Data di creazione"
+              },
+              "COSTS": "Costo VPC Network",
+              "MESSAGE_DESCRIPTION": "Il servizio VPC Network non ha costo.",
+              "ACTIONS": {
+                "TITLE": "Azioni VPC Network",
+                "BTN_LABEL": {
+                  "DELETE": "Elimina VPC Network",
+                  "EDIT": "Modifica VPC Network",
+                  "MANAGE": "Gestisci VPC Network"
+                }
+              },
+              "TABS": {
+                "SUBNET": {
+                  "TITLE": "Subnet",
+                  "MESSAGE": {
+                    "DESCRIPTION": "Una subnet è un network di indirizzi privati assegnati ad un'interfaccia di rete, a sua volta connessa ad una rete privata. Ciascuna subnet erediterà la posizione dal VPC Network di riferimento.",
+                    "BUTTONS": {
+                      "INFO": "Maggiori informazioni"
+                    }
+                  }
+                },
+                "SECURITY_GROUP": {
+                  "TITLE": "Security Group",
+                  "MESSAGE": {
+                    "DESCRIPTION": "Un Security Group ti permette di impostare delle regole in entrata e in uscita per i tuoi servizi. Ciascun Security Group erediterà la posizione dal VPC Network di riferimento.",
+                    "BUTTONS": {
+                      "INFO": "Maggiori informazioni"
+                    }
+                  }
+                },
+                "SERVICE": {
+                  "TITLE": "Servizi associati"
+                },
+                "PEERING": {
+                  "TITLE": "Peering",
+                  "MESSAGE": {
+                    "DESCRIPTION": "Collega in modo sicuro uno dei tuoi VPC Network.",
+                    "BUTTONS": {
+                      "INFO": "Maggiori informazioni"
+                    }
+                  },
+                  "BUTTONS": {
+                    "CREATE": "Crea nuovo Peering"
+                  }
+                },
+                "VPNTUNNEL": {
+                  "TITLE": "VPN Tunnel",
+                  "MESSAGE": {
+                    "DESCRIPTION": "VPN Tunnel permette di collegarti in modo sicuro.",
+                    "BUTTONS": {
+                      "INFO": "Maggiori informazioni"
+                    }
+                  },
+                  "BUTTONS": {
+                    "CREATE": "Crea nuovo VPN Tunnel"
+                  }
+                },
+                "ACTIVITY": {
+                  "TITLE": "Registro attività"
+                }
+              },
+              "MODAL": {
+                "DELETE": {
+                  "TITLE": "Elimina VPC Network",
+                  "PARAGRAPH": "I seguenti VPC Network saranno eliminati, l'operazione non sarà reversibile.",
+                  "KEYWORD": "ELIMINA",
+                  "DEFAULT_CHANGE_DESCRIPTION": "Prima di eliminare il VPC Network di default è necessario impostarne uno nuovo:",
+                  "DEFAULT_CHANGE_PLACEHOLDER": "Seleziona un nuovo VPC Network di default",
+                  "BUTTON_DELETE": "Elimina VPC Network",
+                  "BUTTON_CANCEL": "Annulla",
+                  "DISCLAIMER": "Questa operazione non è reversibile."
+                }
+              }
+            },
+            "SUBNET_TABLE": {
+              "COLUMN": {
+                "NAME": "Nome subnet",
+                "DEFAULT": "DEFAULT",
+                "TAG": "Tag",
+                "STATUS": "Stato",
+                "CONFIGURATION": "Configurazione",
+                "RANGE_IP": "Range IP",
+                "GATEWAY": "Gateway",
+                "DHCP": "DHCP",
+                "RANGE_START_END": "Range start",
+                "ROUTES": "Route",
+                "DNS": "DNS",
+                "PROJECT": "Progetto",
+                "DATE": "Data di creazione"
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "TITLE": {
+                  "ROW_1": "Nessuna subnet presente nel VPC Network",
+                  "ROW_2": "Crea una subnet per avere una rete di indirizzi privati."
+                },
+                "BUTTONS": {
+                  "CREATE_SUBNET": "Crea nuova subnet"
+                }
+              },
+              "MORE_ACTION": {
+                "DETAIL": "Gestisci subnet",
+                "DELETE": "Elimina subnet"
+              },
+              "REFACTOR_VALUE": {
+                "CONFIG": {
+                  "BASIC": "Default",
+                  "DEFAULT": "Default",
+                  "ADVANCED": "Avanzata"
+                },
+                "DHCP": {
+                  "TRUE": "Attivo",
+                  "FALSE": "Non attivo"
+                }
+              },
+              "DETAIL_ROW": {
+                "MESSAGE": {
+                  "TITLE": "Subnet creata all'interno del cluster.",
+                  "DESCRIPTION": " L'eventuale eliminazione del cluster comporterà anche la cancellazione della subnet."
+                },
+                "MESSAGE_VPNTUNNEL": {
+                  "TITLE": "Subnet creata all'interno del VPN Tunnel.",
+                  "DESCRIPTION": "L'eventuale eliminazione dell'ultimo VPN Tunnel associato comporterà anche la cancellazione della subnet."
+                }
+              }
+            },
+            "SECURITY_GROUP_TABLE": {
+              "COLUMN": {
+                "NAME": "Nome Security Group",
+                "DEFAULT": "DEFAULT",
+                "TAG": "Tag",
+                "STATUS": "Stato",
+                "PROJECT": "Progetto",
+                "DATE": "Data di creazione"
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "TITLE": {
+                  "ROW_1": "Nessun Security Group presente nel VPC Network"
+                },
+                "BUTTONS": {
+                  "CREATE": "Crea nuovo Security Group"
+                }
+              },
+              "MORE_ACTION": {
+                "DETAIL": "Gestisci Security Group",
+                "DELETE": "Elimina Security Group"
+              },
+              "DETAIL_ROW": {
+                "MESSAGE": {
+                  "TITLE": "Security Group creato all'interno del cluster.",
+                  "DESCRIPTION": " L'eventuale eliminazione del cluster comporterà anche la cancellazione del Security Group."
+                }
+              }
+            },
+            "SERVICE_TABLE": {
+              "COLUMN": {
+                "NAME": "Nome servizio",
+                "TAG": "Tag",
+                "STATUS": "Stato",
+                "TYPOLOGY": "Tipologia servizio",
+                "DATE": "Data di creazione"
+              },
+              "EMPTY_TEMPLATE_TABLE": {
+                "TITLE": {
+                  "ROW_1": "Nessun servizio associato al VPC Network"
+                }
+              }
+            }
+          }
+        }
+      },
+      "BTN": {
+        "CANCEL": "Annulla",
+        "NEXT": "Prosegui",
+        "NEXT_ON_EDIT": "Conferma",
+        "CONFIRM": "Conferma",
+        "RECCOMENDED": "Consigliata"
+      },
+      "LOCATIONS": {
+        "ROMA": "Roma",
+        "KTIS": "Ktiš",
+        "PARIS": "Parigi Saint-Denis",
+        "FRANKFURT": "Francoforte",
+        "SLOUGH": "Slough",
+        "WARSAW": "Varsavia",
+        "ITAR-AREZZO": {
+          "LABEL": "Arezzo <br>Centro Italia",
+          "SHORT_LABEL": "IT AR",
+          "SUMMARY_LABEL": "IT AR - Arezzo Centro Italia"
+        },
+        "ITBG-BERGAMO": {
+          "LABEL": "Bergamo<br>Nord Italia",
+          "SHORT_LABEL": "IT BG",
+          "SUMMARY_LABEL": "IT BG - Bergamo Nord Italia"
+        },
+        "ITRM-ROMA": {
+          "LABEL": "Roma<br>Centro Italia",
+          "SHORT_LABEL": "IT RM",
+          "SUMMARY_LABEL": "IT RM - Roma Centro Italia"
+        },
+        "CZPT-KTIS": {
+          "LABEL": "Boemia Meridionale<br>Repubblica Ceca",
+          "SHORT_LABEL": "CZ PT",
+          "SUMMARY_LABEL": "CZ PT - Boemia Meridionale Repubblica Ceca"
+        },
+        "DEFRA-FRANKFURT": {
+          "LABEL": "Francoforte<br>Germania",
+          "SHORT_LABEL": "DE FRA",
+          "SUMMARY_LABEL": "DE FRA - Francoforte Germania"
+        },
+        "FRPAR-PARISSAINT-DENIS": {
+          "LABEL": "Parigi<br>Francia",
+          "SHORT_LABEL": "FR PA",
+          "SUMMARY_LABEL": "FR PA - Parigi Francia"
+        },
+        "PLWAR-WARSAW": {
+          "LABEL": "Varsavia<br>Polonia",
+          "SHORT_LABEL": "PL WAR",
+          "SUMMARY_LABEL": "PL WAR - Varsavia Polonia"
+        },
+        "UKLON-LONDRA": {
+          "LABEL": "Londra<br>Regno Unito",
+          "SHORT_LABEL": "UK LON",
+          "SUMMARY_LABEL": "UK LON - Londra Regno Unito"
+        }
+      },
+      "DEPLOYMENT_MODAL": {
+        "DELETE": {
+          "TITLE": "Elimina cluster",
+          "PARAGRAPH": "I seguenti cluster saranno eliminati, l'operazione non sarà reversibile.",
+          "KEYWORD": "ELIMINA",
+          "OPTION_1": "Elimina i cluster e gli indirizzi IP associati",
+          "OPTION_2": "Elimina i cluster e mantieni gli indirizzi IP",
+          "KEYWORD_OPTION_1": "ELIMINA CLUSTER E IP",
+          "KEYWORD_OPTION_2": "ELIMINA CLUSTER",
+          "BUTTON_DELETE": "Elimina cluster",
+          "BUTTON_CANCEL": "Annulla",
+          "DISCLAIMER": "Questa operazione non è reversibile.",
+          "RADIO_LABEL": "Scegli una delle seguenti opzioni:",
+          "BANNER": {
+            "MESSAGE": "Eliminando i cluster, i servizi associati non vengono eliminati in automatico, ma continueranno ad essere disponibili e fatturati secondo il piano di tariffazione scelto."
+          }
+        },
+        "MULTIPLE_DELETE": {
+          "TITLE": "Elimina cluster",
+          "PARAGRAPH": "I seguenti cluster saranno eliminati, l'operazione non sarà reversibile.",
+          "KEYWORD": "ELIMINA",
+          "OPTION_1": "Elimina i cluster e gli indirizzi IP associati",
+          "OPTION_2": "Elimina i cluster e mantieni gli indirizzi IP",
+          "KEYWORD_OPTION_1": "ELIMINA CLUSTER E IP",
+          "KEYWORD_OPTION_2": "ELIMINA CLUSTER",
+          "BUTTON_DELETE": "Elimina cluster",
+          "BUTTON_CANCEL": "Annulla",
+          "DISCLAIMER": "Questa operazione non è reversibile.",
+          "RADIO_LABEL": "Scegli una delle seguenti opzioni:",
+          "BANNER": {
+            "MESSAGE": "Eliminando i cluster, i servizi associati non vengono eliminati in automatico, ma continueranno ad essere disponibili e fatturati secondo il piano di tariffazione scelto."
+          }
+        }
+      },
+      "DEPLOYMENT_TABLE": {
+        "COLUMN": {
+          "DEPLOYMENT_NAME": "Nome Cluster",
+          "DATE": "Data di creazione",
+          "TAG": "Tag",
+          "STATUS": "Stato",
+          "LOCATION": "Posizione",
+          "NODEPOOL": "Numero di Node Pool",
+          "VERSION": "Versione",
+          "PROJECT": "Progetto",
+          "MASTER_HA": "Control plane in HA",
+          "TARIFF_PLAN": "Frequenza di tariffazione",
+          "IP_ADDRESS": "Indirizzo IP",
+          "ASSIGNED_TO": "Assegnato a",
+          "VPC": "VPC Network",
+          "SUBNET": "Subnet",
+          "SECURITY_GROUP": "Security Group",
+          "NODE_CIDR": "Node CIDR",
+          "STORAGE_LIMIT": "Limite storage",
+          "PLAN": "Piano",
+          "TOOLTIP": {
+            "STATUS": {
+              "DISABLED": {
+                "SPAMMING": "Sospetto spam",
+                "NOCREDIT": "Credito insufficiente"
+              },
+              "INDISABLING": {
+                "SPAMMING": "Sospetto spam",
+                "NOCREDIT": "Credito insufficiente"
+              }
+            },
+            "STATE": {
+              "DISABLED": {
+                "NOCREDIT": "Credito insufficiente"
+              },
+              "INDISABLING": {
+                "NOCREDIT": "Credito insufficiente"
+              }
+            }
+          }
+        },
+        "MORE_ACTION": {
+          "MANAGE": "Gestisci cluster",
+          "DELETE": "Elimina cluster",
+          "DOWNLOAD_CONFIG": "Scarica file config",
+          "DUPLICATE": "Duplica cluster",
+          "XLS": "Esporta XLS"
+        },
+        "MULTIPLE_ACTION": {
+          "DELETE": "Elimina cluster ({{length}} elementi)",
+          "DOWNLOAD_CONFIG": "Scarica file config ({{length}} elementi)",
+          "XLS": "Esporta XLS ({{length}} elementi)"
+        },
+        "REFACTOR_VALUE": {
+          "HOUR": "Oraria",
+          "MONTH": "Mensile",
+          "HA": {
+            "TRUE": "Attivo",
+            "FALSE": "Non attivo"
+          },
+          "INCREATION": "Creazione in corso",
+          "ACTIVE": "Attivo",
+          "FAILED": "Fallito",
+          "DELETING": "Eliminazione in corso",
+          "UPDATING": "Aggiornamento in corso",
+          "USED": "In uso",
+          "INUSE": "In uso",
+          "NOTUSED": "Non in uso",
+          "DELETED": "Cancellato",
+          "INALLOCATION": "Riservato",
+          "RESERVED": "Riservato",
+          "INDISABLING": "Disabilitazione in corso",
+          "DISABLING": "Disabilitazione in corso",
+          "DISABLED": "Disabilitato",
+          "ENABLING": "Riabilitazione in corso",
+          "INSHUTDOWN": "Spegnimento in corso",
+          "SHUTDOWN": "Spento",
+          "COMPLETED": "Completato",
+          "ACTIVATING": "Riaccensione in corso",
+          "INENABLING": "Riabilitazione in corso",
+          "PASSWORDCHANGING": "Cambio password in corso",
+          "ARUBA": {
+            "CONTAINER": "Container",
+            "COMPUTE": "Cloud Server"
+          },
+          "BLOCKING": "Blocco in corso",
+          "BLOCKED": "Bloccato",
+          "CONNECTED": "Connesso",
+          "BOOTABLE": {
+            "TRUE": "Sì",
+            "FALSE": "No"
+          },
+          "RUNNING": "In esecuzione",
+          "SUSPENDED": "Sospeso",
+          "RESTORINGKAASBACKUP": "**In fase di ripristino"
+        }
+      },
+      "VPC_TABLE": {
+        "COLUMN": {
+          "NAME": "Nome VPC Network",
+          "DEFAULT": "DEFAULT",
+          "TAG": "Tag",
+          "STATUS": "Stato",
+          "LOCATION": "Posizione",
+          "PROJECT_NAME": "Progetto",
+          "DATE": "Data di creazione"
+        },
+        "MORE_ACTION": {
+          "MANAGE": "Gestisci VPC Network",
+          "DELETE": "Elimina VPC Network"
+        }
+      },
+      "NODE_POOL_TABLE": {
+        "COLUMN": {
+          "NODE_POOL": "Nome risorsa",
+          "LENGTH": "Numero di nodi",
+          "INSTANCE": "Tipologia di istanza",
+          "ZONE": "Zona",
+          "CREATION_DATE": "Data di creazione"
+        },
+        "MORE_ACTION": {
+          "EDIT": "Modifica Node Pool",
+          "DELETE": "Elimina Node Pool"
+        }
+      },
+      "LOAD_BALANCER_TABLE": {
+        "COLUMN": {
+          "IP_ADDRESS": "Indirizzo IP",
+          "STATUS": "Stato",
+          "LOCATION": "Posizione",
+          "IP": "Nome Load Balancer"
+        },
+        "EMPTY_TEMPLATE_TABLE": {
+          "TITLE": {
+            "ROW_1": "Il nostro servizio Load Balancer è gestito direttamente dal cluster e non prevede costi aggiuntivi. Consente di distribuire le richieste alle applicazioni in esecuzione nel cluster, senza occupare risorse all'interno dello stesso.",
+            "ROW_2": "Prima di creare un nuovo Load Balancer assicurati di avere a disposizione un Elastic IP in stato \"Non in uso\"."
+          }
+        },
+        "FLAVOR_DETAIL_TABLE": {
+          "COLUMN": {
+            "RESOURCE": "Risorsa",
+            "VALUE": "Quantità"
+          }
+        }
+      },
+      "CART": {
+        "SUMMARY_COST": "RIEPILOGO COSTI",
+        "MORE_INFO": "Mostra dettagli",
+        "LESS_INFO": "Nascondi dettagli",
+        "COST_MONTH": "Costo mensile",
+        "COST_HOUR": "Costo orario",
+        "CURRENT_COST": "Costo attuale",
+        "MONTHLY_PROJECTION": "Proiezione mensile",
+        "MODIFIED_PROJECTION": "Proiezione modificata",
+        "BTN_CONFIRM": "Conferma",
+        "BTN_CANCEL": "Annulla",
+        "PRICING": "Tariffazione",
+        "PRICING_MONTH": "Mensile",
+        "PRICING_HOUR": "Oraria",
+        "PRICING_VALUE": {
+          "MONTH": "Mensile",
+          "HOUR": "Oraria",
+          "NOT_PRICING": "Oraria"
+        },
+        "DETAILS": "DETTAGLI",
+        "COLUMN_NAME": "Risorsa",
+        "COLUMN_QUANTITY": "Quantità",
+        "COLUMN_UNITPRICE": "Costo unitario",
+        "COLUMN_TOTALPRICE": "Costo totale",
+        "COLUMN_PRE_EDIT": "Pre-modifica",
+        "COLUMN_POST_EDIT": "Post-modifica",
+        "COLUMN_PRICING": "Frequenza di tariffazione",
+        "FINAL_COST": "Costo consuntivo",
+        "MONTH": "{{value}}/mese",
+        "HOUR": "{{value}}/ora",
+        "TOTAL_COST_COLUMN": "Costo consuntivo",
+        "TYPOLOGY": {
+          "SNAPSHOT": "Snapshot",
+          "SUBNET": "Subnet",
+          "VPC": "VPC Network",
+          "SECURITYGROUP": "Security Group",
+          "VOLUME": "Volume",
+          "KMS": "KMS",
+          "DBAAS": "DBaaS",
+          "ACTIVITY_EXPORT": "Esportazione attività",
+          "DBAASBACKUP": "Backup",
+          "JOB": "** Job schedulato"
+        },
+        "REFACTOR_VALUE": {
+          "QUANTITY": "({{quantity}} tot)"
+        },
+        "WALLET_CHECK": {
+          "TITLE": "Il tuo account non ha credito sufficiente. Fai una ricarica per completare la creazione del servizio.",
+          "BTN": "Ricarica ora"
+        }
+      },
+      "LAYOUT": {
+        "HEADER": {
+          "TITLE": {
+            "IP": "Elastic IP",
+            "LB": "Load Balancer",
+            "VPC": "Virtual Private Cloud Network",
+            "KMS": "Key Management System",
+            "CLOUD_SERVER": "Cloud Server",
+            "DBAAS": "Database as a Service",
+            "STORAGE": "Block Storage",
+            "BACKUP": "Backup",
+            "SMARTSTORAGE": "Smart Storage",
+            "K8S": "{{prefixProduct}} Managed Kubernetes"
+          },
+          "BUTTON": {
+            "K8S": "Crea nuovo cluster",
+            "IP": "Acquista Elastic IP",
+            "VPC": "Crea nuovo VPC Network",
+            "KMS": "Crea nuova KMS",
+            "CLOUD_SERVER": "Crea Cloud Server",
+            "DBAAS": "Crea DBaaS",
+            "BACKUP": "Crea Backup"
+          }
+        },
+        "CARD": {
+          "TITLE": {
+            "IP": "Elastic IP",
+            "VPC": "Virtual Private Cloud Network",
+            "KMS": " Key Management System",
+            "BLOCK_STORAGE": "Block Storage",
+            "CLOUD_SERVER": "Cloud Server",
+            "CLOUD_SERVER_SNAPSHOT": "Snapshot",
+            "CLOUD_SERVER_SSH": "Chiavi SSH",
+            "DBAAS": "DBaaS",
+            "VPS": "VPS",
+            "VIRTUAL_PRIVATE_CLOUD": "Virtual Private Cloud",
+            "CLOUD_BACKUP": "Cloud Backup - Evault/Commvault",
+            "BACKUP_MICROSOFT": "Backup for Microsoft 365",
+            "DOMAIN": "Domini",
+            "DNS": "DNS",
+            "HYBRID_LINK": "Hybrid Link",
+            "APPLICATION_PLATFORM": "Application Platform",
+            "OBJECT_STORAGE": "Object Storage",
+            "UNIFIED_STORAGE": "Unified Storage",
+            "LOAD_BALANCER": "LBaaS",
+            "SERVERS": "Server dedicati",
+            "SUBNET": "Subnet",
+            "VOLUMES": "Volume",
+            "SG": "Security Group",
+            "SWITCH": "Switch fisici",
+            "SWAAS": "**Switch as a Service",
+            "FIREWALL": "Firewall",
+            "BACKUP": "Backup",
+            "SMARTSTORAGES": "Smart Storage",
+            "K8S": "{{prefixProduct}} Managed Kubernetes",
+            "JOB": "** Scheduling",
+            "OTHER_SERVICES_COMPUTE": "Altri servizi Compute",
+            "OUTBOUNDRULE": "**Out Bound Rule",
+            "LOADBALANCER": "**Load Balancer",
+            "SECURITYGROUP": "**Security Group",
+            "INBOUNDRULE": "**Inbound Rule",
+            "ELASTICIP": "Elastic IP",
+            "KAAS": "**Kaas",
+            "BLOCKSTORAGE": "**BlockStorage",
+            "SECURITYRULE": "**Security Rule",
+            "BACKUP365": "**Backup 365",
+            "VPCPEERING": "**VPC Peering",
+            "VPCPEERINGROUTE": "**VPC Peering Route",
+            "KEYPAIR": "**Keypair",
+            "VPNROUTE": "**VPN Route",
+            "DBAASBACKUP": "DBaaS Backup",
+            "VPNTUNNEL": "**VPN Tunnel",
+            "DBAAS-LEGACY": "DBaaS Legacy",
+            "MCI": "**MCI",
+            "VPNGATEWAY": "**VPN Gateway",
+            "OPENSTACKCLOUDSERVER": "**Openstack Cloud Server",
+            "VMWARECLOUDSERVER": "**VMWare Cloud Server",
+            "BACKUPCLOUDCOMMVAULT": "**Backup Cloud Comm Vault",
+            "BACKUPAGENTLESS": "**Backup Agentless",
+            "CONTAINERREGISTRY": "Container Registry",
+            "BACKUPCONTAINER": "**Backup Container",
+            "OBJECTSTORAGE": "**Object Storage",
+            "VIRTUALPRIVATECLOUD": "**Virtual Private Cloud",
+            "APPLICATIONPLATFORM": "**Application Platform",
+            "UNIFIEDSTORAGE": "**Unified Storage",
+            "OTHERSERVICESCOMPUTE": "**Other Services Compute",
+            "BACKUPCLOUD": "**Backup Cloud",
+            "HYBRIDLINK": "**Hybrid Link",
+            "SNAPSHOT": "**Snapshot",
+            "SERVER": "**Server",
+            "CLOUDSERVER": "**Cloud Server",
+            "SMARTSTORAGE": "**SmartStorage"
+          },
+          "DESCRIPTION": {
+            "K8S": "Crea il tuo cluster kubernetes scegliendo tra le diverse region, le categorie di Worker Node e le funzionalità avanzate più adatte alle tue necessità.",
+            "LOAD_BALANCER": "I Load Balancer consentono di distribuire il traffico tra più istanze e sono un buon modo per scalare orizzontalmente l'applicazione.",
+            "BLOCK_STORAGE": "Il sistema di Block Storage ti permette di archiviare un blocco di dati su uno storage fisico in modo ottimizzato, garantendo rapidità di accesso e di recupero.",
+            "CLOUD_SERVER": "Crea il tuo Cloud Server scegliendo la taglia più adatta alle tue esigenze e configuralo personalizzando i servizi disponibili, come VPC Network, Security Group, Block Storage, Indirizzo IP, etc.",
+            "CLOUD_SERVER_SNAPSHOT": "Lo snapshot è una copia dei contenuti del Cloud Server in un determinato momento: viene creata un'immagine di tutto il Cloud Server sia per la struttura dei dati sia per le configurazioni di sistema.",
+            "CLOUD_SERVER_SSH": "Il protocollo di rete SSH è un metodo sicuro di connessione ai tuoi Cloud Server. Garantisce il trasferimento sicuro dei dati grazie all'autenticazione tramite crittografia con doppia chiave.",
+            "DBAAS": "Configura e gestisci i tuoi database relazionali in cloud. Accedi al servizio DBaaS per creare e amministrare database scalabili, sicuri e sempre aggiornati.",
+            "VPS": "Server preconfigurati con due hypervisor disponibili (VMware e OpenStack), 1 IP pubblico e possibilità di utilizzare sistemi operativi Linux o Windows.",
+            "VIRTUAL_PRIVATE_CLOUD": "Una soluzione per gestire in tempo reale risorse computazionali e di rete, creare virtual data center con macchine virtuali, firewall e reti. L'utilizzo di VMware Cloud Director garantisce l'interoperabilità con altre infrastrutture di cloud pubblico o ibrido basate sulla stessa piattaforma di virtualizzazione.",
+            "BACKUP_MICROSOFT": "Servizio basato sul software Veeam per replicare e proteggere i dati ospitati sulle applicazioni Microsoft 365 nel rispetto dei più elevati standard di sicurezza.",
+            "DOMAIN": "Domain Center consente di acquistare e trasferire domini. Anche il rinnovo dei domini alla scadenza è automatizzato e semplificato, assicurando la continuità del servizio.",
+            "APPLICATION_PLATFORM": "Servizio cloud che consente la massima scalabilità delle risorse virtualizzate grazie alla combinazione del modello PaaS (Platform as a Service) e del modello CaaS (Container as a Service).",
+            "OBJECT_STORAGE": "Soluzione storage compatibile con lo standard S3, caratterizzata da massima ridondanza grazie alle repliche multiple del dato su dischi differenti. Possibilità di scegliere in quale region conservare i dati.",
+            "UNIFIED_STORAGE": "Il servizio offre spazio di archiviazione condiviso a pacchetti, garantendo prestazioni superiori e massima affidabilità. Consente di scegliere tra protocolli di file storage e storage a blocchi, con opzioni di replica per maggiore sicurezza.",
+            "SUBNET": "Subnet",
+            "VOLUMES": "Volumi",
+            "SG": "Security Group",
+            "SWITCH": "Ideale per la gestione del traffico di rete privato, ti consente di configurare regole di routing, di implementare politiche di sicurezza e di mettere in comunicazione i tuoi server fisici.",
+            "SWAAS": "Ti permette di creare una o più reti private, nelle quali mettere in comunicazione un numero illimitato di server fisici, eliminando la necessità di hardware dedicato.",
+            "BACKUP": "Crea e gestisci i backup dei tuoi database. Scegli tra backup automatici con policy predefinite (inclusi) o backup on-demand con gestione flessibile dello spazio (a pagamento).",
+            "HYBRID_LINK": "Collegamento network di livello 2 tra il servizio Virtual Private Cloud e un’infrastruttura fisica collocata nei Data Center disponibili. Il link fornito è ridondato fino allo switch fisico terminale.",
+            "DNS": "Dall'interfaccia Domain Center è possibile gestire i DNS relativi ai domini acquistati e trasferiti. La gestione DNS è integrata con l'infrastruttura in uso, semplificando l'individuazione dei cloud server e dei relativi IP su cui puntare i diversi record DNS.",
+            "CLOUD_BACKUP": "Sistema di backup pensato per fare copie di sicurezza di cloud server o server fisici, con possibilità di scegliere dove archiviare i dati tra i data center del network europeo disponibili.",
+            "KMS": "Il KMS è un servizio gestito per permettere la centralizzazione delle chiavi di crittografia necessarie per proteggere i dati. Permette di creare chiavi crittografiche, di conservarle in modo sicuro e di avere il controllo completo sul ciclo di vita delle stesse.",
+            "SERVERS": "Gestisci i tuoi server dedicati e attivane di nuovi: configura le risorse che ti servono e seleziona la location che preferisci.",
+            "SMARTSTORAGES": "Archivia dati di ogni tipo sul nostro storage sicuro, a costo fisso, con traffico illimitato e funzionalità snapshot. Gestisci i tuoi dati via SFTP/SSH, SMB, RSYNC, WebDAV (HTTPS)",
+            "VPC": "Il Virtual Private Cloud Network è un ambiente logico segregato, al cui interno puoi creare Subnet, Security Group, Peering e VPN Tunnel.",
+            "JOB": "Qui potrai pianificare tutta una serie di operazioni (accensione, spegnimento) relative ai tuoi cloud server, block storage o kubernetes.",
+            "IP": "Un Elastic IP è un indirizzo IP pubblico che può puntare a uno dei tuoi servizi Cloud. In altre parole, consente di reindirizzare il traffico di rete verso uno qualsiasi dei tuoi servizi Cloud.",
+            "OTHER_SERVICES_COMPUTE": "Da questa sezione puoi gestire Cloud Server basati su tecnologia OpenStack, VMware e Hyper-V.",
+            "MCI": "Soluzione di Private Cloud con tecnologia Proxmox, basata su un'infrastruttura iperconvergente di server fisici, per una potenza di elaborazione dedicata e sicurezza avanzata",
+            "FIREWALL": "Mantieni il tuo server fisico al riparo dalle minacce online con un apparato hardware dedicato alla protezione della tua rete. Sei tu a stabilire le regole per il monitoraggio del traffico in entrata e in uscita.",
+            "USERS": "** Lorem ipsum ..."
+          },
+          "BUTTONS": {
+            "MORE_INFO": "Maggiori informazioni",
+            "FIRST": {
+              "KAAS": "Vai ai cluster",
+              "ELASTICIP": "Vai ai tuoi IP",
+              "LOADBALANCER": "Vai ai Load Balancer",
+              "VPC": "Vai ai tuoi VPC Network",
+              "KMS": "Vai ai tuoi KMS",
+              "BLOCKSTORAGE": "Vai al Block Storage",
+              "SERVER": "Vai ai server dedicati",
+              "OTHERSERVICESCOMPUTE": "Vai al Pannello di Controllo",
+              "UNIFIEDSTORAGE": "Vai al Pannello di Controllo",
+              "OBJECTSTORAGE": "Vai al Pannello di Controllo",
+              "APPLICATIONPLATFORM": "Vai al Pannello di Controllo",
+              "HYBRIDLINK": "Vai al Pannello di Controllo",
+              "DNS": "Vai al Pannello di Controllo",
+              "DOMAIN": "Vai al Pannello di Controllo",
+              "BACKUP365": "Vai al Pannello di Controllo",
+              "BACKUPCLOUD": "Vai al Pannello di Controllo",
+              "VIRTUALPRIVATECLOUD": "Vai al Pannello di Controllo",
+              "VPS": "Vai al Pannello di Controllo",
+              "DBAAS": "Vai ai tuoi DBaaS",
+              "SWITCH": "Vai al servizio",
+              "SWAAS": "**Vai al servizio",
+              "FIREWALL": "Vai al servizio",
+              "BACKUP": "Vai ai tuoi Backup",
+              "DBAASBACKUP": "Vai ai tuoi Backup",
+              "SMARTSTORAGE": "Vai al servizio",
+              "DBAAS-LEGACY": "Vai a Pannello di Controllo",
+              "JOB": "Vai al servizio"
+            }
+          }
+        },
+        "MESSAGE": {
+          "TITLE": {
+            "IP": {
+              "LOCATION_LIMITS": "Puoi creare indirizzi IP | nella region {{region}} | e"
+            },
+            "K8S": {
+              "LOCATION_LIMITS": "Puoi creare cluster Kubernetes | nella region {{region}} | e",
+              "TECHNICAL_PANEL_TEXT": "Questo servizio nasce direttamente all'interno della Nuova Piattaforma di Gestione Cloud, e potrai aggiungerlo, configurarlo e gestirlo da qui."
+            },
+            "PROJECT": {
+              "TITLE": "Puoi creare fino a {{maxCreateCount}} progetti."
+            },
+            "VPC": {
+              "LOCATION_LIMITS": "Puoi creare VPC Network | nella region {{region}} | e"
+            },
+            "KMS": {
+              "TITLE_TEXT": "Per saperne di più su come utilizzare il KMS per rendere sicuri i tuoi servizi cloud clicca qui"
+            }
+          },
+          "BUTTONS": {
+            "IP": {
+              "MORE_INFO": "Maggiori informazioni"
+            },
+            "K8S": {
+              "MORE_INFO": "Maggiori informazioni",
+              "TECHNICAL_PANEL": "Vai al Pannello di Controllo"
+            },
+            "PROJECT": {
+              "MORE_INFO": "Maggiori informazioni"
+            },
+            "VPC": {
+              "MORE_INFO": "Maggiori informazioni"
+            },
+            "KMS": {
+              "MORE_INFO": "Maggiori informazioni"
+            }
+          }
+        },
+        "CATEGORIES": {
+          "VPS": "VPS",
+          "COMPUTING": "Compute",
+          "COMPUTELEGACY": "** Compute Legacy",
+          "VIRTUALPRIVATECLOUD": "Virtual Private Cloud",
+          "STORAGE": "Storage",
+          "BACKUP": "Backup",
+          "CONTAINER": "Container",
+          "DATABASE": "Database",
+          "NETWORKING": "Network",
+          "DOMAINDNS": "Domini e DNS",
+          "SECURITY": "Security",
+          "BAREMETALSMARTSTORAGE": "Storage e Backup",
+          "DATABASE-LEGACY": "Database",
+          "BAREMETALSERVER": "Server Dedicati",
+          "BAREMETALNETWORK": "Network",
+          "SCHEDULE": "Schedulazione",
+          "COMPUTING": "Virtual Data Center"
+        }
+      },
+      "EMPTY_TEMPLATE_TABLE": {
+        "BUTTON": {
+          "K8S": "Crea nuovo cluster",
+          "IP": "Acquista Elastic IP",
+          "LB": "Maggiori informazioni",
+          "VPC": "Crea nuovo VPC Network",
+          "KMS": "Crea nuovo KMS",
+          "CLOUD_SERVER": "Crea nuovo Cloud Server"
+        },
+        "TITLE": {
+          "K8S": {
+            "ROW_1": "Crea il tuo Cluster Kubernetes",
+            "ROW_2": "Personalizzalo scegliendo posizione, configurazione dei Node Pool e altre funzionalità avanzate."
+          },
+          "IP": {
+            "ROW_1": "Non hai nessun Elastic IP",
+            "ROW_2": "Questo servizio ti consente di reindirizzare il traffico di rete verso uno dei tuoi servizi di Aruba Cloud."
+          },
+          "LB": {
+            "ROW_1": "Utilizza un load balancer per gestire il traffico verso le applicazioni Kubernetes",
+            "ROW_2": "Il nostro servizio di load balancer consente di distribuire le richieste alle applicazioni in esecuzione nel cluster, senza occupare risorse all'interno del cluster.",
+            "ROW_3": "Il servizio è gestito dall'interno del cluster e non prevede costi aggiuntivi."
+          },
+          "VPC": {
+            "ROW_1": "Non hai nessun VPC Network",
+            "ROW_2": "Crea un VPC Network per ottenere uno spazio di rete segregato.",
+            "ROW_3": "I servizi VPC Network, Subnet e Security Group non hanno costo."
+          },
+          "KMS": {
+            "ROW_1": "Non hai nessun KMS",
+            "ROW_2": "Da questa pagina puoi creare un nuovo KMS per gestire facilmente e in modo sicuro le tue chiavi di crittografia"
+          },
+          "CLOUD_SERVER": {
+            "ROW_1": "Crea nuovo Cloud Server",
+            "ROW_2": "Crea il tuo primo Cloud Server e personalizzalo con i servizi disponibili."
+          }
+        }
+      },
+      "CATEGORY_SOON": {
+        "CLOUD-SERVER": {
+          "TITLE": "Computing",
+          "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+          "BADGE": "COMING SOON",
+          "BODY": {
+            "TITLE": "Cloud Server",
+            "DESCRIPTION": "In questa sezione potrai creare Cloud Server, definirne la posizione, gestirne i collegamenti e la sorgente, scegliere taglia e licenza."
+          }
+        },
+        "STORAGE": {
+          "TITLE": "Storage",
+          "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+          "BADGE": "COMING SOON",
+          "BODY": {
+            "TITLE": "Block Storage",
+            "DESCRIPTION": "In questa sezione potrai archiviare un blocco di dati su uno storage fisico in modo ottimizzato, garantendo rapidità di accesso e di recupero."
+          }
+        }
+      },
+      "UP_SELLING": {
+        "TITLE": {
+          "VPS": "** VPS",
+          "FIREWALL": "Firewall",
+          "SMART_STORAGE": "Smart Storage",
+          "SMARTSTORAGE": "Smart Storage",
+          "SWITCH": "Switch",
+          "GUIDE": "Guide",
+          "USE_CASE": "Use Case",
+          "BARE_METAL": "Server Dedicati"
+        },
+        "DESCRIPTION": {
+          "VPS": "** Nella sezione VPS troverai informazioni sulle nostre soluzioni di server virtuali privati. Qui potrai esplorare la nostra gamma di VPS, scoprire i vantaggi delle diverse configurazioni e conoscere le funzionalità avanzate offerte. Ti aiuteremo a capire come scegliere e ottimizzare il tuo VPS per garantire prestazioni elevate, sicurezza e scalabilità per la tua infrastruttura IT.",
+          "FIREWALL": "Nella sezione Firewall troverai informazioni sulle nostre soluzioni di sicurezza per il tuo server. Ti aiuteremo a scegliere il firewall adatto alle tue esigenze, per proteggere efficacemente la tua infrastruttura IT da minacce esterne e garantire la massima sicurezza per i tuoi dati.",
+          "SMART_STORAGE": "Nella sezione Smart Storage troverai informazioni sulla nostra soluzione di storage as a service, progettata per offrire una gestione dati flessibile e scalabile. Qui potrai esplorare le caratteristiche avanzate dello Smart Storage e scoprire come utilizzarlo per archiviare e proteggere i tuoi dati in modo sicuro ed efficiente.",
+          "SWITCH": "Nella sezione Switch troverai informazioni sulle nostre soluzioni per la gestione del traffico di rete. Qui potrai esplorare la nostra gamma di switch fisici e conoscere le funzionalità avanzate per l'ottimizzazione della tua rete. Ti aiuteremo a scegliere la soluzione più adatta alle tue esigenze, garantendo prestazioni elevate e una gestione semplificata della tua infrastruttura di rete.",
+          "GUIDE": "Nella sezione guide del nostro sito troverai istruzioni e informazioni utili per aiutarti a utilizzare efficacemente i nostri servizi. Ti offriamo informazioni organizzate e accessibili su vari argomenti, fornendoti una risorsa di supporto self-service per migliorare la tua esperienza d'uso.",
+          "USE_CASE": "Nella sezione use case troverai esempi pratici di come puoi utilizzare i nostri prodotti o servizi. Qui potrai esplorare diversi scenari e applicazioni, scoprire le potenzialità delle nostre soluzioni e trovare ispirazione per implementarle nel tuo contesto specifico.",
+          "BARE_METAL": "Nella sezione Server Dedicati troverai informazioni sulle nostre soluzioni di server dedicati ad alte prestazioni. Qui potrai esplorare le opzioni di server dedicati, scoprire i vantaggi dell'hardware dedicato e conoscere le configurazioni personalizzabili. Ti aiuteremo a scegliere la soluzione più adatta alle tue esigenze, garantendo la massima potenza, controllo e sicurezza per la tua infrastruttura IT."
+        },
+        "BTN": {
+          "CONFIG": {
+            "BARE_METAL": "Configura",
+            "VPS": "** Configura",
+            "FIREWALL": "Configura",
+            "SMART_STORAGE": "Configura",
+            "SWITCH": "Configura",
+            "GUIDE": "Vai alla guida",
+            "USE_CASE": "Scopri di più"
+          },
+          "MORE": {
+            "BARE_METAL": "Scopri di più",
+            "VPS": "** Scopri di più",
+            "FIREWALL": "Scopri di più",
+            "SMART_STORAGE": "Scopri di più",
+            "SWITCH": "Scopri di più"
+          }
+        }
+      }
+    },
+    "PROJECT": {
+      "BTN": {
+        "CREATE": "Crea progetto"
+      },
+      "CREATE": {
+        "PAGE": {
+          "TITLE": "Crea un progetto"
+        },
+        "ACCORDIONS": {
+          "1": {
+            "INFO": {
+              "TITLE": "Informazioni progetto",
+              "DESCRIPTION": "Per iniziare assegna un nome al tuo progetto, potrai modificarlo in qualsiasi momento."
+            },
+            "FORM_FIELDS": {
+              "OPTIONAL_LABEL": "(opzionale)",
+              "PROJECT": {
+                "LABEL": "Nome del progetto",
+                "FILL_INFO": "Puoi inserire da 4 a 50 digitazioni utilizzando caratteri alfanumerici in minuscolo, è obbligatorio utilizzare almeno una lettera minuscola. L'unico simbolo ammesso è \"-\" (tranne che all'inizio e alla fine del nome), lo spazio non è consentito.",
+                "PLACEHOLDER": "Nome del progetto",
+                "ERRORS_MESSAGE": {
+                  "REQUIRED": "Il campo è obbligatorio.",
+                  "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+                  "STARTENDWITH": "Il simbolo \"{{character}}\" non può essere utilizzato all’inizio e/o alla fine del nome.",
+                  "LOWERCASELETTER": "Il nome che hai inserito deve contenere almeno una lettera minuscola.",
+                  "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                }
+              },
+              "DESCRIPTION": {
+                "LABEL": "Descrizione",
+                "FILL_INFO": "{{counter}} caratteri rimanenti",
+                "PLACEHOLDER": "Testo",
+                "ERRORS_MESSAGE": {
+                  "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                }
+              },
+              "TAG": {
+                "LABEL": "Tag",
+                "PLACEHOLDER": "Tag",
+                "PLACEHOLDER2": "Tag",
+                "FILL_INFO": "Puoi inserire da 4 a 20 digitazioni utilizzando caratteri alfanumerici in minuscolo e maiuscolo, è obbligatorio utilizzare almeno una lettera. L'unico simbolo ammesso è \"-\", premi invio o spazio per separare fra loro i tag.",
+                "ERRORS_MESSAGE": {
+                  "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e maiuscolo e il simbolo \"-\".) ]]",
+                  "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri."
+                }
+              },
+              "DEFAULT_PROJECT": {
+                "LABEL": "Imposta come progetto di default",
+                "DESCRIPTION": "</br>In questo momento, il progetto di default è {{name}}, scegliendo questa opzione lo sostituirai con il progetto corrente.",
+                "RECAP_LABEL": "Progetto di default"
+              },
+              "ALERT_MESSAGE": {
+                "TITLE": "Può esserci un solo progetto di default",
+                "DESCRIPTION": "A questo progetto saranno assegnate automaticamente le nuove risorse create e non aggiunte ad altri progetti esistenti."
+              }
+            }
+          },
+          "BTN": {
+            "NEXT": "Prosegui",
+            "CREATE": "Crea progetto",
+            "CANCEL": "Annulla creazione"
+          }
+        },
+        "MODALS": {
+          "CANCEL": {
+            "TITLE": "Annulla la creazione del progetto",
+            "PARAGRAPHS_1": "Le informazioni inserite verranno eliminate e non saranno più recuperabili.",
+            "PARAGRAPHS_2": "Confermi di voler annullare la creazione del progetto?",
+            "BTN_LABEL": {
+              "CONFIRM": "Annulla creazione"
+            }
+          }
+        }
+      },
+      "DEFAULT": "DEFAULT",
+      "DETAIL": {
+        "INFO": {
+          "DESCRIPTION": "Descrizione",
+          "TAG": "Tag",
+          "PROJECTID": "**ProjectID",
+          "CREATION_DATE": "Data di creazione"
+        },
+        "COST": {
+          "CURRENT_MONTH_CONSUMPTION": "Consumo del mese corrente",
+          "PREVIOUS_MONTH_CONSUMPTION": "Consumo del mese precedente",
+          "FROM": "Da",
+          "TO": "a",
+          "NOT_AVAILABLE": "Dato non disponibile",
+          "MODAL": {
+            "TITLE": "Informazioni",
+            "CURRENT_MONTH_CONSUMPTION": "Consumo del mese corrente",
+            "CURRENT_COST_INFO": "Rappresenta gli addebiti effettuati sulle risorse associate al progetto nel mese corrente.",
+            "PREVIOUS_MONTH_CONSUMPTION": "Consumo del mese precedente",
+            "PREVIOUS_COST_INFO": "Rappresenta gli addebiti effettuati sulle risorse associate al progetto nel mese precedente a quello in corso.",
+            "FROM": "Da",
+            "TO": "a"
+          }
+        },
+        "DASHBOARD": {
+          "BTN_LABEL": {
+            "TITLE": "Azioni progetto",
+            "DELETE_PRJ": "Elimina progetto",
+            "EDIT_PRJ": "Modifica informazioni"
+          },
+          "MESSAGE": {
+            "DEFAULT_MSG": "Non è possibile eliminare il progetto di default.",
+            "RESOURCES_MSG": "Prima di eliminare un progetto, assicurati che non contenga risorse."
+          }
+        },
+        "MODALS": {
+          "DELETE": {
+            "TITLE": "Elimina progetti",
+            "PARAGRAPH": "I seguenti progetti saranno eliminati, l'operazione non sarà reversibile.",
+            "PROJECT": "{{projectName}}",
+            "DISCLAIMER": "Questa operazione non è reversibile.",
+            "BUTTON_DELETE": "Elimina progetti"
+          },
+          "MULTIPLE_DELETE": {
+            "TITLE": "Elimina progetti",
+            "PARAGRAPH": "I seguenti progetti saranno eliminati, l'operazione non sarà reversibile.",
+            "PROJECTS": "{{projectName}}",
+            "BUTTON_DELETE": "Elimina progetti"
+          },
+          "EDIT": {
+            "TITLE": "Modifica informazioni"
+          },
+          "ALERT": {
+            "TITLE": "Eliminazione progetto",
+            "PARAGRAPH_RESOURCE": "Prima di eliminare un progetto è necessario procedere all'eliminazione delle risorse in esso contenute.",
+            "PARAGRAPH_DEFAULT": "Non è possibile eliminare il progetto di default."
+          }
+        },
+        "TABS": {
+          "RESOURCES": {
+            "TITLE": "Risorse",
+            "BTN_LABEL": {
+              "IMPORT": "Importa risorse"
+            },
+            "LABELS": {
+              "CREATION_TITLE": "Crea delle risorse a partire da questo progetto",
+              "OTHERWISE": "oppure"
+            },
+            "MODALS": {
+              "MOVE_RESOURCE": {
+                "TITLE": "Sposta risorse",
+                "DESCRIPTION": "Stai per spostare le seguenti risorse:",
+                "PARAGRAPHS": "Seleziona il progetto verso cui intendi spostare le risorse:",
+                "BTN_LABEL": {
+                  "CONFIRM": "Sposta risorse"
+                }
+              },
+              "IMPORT_RESOURCE": {
+                "TITLE": "Importa risorse",
+                "PARAGRAPHS": "Seleziona il progetto da cui importare le risorse:",
+                "FORM_FIELDS": {
+                  "PROJECTS": {
+                    "LABEL": "Seleziona progetto",
+                    "PLACEHOLDER": "Seleziona progetto"
+                  }
+                },
+                "TABLE_PARAGRAPHS": "Seleziona le risorse da importare",
+                "BTN_LABEL": {
+                  "CONFIRM": "Importa risorse"
+                }
+              }
+            }
+          },
+          "ACTIVITIES": {
+            "TITLE": "Registro attività",
+            "SOON": {
+              "TITLE": "Registro attività",
+              "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+              "BADGE": "COMING SOON",
+              "BODY": {
+                "TITLE": "Le attività del tuo progetto",
+                "DESCRIPTION": "In questa sezione potrai visualizzare le operazioni eseguite sul progetto fino a un intervallo massimo di 24 mesi."
+              }
+            }
+          },
+          "CONSUMPTION": {
+            "TITLE": "Consumi",
+            "SOON": {
+              "TITLE": "Consumi",
+              "DESCRIPTION": "Il contenuto della sezione sarà presto reso disponibile.",
+              "BADGE": "COMING SOON\n",
+              "BODY": {
+                "TITLE": "I consumi del tuo progetto",
+                "DESCRIPTION": "In questa sezione saranno disponibili tutte le informazioni relative ai consumi del tuo progetto."
+              }
+            }
+          }
+        },
+        "RESOURCES": {
+          "TABLE": {
+            "HEADER_LABEL": {
+              "RESOURCE_NAME": "Nome risorsa",
+              "TIPOLOGY": "Tipologia",
+              "TAG": "Tag",
+              "INSERT_DATE": "Data di creazione",
+              "CREATION_DATE": "Data di creazione",
+              "STATE": "Stato",
+              "RENEWAL": "Rinnovo"
+            },
+            "MORE_ACTION": {
+              "SHOW_DETAIL": "Vedi dettaglio",
+              "MOVE_RESOURCE": "Sposta risorsa"
+            },
+            "MULTIPLE_ACTION": {
+              "MOVE_RESOURCE": "Sposta risorse ({{length}} elementi)",
+              "XLS": "Esporta XLS ({{length}} elementi)"
+            },
+            "REFACTOR_VALUE": {
+              "INCREATION": "Creazione in corso",
+              "ACTIVE": "Attivo",
+              "FAILED": "Fallito",
+              "DELETING": "Eliminazione in corso",
+              "UPDATING": "Aggiornamento in corso",
+              "INUSE": "In uso",
+              "USED": "In uso",
+              "NOTUSED": "Non in uso",
+              "DELETED": "Eliminato",
+              "INALLOCATION": "Riservato",
+              "SUSPENDED": "Sospeso",
+              "INDISABLING": "Disabilitazione in corso",
+              "DISABLING": "Disabilitazione in corso",
+              "DISABLED": "Disabilitato",
+              "ENABLING": "Riabilitazione in corso",
+              "INSHUTDOWN": "Spegnimento in corso",
+              "SHUTDOWN": "Spento",
+              "ACTIVATING": "Riaccensione in corso",
+              "RESERVED": "Riservato",
+              "CONNECTED": "Connesso",
+              "COMPLETED": "Completato",
+              "BLOCKED": "Bloccato"
+            }
+          }
+        }
+      },
+      "LIST_TABLE": {
+        "HEADER_COLUMN": {
+          "PROJECT_NAME": "Nome progetto",
+          "RESOURCE_NUMBER": "Numero di risorse",
+          "CREATION_DATE": "Data di creazione",
+          "TAG": "Tag",
+          "PLAN": "Piano/bundle"
+        },
+        "MORE_ACTION": {
+          "MANAGE_PROJECT": "Gestisci",
+          "DELETE_PROJECT": "Elimina"
+        },
+        "MULTIPLE_ACTION": {
+          "EXPORT_XLS": "Esporta XLS ({{length}} elementi)",
+          "DELETE_ALL": "Elimina tutti ({{length}} elementi)"
+        }
+      },
+      "ACTION_MESSAGES": {
+        "CREATE": {
+          "SUCCESS": "Il progetto {{name}} è stato creato correttamente.",
+          "ERROR": "La creazione del progetto {{name}} è fallita.",
+          "GHOST_BUTTON": "Vai al dettaglio"
+        },
+        "DELETE": {
+          "SUCCESS": "Il progetto {{name}} è stato eliminato correttamente.",
+          "ERROR": "L'eliminazione del progetto {{name}} è fallita."
+        },
+        "MULTIPLE_DELETE": {
+          "SUCCESS": "I progetti selezionati sono stati eliminati correttamente.",
+          "ERROR": "L'eliminazione dei progetti selezionati è fallita."
+        },
+        "IMPORT": {
+          "SINGLE_RESOURCE": "L'importazione della risorsa {{name}} è avvenuta correttamente.",
+          "MULTIPLE_RESOURCES": "L'importazione delle risorse selezionate è avvenuta correttamente.",
+          "ERROR": "L'importazione della risorsa {{name}} è fallita.",
+          "MULTIPLE_ERROR": "L'importazione delle risorse selezionate è fallita."
+        },
+        "EXPORT": {
+          "SINGLE_RESOURCE": "Lo spostamento della risorsa {{name}} è avvenuto correttamente.",
+          "MULTIPLE_RESOURCES": "Lo spostamento delle risorse selezionate è avvenuto correttamente.",
+          "ERROR": "Lo spostamento della risorsa {{name}} è fallito.",
+          "MULTIPLE_ERROR": "Lo spostamento delle risorse selezionate è fallito."
+        },
+        "EDIT": {
+          "SUCCESS": "La modifica al progetto {{name}} è avvenuta correttamente.",
+          "ERROR": "La modifica al progetto {{name}} è fallita."
+        }
+      },
+      "TITLE": "Progetti",
+      "CREATE_RESOURCE": {
+        "KAAS": {
+          "TITLE": "Crea Cluster Kubernetes",
+          "DESCRIPTION": "Gestisci le tue applicazioni containerizzate"
+        },
+        "ELASTICIP": {
+          "TITLE": "Crea Elastic IP",
+          "DESCRIPTION": "Aggiungi un indirizzo IP al tuo cluster Kubernetes"
+        }
+      }
+    },
+    "RESOURCE": {
+      "MODALS": {
+        "ALERT": {
+          "MAX_RESOURCES_REACHED": "Hai superato il limite disponibile per il tuo profilo, contatta l'assistenza per richiedere un upgrade.",
+          "MAX_STORAGESIZE_REACHED": "Hai superato il limite disponibile per il tuo profilo, contatta l'assistenza per richiedere un upgrade.",
+          "VPCPEERING": {
+            "REMOTEVPC_NOT_EXISTING": "Non sono presenti altri VPC da collegare.\nPer creare un nuovo Peering è necessario avere almeno un VPC Network attivo nella stessa region e associato allo stesso progetto. Per proseguire è necessario crearne uno nuovo."
+          }
+        }
+      }
+    },
+    "SHARED": {
+      "DELETE": {
+        "KEYWORD": "Elimina",
+        "KEYWORD_INFO": "Digita la parola chiave per confermare:",
+        "KEYWORD_LABEL": "Parola chiave"
+      },
+      "PROVISIONING": {
+        "DETAIL": "Dettagli",
+        "EDIT": "Modifica",
+        "DUPLICATE": {
+          "CONCAT_LABEL": "copy"
+        }
+      },
+      "BACKEND_ERROR_MESSAGES": {
+        "K8S": {
+          "DOESNT_EXIST": "La pagina di dettaglio del cluster selezionato è inesistente.",
+          "NAME": {
+            "REQUIRED": "Il nome cluster è un dato obbligatorio.",
+            "PATTERN": "Il nome cluster contiene un carattere non ammesso.",
+            "MINLENGTH": "Il nome cluster può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il nome cluster può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome cluster deve contenere almeno una lettera minuscola.",
+            "NOT_UNIQUE": "Hai già creato un cluster con lo stesso nome.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+          },
+          "TAG": {
+            "PATTERN": "Il tag del cluster contiene un carattere non ammesso.",
+            "MISSING_REQUIRED_CHARS": "Il tag che hai inserito deve contenere almeno una lettera.",
+            "DUPLICATE_TAG": "Hai già inserito un tag con lo stesso nome per questo cluster.",
+            "MINLENGTH": "Il tag del cluster può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il tag del cluster può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "Hai inserito un numero di tag non consentito."
+          },
+          "NODEPOOL": {
+            "REQUIRED": "Il nome Node Pool è un dato obbligatorio.",
+            "PATTERN": "Il nome Node Pool contiene un carattere non ammesso.",
+            "UNIQUE": "Hai già creato un Node Pool con lo stesso nome.",
+            "MISSING_REQUIRED_CHARS": "Il nome Node Pool deve contenere almeno una lettera minuscola.",
+            "TOO_MANY": "Hai inserito un numero di nodi non consentito.",
+            "MINLENGTH": "Il nome Node Pool può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il nome Node Pool può essere composto da un massimo di {{maxLength}} caratteri."
+          },
+          "RANGE_IP": {
+            "UNIQUE": "Il range IP che hai inserito è in conflitto con i range IP creati in precedenza, ti chiediamo di utilizzarne uno differente.",
+            "PATTERN": "Il range IP deve essere compreso fra 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16."
+          },
+          "NODE_CIDR": {
+            "MAXLENGTH": "Il nome Node CIDR può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MINLENGTH": "Il nome Node CIDR può essere composto da un minimo di {{minLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome Node CIDR deve contenere almeno una lettera minuscola.",
+            "PATTERN": "Il nome Node CIDR contiene un carattere non ammesso.",
+            "REQUIRED": "Il nome Node CIDR è un dato obbligatorio.",
+            "UNIQUE": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+          },
+          "SG": {
+            "MAXLENGTH": "Il nome Security Group può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MINLENGTH": "Il nome Security Group può essere composto da un minimo di {{minLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome Security Group deve contenere almeno una lettera minuscola.",
+            "PATTERN": "Il nome Security Group contiene un carattere non ammesso.",
+            "REQUIRED": "Il nome Security Group è un dato obbligatorio.",
+            "UNIQUE": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+          }
+        },
+        "IP": {
+          "DOESNT_EXIST": "La pagina di dettaglio dell'IP selezionato è inesistente.",
+          "NAME": {
+            "PATTERN": "Il nome IP contiene un carattere non ammesso.",
+            "MINLENGTH": "Il nome IP può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il nome IP può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome IP deve contenere almeno una lettera minuscola.",
+            "NOT_UNIQUE": "Hai già creato un elastic IP con lo stesso nome.",
+            "REQUIRED": "Il nome IP è un dato obbligatorio.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+          },
+          "TAG": {
+            "PATTERN": "Il tag dell'IP contiene un carattere non ammesso.",
+            "DUPLICATE_TAG": "Hai già inserito un tag con lo stesso nome per questo IP.",
+            "MINLENGTH": "Il tag dell'IP può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il tag dell'IP può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "Hai inserito un numero di tag non consentito.",
+            "MISSING_REQUIRED_CHARS": "Il tag che hai inserito deve contenere almeno una lettera."
+          }
+        },
+        "PROJECT": {
+          "DOESNT_EXIST": "La pagina di dettaglio del progetto selezionato è inesistente.",
+          "NAME": {
+            "PATTERN": "Il nome progetto contiene un carattere non ammesso.",
+            "MINLENGTH": "Il nome progetto può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il nome progetto può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome progetto deve contenere almeno una lettera minuscola.",
+            "NOT_UNIQUE": "Hai già creato un progetto con lo stesso nome.",
+            "REQUIRED": "Il nome progetto è un dato obbligatorio.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+          },
+          "TAG": {
+            "DUPLICATE_TAG": "Hai già inserito un tag con lo stesso nome per questo progetto.",
+            "MINLENGTH": "Il tag del progetto può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il tag del progetto può essere composto da un massimo di {{maxLength}} caratteri.",
+            "PATTERN": "Il tag del progetto contiene un carattere non ammesso.",
+            "MISSING_REQUIRED_CHARS": "Il tag che hai inserito deve contenere almeno una lettera.",
+            "TOO_MANY_TAGS": "Hai inserito un numero di tag non consentito."
+          },
+          "DESCRIPTION": {
+            "MINLENGTH": "La descrizione del progetto deve contenere almeno {{minLength}} caratteri.",
+            "MAXLENGTH": "La descrizione del progetto deve contenere al massimo {{maxLength}} caratteri.",
+            "PATTERN": "La descrizione del progetto contiene un carattere non ammesso."
+          }
+        },
+        "SUBNET": {
+          "NAME": {
+            "INVALID_CHARS": "Il nome subnet contiene un carattere non ammesso.",
+            "MIN_LENGTH": "Il nome subnet può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAX_LENGTH": "Il nome subnet può essere composto da un massimo di {{maxLength}} caratteri.",
+            "REQUIRED_CHARS": "Il nome subnet deve contenere almeno una lettera minuscola.",
+            "EMPTY": "Il nome subnet  è un dato obbligatorio.",
+            "REQUIRED": "Il nome subnet è un dato obbligatorio.",
+            "NOT_UNIQUE": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+          },
+          "TAG": {
+            "PATTERN": "Il tag della subnet contiene un carattere non ammesso.",
+            "DUPLICATE_TAG": "Hai già inserito un tag con lo stesso nome per questa subnet.",
+            "MINLENGTH": "Il tag della subnet può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il tag della subnet può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "Hai inserito un numero di tag non consentito.",
+            "MISSING_REQUIRED_CHARS": "Il tag che hai inserito deve contenere almeno una lettera."
+          },
+          "RANGE_IP": {
+            "PATTERN": "Il formato inserito non è ammesso. Puoi inserire un range privato compreso all'interno delle reti 10.0.0.0/8, 172.16.0.0/12 oppure 192.168.0.0/16.",
+            "RANGE": "Il range IP deve essere compreso fra 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
+            "ALREADY_USED": "Il range IP che hai inserito è in conflitto con i range IP creati in precedenza, ti chiediamo di utilizzarne uno differente.",
+            "EMPTY": "Il Range IP è un dato obbligatorio.",
+            "INVALID": "Il range IP deve essere compreso fra 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.",
+            "INTERFERRING": "Il range IP che hai inserito è in conflitto con i range IP creati in precedenza, ti chiediamo di utilizzarne uno differente.",
+            "MISSING_DATA": "Il Range IP è un dato obbligatorio.",
+            "HOST_INVALID": "L'host inserito non è ammesso."
+          },
+          "DHCP": {
+            "EMPTY": "Il DHCP è un dato obbligatorio.",
+            "IP_START": {
+              "GATEWAY": "Il Range Start che hai inserito non è corretto, utilizzane uno coerente con il Range IP scelto sopra.",
+              "INVALID": "Il Range start che hai inserito non è corretto, utilizzane uno coerente con il Range IP scelto sopra.",
+              "NOT_CONTAINED": "Il Range start che hai inserito non è corretto, utilizzane uno coerente con il Range IP scelto sopra."
+            },
+            "SUB_RANGE": {
+              "NOT_CONTAINED": "Il Range che hai inserito non è corretto, utilizzane uno coerente con il Range IP scelto sopra."
+            }
+          },
+          "DHCP_ROUTE": {
+            "MISSING_DATA_IP": "La route che hai inserito non è corretta, utilizzane una coerente con il Range IP scelto sopra."
+          },
+          "RANGE_DHCP": {
+            "OUT_OF_RANGE": "Il Range start to end che hai inserito non è incluso nel Range IP di cui sopra, ti chiediamo di utilizzarne uno differente.",
+            "PATTERN": "Il formato inserito non è ammesso. Puoi inserire un Range start riportando un indirizzo IP inclusi nel range IP di cui sopra.",
+            "NOT_ALLOWED": "Il numero di indirizzi inserito non è ammesso.",
+            "INVALID": "Il Range che hai inserito non è corretto, utilizzane uno coerente con il Range IP scelto sopra."
+          },
+          "ROUTES": {
+            "PATTERN": "Il formato della route inserito non è ammesso. Puoi inserire le route in formato [rete/host] gw [Gateway_Address].",
+            "INVALID": "La route che hai inserito non è corretta, utilizzane una coerente con il range IP scelto sopra.",
+            "INCORRECT_FORMAT": "Il formato inserito non è ammesso. Puoi inserire le route in formato [rete/host] gw [Gateway_Address].",
+            "MISSING_DATA_IP": "La route che hai inserito non è corretta, utilizzane una coerente con il range IP scelto sopra.",
+            "INVALID_HOST": "La route che hai inserito non è corretta, utilizzane una coerente con il range IP scelto sopra.",
+            "INVALID_RANGE_PORTION": "La route che hai inserito non è corretta, utilizzane una coerente con il range IP scelto sopra.",
+            "INVALID_IP": "La route che hai inserito non è corretta, utilizzane una coerente con il range IP scelto sopra.",
+            "IP_NOT_CONTAINED": "La route che hai inserito non è corretta, utilizzane una coerente con il range IP scelto sopra."
+          },
+          "CONFIG": {
+            "EMPTY": "La configurazione subnet è un dato obbligatorio."
+          },
+          "DNS_IP_NOT_VALID": "Il formato del DNS inserito non è ammesso.",
+          "IP_RANGE_NULL": "Il range IP è un dato obbligatorio.",
+          "EMPTY": "Si è verificato un errore. Ti chiediamo di riprovare più tardi.",
+          "SERVICE_CALL_ERROR": "Si è verificato un errore. Ti chiediamo di riprovare più tardi.",
+          "VPC_NAME_NOT_UNIQUE": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+        },
+        "VPC": {
+          "DOESNT_EXIST": "La pagina di dettaglio del VPC Network selezionato è inesistente.",
+          "NAME": {
+            "PATTERN": "Il nome VPC Network contiene un carattere non ammesso.",
+            "MINLENGTH": "Il nome VPC Network può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il nome VPC Network può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome VPC Network deve contenere almeno una lettera minuscola.",
+            "NOT_UNIQUE": "Hai già creato un VPC Network con lo stesso nome.",
+            "REQUIRED": "Il nome VPC Network è un dato obbligatorio.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+          },
+          "TAG": {
+            "PATTERN": "Il tag del VPC Network contiene un carattere non ammesso.",
+            "DUPLICATE_TAG": "Hai già inserito un tag con lo stesso nome per questo VPC Network.",
+            "MINLENGTH": "Il tag del VPC Network può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il tag del VPC Network può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "Hai inserito un numero di tag non consentito.",
+            "MISSING_REQUIRED_CHARS": "Il tag che hai inserito deve contenere almeno una lettera."
+          }
+        },
+        "SG": {
+          "NAME": {
+            "EMPTY": "Il nome Security Group è un dato obbligatorio.",
+            "PATTERN": "Il nome Security Group contiene un carattere non ammesso.",
+            "MINLENGTH": "Il nome Security Group può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il nome Security Group può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome Security Group deve contenere almeno una lettera minuscola.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+          },
+          "TAG": {
+            "PATTERN": "Il tag del Security Group contiene un carattere non ammesso.",
+            "DUPLICATE_TAG": "Hai già inserito un tag con lo stesso nome per questo Security Group.",
+            "MINLENGTH": "Il tag del Security Group può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il tag del Security Group può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "Hai inserito un numero di tag non consentito.",
+            "MISSING_REQUIRED_CHARS": "Il tag che hai inserito deve contenere almeno una lettera."
+          },
+          "VPC": {
+            "ID_EMPTY": "Si è verificato un errore. Ti chiediamo di riprovare più tardi.",
+            "NAME": {
+              "ALREADY_EXISTS": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+            }
+          },
+          "SERVICE_CALL_ERROR": "Si è verificato un errore. Ti chiediamo di riprovare più tardi."
+        },
+        "SG_ENTRY_RULES": {
+          "MUST_BE_EVALUATED": "Il gruppo è un dato obbligatorio.",
+          "ERROR_CALL_API_SECURYTYGROUP": "Si è verificato un errore. Ti chiediamo di riprovare più tardi.",
+          "INVALID": "Il gruppo inserito non è valido.",
+          "JSON_DEPLOYMENT_NOT_VALID": "Si è verificato un errore. Ti chiediamo di riprovare più tardi.",
+          "UNEXPECTED_ERROR": "Si è verificato un errore. Ti chiediamo di riprovare più tardi.",
+          "SERVICE_CALL_ERROR": "Si è verificato un errore. Ti chiediamo di riprovare più tardi.",
+          "ALREADY_EXIST": "Non è possibile creare due regole con la stessa configurazione.",
+          "NAME": {
+            "PATTERN": "Il nome regola contiene un carattere non ammesso.",
+            "MINLENGTH": "Il nome regola può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il nome regola può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome regola deve contenere almeno una lettera minuscola.",
+            "EMPTY": "Il nome Security Group è un dato obbligatorio.",
+            "NOT_UNIQUE": "Hai già creato una regola con lo stesso nome.",
+            "REQUIRED": "Il nome regola è un dato obbligatorio.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+          },
+          "PROTOCOL": {
+            "NOT_VALID": "Il protocollo inserito non è valido.",
+            "PORT_MUST_BE_EAVLUATED": "La porta è un dato obbligatorio.",
+            "PORT_INVALID": "La porta inserita non è valida."
+          },
+          "CUSTOM_PORT": {
+            "MUST_NE_EVALUATED": "Il range di porte è un dato obbligatorio.",
+            "INVALID": "Il range di porte inserito non è corretto.",
+            "NOT_BOTH_ZERO": "Il range di porte inserito non è corretto.",
+            "ORDER_ERROR": "Il range di porte inserito non è corretto."
+          },
+          "SOURCE_TYPE": {
+            "MUST_BE_EVALUATED": "Il tipo di sorgente è un dato obbligatorio.",
+            "NOT_VALID": "Il tipo di sorgente inserito non è valido."
+          },
+          "DESTINATION_TYPE": {
+            "MUST_BE_EVALUATED": "Il tipo di destinazione è un dato obbligatorio.",
+            "INVALID": "Il tipo di destinazione inserito non è valido."
+          },
+          "IP_TYPE": {
+            "MUST_BE_EVALUATED": "L'indirizzo IP è un dato obbligatorio.",
+            "SHOULD_BE_A_VALID_ONE": "L'indirizzo IP inserito non è valido."
+          },
+          "CUSTOM_IP": {
+            "MUST_INVALID_FORMAT": "L'indirizzo IP inserito non è corretto."
+          },
+          "VPC": {
+            "NAME": {
+              "ALREADY_EXISTS": "Hai già creato un VPC Network con lo stesso nome."
+            },
+            "ID_EMPTY": "Il nome VPC Network è un dato obbligatorio."
+          },
+          "ROULES": {
+            "EMPTY": "Tutti i campi sono obbligatori."
+          }
+        },
+        "SG_EXIT_RULES": {
+          "MUST_BE_EVALUATED": "Il gruppo è un dato obbligatorio.",
+          "ERROR_CALL_API_SECURYTYGROUP": "Si è verificato un errore. Ti chiediamo di riprovare più tardi.",
+          "INVALID": "Il gruppo inserito non è valido.",
+          "JSON_DEPLOYMENT_NOT_VALID": "Si è verificato un errore. Ti chiediamo di riprovare più tardi.",
+          "UNEXPECTED_ERROR": "Si è verificato un errore. Ti chiediamo di riprovare più tardi.",
+          "SERVICE_CALL_ERROR": "Si è verificato un errore. Ti chiediamo di riprovare più tardi.",
+          "ALREADY_EXIST": "Non è possibile creare due regole con la stessa configurazione.",
+          "NAME": {
+            "PATTERN": "Il nome regola contiene un carattere non ammesso.",
+            "MINLENGTH": "Il nome regola può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il nome regola può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome regola deve contenere almeno una lettera minuscola.",
+            "EMPTY": "Il nome Security Group è un dato obbligatorio.",
+            "NOT_UNIQUE": "Hai già creato una regola con lo stesso nome.",
+            "REQUIRED": "Il nome regola è un dato obbligatorio.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+          },
+          "PROTOCOL": {
+            "NOT_VALID": "Il protocollo inserito non è valido.",
+            "PORT_MUST_BE_EAVLUATED": "La porta è un dato obbligatorio.",
+            "PORT_INVALID": "La porta inserita non è valida."
+          },
+          "CUSTOM_PORT": {
+            "MUST_NE_EVALUATED": "Il range di porte è un dato obbligatorio.",
+            "INVALID": "Il range di porte inserito non è corretto.",
+            "NOT_BOTH_ZERO": "Il range di porte inserito non è corretto.",
+            "ORDER_ERROR": "Il range di porte inserito non è corretto."
+          },
+          "SOURCE_TYPE": {
+            "MUST_BE_EVALUATED": "Il tipo di sorgente è un dato obbligatorio.",
+            "NOT_VALID": "Il tipo di sorgente inserito non è valido."
+          },
+          "DESTINATION_TYPE": {
+            "MUST_BE_EVALUATED": "Il tipo di destinazione è un dato obbligatorio.",
+            "INVALID": "Il tipo di destinazione inserito non è valido."
+          },
+          "IP_TYPE": {
+            "MUST_BE_EVALUATED": "L'indirizzo IP è un dato obbligatorio.",
+            "SHOULD_BE_A_VALID_ONE": "L'indirizzo IP inserito non è valido."
+          },
+          "CUSTOM_IP": {
+            "MUST_INVALID_FORMAT": "L'indirizzo IP inserito non è corretto."
+          },
+          "VPC": {
+            "NAME": {
+              "ALREADY_EXISTS": "Hai già creato un VPC Network con lo stesso nome."
+            },
+            "ID_EMPTY": "Il nome VPC Network è un dato obbligatorio."
+          },
+          "ROULES": {
+            "EMPTY": "Tutti i campi sono obbligatori."
+          }
+        },
+        "KMS": {
+          "DOESNT_EXIST": "La pagina di dettaglio del KMS selezionato è inesistente.",
+          "NAME": {
+            "REQUIRED": "Il nome KMS è un dato obbligatorio.",
+            "PATTERN": " Il nome KMS contiene un carattere non ammesso.",
+            "MINLENGTH": "Il nome KMS può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": "Il nome KMS può essere composto da un massimo di {{maxLength}} caratteri.",
+            "MISSING_REQUIRED_CHARS": "Il nome KMS deve contenere almeno una lettera minuscola.",
+            "NOT_UNIQUE": "Hai già creato un KMS con lo stesso nome.",
+            "ALREADY_EXIST": "Il nome che hai inserito è stato già utilizzato in precedenza, scegli un nome differente."
+          },
+          "TAG": {
+            "PATTERN": "Il tag del KMS contiene un carattere non ammesso.",
+            "MISSING_REQUIRED_CHARS": "Il tag del KMS deve contenere almeno una lettera.",
+            "DUPLICATE_TAG": " Hai già inserito un tag con lo stesso nome per questo KMS.",
+            "MINLENGTH": "Il tag del KMS può essere composto da un minimo di {{minLength}} caratteri.",
+            "MAXLENGTH": " Il tag del KMS può essere composto da un massimo di {{maxLength}} caratteri.",
+            "TOO_MANY_TAGS": "Hai inserito un numero di tag non consentito."
+          }
+        },
+        "REQUIRED": "Il campo è obbligatorio.",
+        "PATTERN": "[[ MismatchCharacterResolver(e,  Il carattere {{character}} non è ammesso.,  I caratteri {{characters}} non sono ammessi., </br>Puoi utilizzare caratteri alfanumerici in minuscolo e il simbolo \"-\".) ]]",
+        "MINLENGTH": "Inserisci un nome composto da almeno {{minLength}} caratteri.",
+        "MAXLENGTH": "Il campo può contenere fino a {{maxLength}} caratteri.",
+        "NOT_READY": "Servizio non raggiungibile.",
+        "LOCATION": "La region selezionata non è valida.",
+        "PROJECT_ID": "Il progetto di destinazione selezionato non è valido.",
+        "SECURITY_RULES": {
+          "IP_TYPE": {
+            "SHOULD_BE_A_VALID_ONE": "L'indirizzo IP inserito non è valido."
+          }
+        },
+        "USER": {
+          "USERNAME_NOT_VALID": "Username non valido"
+        }
+      },
+      "TABLE": {
+        "LENGTHMENU": "Elementi per pagina:",
+        "INFO": "{{startPage}} - {{endPage}} di {{maxPage}} elementi",
+        "PAGE_INFO": "Pagina {{curPage}} di {{maxPage}}",
+        "NO_DATA_TO_DISPLAY": "Nessun dato da mostrare",
+        "FILTER_NO_DATA_TO_DISPLAY_TITLE": "La tua ricerca non ha prodotto risultati.",
+        "FILTER_NO_DATA_TO_DISPLAY_SUBTITLE": "Rimuovi i filtri inseriti o prova di nuovo con una diversa impostazione.",
+        "CLEAR_FILTER": "Rimuovi filtri",
+        "SELECT_ALL": "Seleziona tutti ({{length}})",
+        "SELECT_ACTIONS": "Scegli azione",
+        "SELECTED_ITEMS": "Elementi selezionati"
+      },
+      "MODAL": {
+        "BTN_LABEL": {
+          "CONFIRM": "Conferma",
+          "EDIT_PROJECT": "Modifica informazioni",
+          "CLOSE": "Chiudi",
+          "CANCEL": "Annulla"
+        }
+      },
+      "STATE": {
+        "ACTIVE": "Attivo",
+        "NOT_ACTIVE": "Non attivo",
+        "TRUE": "Sì",
+        "FALSE": "No"
+      },
+      "DEPLOYMENT": {
+        "TAKEN_IN": {
+          "K8S": "La creazione del cluster {{name}} non è stata presa in carico correttamente.",
+          "IP": "La creazione dell'indirizzo IP {{name}} non è stata presa in carico correttamente.",
+          "KMS": "La creazione del KMS {{name}} non è stata presa in carico correttamente."
+        },
+        "UPDATE": {
+          "K8S": "La modifica al cluster {{name}} non è stata presa in carico correttamente.",
+          "IP": "La modifica all'indirizzo IP {{name}} non è stata presa in carico correttamente.",
+          "KMS": "La modifica al KMS {{name}} è fallita."
+        },
+        "DELETE": {
+          "K8S": "L'eliminazione del cluster {{name}} non è stata presa in carico correttamente.",
+          "IP": "L'eliminazione dell'indirizzo IP {{name}} non è stata presa in carico correttamente.",
+          "KMS": "L'eliminazione del KMS {{name}} non è stata presa in carico correttamente."
+        },
+        "MULTIPLE_DELETE": {
+          "K8S": "L'eliminazione dei cluster selezionati non è stata presa in carico correttamente."
+        },
+        "RECURSIVE": {
+          "DELETE": {
+            "K8S": "L'eliminazione del cluster {{name}}, e dei relativi indirizzi IP, non è stata presa in carico correttamente."
+          },
+          "MULTIPLE_DELETE": {
+            "K8S": "L'eliminazione dei cluster selezionati, e dei relativi indirizzi IP, non è stata presa in carico correttamente."
+          }
+        }
+      }
+    },
+    "FILTER_TABLE": {
+      "FILTERS": "Filtri",
+      "SHOW_SELECT_ELEMENTS": "Mostra elementi con:",
+      "SELECT_FILTER": "Seleziona filtro",
+      "EXPORT_XLS": "Esporta XLS",
+      "REMOVE_ALL_FILTERS": "Cancella tutti i filtri",
+      "MANAGE_COLUMNS": "Vista colonne",
+      "SEARCHPLACEHOLDERPROJECTS": "Cerca...",
+      "SEARCH_PLACEHOLDER_CLUSTER": "Cerca...",
+      "SEARCH_PLACEHOLDER_IP": "Cerca...",
+      "SEARCH_PLACEHOLDER_VPC": "Cerca...",
+      "SEARCH_PLACEHOLDER_K8S_LOAD_BALANCER": "Cerca...",
+      "SEARCH_PLACEHOLDER_SUBNET": "Cerca...",
+      "SEARCH_PLACEHOLDER_SG": "Cerca...",
+      "SEARCH_PLACEHOLDER_KMS": "Cerca...",
+      "CALENDAR_PLACEHOLDER": "gg/mm/anno - gg/mm/anno",
+      "NO_ITEMS_FOUND": "Nessun elemento trovato",
+      "EXPORT_DATA": {
+        "TITLE": "Esporta dati",
+        "EXPORT": "Esporta",
+        "CLOSE": "Annulla",
+        "BODY_TITLE": "Quale selezione di dati vuoi esportare?",
+        "BODY_TITLE_ROW": "Righe",
+        "BODY_TITLE_COLUMNS": "Colonne",
+        "RADIO_ALL_COLUMNS": "Tutte le colonne",
+        "RADIO_SHOW_COLUMNS": "Solo le colonne visibili",
+        "RADIO_PROJECT_FILTERED": "Solo i progetti filtrati",
+        "RADIO_PROJECT_SELECTED": "Solo i progetti selezionati",
+        "RADIO_PROJECT_ALL": "Tutti i progetti",
+        "RADIO_CLUSTER_FILTERED": "Solo i cluster filtrati",
+        "RADIO_CLUSTER_SELECTED": "Solo i cluster selezionati",
+        "RADIO_CLUSTER_ALL": "Tutti i cluster",
+        "RADIO_ELASTIC_IP_FILTERED": "Solo gli elastic IP filtrati",
+        "RADIO_ELASTIC_IP_SELECTED": "Solo gli elastic IP selezionati",
+        "RADIO_ELASTIC_IP_ALL": "Tutti gli elastic IP",
+        "RADIO_VPC_FILTERED": "Solo i VPC Network filtrati",
+        "RADIO_VPC_SELECTED": "Solo i VPC Network selezionati",
+        "RADIO_VPC_ALL": "Tutti i VPC Network",
+        "RADIO_LOAD_BALANCER_FILTERED": "Solo i Load Balancer filtrati",
+        "RADIO_LOAD_BALANCER_SELECTED": "Solo i Load Balancer selezionati",
+        "RADIO_LOAD_BALANCER_ALL": "Tutti i Load Balancer",
+        "RADIO_SUBNET_FILTERED": "Solo le subnet filtrate",
+        "RADIO_SUBNET_SELECTED": "Solo le subnet selezionate",
+        "RADIO_SUBNET_ALL": "Tutte le subnet",
+        "RADIO_SG_FILTERED": "Solo i Security Group filtrati",
+        "RADIO_SG_SELECTED": "Solo i Security Group selezionati",
+        "RADIO_SG_ALL": "Tutti i Security Group",
+        "RADIO_ROLE_IN_FILTERED": "Solo le regole in entrata filtrate",
+        "RADIO_ROLE_IN_SELECTED": "Solo le regole in entrata selezionate",
+        "RADIO_ROLE_IN_ALL": "Tutte le regole in entrata",
+        "RADIO_ROLE_OUT_FILTERED": "Solo le regole in uscita filtrate",
+        "RADIO_ROLE_OUT_SELECTED": "Solo le regole in uscita selezionate",
+        "RADIO_ROLE_OUT_ALL": "Tutte le regole in uscita",
+        "VOLUMES_FILTERED": "Solo i volumi filtrati",
+        "VOLUMES_SELECTED": "Solo i volumi selezionati",
+        "VOLUMES_ALL": "Tutti i volumi"
+      },
+      "CONFIRM_FILTER": "Applica",
+      "KEYWORD": "Parola chiave",
+      "RESET_COLUMNS_FILTER": "Ripristina vista originale",
+      "ERROR_FROM_TO_NUMBER": "Inserire un valore superiore o uguale a {{number}}.",
+      "FROM": "Da",
+      "TO": "a"
+    },
+    "BREADCRUMB": {
+      "PROJECT_TITLE": "Progetti",
+      "PROJECT_CREATE": "Crea un progetto",
+      "FOLDER_TITLE": "** Folder"
+    },
+    "ERRORS": {
+      "WARNING ": "Warning",
+      "DEPLOYMENTS": "Servizio momentaneamente non disponibile."
+    }
+  }
+}

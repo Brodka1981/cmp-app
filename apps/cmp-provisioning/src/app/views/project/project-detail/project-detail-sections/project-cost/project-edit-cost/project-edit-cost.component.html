@@ -1,0 +1,66 @@
+<div *transloco="let t; read: 'PROVISIONING_FILE'">
+  <form class="prj-edit-cost pb-2" [formGroup]="formData">
+    @for (widget of template; track widget; let i = $index) {
+      <div>
+        <div
+          (widgetOutput)="updateSelectedPayment($event)"
+          aruWidgetHost
+          [sectionIndex]="i"
+          [widgetParams]="widget"></div>
+      </div>
+    }
+    <div class="bg-light p-2">
+      @if (selectedPayment === DebitModeEnum.FinalBalance) {
+        <div>
+          <span class="text-info-container fw-bold">
+            {{ t('PROJECT.DETAIL.MODALS.PAYMENT.FINAL_BALANCE') }}
+          </span>
+        </div>
+      }
+      @if (selectedPayment === DebitModeEnum.Wallet) {
+        <div>
+          <span class="text-info-container fw-bold">
+            {{ t('PROJECT.DETAIL.MODALS.PAYMENT.WALLET') }}
+          </span>
+        </div>
+      }
+      @if (selectedPayment === DebitModeEnum.Wallet) {
+        <div class="d-flex pb-1">
+          <span class="w-50">
+            {{ t('PROJECT.DETAIL.MODALS.PAYMENT.CREDIT') }}
+          </span>
+          <div>
+            <div class="flex-shrink-1 fw-bold">0,00 €</div>
+          </div>
+        </div>
+      }
+      <div class="d-flex justify-content-between pb-1">
+        <span class="text-info-container">
+          {{ t('PROJECT.DETAIL.MODALS.PAYMENT.INFO_PAYMENT') }}
+        </span>
+        <div>
+          <div
+            class="text-info-container fw-bold"
+            [innerHTML]="'PayPal s************@.gmail.com'"></div>
+        </div>
+      </div>
+      <div class="text-info-container">
+        <div class="section-icon">
+          <aru-symbol-custom [symbol]="'info'"> </aru-symbol-custom>
+        </div>
+        <div class="text">
+          {{ t('PROJECT.DETAIL.MODALS.PAYMENT.REDIRECT') }}
+          <button class="btn btn-link p-0" id="help-info-link">
+            {{ t('PROJECT.DETAIL.MODALS.PAYMENT.LINK') }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+  @if (showAlert) {
+    <aru-alert
+      [type]="'warning'"
+      [title]="t('SHARED.ALERT.TITLE')"
+      [description]="t('SHARED.ALERT.DESCRIPTION')"></aru-alert>
+  }
+</div>

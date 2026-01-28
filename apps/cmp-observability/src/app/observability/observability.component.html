@@ -1,0 +1,10 @@
+<ng-container>
+  <!-- <aru-observability-resource-container [dataSource]="data" ></aru-observability-resource-container> -->
+  <aru-observability-manage-resources
+    [intoTab]="true"
+    [fileName]="data.dataSection.toUpperCase()"
+    [observabilityTab]="'resources'"
+    [dataSource]="data.dataSection"
+    [deploymentId]="data.deploymentId"
+    [vpcSelected]="elementSelected"></aru-observability-manage-resources>
+</ng-container>
